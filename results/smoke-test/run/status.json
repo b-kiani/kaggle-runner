@@ -1,0 +1,10 @@
+{
+  "experiment": "smoke-test",
+  "kernel": "bkiani86/kr-smoke-test",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-smoke-test",
+  "status": "queued",
+  "status_output": "bkiani86/kr-smoke-test has status \"KernelWorkerStatus.QUEUED\"",
+  "checked_at": "2026-10-22T11:03:02+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
