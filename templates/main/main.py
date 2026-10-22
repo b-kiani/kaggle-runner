@@ -25,7 +25,8 @@ from common import environment, log, out_dir, save_json, seed_everything  # noqa
 import data as D  # noqa: E402
 from metrics import confusion, detection_report  # noqa: E402
 import models as M  # noqa: E402
-from validation import certify_plugin, positions, realised, resplit_validation  # noqa: E402
+from validation import (certify_plugin, positions, realised, resplit_validation,  # noqa: E402
+                        resplit_validation_multi)
 
 CFG = json.load(open(os.path.join(HERE, "main_config.json")))
 DS, SEED = CFG["dataset"], int(CFG["seed"])
@@ -200,11 +201,20 @@ def main():
             epool = np.concatenate([yhat["cal_b"], yhat["test"]])
             pp, lpp = positions(r_main, Xpool)
             L = len(r_main.order_)
+            # positions under every multi-start order (orders are fixed on cal-A)
+            p_list, L_list = [], []
+            for mode in ("budget", "clean_first", "attack_first"):
+                rr = CertifiedRouter(tree, benign_index=benign, delta=B["delta"], eps_miss=B["eps_miss"],
+                                     eps_cons=B["eps_cons"], eps_recall=B["eps_recall"])
+                rr.order_leaves(d["cal_a"]["X"], yhat["cal_a"], d["cal_a"]["y"], mode=mode)
+                pm, _ = positions(rr, Xpool)
+                p_list.append(pm)
+                L_list.append(len(rr.order_))
             entry["validation"] = {}
             for n_cal in val_cfg.get("n_cal", [len(d["cal_b"]["y"])]):
-                agg, _ = resplit_validation(pp, lpp, epool, ypool, benign, L, n_cal=int(n_cal), R=val_cfg.get("R", 200),
-                                            delta=B["delta"], eps_miss=B["eps_miss"], eps_cons=B["eps_cons"],
-                                            eps_recall=B["eps_recall"], seed=SEED)
+                agg, _ = resplit_validation_multi(p_list, lpp, epool, ypool, benign, L_list, n_cal=int(n_cal),
+                                                  R=val_cfg.get("R", 200), delta=B["delta"], eps_miss=B["eps_miss"],
+                                                  eps_cons=B["eps_cons"], eps_recall=B["eps_recall"], seed=SEED)
                 entry["validation"][str(n_cal)] = agg
                 log(ename, "validation n_cal", n_cal, agg)
             # plug-in violation frequency on the same re-splits

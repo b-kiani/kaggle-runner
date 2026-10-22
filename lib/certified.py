@@ -167,7 +167,12 @@ class CertifiedRouter:
                     present = np.bincount(la, weights=mk.astype(float), minlength=n_nodes) > 0
                     cost += np.where(present, (c + 0.5) / (max(nk, 1) * self.eps_recall), 0.0)
             ratio = cost / np.maximum(n, 1.0)
-            if mode == "clean_first":
+            if mode == "attack_first":
+                # attack-predicting leaves first (budget order), benign leaves last: the prefix is the
+                # secure policy, so the full policy can only extend it
+                benign_leaf = is_benign_leaf.astype(np.int8)
+                order = cand[np.lexsort((-n[cand], ratio[cand], benign_leaf[cand]))]
+            elif mode == "clean_first":
                 # leaves with no observed loss on split A for any controlled risk go first (largest first),
                 # then the rest by budget consumption per unit of traffic
                 lossy = np.zeros(n_nodes, dtype=bool)
@@ -250,7 +255,8 @@ class CertifiedRouter:
         budgets = {k: float(v[2]) for k, v in risks.items()}
         return CertificationResult(exit_leaves, self.order_, j_hat, budgets, self.delta, path)
 
-    def fit_multistart(self, X_a, yhat_a, y_a, X_b, yhat_b, y_b=None, modes=("budget", "clean_first")):
+    def fit_multistart(self, X_a, yhat_a, y_a, X_b, yhat_b, y_b=None,
+                       modes=("budget", "clean_first", "attack_first")):
         """Multi-start fixed-sequence testing (Learn-then-Test, Bonferroni over starts): every leaf order
         is fixed on split A and tested on split B at level delta/len(modes); the certified policy with the
         largest exit fraction on split B is kept. All tested policies are simultaneously valid with
