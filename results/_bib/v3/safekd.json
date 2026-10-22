@@ -1,0 +1,179 @@
+{
+ "key": "safekd",
+ "input": {
+  "key": "safekd",
+  "query": "SAFE-KD: Risk-Controlled Early-Exit Distillation for Vision Backbones Khazem"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1007/978-981-95-0367-4_4",
+   "title": [
+    "Application of KD in High-Level Vision Tasks"
+   ],
+   "author": [
+    {
+     "given": "Linfeng",
+     "family": "Zhang",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "SpringerBriefs in Computer Science",
+    "Knowledge Distillation in Computer Vision"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      1,
+      2
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "page": "53-90",
+   "publisher": "Springer Nature Singapore",
+   "type": "book-chapter",
+   "ISBN": [
+    "9789819503667",
+    "9789819503674"
+   ],
+   "URL": "https://doi.org/10.1007/978-981-95-0367-4_4"
+  },
+  {
+   "DOI": "10.1007/978-981-95-0367-4_5",
+   "title": [
+    "Application of KD in Low-Level Vision Tasks"
+   ],
+   "author": [
+    {
+     "given": "Linfeng",
+     "family": "Zhang",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "SpringerBriefs in Computer Science",
+    "Knowledge Distillation in Computer Vision"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      1,
+      2
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "page": "91-116",
+   "publisher": "Springer Nature Singapore",
+   "type": "book-chapter",
+   "ISBN": [
+    "9789819503667",
+    "9789819503674"
+   ],
+   "URL": "https://doi.org/10.1007/978-981-95-0367-4_5"
+  },
+  {
+   "DOI": "10.52202/075280-1801",
+   "title": [
+    "NEO-KD: Knowledge-Distillation-Based Adversarial Training for Robust Multi-Exit Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Seokil",
+     "family": "Ham",
+     "name": null
+    },
+    {
+     "given": "Jungwuk",
+     "family": "Park",
+     "name": null
+    },
+    {
+     "given": "Dong-Jun",
+     "family": "Han",
+     "name": null
+    },
+    {
+     "given": "Jaekyun",
+     "family": "Moon",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 36"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "page": "41601-41617",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 36",
+    "theme": "37th Conference on Neural Information Processing Systems (NeurIPS 2023)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2023",
+    "number": "36",
+    "start": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       16
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/075280-1801"
+  }
+ ]
+}

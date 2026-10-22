@@ -1,0 +1,210 @@
+{
+ "key": "geifman2",
+ "input": {
+  "key": "geifman2",
+  "query": "Geifman El-Yaniv selective classification deep neural networks NIPS 2017"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/075280-0996",
+   "title": [
+    "Window-Based Distribution Shift Detection for Deep Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Guy",
+     "family": "Bar-Shalom",
+     "name": null
+    },
+    {
+     "given": "Yonatan",
+     "family": "Geifman",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "El-Yaniv",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 36"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "page": "22978-22998",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 36",
+    "theme": "37th Conference on Neural Information Processing Systems (NeurIPS 2023)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2023",
+    "number": "36",
+    "start": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       16
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/075280-0996"
+  },
+  {
+   "DOI": "10.52202/079017-3526",
+   "title": [
+    "Hierarchical Selective Classification"
+   ],
+   "author": [
+    {
+     "given": "Shani",
+     "family": "Goren",
+     "name": null
+    },
+    {
+     "given": "Ido",
+     "family": "Galil",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "El-Yaniv",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 37"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "page": "111047-111073",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 37",
+    "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+    "location": "Vancouver, BC, Canada",
+    "acronym": "NeurIPS 2024",
+    "number": "37",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       15
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/079017-3526"
+  },
+  {
+   "DOI": "10.1109/ijcnn.2017.7966078",
+   "title": [
+    "Classification of Android apps and malware using deep neural networks"
+   ],
+   "author": [
+    {
+     "given": "Robin",
+     "family": "Nix",
+     "name": null
+    },
+    {
+     "given": "Jian",
+     "family": "Zhang",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2017 International Joint Conference on Neural Networks (IJCNN)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017,
+      5
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      5
+     ]
+    ]
+   },
+   "page": "1871-1878",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2017 International Joint Conference on Neural Networks (IJCNN)",
+    "location": "Anchorage, AK, USA",
+    "start": {
+     "date-parts": [
+      [
+       2017,
+       5,
+       14
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2017,
+       5,
+       19
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/ijcnn.2017.7966078"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "key": "jang_carc",
+ "input": {
+  "key": "jang_carc",
+  "query": "Compute-Adaptive Risk Control: A Finite-Sample Calibration Layer for Early-Exit and Cascade Inference"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/access.2026.3735066",
+   "title": [
+    "Compute-Adaptive Risk Control: A Finite-Sample Calibration Layer for Early-Exit and Cascade Inference"
+   ],
+   "author": [
+    {
+     "given": "Sooyoung",
+     "family": "Jang",
+     "name": null
+    },
+    {
+     "given": "Siyeon",
+     "family": "Park",
+     "name": null
+    },
+    {
+     "given": "Sungpil",
+     "family": "Woo",
+     "name": null
+    },
+    {
+     "given": "Ahyun",
+     "family": "Lee",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "14",
+   "page": "146857-146883",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2026.3735066"
+  },
+  {
+   "DOI": "10.1016/j.jspi.2015.06.007",
+   "title": [
+    "Dynamic adaptive multiple tests with finite sample FDR control"
+   ],
+   "author": [
+    {
+     "given": "Philipp",
+     "family": "Heesen",
+     "name": null
+    },
+    {
+     "given": "Arnold",
+     "family": "Janssen",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Journal of Statistical Planning and Inference"
+   ],
+   "short-container-title": [
+    "Journal of Statistical Planning and Inference"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2016,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      1
+     ]
+    ]
+   },
+   "volume": "168",
+   "page": "38-51",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.jspi.2015.06.007"
+  },
+  {
+   "DOI": "10.21437/interspeech.2022-17",
+   "title": [
+    "Binary Early-Exit Network for Adaptive Inference on Low-Resource Devices"
+   ],
+   "author": [
+    {
+     "given": "Aaqib",
+     "family": "Saeed",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Interspeech 2022"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      9,
+      18
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      9,
+      18
+     ]
+    ]
+   },
+   "page": "516-520",
+   "publisher": "ISCA",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Interspeech 2022",
+    "acronym": "interspeech_2022"
+   },
+   "URL": "https://doi.org/10.21437/interspeech.2022-17"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "key": "khashan",
+ "input": {
+  "key": "khashan",
+  "doi": "10.1007/s43926-026-00513-5"
+ },
+ "match": {
+  "DOI": "10.1007/s43926-026-00513-5",
+  "title": [
+   "A review of lightweight intrusion detection and security mechanisms for resource constrained IoT and WSNs"
+  ],
+  "author": [
+   {
+    "given": "Osama A.",
+    "family": "Khashan",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "Discover Internet of Things"
+  ],
+  "short-container-title": [
+   "Discov Internet Things"
+  ],
+  "published-online": {
+   "date-parts": [
+    [
+     2026,
+     9,
+     26
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     9,
+     26
+    ]
+   ]
+  },
+  "volume": "6",
+  "issue": "1",
+  "article-number": "171",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article",
+  "URL": "https://doi.org/10.1007/s43926-026-00513-5"
+ }
+}
