@@ -1,0 +1,31 @@
+name: crossref
+
+# Bibliographic metadata lookup on Crossref for the reference list (input file committed in the repo).
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "Path of the JSON list in the repo (e.g. paper/bib_queries.json)"
+        required: true
+      tag:
+        description: "Output folder name"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Look up
+        run: python tools/crossref_lookup.py "${{ inputs.items }}" --out "bib/${{ inputs.tag }}"
+      - name: Save to the results branch
+        if: always()
+        run: bash tools/commit_results.sh "bib/${{ inputs.tag }}" "results/_bib/${{ inputs.tag }}" "crossref ${{ inputs.tag }} (run ${{ github.run_id }})" replace
