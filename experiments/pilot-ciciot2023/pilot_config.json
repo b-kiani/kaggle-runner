@@ -33,10 +33,10 @@
     "TabM"
   ],
   "depths": [
-    8,
     10,
     12,
-    14
+    14,
+    16
   ],
   "order_modes": [
     "budget",

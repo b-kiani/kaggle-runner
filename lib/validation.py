@@ -1,0 +1,141 @@
+"""Empirical validation of the finite-sample guarantee by repeated random re-partitioning.
+
+The leaf order (fitted on cal-A), the screener and the expert are fixed. The pool cal-B ∪ test is
+re-split R times into a calibration part of size n_cal and an evaluation part; each time the exit set
+is certified on the calibration part and the realised risks are measured on the evaluation part.
+Theory: for every risk, the fraction of repetitions with a realised risk above its budget should be
+≲ delta (it can be slightly above because the evaluation part is finite).
+"""
+import math
+
+import numpy as np
+
+from certified import PVALUE, min_certifiable_eps
+
+
+def _cum(p, mask, L):
+    idx = p[mask & (p >= 0)]
+    return np.bincount(idx, minlength=L).cumsum()
+
+
+def certify_from_positions(p, leaf_pred, yhat_e, y, benign, L, delta, eps_miss, eps_cons, eps_recall,
+                           adapt=True, classes=None, pvalue="binom"):
+    """Fixed-sequence LTT on precomputed leaf positions. Returns j_hat and the budgets used."""
+    n = len(p)
+    risks = []
+    miss = (leaf_pred == benign) & (yhat_e != benign)
+    risks.append(("miss", _cum(p, miss, L) / max(n, 1), n, eps_miss))
+    if eps_cons is not None:
+        risks.append(("cons", _cum(p, leaf_pred != yhat_e, L) / max(n, 1), n, eps_cons))
+    budgets = {"miss": eps_miss, "cons": eps_cons}
+    if eps_recall is not None and y is not None:
+        for k in (classes if classes is not None else np.unique(y)):
+            if k == benign:
+                continue
+            mk = y == k
+            nk = int(mk.sum())
+            if nk == 0:
+                continue
+            e = eps_recall
+            if adapt:
+                e = max(e, 2.0 * min_certifiable_eps(nk, delta, pvalue))
+            e = min(e, 1.0)
+            loss = mk & (yhat_e == k) & (leaf_pred != k)
+            risks.append((f"recall_{k}", _cum(p, loss, L) / nk, nk, e))
+            budgets[f"recall_{k}"] = e
+    j_hat = 0
+    for j in range(L):
+        pmax = max(PVALUE[pvalue](float(r[j]), int(nn), float(e)) for _, r, nn, e in risks)
+        if pmax <= delta:
+            j_hat = j + 1
+        else:
+            break
+    return j_hat, budgets
+
+
+def realised(p, leaf_pred, yhat_e, y, benign, j_hat, budgets):
+    exits = (p >= 0) & (p < j_hat)
+    out = {"exit_rate": float(exits.mean()),
+           "miss": float(np.mean(exits & (leaf_pred == benign) & (yhat_e != benign))),
+           "cons": float(np.mean(exits & (leaf_pred != yhat_e)))}
+    worst_excess = -1.0
+    for name, b in budgets.items():
+        if not name.startswith("recall_"):
+            continue
+        k = int(name.split("_")[1])
+        mk = y == k
+        if mk.sum() == 0:
+            continue
+        loss = float(np.mean((yhat_e[mk] == k) & exits[mk] & (leaf_pred[mk] != k)))
+        worst_excess = max(worst_excess, loss - b)
+    out["recall_worst_excess"] = worst_excess
+    return out
+
+
+def resplit_validation(p, leaf_pred, yhat_e, y, benign, L, n_cal, R, delta, eps_miss, eps_cons, eps_recall,
+                       seed=0, stratified=True, pvalue="binom"):
+    rng = np.random.default_rng(seed)
+    N = len(p)
+    rows = []
+    for r in range(R):
+        if stratified:
+            cal = []
+            frac = n_cal / N
+            for k in np.unique(y):
+                idx = np.flatnonzero(y == k)
+                m = max(1, int(round(frac * len(idx))))
+                cal.append(rng.choice(idx, min(m, len(idx)), replace=False))
+            cal = np.concatenate(cal)
+        else:
+            cal = rng.choice(N, n_cal, replace=False)
+        ev = np.ones(N, dtype=bool)
+        ev[cal] = False
+        j, bud = certify_from_positions(p[cal], leaf_pred[cal], yhat_e[cal], y[cal], benign, L, delta,
+                                        eps_miss, eps_cons, eps_recall, pvalue=pvalue)
+        res = realised(p[ev], leaf_pred[ev], yhat_e[ev], y[ev], benign, j, bud)
+        res["j_hat"] = j
+        res["viol_miss"] = res["miss"] > eps_miss
+        res["viol_cons"] = eps_cons is not None and res["cons"] > eps_cons
+        res["viol_recall"] = res["recall_worst_excess"] > 0
+        rows.append(res)
+    agg = {k: float(np.mean([r[k] for r in rows])) for k in ("exit_rate", "miss", "cons", "viol_miss",
+                                                              "viol_cons", "viol_recall")}
+    agg["viol_any"] = float(np.mean([r["viol_miss"] or r["viol_cons"] or r["viol_recall"] for r in rows]))
+    agg["exit_rate_sd"] = float(np.std([r["exit_rate"] for r in rows]))
+    agg["R"] = R
+    agg["n_cal"] = int(n_cal)
+    return agg, rows
+
+
+def certify_plugin(p, leaf_pred, yhat_e, y, benign, L, eps_miss, eps_cons, eps_recall, classes=None):
+    """Uncertified baseline: the largest prefix whose EMPIRICAL risks are all within budget
+    (what a practitioner would do by tuning on a validation set). No finite-sample correction."""
+    n = len(p)
+    curves = [(_cum(p, (leaf_pred == benign) & (yhat_e != benign), L) / max(n, 1), eps_miss)]
+    if eps_cons is not None:
+        curves.append((_cum(p, leaf_pred != yhat_e, L) / max(n, 1), eps_cons))
+    budgets = {"miss": eps_miss, "cons": eps_cons}
+    if eps_recall is not None and y is not None:
+        for k in (classes if classes is not None else np.unique(y)):
+            if k == benign:
+                continue
+            mk = y == k
+            nk = int(mk.sum())
+            if nk == 0:
+                continue
+            curves.append((_cum(p, mk & (yhat_e == k) & (leaf_pred != k), L) / nk, eps_recall))
+            budgets[f"recall_{k}"] = eps_recall
+    ok = np.ones(L, dtype=bool)
+    for r, e in curves:
+        ok &= r <= e
+    bad = np.flatnonzero(~ok)
+    j_hat = int(bad[0]) if len(bad) else L
+    return j_hat, budgets
+
+
+def positions(router, X):
+    """Step at which each sample's leaf enters the exit order (-1 if never) and the leaf predictions."""
+    leaf = router.tree.apply(X)
+    pos = np.full(len(router.leaf_class_), -1, dtype=np.int64)
+    pos[router.order_] = np.arange(len(router.order_))
+    return pos[leaf], router.leaf_class_[leaf]

@@ -42,11 +42,27 @@ def hb_pvalue(risk_hat: float, n: int, alpha: float) -> float:
     return float(min(hoeff, bentkus, 1.0))
 
 
-def min_certifiable_eps(n: int, delta: float) -> float:
-    """Smallest budget that can be certified with zero observed loss on n samples (Bentkus term)."""
+def binom_pvalue(risk_hat: float, n: int, alpha: float) -> float:
+    """Exact one-sided binomial p-value for H0: R >= alpha when the n losses are i.i.d. Bernoulli(R).
+
+    Valid because P(Bin(n, R) <= k) <= P(Bin(n, alpha) <= k) for every R >= alpha. All losses used
+    here are 0/1 indicators, so this test applies and is uniformly tighter than Hoeffding-Bentkus."""
     if n <= 0:
         return 1.0
-    return float(1.0 - (delta / math.e) ** (1.0 / n))
+    k = int(round(risk_hat * n))
+    return float(binom.cdf(k, n, alpha))
+
+
+PVALUE = {"binom": binom_pvalue, "hb": hb_pvalue}
+
+
+def min_certifiable_eps(n: int, delta: float, pvalue: str = "binom") -> float:
+    """Smallest budget that can be certified with zero observed loss on n samples."""
+    if n <= 0:
+        return 1.0
+    if pvalue == "hb":
+        return float(1.0 - (delta / math.e) ** (1.0 / n))
+    return float(1.0 - delta ** (1.0 / n))
 
 
 # --------------------------------------------------------------------------- leaf statistics
@@ -80,8 +96,10 @@ class CertifiedRouter:
     def __init__(self, tree, benign_index: int, delta: float = 0.05, eps_miss: float = 0.001,
                  eps_cons: float | None = 0.01, eps_recall: float | None = 0.01,
                  min_leaf_cal_a: int = 5, recall_classes: list[int] | None = None,
-                 adapt_eps_to_n: bool = True):
+                 adapt_eps_to_n: bool = True, secure: bool = False, pvalue: str = "binom"):
         self.tree = tree
+        self.secure = secure
+        self.pvalue = pvalue
         self.benign = benign_index
         self.delta = delta
         self.eps_miss = eps_miss
@@ -118,6 +136,10 @@ class CertifiedRouter:
         agree = np.bincount(la, weights=(leaf_class[la] == yhat_expert_a).astype(float), minlength=n_nodes)
         lcb = wilson_lower(agree, n)
         cand = leaves[n[leaves] >= self.min_leaf_cal_a]
+        if self.secure:
+            # secure policy: the cheap stage may raise alerts but never clears traffic as benign,
+            # so evading the screener cannot bypass the expert
+            cand = cand[leaf_class[cand] != self.benign]
         self.leaf_lcb_ = lcb
         self.leaf_mass_a_ = n
         if mode == "agreement":
@@ -183,7 +205,7 @@ class CertifiedRouter:
                 loss = mk & (yhat_expert_b == k) & (leaf_pred != k)
                 eps_k = self.eps_recall
                 if self.adapt:
-                    eps_k = max(eps_k, 2.0 * min_certifiable_eps(nk, self.delta))
+                    eps_k = max(eps_k, 2.0 * min_certifiable_eps(nk, self.delta, self.pvalue))
                 risks[f"recall_{k}"] = (*cum(loss, nk), min(eps_k, 1.0))
         exit_frac = np.bincount(p[p >= 0], minlength=L).cumsum() / n
         return risks, exit_frac
@@ -196,7 +218,7 @@ class CertifiedRouter:
         for j in range(L):
             pv = {}
             for name, (r, n, eps) in risks.items():
-                pv[name] = hb_pvalue(float(r[j]), int(n), float(eps))
+                pv[name] = PVALUE[self.pvalue](float(r[j]), int(n), float(eps))
             pmax = max(pv.values()) if pv else 0.0
             if len(path) < 400 or j % 10 == 0:
                 path.append({"j": j + 1, "exit_frac": float(exit_frac[j]), "p_max": pmax,

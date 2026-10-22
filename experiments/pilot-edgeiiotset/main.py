@@ -147,6 +147,12 @@ def main():
                     for mode in CFG.get("order_modes", ["budget"]):
                         key = f"d{depth}_{target}_{mode}"
                         ev = evaluate_cascade(tree, e_pred, d, yhat, classes, benign, budgets, order_mode=mode)
+                        ev_sec = evaluate_cascade(tree, e_pred, d, yhat, classes, benign, budgets, order_mode=mode,
+                                                  secure=True)
+                        ev_sec.pop("router")
+                        ev["secure_policy"] = {k: ev_sec[k] for k in ("exit_rate", "exit_rate_natural", "realised",
+                                                                         "violations", "j_hat")}
+                        ev["secure_policy"]["macro_f1"] = ev_sec["report"]["macro_f1"]
                         router = ev.pop("router")
                         ex_s, lp_s = router.route(Xte[sub])
                         ev["report_sub"] = detection_report(yte[sub], np.where(ex_s, lp_s, yhat["test"][sub]),

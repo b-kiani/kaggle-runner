@@ -14,10 +14,11 @@ def train_screener(Xtr, target, depth, min_leaf=20, seed=0, class_weight=None):
 
 
 def evaluate_cascade(tree, expert_pred_fn, d, yhat_expert, classes, benign, budgets, order_mode="budget",
-                     use_labels=True):
+                     use_labels=True, secure=False, pvalue="binom"):
     """yhat_expert: dict split -> expert predictions for cal_a, cal_b, test (precomputed)."""
     r = CertifiedRouter(tree, benign_index=benign, delta=budgets["delta"], eps_miss=budgets["eps_miss"],
-                        eps_cons=budgets["eps_cons"], eps_recall=budgets["eps_recall"] if use_labels else None)
+                        eps_cons=budgets["eps_cons"], eps_recall=budgets["eps_recall"] if use_labels else None,
+                        secure=secure, pvalue=pvalue)
     r.order_leaves(d["cal_a"]["X"], yhat_expert["cal_a"], d["cal_a"]["y"] if use_labels else None, mode=order_mode)
     res = r.certify(d["cal_b"]["X"], yhat_expert["cal_b"], d["cal_b"]["y"] if use_labels else None)
     Xte, yte, cnt = d["test"]["X"], d["test"]["y"], d["test"]["count"]
