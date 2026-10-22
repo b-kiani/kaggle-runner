@@ -30,7 +30,9 @@ def main() -> int:
     index = []
     for i, q in enumerate(queries):
         parts = shlex.split(q)
-        if len(parts) < 2 or (parts[0], parts[1]) not in ALLOWED:
+        if parts == ["quota"]:
+            pass
+        elif len(parts) < 2 or (parts[0], parts[1]) not in ALLOWED:
             index.append({"i": i, "query": q, "error": "not an allowed read-only command"})
             continue
         if parts[:2] == ["datasets", "metadata"] and "-p" not in parts:
