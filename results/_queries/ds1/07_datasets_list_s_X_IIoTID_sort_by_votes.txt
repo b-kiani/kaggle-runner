@@ -1,0 +1,14 @@
+$ kaggle datasets list -s X-IIoTID --sort-by votes
+
+ref                                            title                                                size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+---------------------------------------------  ---------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+munaalhawawreh/xiiotid-iiot-intrusion-dataset  X-IIoTID:  intrusion dataset for IoT and IIoT   114840957  2021-10-08 00:21:40.170000           2948         12  0.1764706        
+annaamalai1752/x-iiotd-dataset                 X-IIoTD Dataset                                 114840957  2025-10-04 07:32:49.210000            165          1  0.7058824        
+kumisaki/x-iiotid-preprocessed                 X-IIoTID_preprocessed                           114060448  2023-06-13 13:33:01.413000             58          0  0.11764706       
+muzairbair/x-iiotid-dataset                    X-IIoTID dataset                                114840957  2025-10-12 07:56:56.713000             15          0  0.23529412       
+heartlxss/x-iiotid-dataset                     X-IIoTID dataset                                114840957  2026-07-10 09:51:25.390000             33          0  0.23529412       
+lakshinpathak/datset-0301                      datset_0301                                     114840957  2025-01-03 16:45:44.897000             13          0  0.23529412       
+stevemich/x-llotid                             X-lloTID                                        114840957  2026-06-22 07:21:54.463000              3          0  0.11764706       
+likkisamarthreddy/industry                     industry                                        225312588  2026-08-01 05:29:09.877000              4          0  0.23529412       
+soulchain1/indush                              indush                                          225312588  2026-09-26 20:02:31.107000              0          0  0.23529412       
+dhoogla/x-iiotid                               X-IIoTID                                         81491835  2026-10-20 10:50:36.623000              5          0  0.5294118

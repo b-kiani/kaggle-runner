@@ -1,0 +1,17 @@
+$ kaggle datasets list -s CICIoMT2024 --sort-by votes
+
+ref                                                    title                                           size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+-----------------------------------------------------  ---------------------------------------  -----------  --------------------------  -------------  ---------  ---------------  
+cyberdeeplearning/ciciomt2024                          CICIoMT2024                              11036988728  2024-06-05 07:14:59.593000           1066          6  0.3125           
+outstandard09/ciciomt2024                              CICIoMT2024                                266655128  2026-05-24 03:46:10.923000            253          4  0.5              
+lianmollick/ciciomt2024-wifimqtt                       CICIoMT2024_WIFIMQTT                       331067392  2026-03-06 14:12:06.443000             61          1  0.23529412       
+abdelmoumendbh/ciciomt2024-log-scaling-label-encoding  CICIoMT2024 Log scaling label encoding     669324629  2025-04-08 07:56:53.440000             16          1  0.0              
+zeynepdemirta/ciciomt2024-attacks                      cicIoMT2024-attacks                        294929288  2025-08-22 12:11:56.070000            129          0  0.1764706        
+pabloramosbarahona/mezclas-train-test                  MEZCLAS_train_test                         263904519  2024-12-17 01:07:27.770000             69          0  0.23529412       
+sinfdosh1990/ciciomt2024                               CICIoMT2024 (Train - Test)                 296598022  2024-11-23 03:34:39.710000            163          0  0.1764706        
+zakariaaliti/ciciomt2024                               CICIoMT2024                                   754867  2025-07-16 07:41:15.653000             58          0  0.23529412       
+zeynepdemirta/ciciomt2024-profilling                   cicIoMT2024-profilling                      36139122  2025-11-06 12:00:34.757000             34          0  0.23529412       
+zeynepdemirta/ciciomt2024-bluetooth                    ciciomt2024_bluetooth                        7443488  2025-11-06 19:16:21.983000             10          0  0.125            
+gpadmapranitha/ciciomt2024-ml-based-project            ciciomt2024_ml_based_project               267555564  2026-07-06 06:55:56.677000             12          0  0.11764706       
+allenmonkey/ciciomt2024-dpkt-39-cicflowmeter-79        CICIoMT2024 DPKT (39) CICFlowMeter (79)    891059184  2025-11-06 15:40:41.873000             94          0  0.7058824        
+vinaysoni12/ciciomt2024                                CicIoMT2024                                 28129452  2026-08-23 06:01:28.257000              0          0  0.11764706

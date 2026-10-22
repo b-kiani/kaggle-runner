@@ -1,0 +1,24 @@
+$ kaggle datasets list -s Edge-IIoTset --sort-by votes
+
+ref                                                                title                                                    size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+-----------------------------------------------------------------  -------------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot  Edge-IIoTset Cyber Security Dataset of IoT & IIoT  1746605436  2022-03-18 14:43:23.643000          38135        219  0.75             
+sibasispradhan/edge-iiotset-dataset                                Edge-IIoTset-dataset                                367845262  2024-02-17 07:44:21.417000           4072         13  0.47058824       
+amineipad/ids-iot-dl-dataset                                       IDS IoT DL Dataset                                  311062159  2026-03-17 11:10:14.460000            173         11  1                
+kavyasriyamani/edge-iiot-balanced-subset-for-intrusion-detection   Edge-IIoT Balanced Subset for Intrusion Detection     2307774  2026-03-09 10:20:43.530000             32          1  0.5294118        
+phungvannamanh/nt549-full-datasets                                 NT549_full_datasets                                 464693482  2026-04-07 12:38:59.270000             50          1  0.23529412       
+abubakarwakili/hitl-iot-human-in-the-loop-iot-ids-dataset          HITL-IoT Dataset                                     22139501  2025-12-13 22:46:51.013000            147          1  0.5882353        
+rogernickanaedevha/integrated-cloud-security-3datasets-ics3d       Integrated Cloud Security 3Datasets (ICS3D)        1442314352  2025-07-16 06:45:03.237000            337          1  0.9411765        
+mohammedalshuraiqi/optimized-dataset-based-on-edge-iiotset         Optimized_Datasets_Based_on_Edge-IIoTset             19621218  2026-08-27 12:01:07.023000              5          1  0.11764706       
+sinfdosh1990/tayyor-edge                                           Edge-IIoTset                                         47391704  2023-12-10 04:20:44.307000             26          0  0.11764706       
+saifjawad/edge-iiotset                                             edge_iiotset                                        359872991  2026-03-29 10:57:16.747000             10          0  0.23529412       
+marajtalukder/edgeiiot                                             edgeiiot                                           1746605436  2026-05-25 09:41:55.537000             15          0  0.23529412       
+nadaalamoodi/edge-iiotset-98                                       Edge-IIoTset_98                                      47395123  2024-06-11 23:38:09.310000             13          0  0.11764706       
+nadaalamoodi/edge-iiotset-98-data                                  edge-iiotset-98-data                                 47395123  2024-06-14 08:36:45.370000             68          0  0.23529412       
+lattkam/htet-project-sample                                        Htet_Project_Sample                                9827169393  2025-08-12 12:33:25.360000            110          0  0.47058824       
+sameralsabry2/5g-ids-deeplearning-project                          5G_IDS_DeepLearning_Project                         637046840  2026-07-05 22:03:29.497000              6          0  0.125            
+dhoogla/edgeiiotset                                                Edge-IIoTset curated Parquet views                  632075257  2026-09-02 17:15:15.207000             11          0  0.88235295       
+hintrngia/gate4-edge-iiotset-density-aware-bundles                 Gate4 Edge IIoTset Density Aware Bundles            182953646  2026-09-20 08:55:59.447000              2          0  0.25             
+hintrngia/gate4-edge-iiotset-bundles                               Gate4 Edge-IIoTset bundles                         1052474164  2026-09-16 03:29:52.230000             18          0  0.23529412       
+hintrngia/gate4-edge-iiotset-spectral-aware-bundles                Gate4 Edge IIoTset Spectral Aware Bundles           182950419  2026-09-20 09:20:35.087000             17          0  0.23529412       
+hintrngia/gate4-eb1-cl-inputs                                      gate4-eb1-cl-inputs                                         0  2026-10-01 00:26:56.607000              0          0  0.125

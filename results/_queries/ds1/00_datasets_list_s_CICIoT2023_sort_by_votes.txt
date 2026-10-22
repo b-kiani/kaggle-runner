@@ -1,0 +1,24 @@
+$ kaggle datasets list -s CICIoT2023 --sort-by votes
+
+ref                                                            title                                                size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+-------------------------------------------------------------  ---------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+madhavmalhotra/unb-cic-iot-dataset                             UNB CIC IOT 2023 Dataset                       2978571232  2023-09-06 14:05:57.623000          14156         54  0.875            
+himadri07/ciciot2023                                           CICIoT2023                                      500559747  2025-04-21 15:38:38.783000           9169         47  0.7647059        
+subhajournal/iotintrusion                                      IoT Intrusion Detection                          47315907  2023-07-16 06:30:21.843000           5611         40  0.9411765        
+nikitamanaenkov/large-scale-attacks-in-iot-environment         Large-Scale Attacks in IoT Environment         1474647877  2025-05-07 19:30:21.110000            651          5  1                
+adityakadamm/ids-ddos                                          ids_ddos                                       1280430794  2023-08-04 12:07:20.030000            171          4  0.47058824       
+alexandrelemercier/mirai-worm-detection                        Mirai Worm Detection                            335768489  2024-08-20 16:50:30.913000             79          4  0.7647059        
+sohamkatlariwala/ciciot2023-preprocessed-leakage-fixed         CICIoT2023-LF: Leakage-Free IoT IDS Benchmark    50284362  2026-09-14 07:25:28.563000             17          3  0.47058824       
+soulchain1/ciciot2023                                          CICIOT2023                                       98208862  2026-06-22 11:14:43.650000             35          2  0.29411766       
+rogernickanaedevha/integrated-idps-security-3datasets          Integrated IDPS Security 3Datasets (IIS3D)      911339607  2025-07-15 17:27:56.273000             89          2  0.7647059        
+liliahammache/ciciot2023-12pct-prtraite-and-smote              CICIOT2023_12PCT_PRTRAITE&SMOTE                2598087519  2026-05-18 17:20:07.660000              5          1  0.1875           
+liliahammache/ciciot2023-merged-50pct-withoutsplit             CICIoT2023-merged-50pct_withoutSPLIT           2602814694  2026-05-17 18:36:05.403000              4          1  0.1764706        
+zaywreck/ciciot2023                                            ciciot2023                                     1789835747  2026-04-06 20:17:27.537000             39          1  0.11764706       
+liliahammache/ciciot2023-reduced-50                            CICIoT2023 Reduced 50%                         1301267856  2026-05-15 14:56:14.027000              4          1  0.23529412       
+rajeshwarkd/ciciot2023-ttv                                     CICIoT2023_TTV                                  500559693  2026-04-24 15:59:58.223000              3          1  0.23529412       
+rajeshwardewangan/ciciot2023-originalnew                       CICIoT2023_OriginalNew                         1829495921  2026-06-18 16:36:59.220000              4          1  0.23529412       
+shahadalotaibi443/ciciot2023-min                               CICIoT2023_min                                 1160003940  2024-05-11 20:13:30.120000             16          1  0.11764706       
+kibremogesf/kibremoges                                         Modified CICIoT2023 for AI Cybersecurity        254138786  2025-05-24 11:50:33.513000             26          1  0.47058824       
+abubakarwakili/hitl-iot-human-in-the-loop-iot-ids-dataset      HITL-IoT Dataset                                 22139501  2025-12-13 22:46:51.013000            147          1  0.5882353        
+mastole/ddos-ciciot2023                                        DDoS-CICIoT2023                                2028434345  2024-06-04 02:28:44.143000            831          1  0.4117647        
+nguyenleanhtuan07/b-data-scale-encoding-v-chia-theo-tng-label  CICIoT2023 scale mean and std, 34 labels       1947268284  2026-04-24 18:00:09.587000             15          1  0.1764706

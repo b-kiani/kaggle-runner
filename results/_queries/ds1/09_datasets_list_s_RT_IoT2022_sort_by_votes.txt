@@ -1,0 +1,15 @@
+$ kaggle datasets list -s RT-IoT2022 --sort-by votes
+
+ref                                                           title                                                size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+------------------------------------------------------------  ---------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+joebeachcapital/real-time-internet-of-things-rt-iot2022       Cyber Attacks on Real-Time Internet of Things     7641918  2024-01-17 04:08:07.403000           5364         56                1  
+supplejade/rt-iot2022real-time-internet-of-things             RT-IoT2022(Real Time Internet Of Things)          3820965  2024-01-08 18:44:16.933000           2695         25       0.88235295  
+azimuddink/rt-iot-with-train-and-test                         RT_iot with train and test                        3820955  2024-04-29 12:24:44.670000             60          4           0.4375  
+adhamabdo/rt-iot2022                                          RT_IOT2022                                        3260863  2024-05-16 09:02:45.567000             57          2        0.1764706  
+ashraf1600/rt-iot2022                                         RT-IOT2022                                        3820963  2025-12-16 08:09:44.247000             10          0       0.29411766  
+shraff1502/rt-iot2022                                         rt-iot2022                                        3820963  2025-12-19 11:57:11.620000              5          0       0.23529412  
+riddymazumder/rt-iot2022                                      RT_IOT2022                                        3820965  2026-04-26 14:21:32.060000              4          0       0.11764706  
+maichibao/rt-iot2022-mcb                                      rt_iot2022_mcb                                    3820963  2024-12-08 03:18:32.433000             24          0       0.23529412  
+phenomenalsagar/rt-iot2022                                    RT_IOT2022                                        3820965  2024-02-28 16:41:04.023000             22          0        0.1764706  
+pedrofreitas02/rt-iot2022                                     RT_IOT2022                                        3820963  2024-05-02 16:23:19.513000             20          0       0.29411766  
+nisargshroff2402/rt-iot2022-regression-ready-network-traffic  RT-IoT2022: Regression-Ready Network Traffic      1665429  2026-04-29 09:22:06.620000             18          0       0.88235295

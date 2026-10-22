@@ -1,0 +1,10 @@
+$ kaggle datasets list -s DataSense --sort-by votes
+
+ref                                               title                                                    size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+------------------------------------------------  -------------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+sanjaymalladi29/datasense-synth-rl                datasense synth rl tasks                               362456  2026-09-06 07:30:45.297000              2          0  0.25             
+baderbotaiban/cic-iiot-2025-datasense-csv-mirror  CIC IIoT 2025 - Datasense (CSV Mirror)              550033849  2026-03-11 02:47:18.923000            212          0  0.4375           
+bharadwajbarige/datasense                         datasense                                           294810340  2026-08-19 08:45:02.593000              0          0  0.125            
+bharadwajbarige/datasense-temporal-input-zip      datasense_temporal_input.zip                        880497807  2026-09-29 10:39:58.727000              0          0  0.11764706       
+itstheavro/datasense-cic-iiot-dataset-2025        DataSense - CIC IIoT dataset 2025 (Raw JSON Logs)    27374604  2026-07-22 20:14:30.927000             74          0  0.4375           
+mryoussefmahdi/cic-iiot-dataset-unb               CIC IIOT Dataset UNB                                549917200  2025-10-28 08:48:04.190000            102          0  0.23529412

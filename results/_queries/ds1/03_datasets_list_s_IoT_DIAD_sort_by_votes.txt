@@ -1,0 +1,8 @@
+$ kaggle datasets list -s IoT-DIAD --sort-by votes
+
+ref                                       title                            size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+----------------------------------------  -------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+aymeneinformatique/cic-diad-new-2024      CIC_DIAD_New_2024          1487470062  2025-09-22 08:27:37.067000            411          2  0.1764706        
+mostafaaliogab/cic-iot-diad-2024-dataset  CIC IoT-DIAD 2024 Dataset  1985200877  2025-11-06 13:53:01.127000           2645          1  0.1764706        
+aymeneinformatique/cic-diad2024           CIC_DIAD2024               1488987920  2025-09-21 09:05:26.883000            913          0  0.11764706       
+thelazer127/cic-diad2024                  CIC_DIAD2024               1488987920  2026-04-24 11:34:18.287000             28          0  0.1764706

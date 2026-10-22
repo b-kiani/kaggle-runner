@@ -1,0 +1,11 @@
+$ kaggle datasets list -s WUSTL-IIoT --sort-by votes
+
+ref                                  title                          size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+-----------------------------------  -----------------------  ----------  --------------------------  -------------  ---------  ---------------  
+mskrcnis/wustl-iiot-2021-updated     WUSTL_IIoT_2021_Updated           0  2025-05-21 13:08:28.037000             56          1  0.5294118        
+annaamalaiu/wustl-iiot-2021-dataset  WUSTL-IIOT-2021 Dataset   110471653  2024-12-13 16:49:39.873000            737          1  0.11764706       
+mostafa2372/wustl-iiot-2021          wustl_iiot_2021           110471653  2022-04-03 11:52:36.403000            192          0  0.11764706       
+mskrcnis/wustl-iiot-corrected        WUSTL-IIoT-Corrected       94516794  2026-05-25 09:46:13.147000              3          0  0.11764706       
+anon2929/wustl-iiot                  WUSTL-IIoT                110471653  2026-06-23 06:47:23.650000              4          0  0.11764706       
+phamthaibao/wustl-iiot-2021          WUSTL-IIOT-2021           110471653  2025-04-27 14:28:29.677000             43          0  0.23529412       
+stevemich/wustl-iiot-2021            wustl_iiot_2021           110471653  2026-08-10 16:31:45.567000              9          0  0.23529412

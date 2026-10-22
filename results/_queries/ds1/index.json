@@ -1,0 +1,74 @@
+[
+  {
+    "i": 0,
+    "query": "datasets list -s CICIoT2023 --sort-by votes",
+    "file": "00_datasets_list_s_CICIoT2023_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 1,
+    "query": "datasets list -s CICIoMT2024 --sort-by votes",
+    "file": "01_datasets_list_s_CICIoMT2024_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 2,
+    "query": "datasets list -s Edge-IIoTset --sort-by votes",
+    "file": "02_datasets_list_s_Edge_IIoTset_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 3,
+    "query": "datasets list -s IoT-DIAD --sort-by votes",
+    "file": "03_datasets_list_s_IoT_DIAD_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 4,
+    "query": "datasets list -s DataSense --sort-by votes",
+    "file": "04_datasets_list_s_DataSense_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 5,
+    "query": "datasets list -s CICIoV2024 --sort-by votes",
+    "file": "05_datasets_list_s_CICIoV2024_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 6,
+    "query": "datasets list -s TON_IoT --sort-by votes",
+    "file": "06_datasets_list_s_TON_IoT_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 7,
+    "query": "datasets list -s X-IIoTID --sort-by votes",
+    "file": "07_datasets_list_s_X_IIoTID_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 8,
+    "query": "datasets list -s WUSTL-IIoT --sort-by votes",
+    "file": "08_datasets_list_s_WUSTL_IIoT_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 9,
+    "query": "datasets list -s RT-IoT2022 --sort-by votes",
+    "file": "09_datasets_list_s_RT_IoT2022_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 10,
+    "query": "datasets list -s ACI-IoT --sort-by votes",
+    "file": "10_datasets_list_s_ACI_IoT_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 11,
+    "query": "datasets list -s IoMT intrusion --sort-by votes",
+    "file": "11_datasets_list_s_IoMT_intrusion_sort_by_votes.txt",
+    "returncode": 2
+  }
+]

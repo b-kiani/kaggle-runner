@@ -1,0 +1,16 @@
+$ kaggle datasets list -s ACI-IoT --sort-by votes
+
+ref                                                 title                                             size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+--------------------------------------------------  -----------------------------------------  -----------  --------------------------  -------------  ---------  ---------------  
+emilynack/aci-iot-network-traffic-dataset-2023      ACI IoT Network Traffic Dataset 2023       37771799452  2024-04-24 12:14:11.613000          12119         59  0.9411765        
+sachingupta26/yfinance-stock-data                   YFinance Stock Data                          694314869  2023-09-07 05:30:46.423000            869         18  0.5625           
+victorsolomonaigbe/aci-iot-2023                     ACI-IoT-2023                                3222896804  2025-11-22 12:47:43.407000             20          1  0.11764706       
+liem2006/quids-support-vector                       QuIDS-Support Vector                        3893074998  2025-12-11 06:04:34.060000              6          0  0.23529412       
+tuankietquach/test-quantum-aci-iot                  Test_quantum_ACI_IoT                          16212324  2026-01-18 07:00:13.353000              4          0  0.23529412       
+colabsss/ai-soundscape-optimization-in-urban-parks  AI Soundscape Optimization in Urban Parks        77823  2026-03-31 08:16:35.997000             12          0  0.5882353        
+tg2004/cleaned-data-aci-iot                         Cleaned_data_ACI_IOT                          54699391  2025-02-22 06:34:46.287000             17          0  0.3529412        
+chsvinayraj/iotid23                                 iotid23                                      223938874  2025-02-08 07:54:58.590000             18          0  0.29411766       
+chsvinayraj/iot-network-intrusion-dataset-2023      IoT Network Intrusion Dataset-2023           169239511  2025-02-07 19:27:43.243000             81          0  0.1764706        
+phungvannamanh/cic-bccc-nrc-aci-iot-2023-dataset    CIC-BCCC-NRC-ACI-IOT-2023-dataset             30051331  2025-11-28 13:54:55.607000             11          0  0.23529412       
+saifsunny/network-anomaly-detection                 Network Anomaly Detection                    112436069  2025-03-25 19:12:21.857000             20          0  0.1764706        
+tuankietquach/aci-iot-2023-12ft-v2                  ACI-IoT-2023-12ft-v2                          73317077  2026-09-21 11:57:36.787000              1          0  0.11764706
