@@ -449,15 +449,18 @@ class TabPFNv2(Base):
 
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         from tabpfn import TabPFNClassifier
-        try:
-            from tabpfn.constants import ModelVersion
-            base = TabPFNClassifier.create_default_for_version(ModelVersion.V2, device=_device(),
-                                                               n_estimators=self.n_estimators,
-                                                               ignore_pretraining_limits=True)
-        except Exception as exc:  # older package layouts
-            log("TabPFN create_default_for_version failed:", exc)
-            base = TabPFNClassifier(device=_device(), n_estimators=self.n_estimators,
-                                    ignore_pretraining_limits=True)
+        kw = dict(device=_device(), n_estimators=self.n_estimators, ignore_pretraining_limits=True)
+        base = None
+        for extra in ({"fit_mode": "fit_with_cache"}, {}):
+            try:
+                from tabpfn.constants import ModelVersion
+                base = TabPFNClassifier.create_default_for_version(ModelVersion.V2, **kw, **extra)
+                break
+            except Exception as exc:  # older package layouts / unsupported kwargs
+                log("TabPFN create_default_for_version failed:", exc)
+        if base is None:
+            base = TabPFNClassifier(**kw)
+        self.version_info = str(getattr(base, "model_path", "v2"))
         self.K = n_classes
         idx = _stratified_cap(ytr, self.context, seed)
         Xc, yc = Xtr[idx], ytr[idx]
