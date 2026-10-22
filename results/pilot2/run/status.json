@@ -1,0 +1,41 @@
+{
+  "experiment": "pilot2",
+  "kernel": "bkiani86/kr-pilot2",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-pilot2",
+  "status": "complete",
+  "status_output": "bkiani86/kr-pilot2 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T18:32:27+00:00",
+  "files": [
+    {
+      "file": "exp/pilot2_config.json",
+      "bytes": 868
+    },
+    {
+      "file": "kr-pilot2.log",
+      "bytes": 501865
+    },
+    {
+      "file": "pilot2/ciciiot2025_native.json",
+      "bytes": 174983
+    },
+    {
+      "file": "pilot2/ciciomt2024_merge.json",
+      "bytes": 99640
+    },
+    {
+      "file": "pilot2/ciciomt2024_native.json",
+      "bytes": 14148
+    },
+    {
+      "file": "pilot2/ciciot2023_native.json",
+      "bytes": 159716
+    },
+    {
+      "file": "pilot2/environment.json",
+      "bytes": 501
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Output file downloaded to fetched/pilot2/kaggle_output/exp/pilot2_config.json\nOutput file downloaded to fetched/pilot2/kaggle_output/pilot2/ciciiot2025_native.json\nOutput file downloaded to fetched/pilot2/kaggle_output/pilot2/ciciomt2024_merge.json\nOutput file downloaded to fetched/pilot2/kaggle_output/pilot2/ciciomt2024_native.json\nOutput file downloaded to fetched/pilot2/kaggle_output/pilot2/ciciot2023_native.json\nOutput file downloaded to fetched/pilot2/kaggle_output/pilot2/environment.json\nKernel log downloaded to fetched/pilot2/kaggle_output/kr-pilot2.log"
+}

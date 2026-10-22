@@ -1,0 +1,22 @@
+{
+  "seed": 0,
+  "runs": [
+    {"dataset": "ciciot2023", "pool_mode": "native"},
+    {"dataset": "ciciomt2024", "pool_mode": "merge"},
+    {"dataset": "ciciiot2025", "pool_mode": "native"},
+    {"dataset": "ciciomt2024", "pool_mode": "native", "cascade": false, "models": ["DecisionTree", "LightGBM", "CatBoost-d6"]}
+  ],
+  "models": {
+    "DecisionTree": {"cls": "DT"},
+    "MLP-1epoch-timing-ref": {"cls": "MLP", "kw": {"epochs": 1}},
+    "LightGBM": {"cls": "LightGBM", "kw": {"lr": 0.1}},
+    "CatBoost-d6": {"cls": "CatBoost", "kw": {"depth": 6, "lr": 0.15}},
+    "CatBoost-d8": {"cls": "CatBoost", "kw": {"depth": 8, "lr": 0.15}}
+  },
+  "experts": ["CatBoost-d6", "CatBoost-d8", "LightGBM"],
+  "depths": [16, 20, 24],
+  "min_leaf": 20,
+  "budgets": {"delta": 0.05, "eps_miss": 0.001, "eps_cons": 0.01, "eps_recall": 0.01},
+  "n_single": 200,
+  "n_batches": 15
+}
