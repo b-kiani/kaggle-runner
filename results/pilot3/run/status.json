@@ -3,8 +3,8 @@
   "kernel": "bkiani86/kr-pilot3",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot3",
   "status": "error",
-  "status_output": "bkiani86/kr-pilot3 has status \"KernelWorkerStatus.ERROR\"",
-  "checked_at": "2026-10-22T20:40:57+00:00",
+  "status_output": "bkiani86/kr-pilot3 has status \"KernelWorkerStatus.ERROR\"\nfailure_message: ",
+  "checked_at": "2026-10-22T20:47:11+00:00",
   "files": [
     {
       "file": "kr-pilot3.log",
