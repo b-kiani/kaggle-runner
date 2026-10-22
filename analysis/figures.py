@@ -42,7 +42,7 @@ SUFFIX = ""
 def load_ours(root, ds, suffix=None):
     out = []
     sfx = SUFFIX if suffix is None else suffix
-    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}{sfx}", "run", "kaggle_output", ds, "seed*", "ours.json"))):
+    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}{sfx}*", "run", "kaggle_output", ds, "seed*", "ours.json"))):
         d = json.load(open(f))
         k = next(iter(d))
         if "error" not in d[k]:

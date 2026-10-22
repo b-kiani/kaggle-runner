@@ -96,7 +96,7 @@ def main_table(df, ds, ours_name="Ours", cost_col="us_per_flow", use_sub_for=("T
 
 def load_ours(root, ds, suffix=""):
     out = []
-    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}{suffix}", "run", "kaggle_output", ds, "seed*", "ours.json"))):
+    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}{suffix}-s*", "run", "kaggle_output", ds, "seed*", "ours.json"))):
         d = json.load(open(f))
         k = next(iter(d))
         if "error" not in d[k]:

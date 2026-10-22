@@ -39,12 +39,15 @@ def main():
         mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         t = {**base, "kwargs": S["tabpfn"]}
         mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
-        c = {**base, "cpu_models": S["c_models"], "loaded_models": S["loaded_models"],
-             "realmlp_twin": S["model_kwargs"].get("RealMLP", {}), "model_kwargs": S["model_kwargs"],
-             "bench": S["bench"], "ours": S["ours"]}
-        c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
-        mk("cstage", f"c-{ds}{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
-                                         "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
+        # stage C: one CPU kernel per seed (each reads the dataset's stage-G output)
+        for seed in S["seeds"]:
+            c = {**base, "seeds": [seed], "cpu_models": S["c_models"], "loaded_models": S["loaded_models"],
+                 "realmlp_twin": S["model_kwargs"].get("RealMLP", {}), "model_kwargs": S["model_kwargs"],
+                 "bench": S["bench"], "ours": S["ours"]}
+            c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
+            mk("cstage", f"c-{ds}{sfx}-s{seed}", c, {"accelerator": "cpu",
+                                                     "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
+                                                     "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
     if a.capture:
         make_capture_split(sfx)
 

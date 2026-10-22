@@ -11,7 +11,7 @@ for e in "$@"; do
     if [ -f "$r" ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$r')).get('ok') else 1)"; then
       echo "$(date +%H:%M) pushed $e"; break
     fi
-    if [ -f "$r" ] && grep -q "Maximum batch GPU session count" "$r"; then sleep "$sl"; continue; fi
+    if [ -f "$r" ] && grep -q "Maximum batch" "$r"; then sleep "$sl"; continue; fi
     echo "$(date +%H:%M) push $e failed: $(python3 -c "import json; print(json.load(open('$r')).get('cli_output','?')[:300])" 2>/dev/null)"
     break
   done

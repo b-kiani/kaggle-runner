@@ -38,8 +38,12 @@ SUFFIX = ""   # experiment-name suffix of the final runs, e.g. "-v1" (set from t
 
 
 def _find(root, stage, ds, seed, fname):
-    path = os.path.join(root, f"{stage}-{ds}{SUFFIX}", "run", "kaggle_output", ds, f"seed{seed}", fname)
-    return path if os.path.exists(path) else None
+    names = [f"{stage}-{ds}{SUFFIX}"] + ([f"{stage}-{ds}{SUFFIX}-s{seed}"] if stage == "c" else [])
+    for nm in names:
+        path = os.path.join(root, nm, "run", "kaggle_output", ds, f"seed{seed}", fname)
+        if os.path.exists(path):
+            return path
+    return None
 
 
 def _metrics(rep, prefix=""):
