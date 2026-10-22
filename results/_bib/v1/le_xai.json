@@ -1,0 +1,163 @@
+{
+ "key": "le_xai",
+ "input": {
+  "key": "le_xai",
+  "query": "Classification and explanation for intrusion detection system based on ensemble trees and SHAP method Le"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/s22031154",
+   "title": [
+    "Classification and Explanation for Intrusion Detection System Based on Ensemble Trees and SHAP Method"
+   ],
+   "author": [
+    {
+     "given": "Thi-Thu-Huong",
+     "family": "Le",
+     "name": null
+    },
+    {
+     "given": "Haeyoung",
+     "family": "Kim",
+     "name": null
+    },
+    {
+     "given": "Hyoeun",
+     "family": "Kang",
+     "name": null
+    },
+    {
+     "given": "Howon",
+     "family": "Kim",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Sensors"
+   ],
+   "short-container-title": [
+    "Sensors"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      2,
+      3
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      2,
+      3
+     ]
+    ]
+   },
+   "volume": "22",
+   "issue": "3",
+   "page": "1154",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/s22031154"
+  },
+  {
+   "DOI": "10.21203/rs.3.rs-10474643/v1",
+   "title": [
+    "SHAP based Hybrid Intrusion Detection Scheme Using ADASYN, Filter Method, and Ensemble Learning for IoT and Computer Network"
+   ],
+   "author": [
+    {
+     "given": "Asimkiran",
+     "family": "Dandapat",
+     "name": null
+    },
+    {
+     "given": "Bhaskar",
+     "family": "Mondal",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      8,
+      20
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.21203/rs.3.rs-10474643/v1"
+  },
+  {
+   "DOI": "10.5220/0014315500004052",
+   "title": [
+    "Fed-SHAP-IDS: Federated SHAP-Based Intrusion Detection System for IoMT"
+   ],
+   "author": [
+    {
+     "given": "Mohammed",
+     "family": "Yacoubi",
+     "name": null
+    },
+    {
+     "given": "Omar",
+     "family": "Moussaoui",
+     "name": null
+    },
+    {
+     "given": "Cyril",
+     "family": "Drocourt",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 18th International Conference on Agents and Artificial Intelligence"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "page": "2683-2691",
+   "publisher": "SCITEPRESS - Science and Technology Publications",
+   "type": "proceedings-article",
+   "event": {
+    "name": "18th International Conference on Agents and Artificial Intelligence",
+    "location": "Marbella, Spain",
+    "start": {
+     "date-parts": [
+      [
+       2026,
+       3,
+       5
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2026,
+       3,
+       8
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.5220/0014315500004052"
+  }
+ ]
+}

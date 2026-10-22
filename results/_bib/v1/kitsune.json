@@ -1,0 +1,179 @@
+{
+ "key": "kitsune",
+ "input": {
+  "key": "kitsune",
+  "query": "Kitsune: An ensemble of autoencoders for online network intrusion detection Mirsky"
+ },
+ "candidates": [
+  {
+   "DOI": "10.14722/ndss.2018.23204",
+   "title": [
+    "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Yisroel",
+     "family": "Mirsky",
+     "name": null
+    },
+    {
+     "given": "Tomer",
+     "family": "Doitshman",
+     "name": null
+    },
+    {
+     "given": "Yuval",
+     "family": "Elovici",
+     "name": null
+    },
+    {
+     "given": "Asaf",
+     "family": "Shabtai",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings 2018 Network and Distributed System Security Symposium"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   },
+   "publisher": "Internet Society",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Network and Distributed System Security Symposium",
+    "location": "San Diego, CA",
+    "acronym": "NDSS 2018",
+    "number": "25",
+    "sponsor": [
+     "Internet Society"
+    ]
+   },
+   "URL": "https://doi.org/10.14722/ndss.2018.23204"
+  },
+  {
+   "DOI": "10.14704/web/v18si05/web18274",
+   "title": [
+    "Network Intrusion Detection System Using Ensemble Learning Approaches"
+   ],
+   "author": [
+    {
+     "given": "Salam Allawi",
+     "family": "Hussein",
+     "name": null
+    },
+    {
+     "given": "Alyaa Abduljawad",
+     "family": "Mahmood",
+     "name": null
+    },
+    {
+     "given": "Emaan Oudah",
+     "family": "Oraby",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Webology"
+   ],
+   "short-container-title": [
+    "WEB"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      10,
+      30
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      10,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      10,
+      30
+     ]
+    ]
+   },
+   "volume": "18",
+   "issue": "SI05",
+   "page": "962-974",
+   "publisher": "NeuroQuantology Journal",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.14704/web/v18si05/web18274"
+  },
+  {
+   "DOI": "10.32604/csse.2023.037615",
+   "title": [
+    "Network Intrusion Detection in Internet of Blended Environment Using Ensemble of Heterogeneous Autoencoders (E-HAE)"
+   ],
+   "author": [
+    {
+     "given": "Lelisa",
+     "family": "Adeba Jilcha",
+     "name": null
+    },
+    {
+     "given": "Deuk-Hun",
+     "family": "Kim",
+     "name": null
+    },
+    {
+     "given": "Julian",
+     "family": "Jang-Jaccard",
+     "name": null
+    },
+    {
+     "given": "Jin",
+     "family": "Kwak",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computer Systems Science and Engineering"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "volume": "46",
+   "issue": "3",
+   "page": "3261-3284",
+   "publisher": "Tech Science Press",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.32604/csse.2023.037615"
+  }
+ ]
+}

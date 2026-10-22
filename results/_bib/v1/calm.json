@@ -1,0 +1,271 @@
+{
+ "key": "calm",
+ "input": {
+  "key": "calm",
+  "query": "Confident adaptive language modeling Schuster Fisch Gupta"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/068431-1269",
+   "title": [
+    "Confident Adaptive Language Modeling"
+   ],
+   "author": [
+    {
+     "given": "Tal",
+     "family": "Schuster",
+     "name": null
+    },
+    {
+     "given": "Adam",
+     "family": "Fisch",
+     "name": null
+    },
+    {
+     "given": "Jai",
+     "family": "Gupta",
+     "name": null
+    },
+    {
+     "given": "Mostafa",
+     "family": "Dehghani",
+     "name": null
+    },
+    {
+     "given": "Dara",
+     "family": "Bahri",
+     "name": null
+    },
+    {
+     "given": "Vinh",
+     "family": "Tran",
+     "name": null
+    },
+    {
+     "given": "Yi",
+     "family": "Tay",
+     "name": null
+    },
+    {
+     "given": "Donald",
+     "family": "Metzler",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 35"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "page": "17456-17472",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 35",
+    "theme": "36th Conference on Neural Information Processing Systems (NeurIPS 2022)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2022",
+    "number": "35",
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       11,
+       28
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2022,
+       12,
+       9
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/068431-1269"
+  },
+  {
+   "DOI": "10.18653/v1/2021.emnlp-main.406",
+   "title": [
+    "Consistent Accelerated Inference via Confident Adaptive Transformers"
+   ],
+   "author": [
+    {
+     "given": "Tal",
+     "family": "Schuster",
+     "name": null
+    },
+    {
+     "given": "Adam",
+     "family": "Fisch",
+     "name": null
+    },
+    {
+     "given": "Tommi",
+     "family": "Jaakkola",
+     "name": null
+    },
+    {
+     "given": "Regina",
+     "family": "Barzilay",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "page": "4962-4979",
+   "publisher": "Association for Computational Linguistics",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+    "location": "Online and Punta Cana, Dominican Republic",
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       11
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2021,
+       11
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.18653/v1/2021.emnlp-main.406"
+  },
+  {
+   "DOI": "10.52202/079017-1545",
+   "title": [
+    "Block Transformer: Global-to-Local Language Modeling for Fast Inference"
+   ],
+   "author": [
+    {
+     "given": "Namgyu",
+     "family": "Ho",
+     "name": null
+    },
+    {
+     "given": "Sangmin",
+     "family": "Bae",
+     "name": null
+    },
+    {
+     "given": "Taehyeon",
+     "family": "Kim",
+     "name": null
+    },
+    {
+     "given": "Hyunjik",
+     "family": "Jo",
+     "name": null
+    },
+    {
+     "given": "Yireun",
+     "family": "Kim",
+     "name": null
+    },
+    {
+     "given": "Tal",
+     "family": "Schuster",
+     "name": null
+    },
+    {
+     "given": "Adam",
+     "family": "Fisch",
+     "name": null
+    },
+    {
+     "given": "James",
+     "family": "Thorne",
+     "name": null
+    },
+    {
+     "given": "Se-Young",
+     "family": "Yun",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 37"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "page": "48740-48783",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 37",
+    "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+    "location": "Vancouver, BC, Canada",
+    "acronym": "NeurIPS 2024",
+    "number": "37",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       15
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/079017-1545"
+  }
+ ]
+}

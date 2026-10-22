@@ -1,0 +1,151 @@
+{
+ "key": "catboost",
+ "input": {
+  "key": "catboost",
+  "query": "CatBoost: unbiased boosting with categorical features Prokhorenkova"
+ },
+ "candidates": [
+  {
+   "DOI": "10.7759/s44389-025-03791-2",
+   "title": [
+    "EfficientNetB0-CatBoost: Deep Learning With Categorical Boosting for Food Image Recognition"
+   ],
+   "author": [
+    {
+     "given": "Pranjal Kumar",
+     "family": "Singh",
+     "name": null
+    },
+    {
+     "given": "Seba",
+     "family": "Susan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Cureus Journal of Computer Science"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      21
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      21
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.7759/s44389-025-03791-2"
+  },
+  {
+   "DOI": "10.36040/jati.v7i4.7304",
+   "title": [
+    "PREDIKSI CURAH HUJAN MENGGUNAKAN METODE CATEGORICAL BOOSTING (CATBOOST)"
+   ],
+   "author": [
+    {
+     "given": "Andrian",
+     "family": "Febriansyah Istianto",
+     "name": null
+    },
+    {
+     "given": "Asep",
+     "family": "Id Hadiana",
+     "name": null
+    },
+    {
+     "given": "Fajri",
+     "family": "Rakhmat Umbara",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "JATI (Jurnal Mahasiswa Teknik Informatika)"
+   ],
+   "short-container-title": [
+    "jati"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      1,
+      6
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      1,
+      6
+     ]
+    ]
+   },
+   "volume": "7",
+   "issue": "4",
+   "page": "2930-2937",
+   "publisher": "LPPM ITN Malang",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.36040/jati.v7i4.7304"
+  },
+  {
+   "DOI": "10.29313/bcss.v5i2.20713",
+   "title": [
+    "Klasifikasi Penerima Kartu Keluarga Sejahtera (KKS) di Kota Bandung Tahun 2024 dengan Menggunakan Metode Categorical Boosting (Catboost)"
+   ],
+   "author": [
+    {
+     "given": null,
+     "family": "Sabrina Naura Saputra",
+     "name": null
+    },
+    {
+     "given": null,
+     "family": "Abdul Kudus",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Bandung Conference Series: Statistics"
+   ],
+   "short-container-title": [
+    "BCSS"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      8,
+      5
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      8,
+      5
+     ]
+    ]
+   },
+   "volume": "5",
+   "issue": "2",
+   "publisher": "Universitas Islam Bandung (Unisba)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.29313/bcss.v5i2.20713"
+  }
+ ]
+}

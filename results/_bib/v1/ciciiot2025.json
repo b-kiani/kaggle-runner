@@ -1,0 +1,185 @@
+{
+ "key": "ciciiot2025",
+ "input": {
+  "key": "ciciiot2025",
+  "query": "DataSense CIC IIoT 2025 dataset Firouzi Electronics"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/electronics14204095",
+   "title": [
+    "DataSense: A Real-Time Sensor-Based Benchmark Dataset for Attack Analysis in IIoT with Multi-Objective Feature Selection"
+   ],
+   "author": [
+    {
+     "given": "Amir",
+     "family": "Firouzi",
+     "name": null
+    },
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Sebin Abraham",
+     "family": "Maret",
+     "name": null
+    },
+    {
+     "given": "Ali A.",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Electronics"
+   ],
+   "short-container-title": [
+    "Electronics"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      19
+     ]
+    ]
+   },
+   "volume": "14",
+   "issue": "20",
+   "page": "4095",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/electronics14204095"
+  },
+  {
+   "DOI": "10.1109/iisec69317.2026.11418406",
+   "title": [
+    "Quantifying the Real-Time Gap: A Comparative Study of LLMs vs. Random Forest on the DataSense: CIC-IIoT-2025 Dataset"
+   ],
+   "author": [
+    {
+     "given": "Mohammed Ahmed",
+     "family": "Abdulrazzaq",
+     "name": null
+    },
+    {
+     "given": "Sacip",
+     "family": "Toker",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2026 5th International Informatics and Software Engineering Conference (IISEC)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      2,
+      5
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      2,
+      5
+     ]
+    ]
+   },
+   "page": "456-461",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2026 5th International Informatics and Software Engineering Conference (IISEC)",
+    "location": "Ankara, Turkiye",
+    "start": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       5
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       6
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/iisec69317.2026.11418406"
+  },
+  {
+   "DOI": "10.59563/djtech.v6i2.317",
+   "title": [
+    "Deteksi Serangan Man-In-The-Middle (MITM) Berbasis  Machine  Learning  pada  Dataset CIC IIOT 2025"
+   ],
+   "author": [
+    {
+     "given": "Vera",
+     "family": "Deska",
+     "name": null
+    },
+    {
+     "given": "Armanto",
+     "family": "Armanto",
+     "name": null
+    },
+    {
+     "given": "Elmayati",
+     "family": "Elmayati",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Dewantara Journal of Technology"
+   ],
+   "short-container-title": [
+    "djtech"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      5
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      5
+     ]
+    ]
+   },
+   "volume": "6",
+   "issue": "2",
+   "page": "168-184",
+   "publisher": "Akademi Teknologi Industri Dewantara Palopo",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.59563/djtech.v6i2.317"
+  }
+ ]
+}

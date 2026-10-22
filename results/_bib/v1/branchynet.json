@@ -1,0 +1,153 @@
+{
+ "key": "branchynet",
+ "input": {
+  "key": "branchynet",
+  "query": "BranchyNet: Fast inference via early exiting from deep neural networks"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/icpr.2016.7900006",
+   "title": [
+    "BranchyNet: Fast inference via early exiting from deep neural networks"
+   ],
+   "author": [
+    {
+     "given": "Surat",
+     "family": "Teerapittayanon",
+     "name": null
+    },
+    {
+     "given": "Bradley",
+     "family": "McDanel",
+     "name": null
+    },
+    {
+     "given": "H.T.",
+     "family": "Kung",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2016 23rd International Conference on Pattern Recognition (ICPR)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2016,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      12
+     ]
+    ]
+   },
+   "page": "2464-2469",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2016 23rd International Conference on Pattern Recognition (ICPR)",
+    "location": "Cancun",
+    "start": {
+     "date-parts": [
+      [
+       2016,
+       12,
+       4
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2016,
+       12,
+       8
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/icpr.2016.7900006"
+  },
+  {
+   "DOI": "10.1109/tnnls.2024.3396628",
+   "title": [
+    "Hierarchical Training of Deep Neural Networks Using Early Exiting"
+   ],
+   "author": [
+    {
+     "given": "Yamin",
+     "family": "Sepehri",
+     "name": null
+    },
+    {
+     "given": "Pedram",
+     "family": "Pad",
+     "name": null
+    },
+    {
+     "given": "Ahmet",
+     "family": "Caner Yüzügüler",
+     "name": null
+    },
+    {
+     "given": "Pascal",
+     "family": "Frossard",
+     "name": null
+    },
+    {
+     "given": "L.",
+     "family": "Andrea Dunbar",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Neural Networks and Learning Systems"
+   ],
+   "short-container-title": [
+    "IEEE Trans. Neural Netw. Learning Syst."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      4
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      4
+     ]
+    ]
+   },
+   "volume": "36",
+   "issue": "4",
+   "page": "6271-6285",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/tnnls.2024.3396628"
+  },
+  {
+   "DOI": "10.54499/2024.01388.bd",
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      2,
+      1
+     ]
+    ]
+   },
+   "publisher": "Fundacao para a Ciencia e a Tecnologia (unidadeFCCN)",
+   "type": "grant",
+   "URL": "https://doi.org/10.54499/2024.01388.bd"
+  }
+ ]
+}

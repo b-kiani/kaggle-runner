@@ -1,0 +1,135 @@
+{
+ "key": "grinsztajn",
+ "input": {
+  "key": "grinsztajn",
+  "query": "Why do tree-based models still outperform deep learning on typical tabular data Grinsztajn"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/068431-0037",
+   "title": [
+    "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Grinsztajn",
+     "name": null
+    },
+    {
+     "given": "Edouard",
+     "family": "Oyallon",
+     "name": null
+    },
+    {
+     "given": "Gael",
+     "family": "Varoquaux",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 35"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "page": "507-520",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 35",
+    "theme": "36th Conference on Neural Information Processing Systems (NeurIPS 2022)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2022",
+    "number": "35",
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       11,
+       28
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2022,
+       12,
+       9
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/068431-0037"
+  },
+  {
+   "DOI": "10.70675/0c50c60dzd4edz4e4azb669zcbe0051b1dbe",
+   "title": [
+    "Reconciling deep learning with tabular data"
+   ],
+   "author": [
+    {
+     "given": "Léo",
+     "family": "Grinsztajn",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+   "type": "dissertation",
+   "URL": "https://doi.org/10.70675/0c50c60dzd4edz4e4azb669zcbe0051b1dbe"
+  },
+  {
+   "DOI": "10.55277/researchhub.xajj3qck",
+   "title": [
+    "Why is deep learning struggling on tabular data?"
+   ],
+   "author": [
+    {
+     "given": "Troof",
+     "family": "_",
+     "name": null
+    }
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      4,
+      23
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      4,
+      23
+     ]
+    ]
+   },
+   "publisher": "ResearchHub Technologies, Inc.",
+   "type": "report",
+   "URL": "https://doi.org/10.55277/researchhub.xajj3qck"
+  }
+ ]
+}

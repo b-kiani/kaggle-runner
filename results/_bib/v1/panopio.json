@@ -1,0 +1,189 @@
+{
+ "key": "panopio",
+ "input": {
+  "key": "panopio",
+  "query": "edge fog cloud intrusion detection IoT LightGBM RT-IoT2022 Panopio IEEE Internet of Things Journal"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1016/j.iot.2022.100557",
+   "title": [
+    "A Two-layer Fog-Cloud Intrusion Detection Model for IoT Networks"
+   ],
+   "author": [
+    {
+     "given": "Souradip",
+     "family": "Roy",
+     "name": null
+    },
+    {
+     "given": "Juan",
+     "family": "Li",
+     "name": null
+    },
+    {
+     "given": "Yan",
+     "family": "Bai",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Internet of Things"
+   ],
+   "short-container-title": [
+    "Internet of Things"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      8
+     ]
+    ]
+   },
+   "volume": "19",
+   "page": "100557",
+   "article-number": "100557",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.iot.2022.100557"
+  },
+  {
+   "DOI": "10.5220/0015185100004103",
+   "title": [
+    "Hierarchical Temporal Evidence Fusion for Intrusion Detection in Edge–Fog–Cloud IoT Architectures"
+   ],
+   "author": [
+    {
+     "given": "Myria",
+     "family": "Bouhaddi",
+     "name": null
+    },
+    {
+     "given": "Farah",
+     "family": "Sadok",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 23rd International Conference on Security and Cryptography"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "page": "358-365",
+   "publisher": "SCITEPRESS - Science and Technology Publications",
+   "type": "proceedings-article",
+   "event": {
+    "name": "23rd International Conference on Security and Cryptography",
+    "location": "Porto, Portugal",
+    "start": {
+     "date-parts": [
+      [
+       2026,
+       7,
+       16
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2026,
+       7,
+       18
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.5220/0015185100004103"
+  },
+  {
+   "DOI": "10.1109/jiot.2026.3680712",
+   "title": [
+    "From Sensor to Server: Deployable Lightweight ML for IoT Intrusion Detection Across Network Layers"
+   ],
+   "author": [
+    {
+     "given": "Ariel Justine N.",
+     "family": "Panopio",
+     "name": null
+    },
+    {
+     "given": "Hamza A.",
+     "family": "Abushahla",
+     "name": null
+    },
+    {
+     "given": "Ali Reza",
+     "family": "Sajun",
+     "name": null
+    },
+    {
+     "given": "Sameer",
+     "family": "Alawnah",
+     "name": null
+    },
+    {
+     "given": "Fadi",
+     "family": "Aloul",
+     "name": null
+    },
+    {
+     "given": "Imran",
+     "family": "Zualkernan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Internet of Things Journal"
+   ],
+   "short-container-title": [
+    "IEEE Internet Things J."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      15
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      15
+     ]
+    ]
+   },
+   "volume": "13",
+   "issue": "14",
+   "page": "30483-30517",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/jiot.2026.3680712"
+  }
+ ]
+}

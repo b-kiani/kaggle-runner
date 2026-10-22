@@ -1,0 +1,193 @@
+{
+ "key": "bunse",
+ "input": {
+  "key": "bunse",
+  "query": "early exit intrusion detection IoT edge reject option de Oliveira IJCNN SCADA"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/ijcnn60899.2024.10650735",
+   "title": [
+    "Toward a Reliable Network-Based Intrusion Detection Model for SCADA: A Classification with Reject Option Approach"
+   ],
+   "author": [
+    {
+     "given": "Paulo Roberto",
+     "family": "de Oliveira",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    },
+    {
+     "given": "Pedro",
+     "family": "Horchulhack",
+     "name": null
+    },
+    {
+     "given": "Everton",
+     "family": "de Matos",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2024 International Joint Conference on Neural Networks (IJCNN)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      30
+     ]
+    ]
+   },
+   "page": "1-8",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2024 International Joint Conference on Neural Networks (IJCNN)",
+    "location": "Yokohama, Japan",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       30
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       7,
+       5
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/ijcnn60899.2024.10650735"
+  },
+  {
+   "DOI": "10.1109/iccubea69821.2026.11702467",
+   "title": [
+    "An Early-Exit Hybrid Intrusion Detection Architecture for Resource-Constrained Iot Edge Devices"
+   ],
+   "author": [
+    {
+     "given": "Sushant",
+     "family": "Kumar",
+     "name": null
+    },
+    {
+     "given": "Vinayak",
+     "family": "Musale",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2026 10th International Conference on Computing, Communication, Control &amp; Automation (ICCUBEA)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      8
+     ]
+    ]
+   },
+   "page": "1-7",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2026 10th International Conference on Computing, Communication, Control & Automation (ICCUBEA)",
+    "location": "Pune, India",
+    "start": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       21
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       22
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/iccubea69821.2026.11702467"
+  },
+  {
+   "DOI": "10.1201/9781003054115-7",
+   "title": [
+    "Intrusion Detection of SCADA System Using Machine Learning Techniques"
+   ],
+   "author": [
+    {
+     "given": "Koyela",
+     "family": "Chakrabarti",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IoT Security Paradigms and Applications"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      7
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      7
+     ]
+    ]
+   },
+   "page": "135-164",
+   "publisher": "CRC Press",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781003054115"
+   ],
+   "URL": "https://doi.org/10.1201/9781003054115-7"
+  }
+ ]
+}

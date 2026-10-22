@@ -1,0 +1,154 @@
+{
+ "key": "tabm",
+ "input": {
+  "key": "tabm",
+  "query": "TabM: Advancing tabular deep learning with parameter-efficient ensembling Gorishniy"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/access.2026.3663928",
+   "title": [
+    "Bridging KANs and Tabular Deep Learning: Feature Embeddings and Efficient Ensembling"
+   ],
+   "author": [
+    {
+     "given": "Georgii",
+     "family": "Bulgakov",
+     "name": null
+    },
+    {
+     "given": "Danil",
+     "family": "Rudenko",
+     "name": null
+    },
+    {
+     "given": "Gleb",
+     "family": "Molodtsov",
+     "name": null
+    },
+    {
+     "given": "Aleksandr",
+     "family": "Beznosikov",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "14",
+   "page": "30073-30086",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2026.3663928"
+  },
+  {
+   "DOI": "10.52202/068431-1812",
+   "title": [
+    "On Embeddings for Numerical Features in Tabular Deep Learning"
+   ],
+   "author": [
+    {
+     "given": "Yury",
+     "family": "Gorishniy",
+     "name": null
+    },
+    {
+     "given": "Ivan",
+     "family": "Rubachev",
+     "name": null
+    },
+    {
+     "given": "Artem",
+     "family": "Babenko",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 35"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "page": "24991-25004",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 35",
+    "theme": "36th Conference on Neural Information Processing Systems (NeurIPS 2022)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2022",
+    "number": "35",
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       11,
+       28
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2022,
+       12,
+       9
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/068431-1812"
+  },
+  {
+   "DOI": "10.70675/fa295dcfz969ez4448z9a30z7c7bbfabb740",
+   "title": [
+    "Diverse and efficient ensembling of deep networks"
+   ],
+   "author": [
+    {
+     "given": "Alexandre",
+     "family": "Rame",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+   "type": "dissertation",
+   "URL": "https://doi.org/10.70675/fa295dcfz969ez4448z9a30z7c7bbfabb740"
+  }
+ ]
+}

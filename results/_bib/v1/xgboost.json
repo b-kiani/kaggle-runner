@@ -1,0 +1,69 @@
+{
+ "key": "xgboost",
+ "input": {
+  "key": "xgboost",
+  "doi": "10.1145/2939672.2939785"
+ },
+ "match": {
+  "DOI": "10.1145/2939672.2939785",
+  "title": [
+   "XGBoost"
+  ],
+  "author": [
+   {
+    "given": "Tianqi",
+    "family": "Chen",
+    "name": null
+   },
+   {
+    "given": "Carlos",
+    "family": "Guestrin",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+  ],
+  "short-container-title": [],
+  "published-print": {
+   "date-parts": [
+    [
+     2016,
+     8,
+     13
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2016,
+     8,
+     13
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     8,
+     13
+    ]
+   ]
+  },
+  "page": "785-794",
+  "publisher": "ACM",
+  "type": "proceedings-article",
+  "event": {
+   "name": "KDD '16: The 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+   "location": "San Francisco California USA",
+   "acronym": "KDD '16",
+   "sponsor": [
+    "SIGMOD ACM Special Interest Group on Management of Data",
+    "SIGKDD ACM Special Interest Group on Knowledge Discovery in Data"
+   ]
+  },
+  "URL": "https://doi.org/10.1145/2939672.2939785"
+ }
+}

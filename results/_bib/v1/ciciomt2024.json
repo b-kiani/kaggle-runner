@@ -1,0 +1,173 @@
+{
+ "key": "ciciomt2024",
+ "input": {
+  "key": "ciciomt2024",
+  "query": "CICIoMT2024: A benchmark dataset for multi-protocol security assessment of IoMT Dadkhah"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1016/j.iot.2024.101351",
+   "title": [
+    "CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT"
+   ],
+   "author": [
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Euclides Carlos Pinto",
+     "family": "Neto",
+     "name": null
+    },
+    {
+     "given": "Raphael",
+     "family": "Ferreira",
+     "name": null
+    },
+    {
+     "given": "Reginald Chukwuka",
+     "family": "Molokwu",
+     "name": null
+    },
+    {
+     "given": "Somayeh",
+     "family": "Sadeghi",
+     "name": null
+    },
+    {
+     "given": "Ali A.",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Internet of Things"
+   ],
+   "short-container-title": [
+    "Internet of Things"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      12
+     ]
+    ]
+   },
+   "volume": "28",
+   "page": "101351",
+   "article-number": "101351",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.iot.2024.101351"
+  },
+  {
+   "DOI": "10.2139/ssrn.4725150",
+   "title": [
+    "CiCIoMT2024: Attack Vectors in Healthcare Devices-A Multi-Protocol Dataset for Assessing IoMT Device Security"
+   ],
+   "author": [
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Euclides",
+     "family": "Carlos Pinto Neto",
+     "name": null
+    },
+    {
+     "given": "Raphael",
+     "family": "Ferreira",
+     "name": null
+    },
+    {
+     "given": "Reginald",
+     "family": "Chukwuka Molokwu",
+     "name": null
+    },
+    {
+     "given": "Somayeh",
+     "family": "Sadeghi",
+     "name": null
+    },
+    {
+     "given": "Ali",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.2139/ssrn.4725150"
+  },
+  {
+   "DOI": "10.20944/preprints202402.0898.v1",
+   "title": [
+    "CICIoMT2024: Attack Vectors in Healthcare devices-A Multi-Protocol Dataset for Assessing IoMT Device Security"
+   ],
+   "author": [
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Euclides",
+     "family": "Carlos Pinto Neto",
+     "name": null
+    },
+    {
+     "given": "Raphael",
+     "family": "Ferreira",
+     "name": null
+    },
+    {
+     "given": "Reginald",
+     "family": "Chukwuka Molokwu",
+     "name": null
+    },
+    {
+     "given": "Somayeh",
+     "family": "Sadeghi",
+     "name": null
+    },
+    {
+     "given": "Ali",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      2,
+      16
+     ]
+    ]
+   },
+   "publisher": "MDPI AG",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.20944/preprints202402.0898.v1"
+  }
+ ]
+}

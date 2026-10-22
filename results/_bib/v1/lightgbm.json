@@ -1,0 +1,242 @@
+{
+ "key": "lightgbm",
+ "input": {
+  "key": "lightgbm",
+  "query": "LightGBM: A highly efficient gradient boosting decision tree Ke Meng Finley"
+ },
+ "candidates": [
+  {
+   "DOI": "10.32614/cran.package.lightgbm",
+   "title": [
+    "lightgbm: Light Gradient Boosting Machine"
+   ],
+   "author": [
+    {
+     "given": "Yu",
+     "family": "Shi",
+     "name": null
+    },
+    {
+     "given": "Guolin",
+     "family": "Ke",
+     "name": null
+    },
+    {
+     "given": "Damien",
+     "family": "Soukhavong",
+     "name": null
+    },
+    {
+     "given": "James",
+     "family": "Lamb",
+     "name": null
+    },
+    {
+     "given": "Qi",
+     "family": "Meng",
+     "name": null
+    },
+    {
+     "given": "Thomas",
+     "family": "Finley",
+     "name": null
+    },
+    {
+     "given": "Taifeng",
+     "family": "Wang",
+     "name": null
+    },
+    {
+     "given": "Wei",
+     "family": "Chen",
+     "name": null
+    },
+    {
+     "given": "Weidong",
+     "family": "Ma",
+     "name": null
+    },
+    {
+     "given": "Qiwei",
+     "family": "Ye",
+     "name": null
+    },
+    {
+     "given": "Tie-Yan",
+     "family": "Liu",
+     "name": null
+    },
+    {
+     "given": "Nikita",
+     "family": "Titov",
+     "name": null
+    },
+    {
+     "given": "David",
+     "family": "Cortes",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "CRAN: Contributed Packages"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020,
+      9,
+      21
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      9,
+      21
+     ]
+    ]
+   },
+   "publisher": "The R Foundation",
+   "type": "dataset",
+   "URL": "https://doi.org/10.32614/cran.package.lightgbm"
+  },
+  {
+   "DOI": "10.1007/s11053-023-10249-6",
+   "title": [
+    "A Novel Scheme for Mapping of MVT-Type Pb–Zn Prospectivity: LightGBM, a Highly Efficient Gradient Boosting Decision Tree Machine Learning Algorithm"
+   ],
+   "author": [
+    {
+     "given": "Mahsa",
+     "family": "Hajihosseinlou",
+     "name": null
+    },
+    {
+     "given": "Abbas",
+     "family": "Maghsoudi",
+     "name": null
+    },
+    {
+     "given": "Reza",
+     "family": "Ghezelbash",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Natural Resources Research"
+   ],
+   "short-container-title": [
+    "Nat Resour Res"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      12
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      8,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      8,
+      12
+     ]
+    ]
+   },
+   "volume": "32",
+   "issue": "6",
+   "page": "2417-2438",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s11053-023-10249-6"
+  },
+  {
+   "DOI": "10.1109/spw63631.2024.00015",
+   "title": [
+    "NodeGuard: A Highly Efficient Two-Party Computation Framework for Training Large-Scale Gradient Boosting Decision Tree"
+   ],
+   "author": [
+    {
+     "given": "Tianxiang",
+     "family": "Dai",
+     "name": null
+    },
+    {
+     "given": "Yufan",
+     "family": "Jiang",
+     "name": null
+    },
+    {
+     "given": "Yong",
+     "family": "Li",
+     "name": null
+    },
+    {
+     "given": "Fei",
+     "family": "Mei",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2024 IEEE Security and Privacy Workshops (SPW)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      23
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      23
+     ]
+    ]
+   },
+   "page": "95-103",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2024 IEEE Security and Privacy Workshops (SPW)",
+    "location": "San Francisco, CA, USA",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       23
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       23
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/spw63631.2024.00015"
+  }
+ ]
+}

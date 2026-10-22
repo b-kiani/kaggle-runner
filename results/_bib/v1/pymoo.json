@@ -1,0 +1,170 @@
+{
+ "key": "pymoo",
+ "input": {
+  "key": "pymoo",
+  "query": "pymoo: Multi-objective optimization in Python Blank Deb"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/access.2020.2990567",
+   "title": [
+    "Pymoo: Multi-Objective Optimization in Python"
+   ],
+   "author": [
+    {
+     "given": "Julian",
+     "family": "Blank",
+     "name": null
+    },
+    {
+     "given": "Kalyanmoy",
+     "family": "Deb",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   },
+   "volume": "8",
+   "page": "89497-89509",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2020.2990567"
+  },
+  {
+   "DOI": "10.1007/978-3-319-54157-0_4",
+   "title": [
+    "Solving the Bi-objective Traveling Thief Problem with Multi-objective Evolutionary Algorithms"
+   ],
+   "author": [
+    {
+     "given": "Julian",
+     "family": "Blank",
+     "name": null
+    },
+    {
+     "given": "Kalyanmoy",
+     "family": "Deb",
+     "name": null
+    },
+    {
+     "given": "Sanaz",
+     "family": "Mostaghim",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Lecture Notes in Computer Science",
+    "Evolutionary Multi-Criterion Optimization"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2017,
+      2,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   },
+   "page": "46-60",
+   "publisher": "Springer International Publishing",
+   "type": "book-chapter",
+   "ISBN": [
+    "9783319541563",
+    "9783319541570"
+   ],
+   "URL": "https://doi.org/10.1007/978-3-319-54157-0_4"
+  },
+  {
+   "DOI": "10.1145/3449726.3461399",
+   "title": [
+    "Evolutionary multi- and many-objective optimization"
+   ],
+   "author": [
+    {
+     "given": "Kalyanmoy",
+     "family": "Deb",
+     "name": null
+    },
+    {
+     "given": "Julian",
+     "family": "Blank",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the Genetic and Evolutionary Computation Conference Companion"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      7,
+      7
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      7,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      7,
+      7
+     ]
+    ]
+   },
+   "page": "740-769",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "sponsor": [
+     "SIGEVO ACM Special Interest Group on Genetic and Evolutionary Computation"
+    ],
+    "acronym": "GECCO '21",
+    "name": "GECCO '21: Genetic and Evolutionary Computation Conference",
+    "location": "Lille France"
+   },
+   "URL": "https://doi.org/10.1145/3449726.3461399"
+  }
+ ]
+}

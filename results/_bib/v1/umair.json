@@ -1,0 +1,190 @@
+{
+ "key": "umair",
+ "input": {
+  "key": "umair",
+  "query": "knowledge distillation lightweight intrusion detection IoT consumer electronics Umair"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/tce.2025.3601183",
+   "title": [
+    "Knowledge Distillation for Lightweight and Explainable Intrusion Detection in Resource-Constrained Consumer Devices"
+   ],
+   "author": [
+    {
+     "given": "Muhammad",
+     "family": "Umair",
+     "name": null
+    },
+    {
+     "given": "Muhammad Shahbaz",
+     "family": "Khan",
+     "name": null
+    },
+    {
+     "given": "Wajdan Al",
+     "family": "Malwi",
+     "name": null
+    },
+    {
+     "given": "Fatima",
+     "family": "Asiri",
+     "name": null
+    },
+    {
+     "given": "Ibtehal",
+     "family": "Nafea",
+     "name": null
+    },
+    {
+     "given": "Faisal",
+     "family": "Saeed",
+     "name": null
+    },
+    {
+     "given": "Jawad",
+     "family": "Ahmad",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Consumer Electronics"
+   ],
+   "short-container-title": [
+    "IEEE Trans. Consumer Electron."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   },
+   "volume": "71",
+   "issue": "4",
+   "page": "12157-12165",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/tce.2025.3601183"
+  },
+  {
+   "DOI": "10.3390/computers14070291",
+   "title": [
+    "A Lightweight Intrusion Detection System for IoT and UAV Using Deep Neural Networks with Knowledge Distillation"
+   ],
+   "author": [
+    {
+     "given": "Treepop",
+     "family": "Wisanwanichthan",
+     "name": null
+    },
+    {
+     "given": "Mason",
+     "family": "Thammawichai",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers"
+   ],
+   "short-container-title": [
+    "Computers"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      7,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      7,
+      19
+     ]
+    ]
+   },
+   "volume": "14",
+   "issue": "7",
+   "page": "291",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/computers14070291"
+  },
+  {
+   "DOI": "10.1109/tce.2026.3694426",
+   "title": [
+    "FORM-IDS: A Lightweight yet High-Fidelity Intrusion Detection Framework via Formal Verification and Knowledge Distillation"
+   ],
+   "author": [
+    {
+     "given": "Huale",
+     "family": "Li",
+     "name": null
+    },
+    {
+     "given": "Yanwei",
+     "family": "Chen",
+     "name": null
+    },
+    {
+     "given": "Dingzhong",
+     "family": "Cai",
+     "name": null
+    },
+    {
+     "given": "Zhaobin",
+     "family": "Wang",
+     "name": null
+    },
+    {
+     "given": "Hualong",
+     "family": "Wu",
+     "name": null
+    },
+    {
+     "given": "Arun Kumar",
+     "family": "Sangaiah",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Consumer Electronics"
+   ],
+   "short-container-title": [
+    "IEEE Trans. Consumer Electron."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "page": "1-1",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/tce.2026.3694426"
+  }
+ ]
+}

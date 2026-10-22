@@ -1,0 +1,128 @@
+{
+ "key": "holm",
+ "input": {
+  "key": "holm",
+  "query": "A simple sequentially rejective multiple test procedure Holm"
+ },
+ "candidates": [
+  {
+   "DOI": "10.2307/2532027",
+   "title": [
+    "Correction: An Improved Sequentially Rejective Bonferroni Test Procedure"
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "short-container-title": [
+    "Biometrics"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1987,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1987,
+      9
+     ]
+    ]
+   },
+   "volume": "43",
+   "issue": "3",
+   "page": "737",
+   "publisher": "JSTOR",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.2307/2532027"
+  },
+  {
+   "DOI": "10.2307/2531823",
+   "title": [
+    "An Improved Sequentially Rejective Bonferroni Test Procedure"
+   ],
+   "author": [
+    {
+     "given": "Burt S.",
+     "family": "Holland",
+     "name": null
+    },
+    {
+     "given": "Margaret DiPonzio",
+     "family": "Copenhaver",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "short-container-title": [
+    "Biometrics"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1987,
+      6
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1987,
+      6
+     ]
+    ]
+   },
+   "volume": "43",
+   "issue": "2",
+   "page": "417",
+   "publisher": "JSTOR",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.2307/2531823"
+  },
+  {
+   "DOI": "10.1093/biomet/77.3.663",
+   "title": [
+    "A sequentially rejective test procedure based on a modified Bonferroni inequality"
+   ],
+   "author": [
+    {
+     "given": "DROR M.",
+     "family": "ROM",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Biometrika"
+   ],
+   "short-container-title": [
+    "Biometrika"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1990
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1990
+     ]
+    ]
+   },
+   "volume": "77",
+   "issue": "3",
+   "page": "663-665",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1093/biomet/77.3.663"
+  }
+ ]
+}

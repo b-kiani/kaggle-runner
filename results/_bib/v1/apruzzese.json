@@ -1,0 +1,215 @@
+{
+ "key": "apruzzese",
+ "input": {
+  "key": "apruzzese",
+  "query": "The role of machine learning in cybersecurity Apruzzese Digital Threats"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/3545574",
+   "title": [
+    "The Role of Machine Learning in Cybersecurity"
+   ],
+   "author": [
+    {
+     "given": "Giovanni",
+     "family": "Apruzzese",
+     "name": null
+    },
+    {
+     "given": "Pavel",
+     "family": "Laskov",
+     "name": null
+    },
+    {
+     "given": "Edgardo",
+     "family": "Montes de Oca",
+     "name": null
+    },
+    {
+     "given": "Wissam",
+     "family": "Mallouli",
+     "name": null
+    },
+    {
+     "given": "Luis",
+     "family": "Brdalo Rapa",
+     "name": null
+    },
+    {
+     "given": "Athanasios Vasileios",
+     "family": "Grammatopoulos",
+     "name": null
+    },
+    {
+     "given": "Fabio",
+     "family": "Di Franco",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Digital Threats: Research and Practice"
+   ],
+   "short-container-title": [
+    "Digital Threats"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      3,
+      31
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      3,
+      7
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      3,
+      7
+     ]
+    ]
+   },
+   "volume": "4",
+   "issue": "1",
+   "page": "1-38",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/3545574"
+  },
+  {
+   "DOI": "10.1145/3638253",
+   "title": [
+    "Multi-SpacePhish: Extending the Evasion-space of Adversarial Attacks against Phishing Website Detectors Using Machine Learning"
+   ],
+   "author": [
+    {
+     "given": "Ying",
+     "family": "Yuan",
+     "name": null
+    },
+    {
+     "given": "Giovanni",
+     "family": "Apruzzese",
+     "name": null
+    },
+    {
+     "given": "Mauro",
+     "family": "Conti",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Digital Threats: Research and Practice"
+   ],
+   "short-container-title": [
+    "Digital Threats"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      30
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      20
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      20
+     ]
+    ]
+   },
+   "volume": "5",
+   "issue": "2",
+   "page": "1-51",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/3638253"
+  },
+  {
+   "DOI": "10.1145/3644393",
+   "title": [
+    "A Machine Learning and Optimization Framework for Efficient Alert Management in a Cybersecurity Operations Center"
+   ],
+   "author": [
+    {
+     "given": "Jalal",
+     "family": "Ghadermazi",
+     "name": null
+    },
+    {
+     "given": "Ankit",
+     "family": "Shah",
+     "name": null
+    },
+    {
+     "given": "Sushil",
+     "family": "Jajodia",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Digital Threats: Research and Practice"
+   ],
+   "short-container-title": [
+    "Digital Threats"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      30
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      20
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      6,
+      20
+     ]
+    ]
+   },
+   "volume": "5",
+   "issue": "2",
+   "page": "1-23",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/3644393"
+  }
+ ]
+}

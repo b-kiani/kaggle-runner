@@ -1,0 +1,219 @@
+{
+ "key": "realmlp",
+ "input": {
+  "key": "realmlp",
+  "query": "Better by default: Strong pre-tuned MLPs and boosted trees on tabular data Holzmuller"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/079017-0837",
+   "title": [
+    "Better by default: Strong pre-tuned MLPs and boosted trees on tabular data"
+   ],
+   "author": [
+    {
+     "given": "David",
+     "family": "Holzmüller",
+     "name": null
+    },
+    {
+     "given": "Léo",
+     "family": "Grinsztajn",
+     "name": null
+    },
+    {
+     "given": "Ingo",
+     "family": "Steinwart",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 37"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "page": "26577-26658",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 37",
+    "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+    "location": "Vancouver, BC, Canada",
+    "acronym": "NeurIPS 2024",
+    "number": "37",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       15
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/079017-0837"
+  },
+  {
+   "DOI": "10.1145/3639856.3639877",
+   "title": [
+    "Model Uncertainty based Active Learning on Tabular Data using Boosted Trees"
+   ],
+   "author": [
+    {
+     "given": "Sharath",
+     "family": "M Shankaranarayana",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the Third International Conference on AI-ML Systems"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      10,
+      25
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      17
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      10,
+      25
+     ]
+    ]
+   },
+   "page": "1-9",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "name": "AIMLSystems 2023: The Third International Conference on Artificial Intelligence and Machine Learning Systems",
+    "location": "Bangalore India",
+    "acronym": "AIMLSystems 2023"
+   },
+   "URL": "https://doi.org/10.1145/3639856.3639877"
+  },
+  {
+   "DOI": "10.52202/075280-3337",
+   "title": [
+    "When Do Neural Nets Outperform Boosted Trees on Tabular Data?"
+   ],
+   "author": [
+    {
+     "given": "Duncan",
+     "family": "McElfresh",
+     "name": null
+    },
+    {
+     "given": "Sujay",
+     "family": "Khandagale",
+     "name": null
+    },
+    {
+     "given": "Jonathan",
+     "family": "Valverde",
+     "name": null
+    },
+    {
+     "given": "Vishak Prasad",
+     "family": "C",
+     "name": null
+    },
+    {
+     "given": "Ganesh",
+     "family": "Ramakrishnan",
+     "name": null
+    },
+    {
+     "given": "Micah",
+     "family": "Goldblum",
+     "name": null
+    },
+    {
+     "given": "Colin",
+     "family": "White",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 36"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "page": "76336-76369",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 36",
+    "theme": "37th Conference on Neural Information Processing Systems (NeurIPS 2023)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2023",
+    "number": "36",
+    "start": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       16
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/075280-3337"
+  }
+ ]
+}

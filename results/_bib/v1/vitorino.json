@@ -1,0 +1,174 @@
+{
+ "key": "vitorino",
+ "input": {
+  "key": "vitorino",
+  "query": "Adaptative perturbation patterns: realistic adversarial learning for robust intrusion detection Vitorino"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/fi14040108",
+   "title": [
+    "Adaptative Perturbation Patterns: Realistic Adversarial Learning for Robust Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "João",
+     "family": "Vitorino",
+     "name": null
+    },
+    {
+     "given": "Nuno",
+     "family": "Oliveira",
+     "name": null
+    },
+    {
+     "given": "Isabel",
+     "family": "Praça",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Future Internet"
+   ],
+   "short-container-title": [
+    "Future Internet"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      3,
+      29
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      3,
+      29
+     ]
+    ]
+   },
+   "volume": "14",
+   "issue": "4",
+   "page": "108",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/fi14040108"
+  },
+  {
+   "DOI": "10.1016/j.cose.2023.103433",
+   "title": [
+    "SoK: Realistic adversarial attacks and defenses for intelligent network intrusion detection"
+   ],
+   "author": [
+    {
+     "given": "João",
+     "family": "Vitorino",
+     "name": null
+    },
+    {
+     "given": "Isabel",
+     "family": "Praça",
+     "name": null
+    },
+    {
+     "given": "Eva",
+     "family": "Maia",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers &amp; Security"
+   ],
+   "short-container-title": [
+    "Computers &amp; Security"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      11
+     ]
+    ]
+   },
+   "volume": "134",
+   "page": "103433",
+   "article-number": "103433",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.cose.2023.103433"
+  },
+  {
+   "DOI": "10.1007/s12243-023-00953-y",
+   "title": [
+    "Towards adversarial realism and robust learning for IoT intrusion detection and classification"
+   ],
+   "author": [
+    {
+     "given": "João",
+     "family": "Vitorino",
+     "name": null
+    },
+    {
+     "given": "Isabel",
+     "family": "Praça",
+     "name": null
+    },
+    {
+     "given": "Eva",
+     "family": "Maia",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Annals of Telecommunications"
+   ],
+   "short-container-title": [
+    "Ann. Telecommun."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      8
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      3,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      3,
+      11
+     ]
+    ]
+   },
+   "volume": "78",
+   "issue": "7-8",
+   "page": "401-412",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s12243-023-00953-y"
+  }
+ ]
+}

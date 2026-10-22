@@ -1,0 +1,171 @@
+{
+ "key": "kd_ids_lightkd",
+ "input": {
+  "key": "kd_ids_lightkd",
+  "query": "LightKD intrusion detection CICIoT2023 knowledge distillation pruning quantization"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/3838457.3838555",
+   "title": [
+    "LightKD: A Lightweight Intrusion Detection Method for IoT via Knowledge Distillation and Structured Pruning with Dynamic Quantization"
+   ],
+   "author": [
+    {
+     "given": "Ke",
+     "family": "Ma",
+     "name": null
+    },
+    {
+     "given": "Rui",
+     "family": "Guo",
+     "name": null
+    },
+    {
+     "given": "WeiSheng",
+     "family": "Xiao",
+     "name": null
+    },
+    {
+     "given": "Jian",
+     "family": "Huang",
+     "name": null
+    },
+    {
+     "given": "HongLiang",
+     "family": "Ma",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 2026 6th International Conference on Internet of Things and Machine Learning"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      5,
+      15
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      14
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      5,
+      15
+     ]
+    ]
+   },
+   "page": "656-661",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "name": "IoTML 2026: 2026 6th International Conference on Internet of Things and Machine Learning",
+    "location": "Nanning China",
+    "acronym": "IoTML 2026"
+   },
+   "URL": "https://doi.org/10.1145/3838457.3838555"
+  },
+  {
+   "DOI": "10.1109/access.2023.3257864",
+   "title": [
+    "Quantization Robust Pruning With Knowledge Distillation"
+   ],
+   "author": [
+    {
+     "given": "Jangho",
+     "family": "Kim",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "volume": "11",
+   "page": "26419-26426",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2023.3257864"
+  },
+  {
+   "DOI": "10.21437/interspeech.2021-248",
+   "title": [
+    "PQK: Model Compression via Pruning, Quantization, and Knowledge Distillation"
+   ],
+   "author": [
+    {
+     "given": "Jangho",
+     "family": "Kim",
+     "name": null
+    },
+    {
+     "given": "Simyung",
+     "family": "Chang",
+     "name": null
+    },
+    {
+     "given": "Nojun",
+     "family": "Kwak",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Interspeech 2021"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      8,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      8,
+      30
+     ]
+    ]
+   },
+   "page": "4568-4572",
+   "publisher": "ISCA",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Interspeech 2021",
+    "acronym": "interspeech_2021"
+   },
+   "URL": "https://doi.org/10.21437/interspeech.2021-248"
+  }
+ ]
+}

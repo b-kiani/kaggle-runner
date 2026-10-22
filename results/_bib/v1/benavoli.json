@@ -1,0 +1,112 @@
+{
+ "key": "benavoli",
+ "input": {
+  "key": "benavoli",
+  "query": "Should we really use post-hoc tests based on mean-ranks? Benavoli Corani Mangili"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1007/s10994-017-5641-9",
+   "title": [
+    "Statistical comparison of classifiers through Bayesian hierarchical modelling"
+   ],
+   "author": [
+    {
+     "given": "Giorgio",
+     "family": "Corani",
+     "name": null
+    },
+    {
+     "given": "Alessio",
+     "family": "Benavoli",
+     "name": null
+    },
+    {
+     "given": "Janez",
+     "family": "Demšar",
+     "name": null
+    },
+    {
+     "given": "Francesca",
+     "family": "Mangili",
+     "name": null
+    },
+    {
+     "given": "Marco",
+     "family": "Zaffalon",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "short-container-title": [
+    "Mach Learn"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017,
+      11
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2017,
+      5,
+      18
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      5,
+      18
+     ]
+    ]
+   },
+   "volume": "106",
+   "issue": "11",
+   "page": "1817-1837",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s10994-017-5641-9"
+  },
+  {
+   "DOI": "10.7717/peerj.3674/supp-9",
+   "title": [
+    "Table S9: Post-hoc Dunn tests of mean relative abundance of taxonomic orders over time"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "component",
+   "URL": "https://doi.org/10.7717/peerj.3674/supp-9"
+  },
+  {
+   "DOI": "10.7287/peerj.preprints.2956v1/supp-9",
+   "container-title": [
+    "Supplemental Information 9: Post-hoc Dunn tests of mean relative abundance of taxonomic orders over time"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "dataset",
+   "URL": "https://doi.org/10.7287/peerj.preprints.2956v1/supp-9"
+  }
+ ]
+}

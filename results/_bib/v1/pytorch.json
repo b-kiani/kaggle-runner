@@ -1,0 +1,142 @@
+{
+ "key": "pytorch",
+ "input": {
+  "key": "pytorch",
+  "query": "PyTorch: An imperative style, high-performance deep learning library Paszke"
+ },
+ "candidates": [
+  {
+   "DOI": "10.64898/2026.03.10.710885",
+   "title": [
+    "torch-projectors: A High-Performance Differentiable Projection Library for PyTorch"
+   ],
+   "author": [
+    {
+     "given": "Dimitry",
+     "family": "Tegunov",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      3,
+      10
+     ]
+    ]
+   },
+   "publisher": "openRxiv",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.64898/2026.03.10.710885"
+  },
+  {
+   "DOI": "10.1007/978-1-4842-5364-9_2",
+   "title": [
+    "Introduction to PyTorch"
+   ],
+   "author": [
+    {
+     "given": "Nikhil",
+     "family": "Ketkar",
+     "name": null
+    },
+    {
+     "given": "Jojo",
+     "family": "Moolayil",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Deep Learning with Python"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      4,
+      10
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "page": "27-91",
+   "publisher": "Apress",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781484253632",
+    "9781484253649"
+   ],
+   "URL": "https://doi.org/10.1007/978-1-4842-5364-9_2"
+  },
+  {
+   "DOI": "10.3139/9783446466081.012",
+   "title": [
+    "Anhang: Mathematik, Deep Learning, PyTorch"
+   ],
+   "author": [
+    {
+     "given": "Alexander",
+     "family": "Zai",
+     "name": null
+    },
+    {
+     "given": "Brandon",
+     "family": "Brown",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Einstieg in Deep Reinforcement Learning"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      12
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      22
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      12
+     ]
+    ]
+   },
+   "page": "359-370",
+   "publisher": "Carl Hanser Verlag GmbH & Co. KG",
+   "type": "book-chapter",
+   "ISBN": [
+    "9783446459007",
+    "9783446466081"
+   ],
+   "URL": "https://doi.org/10.3139/9783446466081.012"
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "key": "arp",
+ "input": {
+  "key": "arp",
+  "query": "Dos and don'ts of machine learning in computer security Arp"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1007/s00142-024-00739-x",
+   "title": [
+    "Das infizierte steife Kniegelenk – Dos and Don′ts",
+    "The infected stiff knee joint—Dos and don′ts"
+   ],
+   "author": [
+    {
+     "given": "Petros",
+     "family": "Ismailidis",
+     "name": null
+    },
+    {
+     "given": "Martin",
+     "family": "Clauss",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Arthroskopie"
+   ],
+   "short-container-title": [
+    "Arthroskopie"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      4
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      18
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      18
+     ]
+    ]
+   },
+   "volume": "38",
+   "issue": "2",
+   "page": "122-126",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s00142-024-00739-x"
+  },
+  {
+   "DOI": "10.1109/msec.2023.3287207",
+   "title": [
+    "Lessons Learned on Machine Learning for Computer Security"
+   ],
+   "author": [
+    {
+     "given": "Daniel",
+     "family": "Arp",
+     "name": null
+    },
+    {
+     "given": "Erwin",
+     "family": "Quiring",
+     "name": null
+    },
+    {
+     "given": "Feargus",
+     "family": "Pendlebury",
+     "name": null
+    },
+    {
+     "given": "Alexander",
+     "family": "Warnecke",
+     "name": null
+    },
+    {
+     "given": "Fabio",
+     "family": "Pierazzi",
+     "name": null
+    },
+    {
+     "given": "Christian",
+     "family": "Wressnegger",
+     "name": null
+    },
+    {
+     "given": "Lorenzo",
+     "family": "Cavallaro",
+     "name": null
+    },
+    {
+     "given": "Konrad",
+     "family": "Rieck",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Security &amp; Privacy"
+   ],
+   "short-container-title": [
+    "IEEE Secur. Privacy"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      9
+     ]
+    ]
+   },
+   "volume": "21",
+   "issue": "5",
+   "page": "72-77",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/msec.2023.3287207"
+  },
+  {
+   "DOI": "10.1108/hrmid.2007.04415fad.004",
+   "title": [
+    "Heir dos and don#ts (succession management)"
+   ],
+   "author": [
+    {
+     "given": "D.",
+     "family": "Benady",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Human Resource Management International Digest"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2007,
+      9,
+      4
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2007,
+      9,
+      4
+     ]
+    ]
+   },
+   "volume": "15",
+   "issue": "6",
+   "publisher": "Emerald",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1108/hrmid.2007.04415fad.004"
+  }
+ ]
+}

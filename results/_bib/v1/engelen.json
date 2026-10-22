@@ -1,0 +1,157 @@
+{
+ "key": "engelen",
+ "input": {
+  "key": "engelen",
+  "query": "Troubleshooting an intrusion detection dataset: the CICIDS2017 case study Engelen"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/spw53761.2021.00009",
+   "title": [
+    "Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study"
+   ],
+   "author": [
+    {
+     "given": "Gints",
+     "family": "Engelen",
+     "name": null
+    },
+    {
+     "given": "Vera",
+     "family": "Rimmer",
+     "name": null
+    },
+    {
+     "given": "Wouter",
+     "family": "Joosen",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2021 IEEE Security and Privacy Workshops (SPW)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      5
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      5
+     ]
+    ]
+   },
+   "page": "7-12",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2021 IEEE Security and Privacy Workshops (SPW)",
+    "location": "San Francisco, CA, USA",
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       5,
+       27
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2021,
+       5,
+       27
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/spw53761.2021.00009"
+  },
+  {
+   "DOI": "10.2139/ssrn.7154702",
+   "title": [
+    "Quantifying Domain Shift in DDoS Intrusion Detection: A Cross dataset Evaluation Using CICIDS2017 and a Controlled Testbed Dataset"
+   ],
+   "author": [
+    {
+     "given": "Muhammad",
+     "family": "Salman",
+     "name": null
+    },
+    {
+     "given": "Sadiqa",
+     "family": "Arshad",
+     "name": null
+    },
+    {
+     "given": "Alina",
+     "family": "Mirza",
+     "name": null
+    },
+    {
+     "given": "Imran",
+     "family": "Rashid",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.2139/ssrn.7154702"
+  },
+  {
+   "DOI": "10.56705/ijodas.v4i3.80",
+   "title": [
+    "Overview and Exploratory Analyses of CICIDS2017 Intrusion Detection Dataset"
+   ],
+   "author": [
+    {
+     "given": "Akinyemi Moruff",
+     "family": "OYELAKIN",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Indonesian Journal of Data and Science"
+   ],
+   "short-container-title": [
+    "ijodas"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      1,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      1,
+      1
+     ]
+    ]
+   },
+   "volume": "4",
+   "issue": "3",
+   "publisher": "Yocto Brain",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.56705/ijodas.v4i3.80"
+  }
+ ]
+}

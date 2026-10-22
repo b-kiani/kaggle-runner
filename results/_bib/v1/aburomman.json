@@ -1,0 +1,163 @@
+{
+ "key": "aburomman",
+ "input": {
+  "key": "aburomman",
+  "query": "evaluation practices intrusion detection machine learning legacy datasets checklist Aburomman Future Internet 2026"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/fi18080383",
+   "title": [
+    "AutoML for Network-Based Intrusion Detection: Evaluation Practice, Dataset Quality, and Deployment Constraints"
+   ],
+   "author": [
+    {
+     "given": "Abdulla Amin",
+     "family": "Aburomman",
+     "name": null
+    },
+    {
+     "given": "Mamun Bin Ibne",
+     "family": "Reaz",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Future Internet"
+   ],
+   "short-container-title": [
+    "Future Internet"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      23
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      23
+     ]
+    ]
+   },
+   "volume": "18",
+   "issue": "8",
+   "page": "383",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/fi18080383"
+  },
+  {
+   "DOI": "10.3390/fi18090470",
+   "title": [
+    "A Systematic Literature Review on Machine Learning for Intrusion Detection Systems"
+   ],
+   "author": [
+    {
+     "given": "Ali",
+     "family": "Ahmed",
+     "name": null
+    },
+    {
+     "given": "Ramy",
+     "family": "Mostafa",
+     "name": null
+    },
+    {
+     "given": "Mahmoud H.",
+     "family": "Qutqut",
+     "name": null
+    },
+    {
+     "given": "Noha",
+     "family": "Ragab",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Future Internet"
+   ],
+   "short-container-title": [
+    "Future Internet"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      7
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      7
+     ]
+    ]
+   },
+   "volume": "18",
+   "issue": "9",
+   "page": "470",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/fi18090470"
+  },
+  {
+   "DOI": "10.3390/fi18010042",
+   "title": [
+    "Intrusion Detection for Internet of Vehicles CAN Bus Communications Using Machine Learning: An Empirical Study on the CICIoV2024 Dataset"
+   ],
+   "author": [
+    {
+     "given": "Hop",
+     "family": "Le",
+     "name": null
+    },
+    {
+     "given": "Izzat",
+     "family": "Alsmadi",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Future Internet"
+   ],
+   "short-container-title": [
+    "Future Internet"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      1,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      1,
+      9
+     ]
+    ]
+   },
+   "volume": "18",
+   "issue": "1",
+   "page": "42",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/fi18010042"
+  }
+ ]
+}

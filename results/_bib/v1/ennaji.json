@@ -1,0 +1,108 @@
+{
+ "key": "ennaji",
+ "input": {
+  "key": "ennaji",
+  "query": "machine learning intrusion detection IoT survey 2024 resource-constrained"
+ },
+ "candidates": [
+  {
+   "DOI": "10.36227/techrxiv.176403418.87468767/v1",
+   "title": [
+    "Federated Learning-Based Intrusion Detection System for IoT Networks in Resource-Constrained Environments"
+   ],
+   "author": [
+    {
+     "given": "Michel",
+     "family": "Nguyen",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      11,
+      25
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.36227/techrxiv.176403418.87468767/v1"
+  },
+  {
+   "DOI": "10.51483/ijaiml.6.10s.2026.287-297",
+   "title": [
+    "AdaStack-IoT: Adaptive Depth Multi-Tier Meta-Learning for Dynamic Intrusion Detection in Resource-Constrained IoT Networks"
+   ],
+   "author": [
+    {
+     "given": "Abdullah J.",
+     "family": "Algarboai",
+     "name": null
+    },
+    {
+     "given": "Hesham A.",
+     "family": "Hefny",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "International Journal of Artificial Intelligence and Machine Learning"
+   ],
+   "short-container-title": [
+    "IJAIML"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "6",
+   "issue": "10s",
+   "page": "287-297",
+   "publisher": "SvedbergOpen",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.51483/ijaiml.6.10s.2026.287-297"
+  },
+  {
+   "DOI": "10.22541/au.172069565.59671437/v1",
+   "title": [
+    "IoT Intrusion Detection System using Crawler and Machine Learning Techniques"
+   ],
+   "author": [
+    {
+     "given": null,
+     "family": "LAlbdour",
+     "name": null
+    },
+    {
+     "given": null,
+     "family": "ASharieh",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      7,
+      11
+     ]
+    ]
+   },
+   "publisher": "Wiley",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.22541/au.172069565.59671437/v1"
+  }
+ ]
+}

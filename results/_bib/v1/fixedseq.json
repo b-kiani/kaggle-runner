@@ -1,0 +1,157 @@
+{
+ "key": "fixedseq",
+ "input": {
+  "key": "fixedseq",
+  "query": "Multiple comparisons in drug clinical trials and preclinical assays: a-priori ordered hypotheses Maurer Hothorn Lehmacher"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1177/009286150003400227",
+   "title": [
+    "Sequential and Multiple Testing for Dose-Response Analysis"
+   ],
+   "author": [
+    {
+     "given": "Walter",
+     "family": "Lehmacher",
+     "name": null
+    },
+    {
+     "given": "Meinhard",
+     "family": "Kieser",
+     "name": null
+    },
+    {
+     "given": "Ludwig",
+     "family": "Hothorn",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Drug Information Journal"
+   ],
+   "short-container-title": [
+    "Drug Information J"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2000,
+      4
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2000,
+      12,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      4
+     ]
+    ]
+   },
+   "volume": "34",
+   "issue": "2",
+   "page": "591-597",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1177/009286150003400227"
+  },
+  {
+   "DOI": "10.1201/9781420010909",
+   "title": [
+    "Multiple Comparisons Using R"
+   ],
+   "author": [
+    {
+     "given": "Frank",
+     "family": "Bretz",
+     "name": null
+    },
+    {
+     "given": "Torsten",
+     "family": "Hothorn",
+     "name": null
+    },
+    {
+     "given": "Peter",
+     "family": "Westfall",
+     "name": null
+    }
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2016,
+      4,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      4,
+      19
+     ]
+    ]
+   },
+   "publisher": "Chapman and Hall/CRC",
+   "type": "book",
+   "ISBN": [
+    "9781420010909"
+   ],
+   "URL": "https://doi.org/10.1201/9781420010909"
+  },
+  {
+   "DOI": "10.1016/0197-2456(91)90246-i",
+   "title": [
+    "Closed testing procedures for multiple end-point analysis"
+   ],
+   "author": [
+    {
+     "given": "L.",
+     "family": "Hothorn",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Controlled Clinical Trials"
+   ],
+   "short-container-title": [
+    "Controlled Clinical Trials"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1991,
+      10
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1991,
+      10
+     ]
+    ]
+   },
+   "volume": "12",
+   "issue": "5",
+   "page": "684",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/0197-2456(91)90246-i"
+  }
+ ]
+}

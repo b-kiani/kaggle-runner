@@ -1,0 +1,196 @@
+{
+ "key": "rcps",
+ "input": {
+  "key": "rcps",
+  "query": "Distribution-free, risk-controlling prediction sets Bates Angelopoulos Lei Malik Jordan"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/3478535",
+   "title": [
+    "Distribution-free, Risk-controlling Prediction Sets"
+   ],
+   "author": [
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    },
+    {
+     "given": "Anastasios",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Lihua",
+     "family": "Lei",
+     "name": null
+    },
+    {
+     "given": "Jitendra",
+     "family": "Malik",
+     "name": null
+    },
+    {
+     "given": "Michael",
+     "family": "Jordan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Journal of the ACM"
+   ],
+   "short-container-title": [
+    "J. ACM"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      12,
+      31
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      30
+     ]
+    ]
+   },
+   "volume": "68",
+   "issue": "6",
+   "page": "1-34",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/3478535"
+  },
+  {
+   "DOI": "10.1162/99608f92.16c71dad",
+   "title": [
+    "Private Prediction Sets"
+   ],
+   "author": [
+    {
+     "given": "Anastasios Nikolas",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    },
+    {
+     "given": "Tijana",
+     "family": "Zrnic",
+     "name": null
+    },
+    {
+     "given": "Michael I.",
+     "family": "Jordan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Harvard Data Science Review"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      4,
+      28
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      4,
+      28
+     ]
+    ]
+   },
+   "publisher": "MIT Press",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1162/99608f92.16c71dad"
+  },
+  {
+   "DOI": "10.1214/24-aoas1998",
+   "title": [
+    "Learn then test: Calibrating predictive algorithms to achieve risk control"
+   ],
+   "author": [
+    {
+     "given": "Anastasios N.",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    },
+    {
+     "given": "Emmanuel J.",
+     "family": "Candès",
+     "name": null
+    },
+    {
+     "given": "Michael I.",
+     "family": "Jordan",
+     "name": null
+    },
+    {
+     "given": "Lihua",
+     "family": "Lei",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "The Annals of Applied Statistics"
+   ],
+   "short-container-title": [
+    "Ann. Appl. Stat."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      1
+     ]
+    ]
+   },
+   "volume": "19",
+   "issue": "2",
+   "page": "1641-1662",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1214/24-aoas1998"
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "key": "teerapittayanon_ddnn",
+ "input": {
+  "key": "teerapittayanon_ddnn",
+  "query": "Distributed deep neural networks over the cloud, the edge and end devices Teerapittayanon"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/icdcs.2017.226",
+   "title": [
+    "Distributed Deep Neural Networks Over the Cloud, the Edge and End Devices"
+   ],
+   "author": [
+    {
+     "given": "Surat",
+     "family": "Teerapittayanon",
+     "name": null
+    },
+    {
+     "given": "Bradley",
+     "family": "McDanel",
+     "name": null
+    },
+    {
+     "given": "H.T.",
+     "family": "Kung",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2017 IEEE 37th International Conference on Distributed Computing Systems (ICDCS)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017,
+      6
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      6
+     ]
+    ]
+   },
+   "page": "328-339",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2017 IEEE 37th International Conference on Distributed Computing Systems (ICDCS)",
+    "location": "Atlanta, GA, USA",
+    "start": {
+     "date-parts": [
+      [
+       2017,
+       6,
+       5
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2017,
+       6,
+       8
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/icdcs.2017.226"
+  },
+  {
+   "DOI": "10.4218/etrij.2020-0112",
+   "title": [
+    "Performance analysis of local exit for distributed deep neural networks over cloud and edge computing"
+   ],
+   "author": [
+    {
+     "given": "Changsik",
+     "family": "Lee",
+     "name": null
+    },
+    {
+     "given": "Seungwoo",
+     "family": "Hong",
+     "name": null
+    },
+    {
+     "given": "Sungback",
+     "family": "Hong",
+     "name": null
+    },
+    {
+     "given": "Taeyeon",
+     "family": "Kim",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "ETRI Journal"
+   ],
+   "short-container-title": [
+    "ETRI Journal"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020,
+      10
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      18
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      10
+     ]
+    ]
+   },
+   "volume": "42",
+   "issue": "5",
+   "page": "658-668",
+   "publisher": "Wiley",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.4218/etrij.2020-0112"
+  },
+  {
+   "DOI": "10.1109/itnac55475.2022.9998427",
+   "title": [
+    "Partitioning and Placement of Deep Neural Networks on Distributed Edge Devices to Maximize Inference Throughput"
+   ],
+   "author": [
+    {
+     "given": "Arjun",
+     "family": "Parthasarathy",
+     "name": null
+    },
+    {
+     "given": "Bhaskar",
+     "family": "Krishnamachari",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2022 32nd International Telecommunication Networks and Applications Conference (ITNAC)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022,
+      11,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      11,
+      30
+     ]
+    ]
+   },
+   "page": "239-246",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2022 32nd International Telecommunication Networks and Applications Conference (ITNAC)",
+    "location": "Wellington, New Zealand",
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       11,
+       30
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2022,
+       12,
+       2
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/itnac55475.2022.9998427"
+  }
+ ]
+}

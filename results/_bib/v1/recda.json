@@ -1,0 +1,198 @@
+{
+ "key": "recda",
+ "input": {
+  "key": "recda",
+  "query": "ReCDA: Concept drift adaptation with representation enhancement for network intrusion detection"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/3637528.3672007",
+   "title": [
+    "ReCDA: Concept Drift Adaptation with Representation Enhancement for Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Shuo",
+     "family": "Yang",
+     "name": null
+    },
+    {
+     "given": "Xinran",
+     "family": "Zheng",
+     "name": null
+    },
+    {
+     "given": "Jinze",
+     "family": "Li",
+     "name": null
+    },
+    {
+     "given": "Jinfeng",
+     "family": "Xu",
+     "name": null
+    },
+    {
+     "given": "Xingjun",
+     "family": "Wang",
+     "name": null
+    },
+    {
+     "given": "Edith C. H.",
+     "family": "Ngai",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      8,
+      25
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2024,
+      8,
+      24
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      8,
+      24
+     ]
+    ]
+   },
+   "page": "3818-3828",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "name": "KDD '24: The 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+    "location": "Barcelona Spain",
+    "acronym": "KDD '24",
+    "sponsor": [
+     "SIGMOD ACM Special Interest Group on Management of Data",
+     "SIGKDD ACM Special Interest Group on Knowledge Discovery in Data"
+    ]
+   },
+   "URL": "https://doi.org/10.1145/3637528.3672007"
+  },
+  {
+   "DOI": "10.1109/icct62411.2024.10946581",
+   "title": [
+    "MEDA: MoE-based Concept Drift Adaptation for In-vehicle Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Gang",
+     "family": "Yang",
+     "name": null
+    },
+    {
+     "given": "Weifeng",
+     "family": "Mou",
+     "name": null
+    },
+    {
+     "given": "Tao",
+     "family": "Xia",
+     "name": null
+    },
+    {
+     "given": "Linna",
+     "family": "Fan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2024 IEEE 24th International Conference on Communication Technology (ICCT)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      10,
+      18
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      10,
+      18
+     ]
+    ]
+   },
+   "page": "634-638",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2024 IEEE 24th International Conference on Communication Technology (ICCT)",
+    "location": "Chengdu, China",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       10,
+       18
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       10,
+       20
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/icct62411.2024.10946581"
+  },
+  {
+   "DOI": "10.2139/ssrn.6538249",
+   "title": [
+    "Deep Continual Learning Framework for Zero-Day Network Intrusion Detection Under Concept Drift"
+   ],
+   "author": [
+    {
+     "given": "DOMINIC  JOHN",
+     "family": "KAVOI",
+     "name": null
+    },
+    {
+     "given": "AQEEL",
+     "family": "SAHI",
+     "name": null
+    },
+    {
+     "given": "CHARLES  JUMAA",
+     "family": "KATILA",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.2139/ssrn.6538249"
+  }
+ ]
+}

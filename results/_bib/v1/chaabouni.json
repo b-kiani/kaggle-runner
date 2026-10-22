@@ -1,0 +1,122 @@
+{
+ "key": "chaabouni",
+ "input": {
+  "key": "chaabouni",
+  "query": "Network intrusion detection for IoT security based on learning techniques Chaabouni"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/comst.2019.2896380",
+   "title": [
+    "Network Intrusion Detection for IoT Security Based on Learning Techniques"
+   ],
+   "author": [
+    {
+     "given": "Nadia",
+     "family": "Chaabouni",
+     "name": null
+    },
+    {
+     "given": "Mohamed",
+     "family": "Mosbah",
+     "name": null
+    },
+    {
+     "given": "Akka",
+     "family": "Zemmari",
+     "name": null
+    },
+    {
+     "given": "Cyrille",
+     "family": "Sauvignac",
+     "name": null
+    },
+    {
+     "given": "Parvez",
+     "family": "Faruki",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Communications Surveys &amp; Tutorials"
+   ],
+   "short-container-title": [
+    "IEEE Commun. Surv. Tutorials"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   },
+   "volume": "21",
+   "issue": "3",
+   "page": "2671-2701",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/comst.2019.2896380"
+  },
+  {
+   "DOI": "10.70675/5d630624zd682z4948z8b07z5bec20c80385",
+   "title": [
+    "Intrusion detection and prevention for IoT systems using Machine Learning"
+   ],
+   "author": [
+    {
+     "given": "Nadia",
+     "family": "Chaabouni",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+   "type": "dissertation",
+   "URL": "https://doi.org/10.70675/5d630624zd682z4948z8b07z5bec20c80385"
+  },
+  {
+   "DOI": "10.4018/978-1-59904-708-9.ch009",
+   "title": [
+    "Classification Based on Supervised Learning"
+   ],
+   "author": [
+    {
+     "given": "Yu",
+     "family": "Wang",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Statistical Techniques for Network Security"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "page": "305-347",
+   "publisher": "IGI Global",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781599047089",
+    "9781599047102"
+   ],
+   "URL": "https://doi.org/10.4018/978-1-59904-708-9.ch009"
+  }
+ ]
+}

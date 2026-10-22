@@ -1,0 +1,142 @@
+{
+ "key": "jouhari",
+ "input": {
+  "key": "jouhari",
+  "query": "A lightweight CNN-BiLSTM based intrusion detection systems for resource-constrained IoT devices Jouhari"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/iwcmc61514.2024.10592352",
+   "title": [
+    "Lightweight CNN-BiLSTM based Intrusion Detection Systems for Resource-Constrained IoT Devices"
+   ],
+   "author": [
+    {
+     "given": "Mohammed",
+     "family": "Jouhari",
+     "name": null
+    },
+    {
+     "given": "Mohsen",
+     "family": "Guizani",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2024 International Wireless Communications and Mobile Computing (IWCMC)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      27
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      27
+     ]
+    ]
+   },
+   "page": "1558-1563",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2024 International Wireless Communications and Mobile Computing (IWCMC)",
+    "location": "Ayia Napa, Cyprus",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       27
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       31
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/iwcmc61514.2024.10592352"
+  },
+  {
+   "DOI": "10.21203/rs.3.rs-11029323/v1",
+   "title": [
+    "Lightweight Attention-Enhanced CNN-BiLSTM for Intrusion Detection in Resource-Constrained IoT Networks"
+   ],
+   "author": [
+    {
+     "given": "Samuel Koranteng Adjei",
+     "family": "Bampoh",
+     "name": null
+    },
+    {
+     "given": "Kwabena",
+     "family": "Owusu_Agyemang",
+     "name": null
+    },
+    {
+     "given": "Jeffrey",
+     "family": "Asamoah",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      10,
+      1
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.21203/rs.3.rs-11029323/v1"
+  },
+  {
+   "DOI": "10.2139/ssrn.5876811",
+   "title": [
+    "Cross-Device Federated Intrusion Detection with Model Pruning for Resource-Constrained IoT Devices"
+   ],
+   "author": [
+    {
+     "given": "saida",
+     "family": "elouardi",
+     "name": null
+    },
+    {
+     "given": "Mohammed",
+     "family": "Jouhari",
+     "name": null
+    },
+    {
+     "given": "Anas",
+     "family": "Motii",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.2139/ssrn.5876811"
+  }
+ ]
+}

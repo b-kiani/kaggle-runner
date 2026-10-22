@@ -1,0 +1,175 @@
+{
+ "key": "simioni_iotj",
+ "input": {
+  "key": "simioni_iotj",
+  "query": "energy-efficient intrusion detection offloading based on DNN for edge computing Simioni Viegas Santin"
+ },
+ "candidates": [
+  {
+   "DOI": "10.5753/sbseg_estendido.2026.31770",
+   "title": [
+    "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing"
+   ],
+   "author": [
+    {
+     "given": "João A.",
+     "family": "Simioni",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      1
+     ]
+    ]
+   },
+   "page": "9-16",
+   "publisher": "Sociedade Brasileira de Computação - SBC",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Anais Estendidos do Simpósio Brasileiro de Cibersegurança",
+    "location": "Brasil",
+    "acronym": "SBSeg Estendido 2026",
+    "number": "26"
+   },
+   "URL": "https://doi.org/10.5753/sbseg_estendido.2026.31770"
+  },
+  {
+   "DOI": "10.5753/ctd.2026.19705",
+   "title": [
+    "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing"
+   ],
+   "author": [
+    {
+     "given": "João A.",
+     "family": "Simioni",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Anais do XXXIX Concurso de Teses e Dissertações da SBC (CTD-SBC 2026)"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      7,
+      19
+     ]
+    ]
+   },
+   "page": "80-89",
+   "publisher": "Sociedade Brasileira de Computação - SBC",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Concurso de Teses e Dissertações da SBC",
+    "location": "Brasil",
+    "acronym": "CTD-SBC 2026",
+    "number": "39"
+   },
+   "URL": "https://doi.org/10.5753/ctd.2026.19705"
+  },
+  {
+   "DOI": "10.1109/jiot.2025.3544060",
+   "title": [
+    "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing"
+   ],
+   "author": [
+    {
+     "given": "João A.",
+     "family": "Simioni",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    },
+    {
+     "given": "Everton",
+     "family": "de Matos",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Internet of Things Journal"
+   ],
+   "short-container-title": [
+    "IEEE Internet Things J."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      15
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      15
+     ]
+    ]
+   },
+   "volume": "12",
+   "issue": "12",
+   "page": "20326-20342",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/jiot.2025.3544060"
+  }
+ ]
+}

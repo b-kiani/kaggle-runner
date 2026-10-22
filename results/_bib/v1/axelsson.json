@@ -1,0 +1,134 @@
+{
+ "key": "axelsson",
+ "input": {
+  "key": "axelsson",
+  "query": "The base-rate fallacy and the difficulty of intrusion detection Axelsson"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/319709.319710",
+   "title": [
+    "The base-rate fallacy and its implications for the difficulty of intrusion detection"
+   ],
+   "author": [
+    {
+     "given": "Stefan",
+     "family": "Axelsson",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 6th ACM conference on Computer and communications security"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1999,
+      11
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      1999,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1999,
+      11
+     ]
+    ]
+   },
+   "page": "1-7",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "name": "CCS99: Sixth ACM Conference on Computer and Communication Security",
+    "location": "Kent Ridge Digital Labs Singapore",
+    "acronym": "CCS99",
+    "sponsor": [
+     "SIGSAC ACM Special Interest Group on Security, Audit, and Control"
+    ]
+   },
+   "URL": "https://doi.org/10.1145/319709.319710"
+  },
+  {
+   "DOI": "10.1007/0-387-27636-x_3",
+   "title": [
+    "The Base-Rate Fallacy and the Difficulty of Intrusion Detection"
+   ],
+   "container-title": [
+    "Advances in Information Security",
+    "Understanding Intrusion Detection Through Visualization"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "page": "31-47",
+   "publisher": "Kluwer Academic Publishers",
+   "type": "book-chapter",
+   "ISBN": [
+    "0387276343"
+   ],
+   "URL": "https://doi.org/10.1007/0-387-27636-x_3"
+  },
+  {
+   "DOI": "10.1145/357830.357849",
+   "title": [
+    "The base-rate fallacy and the difficulty of intrusion detection"
+   ],
+   "author": [
+    {
+     "given": "Stefan",
+     "family": "Axelsson",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "ACM Transactions on Information and System Security"
+   ],
+   "short-container-title": [
+    "ACM Trans. Inf. Syst. Secur."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2000,
+      8
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2000,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2000,
+      8
+     ]
+    ]
+   },
+   "volume": "3",
+   "issue": "3",
+   "page": "186-205",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/357830.357849"
+  }
+ ]
+}

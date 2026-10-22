@@ -1,0 +1,189 @@
+{
+ "key": "jazbec",
+ "input": {
+  "key": "jazbec",
+  "query": "Fast yet safe: Early-exiting with risk control Jazbec"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/079017-4124",
+   "title": [
+    "Fast yet Safe: Early-Exiting with Risk Control"
+   ],
+   "author": [
+    {
+     "given": "Metod",
+     "family": "Jazbec",
+     "name": null
+    },
+    {
+     "given": "Alexander",
+     "family": "Timans",
+     "name": null
+    },
+    {
+     "given": "Tin",
+     "family": "Veljkovic",
+     "name": null
+    },
+    {
+     "given": "Kaspar",
+     "family": "Sakmann",
+     "name": null
+    },
+    {
+     "given": "Dan",
+     "family": "Zhang",
+     "name": null
+    },
+    {
+     "given": "Christian",
+     "family": "Naesseth",
+     "name": null
+    },
+    {
+     "given": "Eric",
+     "family": "Nalisnick",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 37"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "page": "129825-129854",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 37",
+    "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+    "location": "Vancouver, BC, Canada",
+    "acronym": "NeurIPS 2024",
+    "number": "37",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       15
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/079017-4124"
+  },
+  {
+   "DOI": "10.1109/icpr.2016.7900006",
+   "title": [
+    "BranchyNet: Fast inference via early exiting from deep neural networks"
+   ],
+   "author": [
+    {
+     "given": "Surat",
+     "family": "Teerapittayanon",
+     "name": null
+    },
+    {
+     "given": "Bradley",
+     "family": "McDanel",
+     "name": null
+    },
+    {
+     "given": "H.T.",
+     "family": "Kung",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2016 23rd International Conference on Pattern Recognition (ICPR)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2016,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      12
+     ]
+    ]
+   },
+   "page": "2464-2469",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2016 23rd International Conference on Pattern Recognition (ICPR)",
+    "location": "Cancun",
+    "start": {
+     "date-parts": [
+      [
+       2016,
+       12,
+       4
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2016,
+       12,
+       8
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/icpr.2016.7900006"
+  },
+  {
+   "DOI": "10.31274/rtd-180813-14290",
+   "title": [
+    "The transport phase of pyrolytic oil exiting a fast fluidized bed reactor"
+   ],
+   "author": [
+    {
+     "given": "Daren Einar",
+     "family": "Daugaard",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "Iowa State University",
+   "type": "dissertation",
+   "URL": "https://doi.org/10.31274/rtd-180813-14290"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "key": "edgeiiot",
+ "input": {
+  "key": "edgeiiot",
+  "query": "Edge-IIoTset: A new comprehensive realistic cyber security dataset of IoT and IIoT applications Ferrag"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/access.2022.3165809",
+   "title": [
+    "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning"
+   ],
+   "author": [
+    {
+     "given": "Mohamed Amine",
+     "family": "Ferrag",
+     "name": null
+    },
+    {
+     "given": "Othmane",
+     "family": "Friha",
+     "name": null
+    },
+    {
+     "given": "Djallel",
+     "family": "Hamouda",
+     "name": null
+    },
+    {
+     "given": "Leandros",
+     "family": "Maglaras",
+     "name": null
+    },
+    {
+     "given": "Helge",
+     "family": "Janicke",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "volume": "10",
+   "page": "40281-40306",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2022.3165809"
+  },
+  {
+   "DOI": "10.36227/techrxiv.18857336.v1",
+   "title": [
+    "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning"
+   ],
+   "author": [
+    {
+     "given": "Mohamed Amine",
+     "family": "Ferrag",
+     "name": null
+    },
+    {
+     "given": "Othmane",
+     "family": "Friha",
+     "name": null
+    },
+    {
+     "given": "Djallel",
+     "family": "Hamouda",
+     "name": null
+    },
+    {
+     "given": "Leandros",
+     "family": "Maglaras",
+     "name": null
+    },
+    {
+     "given": "Helge",
+     "family": "Janicke",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      1,
+      27
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.36227/techrxiv.18857336.v1"
+  },
+  {
+   "DOI": "10.36227/techrxiv.18857336",
+   "title": [
+    "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning"
+   ],
+   "author": [
+    {
+     "given": "Mohamed Amine",
+     "family": "Ferrag",
+     "name": null
+    },
+    {
+     "given": "Othmane",
+     "family": "Friha",
+     "name": null
+    },
+    {
+     "given": "Djallel",
+     "family": "Hamouda",
+     "name": null
+    },
+    {
+     "given": "Leandros",
+     "family": "Maglaras",
+     "name": null
+    },
+    {
+     "given": "Helge",
+     "family": "Janicke",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      1,
+      27
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.36227/techrxiv.18857336"
+  }
+ ]
+}

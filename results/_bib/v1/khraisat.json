@@ -1,0 +1,188 @@
+{
+ "key": "khraisat",
+ "input": {
+  "key": "khraisat",
+  "query": "A critical review of intrusion detection systems in the internet of things: techniques, deployment strategy, validation strategy, attacks Khraisat"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1186/s42400-021-00077-7",
+   "title": [
+    "A critical review of intrusion detection systems in the internet of things: techniques, deployment strategy, validation strategy, attacks, public datasets and challenges"
+   ],
+   "author": [
+    {
+     "given": "Ansam",
+     "family": "Khraisat",
+     "name": null
+    },
+    {
+     "given": "Ammar",
+     "family": "Alazab",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Cybersecurity"
+   ],
+   "short-container-title": [
+    "Cybersecur"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      3,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      3,
+      8
+     ]
+    ]
+   },
+   "volume": "4",
+   "issue": "1",
+   "article-number": "18",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1186/s42400-021-00077-7"
+  },
+  {
+   "DOI": "10.1007/s43926-025-00169-7",
+   "title": [
+    "Federated learning for intrusion detection in IoT environments: a privacy-preserving strategy"
+   ],
+   "author": [
+    {
+     "given": "Ansam",
+     "family": "Khraisat",
+     "name": null
+    },
+    {
+     "given": "Ammar",
+     "family": "Alazab",
+     "name": null
+    },
+    {
+     "given": "Moutaz",
+     "family": "Alazab",
+     "name": null
+    },
+    {
+     "given": "Areej",
+     "family": "Obeidat",
+     "name": null
+    },
+    {
+     "given": "Sarabjot",
+     "family": "Singh",
+     "name": null
+    },
+    {
+     "given": "Tony",
+     "family": "Jan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Discover Internet of Things"
+   ],
+   "short-container-title": [
+    "Discov Internet Things"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      19
+     ]
+    ]
+   },
+   "volume": "5",
+   "issue": "1",
+   "article-number": "72",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s43926-025-00169-7"
+  },
+  {
+   "DOI": "10.3390/electronics8111210",
+   "title": [
+    "A Novel Ensemble of Hybrid Intrusion Detection System for Detecting Internet of Things Attacks"
+   ],
+   "author": [
+    {
+     "given": "Ansam",
+     "family": "Khraisat",
+     "name": null
+    },
+    {
+     "given": "Iqbal",
+     "family": "Gondal",
+     "name": null
+    },
+    {
+     "given": "Peter",
+     "family": "Vamplew",
+     "name": null
+    },
+    {
+     "given": "Joarder",
+     "family": "Kamruzzaman",
+     "name": null
+    },
+    {
+     "given": "Ammar",
+     "family": "Alazab",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Electronics"
+   ],
+   "short-container-title": [
+    "Electronics"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2019,
+      10,
+      23
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2019,
+      10,
+      23
+     ]
+    ]
+   },
+   "volume": "8",
+   "issue": "11",
+   "page": "1210",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/electronics8111210"
+  }
+ ]
+}

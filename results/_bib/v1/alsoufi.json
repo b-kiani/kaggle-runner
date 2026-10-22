@@ -1,0 +1,181 @@
+{
+ "key": "alsoufi",
+ "input": {
+  "key": "alsoufi",
+  "query": "Anomaly-based intrusion detection systems in IoT using deep learning: A systematic literature review Alsoufi"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/app11188383",
+   "title": [
+    "Anomaly-Based Intrusion Detection Systems in IoT Using Deep Learning: A Systematic Literature Review"
+   ],
+   "author": [
+    {
+     "given": "Muaadh A.",
+     "family": "Alsoufi",
+     "name": null
+    },
+    {
+     "given": "Shukor",
+     "family": "Razak",
+     "name": null
+    },
+    {
+     "given": "Maheyzah Md",
+     "family": "Siraj",
+     "name": null
+    },
+    {
+     "given": "Ibtehal",
+     "family": "Nafea",
+     "name": null
+    },
+    {
+     "given": "Fuad A.",
+     "family": "Ghaleb",
+     "name": null
+    },
+    {
+     "given": "Faisal",
+     "family": "Saeed",
+     "name": null
+    },
+    {
+     "given": "Maged",
+     "family": "Nasser",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Applied Sciences"
+   ],
+   "short-container-title": [
+    "Applied Sciences"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      9
+     ]
+    ]
+   },
+   "volume": "11",
+   "issue": "18",
+   "page": "8383",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/app11188383"
+  },
+  {
+   "DOI": "10.55677/craj/10-2026-vol03i06",
+   "title": [
+    "Enhancing Network Intrusion Detection Systems Using Deep Learning-Based Anomaly Detection Models"
+   ],
+   "author": [
+    {
+     "given": "Okoli C.",
+     "family": "Johnson",
+     "name": null
+    },
+    {
+     "given": "Bukola A.",
+     "family": "Akindipe",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Contemporary Research Analysis Journal"
+   ],
+   "short-container-title": [
+    "CRAJ"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      6,
+      13
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      6,
+      13
+     ]
+    ]
+   },
+   "volume": "03",
+   "issue": "06",
+   "publisher": "International Journal of Clinical Science and Medical Research",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.55677/craj/10-2026-vol03i06"
+  },
+  {
+   "DOI": "10.47310/srjecs.2023.v03i02.010",
+   "title": [
+    "Anomaly-Based Network Intrusion Detection System for IoT using Deep Learning Model."
+   ],
+   "author": [
+    {
+     "given": "Dalia",
+     "family": "Shihab Ahmed",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Scientific Research Journal of Engineering and Computer Sciences"
+   ],
+   "short-container-title": [
+    "Sci. Res. J. Eng. Comput. Sci."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      30
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      30
+     ]
+    ]
+   },
+   "volume": "03",
+   "issue": "02",
+   "page": "1-7",
+   "publisher": "International Academic and Research Consortium",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.47310/srjecs.2023.v03i02.010"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "key": "kuo",
+ "input": {
+  "key": "kuo",
+  "query": "two-stage lightweight intrusion detection decision tree soft voting CICIoT2023 Kuo Computers Materials Continua"
+ },
+ "candidates": [
+  {
+   "DOI": "10.32604/cmc.2026.076767",
+   "title": [
+    "A Lightweight Two-Stage Intrusion Detection Framework Optimized for Edge-Based IoT Environments"
+   ],
+   "author": [
+    {
+     "given": "Chung-Wei",
+     "family": "Kuo",
+     "name": null
+    },
+    {
+     "given": "Cheng-Xuan",
+     "family": "Wu",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers, Materials &amp; Continua"
+   ],
+   "short-container-title": [
+    "CMC"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "87",
+   "issue": "3",
+   "page": "1-10",
+   "publisher": "Tech Science Press",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.32604/cmc.2026.076767"
+  },
+  {
+   "DOI": "10.32604/cmc.2026.082207",
+   "title": [
+    "Lightweight AI-Powered Intrusion Detection via Edge Computing"
+   ],
+   "author": [
+    {
+     "given": "Jackson",
+     "family": "Diaz-Gorrin",
+     "name": null
+    },
+    {
+     "given": "Candido",
+     "family": "Caballero-Gil",
+     "name": null
+    },
+    {
+     "given": "Pino",
+     "family": "Caballero-Gil",
+     "name": null
+    },
+    {
+     "given": "Joanna",
+     "family": "Kolodziej",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers, Materials &amp; Continua"
+   ],
+   "short-container-title": [
+    "CMC"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "88",
+   "issue": "3",
+   "page": "1-10",
+   "publisher": "Tech Science Press",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.32604/cmc.2026.082207"
+  },
+  {
+   "DOI": "10.32604/cmc.2022.026749",
+   "title": [
+    "Two-Dimensional Projection-Based Wireless Intrusion Classification Using Lightweight EfficientNet"
+   ],
+   "author": [
+    {
+     "given": "Muhamad",
+     "family": "Erza Aminanto",
+     "name": null
+    },
+    {
+     "given": "Ibnu",
+     "family": "Rifqi Purbomukti",
+     "name": null
+    },
+    {
+     "given": "Harry",
+     "family": "Chandra",
+     "name": null
+    },
+    {
+     "given": "Kwangjo",
+     "family": "Kim",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers, Materials &amp; Continua"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "volume": "72",
+   "issue": "3",
+   "page": "5301-5314",
+   "publisher": "Tech Science Press",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.32604/cmc.2022.026749"
+  }
+ ]
+}

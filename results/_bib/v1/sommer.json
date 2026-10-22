@@ -1,0 +1,159 @@
+{
+ "key": "sommer",
+ "input": {
+  "key": "sommer",
+  "query": "Outside the closed world: On using machine learning for network intrusion detection Sommer Paxson"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/sp.2010.25",
+   "title": [
+    "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Robin",
+     "family": "Sommer",
+     "name": null
+    },
+    {
+     "given": "Vern",
+     "family": "Paxson",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2010 IEEE Symposium on Security and Privacy"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2010
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2010
+     ]
+    ]
+   },
+   "page": "305-316",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2010 IEEE Symposium on Security and Privacy",
+    "location": "Oakland, CA, USA",
+    "start": {
+     "date-parts": [
+      [
+       2010,
+       5,
+       16
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2010,
+       5,
+       19
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/sp.2010.25"
+  },
+  {
+   "DOI": "10.1007/978-981-99-3982-4_23",
+   "title": [
+    "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Sneha",
+     "family": "Padhiar",
+     "name": null
+    },
+    {
+     "given": "Ritesh",
+     "family": "Patel",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Smart Innovation, Systems and Technologies",
+    "ICT for Intelligent Systems"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      9,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "page": "265-270",
+   "publisher": "Springer Nature Singapore",
+   "type": "book-chapter",
+   "ISBN": [
+    "9789819940394",
+    "9789819939824"
+   ],
+   "URL": "https://doi.org/10.1007/978-981-99-3982-4_23"
+  },
+  {
+   "DOI": "10.1109/csac.2005.24",
+   "title": [
+    "Exploiting Independent State For Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "R.",
+     "family": "Sommer",
+     "name": null
+    },
+    {
+     "given": "V.",
+     "family": "Paxson",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "21st Annual Computer Security Applications Conference (ACSAC'05)"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "page": "59-71",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "21st Annual Computer Security Applications Conference (ACSAC'05)",
+    "location": "Tucson, AZ, USA"
+   },
+   "URL": "https://doi.org/10.1109/csac.2005.24"
+  }
+ ]
+}

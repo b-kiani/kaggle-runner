@@ -1,0 +1,103 @@
+{
+ "key": "demsar",
+ "input": {
+  "key": "demsar",
+  "query": "Statistical comparisons of classifiers over multiple data sets Demsar"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1021/acs.molpharmaceut.8b01297.s001",
+   "title": [
+    "Multiple Machine Learning Comparisons of HIV Cell-based and Reverse Transcriptase Data Sets"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "American Chemical Society (ACS)",
+   "type": "component",
+   "URL": "https://doi.org/10.1021/acs.molpharmaceut.8b01297.s001"
+  },
+  {
+   "DOI": "10.7551/mitpress/8764.003.0008",
+   "title": [
+    "The Multiple Comparisons Problem"
+   ],
+   "container-title": [
+    "Statistical Analysis of fMRI Data"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2011
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2011
+     ]
+    ]
+   },
+   "publisher": "The MIT Press",
+   "type": "book-chapter",
+   "ISBN": [
+    "9780262295697"
+   ],
+   "URL": "https://doi.org/10.7551/mitpress/8764.003.0008"
+  },
+  {
+   "DOI": "10.1007/978-3-319-12640-1_66",
+   "title": [
+    "Evaluation Protocol of Early Classifiers over Multiple Data Sets"
+   ],
+   "author": [
+    {
+     "given": "Asma",
+     "family": "Dachraoui",
+     "name": null
+    },
+    {
+     "given": "Alexis",
+     "family": "Bondu",
+     "name": null
+    },
+    {
+     "given": "Antoine",
+     "family": "Cornuéjols",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Lecture Notes in Computer Science",
+    "Neural Information Processing"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2014
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2014
+     ]
+    ]
+   },
+   "page": "548-555",
+   "publisher": "Springer International Publishing",
+   "type": "book-chapter",
+   "ISBN": [
+    "9783319126395",
+    "9783319126401"
+   ],
+   "URL": "https://doi.org/10.1007/978-3-319-12640-1_66"
+  }
+ ]
+}

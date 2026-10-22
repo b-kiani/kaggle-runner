@@ -1,0 +1,48 @@
+{
+ "key": "rf",
+ "input": {
+  "key": "rf",
+  "doi": "10.1023/A:1010933404324"
+ },
+ "match": {
+  "DOI": "10.1023/a:1010933404324",
+  "title": [
+   "Random Forests"
+  ],
+  "author": [
+   {
+    "given": "Leo",
+    "family": "Breiman",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "Machine Learning"
+  ],
+  "short-container-title": [
+   "Machine Learning"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2001,
+     10
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2001,
+     10
+    ]
+   ]
+  },
+  "volume": "45",
+  "issue": "1",
+  "page": "5-32",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article",
+  "URL": "https://doi.org/10.1023/a:1010933404324"
+ }
+}

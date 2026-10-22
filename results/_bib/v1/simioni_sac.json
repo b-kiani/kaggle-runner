@@ -1,0 +1,208 @@
+{
+ "key": "simioni_sac",
+ "input": {
+  "key": "simioni_sac",
+  "query": "An early exit deep neural network for fast inference intrusion detection Simioni Viegas Santin"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1145/3672608.3707974",
+   "title": [
+    "An Early Exit Deep Neural Network for Fast Inference Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "João",
+     "family": "Simioni",
+     "name": null
+    },
+    {
+     "given": "Eduardo Kugler",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair",
+     "family": "Santin",
+     "name": null
+    },
+    {
+     "given": "Pedro",
+     "family": "Horchulhack",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 40th ACM/SIGAPP Symposium on Applied Computing"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      3,
+      31
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2025,
+      5,
+      14
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      3,
+      31
+     ]
+    ]
+   },
+   "page": "730-737",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "event": {
+    "name": "SAC '25: 40th ACM/SIGAPP Symposium on Applied Computing",
+    "location": "Catania International Airport Catania Italy",
+    "acronym": "SAC '25",
+    "sponsor": [
+     "SIGAPP ACM Special Interest Group on Applied Computing"
+    ]
+   },
+   "URL": "https://doi.org/10.1145/3672608.3707974"
+  },
+  {
+   "DOI": "10.1109/iwcmc61514.2024.10592364",
+   "title": [
+    "Network-based Intrusion Detection Through Image-based CNN and Transfer Learning"
+   ],
+   "author": [
+    {
+     "given": "Pedro",
+     "family": "Horchulhack",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    },
+    {
+     "given": "João A.",
+     "family": "Simioni",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2024 International Wireless Communications and Mobile Computing (IWCMC)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      27
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      5,
+      27
+     ]
+    ]
+   },
+   "page": "386-391",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2024 International Wireless Communications and Mobile Computing (IWCMC)",
+    "location": "Ayia Napa, Cyprus",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       27
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       5,
+       31
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/iwcmc61514.2024.10592364"
+  },
+  {
+   "DOI": "10.5753/sbseg_estendido.2026.31770",
+   "title": [
+    "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing"
+   ],
+   "author": [
+    {
+     "given": "João A.",
+     "family": "Simioni",
+     "name": null
+    },
+    {
+     "given": "Eduardo K.",
+     "family": "Viegas",
+     "name": null
+    },
+    {
+     "given": "Altair O.",
+     "family": "Santin",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      1
+     ]
+    ]
+   },
+   "page": "9-16",
+   "publisher": "Sociedade Brasileira de Computação - SBC",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Anais Estendidos do Simpósio Brasileiro de Cibersegurança",
+    "location": "Brasil",
+    "acronym": "SBSeg Estendido 2026",
+    "number": "26"
+   },
+   "URL": "https://doi.org/10.5753/sbseg_estendido.2026.31770"
+  }
+ ]
+}

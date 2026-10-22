@@ -1,0 +1,118 @@
+{
+ "key": "kim_shortcuts",
+ "input": {
+  "key": "kim_shortcuts",
+  "query": "Beyond shortcuts Edge-IIoTset leakage-aware evaluation intrusion detection Kim 2026"
+ },
+ "candidates": [
+  {
+   "DOI": "10.21203/rs.3.rs-10037092/v1",
+   "title": [
+    "Flow-Level and Session-Level Intrusion Detection for IoT Networks Using Lightweight Ensemble Learning: Experimental Evaluation on CICIoT2023 and Edge-IIoTset"
+   ],
+   "author": [
+    {
+     "given": "Marine",
+     "family": "Sun",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      6,
+      16
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.21203/rs.3.rs-10037092/v1"
+  },
+  {
+   "DOI": "10.1109/access.2026.3734121",
+   "title": [
+    "Correlation-Based Leakage Screening is Insufficient for IoT/IIoT Intrusion-Detection Benchmarks: Evidence of Redundant Shortcut Encoding in Edge-IIoTset"
+   ],
+   "author": [
+    {
+     "given": "Fatma Mohammed",
+     "family": "Dhaou",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "short-container-title": [
+    "IEEE Access"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "14",
+   "page": "144218-144230",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/access.2026.3734121"
+  },
+  {
+   "DOI": "10.1016/j.comnet.2026.112636",
+   "title": [
+    "Benchmarking federated spatio-temporal graph neural networks against lightweight models for IoT intrusion detection: An empirical study on Edge-IIoTset"
+   ],
+   "author": [
+    {
+     "given": "Israt Jahan",
+     "family": "Nipa",
+     "name": null
+    },
+    {
+     "given": "Attaphongse",
+     "family": "Taparugssanagorn",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computer Networks"
+   ],
+   "short-container-title": [
+    "Computer Networks"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      10
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      10
+     ]
+    ]
+   },
+   "volume": "288",
+   "page": "112636",
+   "article-number": "112636",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.comnet.2026.112636"
+  }
+ ]
+}

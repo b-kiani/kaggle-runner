@@ -1,0 +1,173 @@
+{
+ "key": "cart",
+ "input": {
+  "key": "cart",
+  "query": "Classification and Regression Trees Breiman Friedman Olshen Stone"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1201/9781315139470-8",
+   "title": [
+    "Regression Trees"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "name": null
+    },
+    {
+     "given": "Jerome H.",
+     "family": "Friedman",
+     "name": null
+    },
+    {
+     "given": "Richard A.",
+     "family": "Olshen",
+     "name": null
+    },
+    {
+     "given": "Charles J.",
+     "family": "Stone",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Classification And Regression Trees"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "page": "216-265",
+   "publisher": "Routledge",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781315139470"
+   ],
+   "URL": "https://doi.org/10.1201/9781315139470-8"
+  },
+  {
+   "DOI": "10.1201/9781315139470",
+   "title": [
+    "Classification And Regression Trees"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "name": null
+    },
+    {
+     "given": "Jerome H.",
+     "family": "Friedman",
+     "name": null
+    },
+    {
+     "given": "Richard A.",
+     "family": "Olshen",
+     "name": null
+    },
+    {
+     "given": "Charles J.",
+     "family": "Stone",
+     "name": null
+    }
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "publisher": "Routledge",
+   "type": "book",
+   "ISBN": [
+    "9781315139470"
+   ],
+   "URL": "https://doi.org/10.1201/9781315139470"
+  },
+  {
+   "DOI": "10.1201/9781315139470-12",
+   "title": [
+    "Consistency"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "name": null
+    },
+    {
+     "given": "Jerome H.",
+     "family": "Friedman",
+     "name": null
+    },
+    {
+     "given": "Richard A.",
+     "family": "Olshen",
+     "name": null
+    },
+    {
+     "given": "Charles J.",
+     "family": "Stone",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Classification And Regression Trees"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      10,
+      19
+     ]
+    ]
+   },
+   "page": "318-341",
+   "publisher": "Routledge",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781315139470"
+   ],
+   "URL": "https://doi.org/10.1201/9781315139470-12"
+  }
+ ]
+}

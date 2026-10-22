@@ -1,0 +1,88 @@
+{
+ "key": "dhooge",
+ "input": {
+  "key": "dhooge",
+  "query": "D'hooge Edge-IIoTset curated dataset intrusion detection evaluation"
+ },
+ "candidates": [
+  {
+   "DOI": "10.21203/rs.3.rs-10037092/v1",
+   "title": [
+    "Flow-Level and Session-Level Intrusion Detection for IoT Networks Using Lightweight Ensemble Learning: Experimental Evaluation on CICIoT2023 and Edge-IIoTset"
+   ],
+   "author": [
+    {
+     "given": "Marine",
+     "family": "Sun",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      6,
+      16
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.21203/rs.3.rs-10037092/v1"
+  },
+  {
+   "DOI": "10.63282/3050-922x.ijeret-v7i1p124",
+   "title": [
+    "AI-Driven Intrusion Detection in Internet of Things Networks Using the Edge-IIoTset Dataset"
+   ],
+   "author": [
+    {
+     "given": "Sandeep",
+     "family": "Gupta",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "International Journal of Emerging Research in Engineering and Technology"
+   ],
+   "short-container-title": [
+    "IJERET"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "volume": "7",
+   "page": "180-187",
+   "publisher": "ScienceTech Xplore",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.63282/3050-922x.ijeret-v7i1p124"
+  },
+  {
+   "DOI": "10.7717/peerj-cs.3685/table-11",
+   "title": [
+    "Table 11: Re-identification attack results for Edge-IIoTset dataset."
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "component",
+   "URL": "https://doi.org/10.7717/peerj-cs.3685/table-11"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "key": "sallam",
+ "input": {
+  "key": "sallam",
+  "query": "intrusion detection IoT review practical deployment criteria real-time lightweight Sallam IoT 2026"
+ },
+ "candidates": [
+  {
+   "DOI": "10.3390/iot7010016",
+   "title": [
+    "Intrusion Detection on the Internet of Things: A Comprehensive Review and Gap Analysis Toward Real-Time, Lightweight, Adaptive, and Autonomous Security"
+   ],
+   "author": [
+    {
+     "given": "Suzan",
+     "family": "Sallam",
+     "name": null
+    },
+    {
+     "given": "May",
+     "family": "El Barachi",
+     "name": null
+    },
+    {
+     "given": "Nan",
+     "family": "Li",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IoT"
+   ],
+   "short-container-title": [
+    "IoT"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      2,
+      7
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      2,
+      7
+     ]
+    ]
+   },
+   "volume": "7",
+   "issue": "1",
+   "page": "16",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/iot7010016"
+  },
+  {
+   "DOI": "10.36227/techrxiv.176184835.56908681/v1",
+   "title": [
+    "Design and Deployment of Lightweight Edge AI Models for IoT Network Intrusion Detection"
+   ],
+   "author": [
+    {
+     "given": "Cylia",
+     "family": "Khelifi",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      30
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.36227/techrxiv.176184835.56908681/v1"
+  },
+  {
+   "DOI": "10.21203/rs.3.rs-9346409/v1",
+   "title": [
+    "DL-HIDS-IoT: A Lightweight Deep Learning-Enhanced Hybrid Intrusion Detection System for IoT and Wireless Sensor Networks"
+   ],
+   "author": [
+    {
+     "given": "Akash",
+     "family": "Garg",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      6,
+      12
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.21203/rs.3.rs-9346409/v1"
+  }
+ ]
+}

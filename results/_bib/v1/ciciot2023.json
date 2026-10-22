@@ -1,0 +1,201 @@
+{
+ "key": "ciciot2023",
+ "input": {
+  "key": "ciciot2023",
+  "query": "CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment Neto"
+ },
+ "candidates": [
+  {
+   "DOI": "10.20944/preprints202305.0443.v1",
+   "title": [
+    "CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment"
+   ],
+   "author": [
+    {
+     "given": "Euclides Carlos Pinto",
+     "family": "Neto",
+     "name": null
+    },
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Raphael",
+     "family": "Ferreira",
+     "name": null
+    },
+    {
+     "given": "Alireza",
+     "family": "Zohourian",
+     "name": null
+    },
+    {
+     "given": "Rongxing",
+     "family": "Lu",
+     "name": null
+    },
+    {
+     "given": "Ali A",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      5,
+      8
+     ]
+    ]
+   },
+   "publisher": "MDPI AG",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.20944/preprints202305.0443.v1"
+  },
+  {
+   "DOI": "10.3390/s23135941",
+   "title": [
+    "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment"
+   ],
+   "author": [
+    {
+     "given": "Euclides Carlos Pinto",
+     "family": "Neto",
+     "name": null
+    },
+    {
+     "given": "Sajjad",
+     "family": "Dadkhah",
+     "name": null
+    },
+    {
+     "given": "Raphael",
+     "family": "Ferreira",
+     "name": null
+    },
+    {
+     "given": "Alireza",
+     "family": "Zohourian",
+     "name": null
+    },
+    {
+     "given": "Rongxing",
+     "family": "Lu",
+     "name": null
+    },
+    {
+     "given": "Ali A.",
+     "family": "Ghorbani",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Sensors"
+   ],
+   "short-container-title": [
+    "Sensors"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      6,
+      26
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      6,
+      26
+     ]
+    ]
+   },
+   "volume": "23",
+   "issue": "13",
+   "page": "5941",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/s23135941"
+  },
+  {
+   "DOI": "10.24963/ijcai.2026/786",
+   "title": [
+    "ICFD-31k: A Large-Scale Dataset and Benchmark for Real-Time Conversational Fraud Detection"
+   ],
+   "author": [
+    {
+     "given": "Rishi",
+     "family": "Ahuja",
+     "name": null
+    },
+    {
+     "given": "Kumar",
+     "family": "Prateek",
+     "name": null
+    },
+    {
+     "given": "Simranjit",
+     "family": "Singh",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      9
+     ]
+    ]
+   },
+   "page": "7065-7073",
+   "publisher": "International Joint Conferences on Artificial Intelligence Organization",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Thirty-Fifth International Joint Conference on Artificial Intelligence {IJCAI-26}",
+    "theme": "Artificial Intelligence",
+    "location": "Bremen, Germany",
+    "acronym": "IJCAI-2026",
+    "number": "35",
+    "sponsor": [
+     "International Joint Conferences on Artificial Intelligence Organization (IJCAI)"
+    ],
+    "start": {
+     "date-parts": [
+      [
+       2025,
+       8,
+       16
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2025,
+       8,
+       22
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.24963/ijcai.2026/786"
+  }
+ ]
+}

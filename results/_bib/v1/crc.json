@@ -1,0 +1,183 @@
+{
+ "key": "crc",
+ "input": {
+  "key": "crc",
+  "query": "Conformal risk control Angelopoulos Bates Fisch Lei Schuster"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1561/9781638281597",
+   "title": [
+    "Conformal Prediction: A Gentle Introduction"
+   ],
+   "author": [
+    {
+     "given": "Anastasios N.",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    }
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "publisher": "Now Publishers",
+   "type": "monograph",
+   "ISBN": [
+    "9781638281580",
+    "9781638281597"
+   ],
+   "URL": "https://doi.org/10.1561/9781638281597"
+  },
+  {
+   "DOI": "10.1214/24-aoas1998",
+   "title": [
+    "Learn then test: Calibrating predictive algorithms to achieve risk control"
+   ],
+   "author": [
+    {
+     "given": "Anastasios N.",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    },
+    {
+     "given": "Emmanuel J.",
+     "family": "Candès",
+     "name": null
+    },
+    {
+     "given": "Michael I.",
+     "family": "Jordan",
+     "name": null
+    },
+    {
+     "given": "Lihua",
+     "family": "Lei",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "The Annals of Applied Statistics"
+   ],
+   "short-container-title": [
+    "Ann. Appl. Stat."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      6,
+      1
+     ]
+    ]
+   },
+   "volume": "19",
+   "issue": "2",
+   "page": "1641-1662",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1214/24-aoas1998"
+  },
+  {
+   "DOI": "10.1145/3478535",
+   "title": [
+    "Distribution-free, Risk-controlling Prediction Sets"
+   ],
+   "author": [
+    {
+     "given": "Stephen",
+     "family": "Bates",
+     "name": null
+    },
+    {
+     "given": "Anastasios",
+     "family": "Angelopoulos",
+     "name": null
+    },
+    {
+     "given": "Lihua",
+     "family": "Lei",
+     "name": null
+    },
+    {
+     "given": "Jitendra",
+     "family": "Malik",
+     "name": null
+    },
+    {
+     "given": "Michael",
+     "family": "Jordan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Journal of the ACM"
+   ],
+   "short-container-title": [
+    "J. ACM"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      12,
+      31
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      30
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      30
+     ]
+    ]
+   },
+   "volume": "68",
+   "issue": "6",
+   "page": "1-34",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1145/3478535"
+  }
+ ]
+}
