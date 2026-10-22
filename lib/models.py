@@ -68,7 +68,8 @@ class XGB(Base):
             num_class=n_classes, eval_metric="mlogloss", early_stopping_rounds=self.p["early"],
             random_state=seed, n_jobs=-1, max_bin=256)
         self.m.fit(Xtr, ytr, sample_weight=compute_sample_weight("balanced", ytr),
-                   eval_set=[(Xva, yva)], verbose=False)
+                   eval_set=[(Xva, yva)], sample_weight_eval_set=[compute_sample_weight("balanced", yva)],
+                   verbose=False)
         self.m.set_params(device="cpu", n_jobs=1)
         return self
 
@@ -108,7 +109,7 @@ class LGBM(Base):
             n_estimators=self.p["n_estimators"], learning_rate=self.p["learning_rate"],
             num_leaves=self.p["num_leaves"], objective="multiclass", class_weight="balanced",
             random_state=seed, n_jobs=-1, verbose=-1)
-        self.m.fit(Xtr, ytr, eval_set=[(Xva, yva)],
+        self.m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_sample_weight=[compute_sample_weight("balanced", yva)],
                    callbacks=[lgb.early_stopping(self.p["early"], verbose=False)])
         self.m.set_params(n_jobs=1)
         return self
@@ -192,6 +193,10 @@ class _Prep:
 
     def fit(self, X, seed=0):
         from scipy.stats import norm
+        X = np.asarray(X)
+        # features that are constant on the training data carry no information (and break PLE bins)
+        self.keep = np.flatnonzero(np.nanmax(X, 0) > np.nanmin(X, 0))
+        X = X[:, self.keep]
         self.qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal",
                                       subsample=200_000, random_state=seed).fit(X)
         q = self.qt.quantiles_.T.astype(np.float64)          # (d, n_quantiles)
@@ -201,7 +206,7 @@ class _Prep:
         return self
 
     def __call__(self, X):
-        X = np.asarray(X)
+        X = np.asarray(X)[:, self.keep]
         out = np.empty(X.shape, dtype=np.float32)
         for j, qj in enumerate(self.q):
             out[:, j] = np.interp(X[:, j], qj, self.r)

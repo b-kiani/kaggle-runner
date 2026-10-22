@@ -40,7 +40,9 @@ def find_prep(dataset: str) -> str:
     return os.path.dirname(hits[0])
 
 
-def load(dataset: str, seed: int, caps: dict | None = None, root: str | None = None):
+def load(dataset: str, seed: int, caps: dict | None = None, root: str | None = None, pool_mode: str = "native"):
+    """pool_mode='native' keeps the prepared pools (e.g. official train/test captures, temporal pools);
+    pool_mode='merge' treats all pools as one vector-disjoint pool (vectors are already unique across pools)."""
     root = root or find_prep(dataset)
     meta = json.load(open(os.path.join(root, "meta.json")))
     feats = meta["features"]
@@ -49,6 +51,8 @@ def load(dataset: str, seed: int, caps: dict | None = None, root: str | None = N
     for f in sorted(glob.glob(os.path.join(root, "*.parquet"))):
         df = pd.read_parquet(f)
         pool = str(df["pool"].iloc[0]) if len(df) else "all"
+        if pool_mode == "merge":
+            pool = "all"
         scheme = SINGLE_POOL if pool == "all" else TRAIN_POOL if pool == "train" else TEST_POOL
         u = _uniform(df["h"].to_numpy(np.uint64), seed)
         for split, (lo, hi) in scheme.items():
