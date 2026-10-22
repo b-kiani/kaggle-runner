@@ -91,12 +91,14 @@ class Manuscript:
     def runs(self, text, base_rpr=""):
         """Markup -> sequence of <w:r> / <m:oMath> XML."""
         out = []
-        token = re.compile(r"(\*\*.+?\*\*|\*[^*\s][^*]*?\*|\^\{.+?\}|_\{.+?\}|\$.+?\$|\[@[^\]]+\]|\{ref:[^}]+\})")
+        token = re.compile(r"(\*\*.+?\*\*|__[^_].*?__|\*[^*\s][^*]*?\*|\^\{.+?\}|_\{.+?\}|\$.+?\$|\[@[^\]]+\]|\{ref:[^}]+\})")
         for part in token.split(text):
             if not part:
                 continue
             if part.startswith("**") and part.endswith("**") and len(part) > 4:
                 out.append(self.runs(part[2:-2], base_rpr + "<w:b/>"))
+            elif part.startswith("__") and part.endswith("__") and len(part) > 4:
+                out.append(self.runs(part[2:-2], base_rpr + '<w:u w:val="single"/>'))
             elif part.startswith("*") and part.endswith("*") and len(part) > 2:
                 out.append(self.runs(part[1:-1], base_rpr + "<w:i/>"))
             elif part.startswith("^{"):
