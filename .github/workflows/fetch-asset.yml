@@ -1,0 +1,42 @@
+name: fetch-asset
+
+# Download a public publisher asset (e.g. the journal's official manuscript template) into the
+# results branch under results/_assets/. Only publisher hosts on the allowlist below are accepted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "https URL of the asset (publisher host only)"
+        required: true
+      name:
+        description: "File name to save as"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL: ${{ inputs.url }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download
+        run: |
+          case "$URL" in
+            https://mdpi-res.com/*|https://www.mdpi.com/*|https://pub.mdpi-res.com/*) ;;
+            *) echo "::error::host not on the allowlist"; exit 1;;
+          esac
+          case "$NAME" in *[!A-Za-z0-9._-]*) echo "::error::bad file name"; exit 1;; esac
+          mkdir -p out
+          curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64)" -o "out/$NAME" "$URL"
+          ls -la out
+          sha256sum "out/$NAME" > "out/$NAME.sha256"
+          file "out/$NAME" > "out/$NAME.type.txt" || true
+          echo "::notice::downloaded $(stat -c %s out/$NAME) bytes"
+      - name: Save to the results branch
+        run: bash tools/commit_results.sh out results/_assets "asset $NAME (run ${{ github.run_id }})" keep
