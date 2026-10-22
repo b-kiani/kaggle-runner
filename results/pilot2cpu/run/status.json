@@ -2,9 +2,16 @@
   "experiment": "pilot2cpu",
   "kernel": "bkiani86/kr-pilot2cpu",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot2cpu",
-  "status": "running",
-  "status_output": "bkiani86/kr-pilot2cpu has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-22T22:01:52+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "error",
+  "status_output": "bkiani86/kr-pilot2cpu has status \"KernelWorkerStatus.ERROR\"\nfailure_message: ",
+  "checked_at": "2026-10-22T22:08:16+00:00",
+  "files": [
+    {
+      "file": "kr-pilot2cpu.log",
+      "bytes": 2
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Kernel log downloaded to fetched/pilot2cpu/kaggle_output/kr-pilot2cpu.log"
 }
