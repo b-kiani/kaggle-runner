@@ -80,6 +80,8 @@ def main() -> int:
             else:
                 record["files"].append({"file": rel, "bytes": size})
 
+    if status == "unknown":
+        print("::error::status check for " + args.name + " failed: " + status_out.replace("\n", " | ")[:900], flush=True)
     (out / "status.json").write_text(json.dumps(record, indent=2))
     print(json.dumps({k: record[k] for k in ("experiment", "status", "url")}, indent=2))
     print(status_out)

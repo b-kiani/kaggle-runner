@@ -57,6 +57,10 @@ def dispatch(workflow, inputs):
             for s in j.get("steps", []):
                 if s.get("conclusion") not in (None, "success", "skipped"):
                     print(f"  failed step: {s['name']} ({s['conclusion']})")
+            notes = json.loads(gh(f"repos/{REPO}/check-runs/{j['id']}/annotations", check=False) or "[]")
+            for n in notes if isinstance(notes, list) else []:
+                if n.get("annotation_level") == "failure" and "exit code" not in n.get("message", ""):
+                    print(f"  error: {n['message']}")
     return run
 
 

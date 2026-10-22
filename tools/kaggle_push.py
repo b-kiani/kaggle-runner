@@ -143,6 +143,8 @@ def main() -> int:
     if args.receipt:
         Path(args.receipt).parent.mkdir(parents=True, exist_ok=True)
         Path(args.receipt).write_text(json.dumps(receipt, indent=2))
+    if not ok:
+        print("::error::push " + name + " failed: " + out.replace("\n", " | ")[:900], flush=True)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as fh:
@@ -150,5 +152,25 @@ def main() -> int:
     return 0 if ok else 1
 
 
+def _fail_receipt(argv, message):
+    """Record an early failure so it reaches the results branch and the Actions annotations."""
+    print(f"::error::{message}", flush=True)
+    if "--receipt" in argv:
+        path = Path(argv[argv.index("--receipt") + 1])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        name = Path(argv[1]).name if len(argv) > 1 else "?"
+        path.write_text(json.dumps({"experiment": name, "ok": False, "error": message}, indent=2))
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    except SystemExit as exc:
+        if exc.code not in (0, None):
+            _fail_receipt(sys.argv, str(exc.code))
+            sys.exit(1)
+        raise
+    except Exception as exc:  # unexpected crash
+        _fail_receipt(sys.argv, f"{type(exc).__name__}: {exc}")
+        sys.exit(1)
+    sys.exit(code)
