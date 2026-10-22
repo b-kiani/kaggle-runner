@@ -178,15 +178,24 @@ def drift_table(root, ds, suffix=""):
             ("drift_source_labelfree", "Calibrated on the earlier period (label-free)"),
             ("drift_target_labelfree", "Re-certified on recent traffic (label-free)"),
             ("certified", "Re-certified on recent traffic (labels)")]
-    header = [["Policy", "Fast path %", "Miss (×10⁻³)", "Disagreement (%)", "Worst recall excess", "Macro-F1"]]
+    header = [["Policy", "Fast path %", "Miss (×10⁻³)", "Disagreement (%)", "Largest per-class recall loss",
+               "Macro-F1"]]
     rows = []
     for k, lab in keys:
-        vs = [r["variants"][k] for r in runs if k in r["variants"]]
-        if not vs:
+        pairs = [(r, r["variants"][k]) for r in runs if k in r["variants"]]
+        if not pairs:
             continue
+        vs = [v for _, v in pairs]
+        worst = [worst_recall_loss(r["expert_report"], v["report"]) for r, v in pairs]
         rows.append([lab, pm(100 * np.mean([v["exit_rate"] for v in vs]), 100 * np.std([v["exit_rate"] for v in vs]), 1),
                      f"{1000 * np.mean([v['realised']['miss'] for v in vs]):.2f}",
                      f"{100 * np.mean([v['realised']['cons'] for v in vs]):.2f}",
-                     f"{np.mean([max(v['realised']['recall_worst_excess'], -1) for v in vs]):+.4f}",
+                     f"{np.mean(worst):.4f}",
                      pm(np.mean([v["report"]["macro_f1"] for v in vs]), np.std([v["report"]["macro_f1"] for v in vs]))])
     return header, rows
+
+
+def worst_recall_loss(expert_rep, cascade_rep):
+    """Largest drop in per-class recall from the expert to the cascade (any class, benign included)."""
+    e, c = expert_rep["per_class"], cascade_rep["per_class"]
+    return max(e[k]["recall"] - c[k]["recall"] for k in e if k in c)
