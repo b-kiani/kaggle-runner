@@ -305,8 +305,8 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
         L_list.append(len(rr.order_))
     entry["validation"] = {}
     n_cal_default = len(d["cal_b"]["y"])
-    for n_cal in val.get("n_cal", [n_cal_default]):
-        n_cal = int(min(n_cal, len(ypool) - 1000))
+    for n_cal in val.get("n_cal", ["default"]):
+        n_cal = n_cal_default if n_cal == "default" else int(min(n_cal, n_cal_default))
         agg, rows = resplit_validation_multi(p_list, lpp, epool, ypool, benign, L_list, n_cal=n_cal, R=val.get("R", 200),
                                              delta=B_["delta"], eps_miss=B_["eps_miss"], eps_cons=B_["eps_cons"],
                                              eps_recall=B_["eps_recall"], seed=seed)

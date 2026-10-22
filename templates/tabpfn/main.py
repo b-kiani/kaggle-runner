@@ -45,11 +45,19 @@ def run_seed(seed):
     import torch
     torch.cuda.synchronize() if torch.cuda.is_available() else None
     t0 = time.time()
-    P = m.predict_proba_all(Xs)
+    mode = "single_call"
+    try:
+        P = m.predict_proba_all(Xs)
+    except RuntimeError as exc:  # GPU memory: fall back to chunks (re-fits the per-code contexts per chunk)
+        log(seed, "single-call prediction failed, chunking:", str(exc)[:200])
+        torch.cuda.empty_cache()
+        mode = "chunked_2048"
+        t0 = time.time()
+        P = m.predict_proba(Xs)
     torch.cuda.synchronize() if torch.cuda.is_available() else None
     pred_s = time.time() - t0
     p = np.argmax(P, 1)
-    res = {"fit_seconds": fit_s, "predict_seconds": pred_s, "n_sub": int(len(sub)),
+    res = {"fit_seconds": fit_s, "predict_seconds": pred_s, "n_sub": int(len(sub)), "predict_mode": mode,
            "us_per_flow_gpu": pred_s / len(sub) * 1e6, "device": "gpu" if torch.cuda.is_available() else "cpu",
            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
            "context": m.context, "n_estimators": m.n_estimators, "version": getattr(m, "version_info", None),
