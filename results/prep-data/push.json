@@ -1,0 +1,26 @@
+{
+  "experiment": "prep-data",
+  "kernel": "bkiani86/kr-prep-data",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-prep-data",
+  "accelerator": "cpu",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-prep-data",
+  "metadata": {
+    "id": "bkiani86/kr-prep-data",
+    "title": "kr-prep-data",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [
+      "madhavmalhotra/unb-cic-iot-dataset",
+      "outstandard09/ciciomt2024",
+      "dhoogla/edgeiiotset"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": []
+  }
+}
