@@ -1,0 +1,80 @@
+{
+ "ciciot2023": {
+  "name": "CICIoT2023",
+  "domain": "Smart-home / consumer IoT (105 devices)",
+  "ref": "ciciot2023",
+  "raw_rows": 46686579,
+  "features_used": 45,
+  "classes": 34,
+  "dropped_features": [
+   "IAT"
+  ],
+  "duplicate_row_rate": 0.4047642899686439,
+  "unique_vectors": 27789519,
+  "conflicted_vectors": 48574,
+  "rows_in_conflicted": 991233,
+  "kept_unique": 27740945,
+  "cap_unique_per_class": 300000,
+  "written": 6054595,
+  "protocol": "vector-disjoint split of one pool"
+ },
+ "ciciomt2024": {
+  "name": "CICIoMT2024",
+  "domain": "Healthcare IoMT (Wi-Fi and MQTT)",
+  "ref": "ciciomt2024",
+  "raw_rows": 9077539,
+  "nonfinite_dropped": 85455,
+  "test_rows_seen_in_train_removed": 1264759,
+  "features_used": 38,
+  "classes": 19,
+  "dropped_features": [
+   "IAT"
+  ],
+  "duplicate_row_rate_train": 0.7468018915616395,
+  "duplicate_row_rate_test": 0.155486768165071,
+  "unique_vectors": 2484215,
+  "conflicted_vectors": 89843,
+  "rows_in_conflicted": 4358779,
+  "kept_unique": 2394372,
+  "written": 2232952,
+  "protocol": "vector-disjoint split of the merged official pools (official capture split: robustness analysis)"
+ },
+ "ciciiot2025": {
+  "name": "CIC IIoT 2025 (DataSense)",
+  "domain": "Industrial IoT (1-s device windows)",
+  "ref": "ciciiot2025",
+  "raw_rows": 227191,
+  "test_rows_seen_in_train_removed": 27835,
+  "features_used": 71,
+  "classes": 36,
+  "dropped_features": [
+   "device_name",
+   "device_mac",
+   "timestamp",
+   "timestamp_start",
+   "timestamp_end",
+   "log_data-types",
+   "network_ips_all",
+   "network_ips_dst",
+   "network_ips_src",
+   "network_macs_all",
+   "network_macs_dst",
+   "network_macs_src",
+   "network_ports_all",
+   "network_ports_dst",
+   "network_ports_src",
+   "network_protocols_all",
+   "network_protocols_dst",
+   "network_protocols_src"
+  ],
+  "duplicate_row_rate_train": 0.3502852705850579,
+  "duplicate_row_rate_test": 0.0015609451522896611,
+  "unique_vectors": 147397,
+  "conflicted_vectors": 27,
+  "rows_in_conflicted": 51558,
+  "kept_unique": 147370,
+  "written": 147370,
+  "protocol": "temporal within scenario: earliest 65% -> train pool, latest 35% -> test pool",
+  "label_level": "technique (label3 with port suffix merged)"
+ }
+}
