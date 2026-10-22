@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from certified import PVALUE, min_certifiable_eps
+from certified import fixed_sequence, min_certifiable_eps, pvalues_vec
 
 
 def _cum(p, mask, L):
@@ -41,14 +41,10 @@ def certify_from_positions(p, leaf_pred, yhat_e, y, benign, L, delta, eps_miss, 
             loss = mk & (yhat_e == k) & (leaf_pred != k)
             risks.append((f"recall_{k}", _cum(p, loss, L) / nk, nk, e))
             budgets[f"recall_{k}"] = e
-    j_hat = 0
-    for j in range(L):
-        pmax = max(PVALUE[pvalue](float(r[j]), int(nn), float(e)) for _, r, nn, e in risks)
-        if pmax <= delta:
-            j_hat = j + 1
-        else:
-            break
-    return j_hat, budgets
+    if L == 0:
+        return 0, budgets
+    pmax = np.max(np.vstack([pvalues_vec(r * nn, int(nn), float(e), pvalue) for _, r, nn, e in risks]), axis=0)
+    return fixed_sequence(pmax, delta), budgets
 
 
 def realised(p, leaf_pred, yhat_e, y, benign, j_hat, budgets):

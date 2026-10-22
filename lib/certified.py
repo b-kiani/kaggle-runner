@@ -56,6 +56,28 @@ def binom_pvalue(risk_hat: float, n: int, alpha: float) -> float:
 PVALUE = {"binom": binom_pvalue, "hb": hb_pvalue}
 
 
+def pvalues_vec(counts, n: int, alpha: float, kind: str = "binom") -> np.ndarray:
+    """Vectorised p-values for H0: R >= alpha along a path of cumulative loss counts (same tests as above)."""
+    counts = np.asarray(counts, dtype=np.float64)
+    if n <= 0:
+        return np.ones_like(counts)
+    if kind == "binom":
+        return binom.cdf(np.rint(counts), n, alpha)
+    r = counts / n
+    a = np.clip(r, 1e-12, 1 - 1e-12)
+    h1 = a * np.log(a / alpha) + (1 - a) * np.log((1 - a) / (1 - alpha))
+    hoeff = np.exp(-n * np.where(r < alpha, h1, 0.0))
+    bentkus = math.e * binom.cdf(np.ceil(counts - 1e-9), n, alpha)
+    p = np.minimum(np.minimum(hoeff, bentkus), 1.0)
+    return np.where(r >= alpha, 1.0, p)
+
+
+def fixed_sequence(pmax: np.ndarray, delta: float) -> int:
+    """Fixed-sequence testing along a pre-specified order: accept steps until the first p-value > delta."""
+    bad = np.flatnonzero(pmax > delta)
+    return int(bad[0]) if len(bad) else int(len(pmax))
+
+
 def min_certifiable_eps(n: int, delta: float, pvalue: str = "binom") -> float:
     """Smallest budget that can be certified with zero observed loss on n samples."""
     if n <= 0:
@@ -239,21 +261,21 @@ class CertifiedRouter:
     def certify(self, X_b, yhat_expert_b, y_b=None) -> CertificationResult:
         risks, exit_frac = self._risks_along_path(X_b, yhat_expert_b, y_b)
         L = len(self.order_)
-        j_hat = 0
+        names = list(risks)
+        if L and names:
+            P = np.vstack([pvalues_vec(r * n, int(n), float(eps), self.pvalue) for r, n, eps in risks.values()])
+            pmax = P.max(0)
+        else:
+            P, pmax = np.zeros((0, L)), np.zeros(L)
+        # fixed-sequence testing stops at the first step whose null cannot be rejected
+        j_hat = fixed_sequence(pmax, self.delta)
         path = []
-        for j in range(L):
-            pv = {}
-            for name, (r, n, eps) in risks.items():
-                pv[name] = PVALUE[self.pvalue](float(r[j]), int(n), float(eps))
-            pmax = max(pv.values()) if pv else 0.0
-            if len(path) < 400 or j % 10 == 0:
-                path.append({"j": j + 1, "exit_frac": float(exit_frac[j]), "p_max": pmax,
-                             "worst": max(pv, key=pv.get) if pv else None,
+        for j in sorted(set(list(range(min(L, 200))) + list(range(0, L, 10)) + ([j_hat - 1, j_hat] if L else []))):
+            if 0 <= j < L:
+                w = int(np.argmax(P[:, j])) if len(names) else 0
+                path.append({"j": j + 1, "exit_frac": float(exit_frac[j]), "p_max": float(pmax[j]),
+                             "worst": names[w] if names else None,
                              "risks": {k: float(v[0][j]) for k, v in risks.items() if k in ("miss", "cons")}})
-            if pmax <= self.delta:
-                j_hat = j + 1
-            else:
-                break                                # fixed-sequence testing stops at first acceptance of H0
         exit_leaves = self.order_[:j_hat]
         mask = np.zeros(len(self.leaf_class_), dtype=bool)
         mask[exit_leaves] = True

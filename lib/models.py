@@ -48,6 +48,19 @@ class Base:
     def predict(self, X):
         return np.argmax(self.predict_proba(X), axis=1)
 
+    def to_cpu(self):
+        """Move every torch module/tensor attribute to the CPU (before pickling a GPU-trained model)."""
+        if torch is None:
+            return self
+        for k, v in list(vars(self).items()):
+            if isinstance(v, nn.Module):
+                setattr(self, k, v.to("cpu").eval())
+            elif isinstance(v, torch.Tensor):
+                setattr(self, k, v.cpu())
+            elif isinstance(v, (list, tuple)) and v and all(isinstance(t, torch.Tensor) for t in v):
+                setattr(self, k, type(v)(t.cpu() for t in v))
+        return self
+
     def cpu_predict_fn(self):
         return self.predict
 
@@ -548,6 +561,11 @@ class TabPFNv2(Base):
         for i in range(0, len(X), 2048):
             out.append(_expand(self.m.predict_proba(X[i:i + 2048]), getattr(self.m, "classes_", np.arange(self.K)), self.K))
         return np.concatenate(out)
+
+    def predict_proba_all(self, X):
+        """One call for the whole set: the many-class wrapper re-fits its per-code contexts on every
+        predict call, so chunking multiplies the cost."""
+        return _expand(self.m.predict_proba(X), getattr(self.m, "classes_", np.arange(self.K)), self.K)
 
     def size_bytes(self):
         return -1  # weights are a fixed pre-trained checkpoint; reported separately

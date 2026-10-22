@@ -65,3 +65,41 @@ def cascade_cpu_fn(router, expert_cpu_fn):
             out[d] = expert_cpu_fn(X[d])
         return out
     return f
+
+
+def export_rules(tree, router, features, classes, X_ref, top=20):
+    """Human-readable rules of the certified exit leaves carrying the most traffic on X_ref: the
+    root-to-leaf conditions of each leaf, merged into one interval per feature."""
+    t = tree.tree_
+    leaf = tree.apply(X_ref)
+    mass = np.bincount(leaf, minlength=t.node_count) / max(len(leaf), 1)
+    exit_leaves = np.flatnonzero(router.exit_mask_)
+    top_leaves = exit_leaves[np.argsort(-mass[exit_leaves])][:top]
+    parent = np.full(t.node_count, -1)
+    side = np.zeros(t.node_count, dtype=int)
+    for i in range(t.node_count):
+        if t.children_left[i] != -1:
+            parent[t.children_left[i]], side[t.children_left[i]] = i, 0
+            parent[t.children_right[i]], side[t.children_right[i]] = i, 1
+    rules = []
+    for lf in top_leaves:
+        lo, hi = {}, {}
+        node = lf
+        depth = 0
+        while parent[node] != -1:
+            pnode = parent[node]
+            f, thr = features[t.feature[pnode]], float(t.threshold[pnode])
+            if side[node] == 0:
+                hi[f] = min(hi.get(f, np.inf), thr)
+            else:
+                lo[f] = max(lo.get(f, -np.inf), thr)
+            node = pnode
+            depth += 1
+        conds = []
+        for f in sorted(set(lo) | set(hi)):
+            conds.append({"feature": f, "gt": None if f not in lo else lo[f], "le": None if f not in hi else hi[f]})
+        rules.append({"leaf": int(lf), "class": classes[int(router.leaf_class_[lf])], "share": float(mass[lf]),
+                      "depth": depth, "conditions": conds})
+    exit_share = float(router.exit_mask_[leaf].mean()) if len(leaf) else 0.0
+    return {"exit_leaves": int(len(exit_leaves)), "exit_share": exit_share,
+            "top_share": float(mass[top_leaves].sum()), "rules": rules}
