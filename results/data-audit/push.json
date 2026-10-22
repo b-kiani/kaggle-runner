@@ -1,0 +1,28 @@
+{
+  "experiment": "data-audit",
+  "kernel": "bkiani86/kr-data-audit",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-data-audit",
+  "accelerator": "cpu",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-data-audit",
+  "metadata": {
+    "id": "bkiani86/kr-data-audit",
+    "title": "kr-data-audit",
+    "code_file": "main.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [
+      "madhavmalhotra/unb-cic-iot-dataset",
+      "outstandard09/ciciomt2024",
+      "dhoogla/edgeiiotset",
+      "baderbotaiban/cic-iiot-2025-datasense-csv-mirror",
+      "mostafaaliogab/cic-iot-diad-2024-dataset"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": []
+  }
+}
