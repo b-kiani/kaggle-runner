@@ -1,0 +1,25 @@
+{
+  "experiment": "pilot2cpu",
+  "kernel": "bkiani86/kr-pilot2cpu",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-pilot2cpu",
+  "accelerator": "cpu",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-pilot2cpu",
+  "metadata": {
+    "id": "bkiani86/kr-pilot2cpu",
+    "title": "kr-pilot2cpu",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-data",
+      "bkiani86/kr-prep-ciciiot2025"
+    ],
+    "model_sources": []
+  }
+}
