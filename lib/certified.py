@@ -96,8 +96,10 @@ class CertifiedRouter:
     def __init__(self, tree, benign_index: int, delta: float = 0.05, eps_miss: float = 0.001,
                  eps_cons: float | None = 0.01, eps_recall: float | None = 0.01,
                  min_leaf_cal_a: int = 5, recall_classes: list[int] | None = None,
-                 adapt_eps_to_n: bool = True, secure: bool = False, pvalue: str = "binom"):
+                 adapt_eps_to_n: bool = True, secure: bool = False, pvalue: str = "binom",
+                 include_benign_recall: bool = True):
         self.tree = tree
+        self.include_benign_recall = include_benign_recall
         self.secure = secure
         self.pvalue = pvalue
         self.benign = benign_index
@@ -158,7 +160,7 @@ class CertifiedRouter:
                 cost += (cons + 0.5) / (N * self.eps_cons)
             if self.eps_recall is not None and y_a is not None:
                 for k in np.unique(y_a):
-                    if k == self.benign:
+                    if k == self.benign and not self.include_benign_recall:
                         continue
                     mk = y_a == k
                     nk = mk.sum()
@@ -189,7 +191,9 @@ class CertifiedRouter:
         return order
 
     def _recall_loss_any(self, la, lp, y_a, yhat_a, n_nodes):
-        loss = (y_a != self.benign) & (yhat_a == y_a) & (lp != y_a)
+        loss = (yhat_a == y_a) & (lp != y_a)
+        if not self.include_benign_recall:
+            loss &= y_a != self.benign
         return np.bincount(la, weights=loss.astype(float), minlength=n_nodes) > 0
 
     def _risks_along_path(self, X_b, yhat_expert_b, y_b=None):
@@ -216,7 +220,9 @@ class CertifiedRouter:
         if self.eps_recall is not None and y_b is not None:
             classes = self.recall_classes
             if classes is None:
-                classes = [int(k) for k in np.unique(y_b) if k != self.benign]
+                # every class, benign included: benign "recall" = 1 - false-positive rate, so the cascade
+                # may not raise false alarms by more than its budget either
+                classes = [int(k) for k in np.unique(y_b) if self.include_benign_recall or k != self.benign]
             for k in classes:
                 mk = y_b == k
                 nk = int(mk.sum())

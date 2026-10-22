@@ -38,8 +38,6 @@ def evaluate_cascade(tree, expert_pred_fn, d, yhat_expert, classes, benign, budg
     }
     rec = {}
     for k in np.unique(yte):
-        if k == benign:
-            continue
         mk = yte == k
         loss = float(np.mean((ye[mk] == k) & exits[mk] & (leaf_pred[mk] != k)))
         rec[classes[k]] = {"loss": loss, "budget": res.budgets.get(f"recall_{k}")}

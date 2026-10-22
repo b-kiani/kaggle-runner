@@ -30,8 +30,6 @@ def certify_from_positions(p, leaf_pred, yhat_e, y, benign, L, delta, eps_miss, 
     budgets = {"miss": eps_miss, "cons": eps_cons}
     if eps_recall is not None and y is not None:
         for k in (classes if classes is not None else np.unique(y)):
-            if k == benign:
-                continue
             mk = y == k
             nk = int(mk.sum())
             if nk == 0:
@@ -117,8 +115,6 @@ def certify_plugin(p, leaf_pred, yhat_e, y, benign, L, eps_miss, eps_cons, eps_r
     budgets = {"miss": eps_miss, "cons": eps_cons}
     if eps_recall is not None and y is not None:
         for k in (classes if classes is not None else np.unique(y)):
-            if k == benign:
-                continue
             mk = y == k
             nk = int(mk.sum())
             if nk == 0:
