@@ -14,8 +14,12 @@
     "TabPFN-v2"
   ],
   "model_kwargs": {
+    "LightGBM": {
+      "lr": 0.1
+    },
     "RealMLP": {
-      "n_epochs": 30
+      "n_epochs": 20,
+      "batch_size": 1024
     },
     "TabPFN-v2": {
       "context": 10000,
@@ -40,10 +44,9 @@
   ],
   "order_modes": [
     "multi",
-    "budget",
     "agreement"
   ],
-  "test_sub_per_class": 300,
+  "test_sub_per_class": 200,
   "n_single": 200,
   "n_batches": 10,
   "budgets": {
@@ -51,5 +54,8 @@
     "eps_miss": 0.001,
     "eps_cons": 0.01,
     "eps_recall": 0.01
-  }
+  },
+  "targets": [
+    "distilled"
+  ]
 }

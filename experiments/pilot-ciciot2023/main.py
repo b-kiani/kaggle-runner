@@ -141,7 +141,7 @@ def main():
             casc[ename] = {"expert_report": exp_rep, "expert_report_sub": exp_rep_sub, "expert_timing": exp_t,
                            "screeners": {}}
             for depth in CFG["depths"]:
-                for target in ("distilled", "labels"):
+                for target in CFG.get("targets", ["distilled", "labels"]):
                     tgt = ytr_e if target == "distilled" else ytr
                     tree = train_screener(Xtr, tgt, depth, seed=SEED)
                     for mode in CFG.get("order_modes", ["budget"]):

@@ -407,14 +407,15 @@ class TabM(Base):
 class RealMLP(Base):
     name = "RealMLP"
 
-    def __init__(self, n_epochs=256):
+    def __init__(self, n_epochs=256, **extra):
         self.n_epochs = n_epochs
+        self.extra = extra
 
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         from pytabkit import RealMLP_TD_Classifier
         self.K = n_classes
         self.m = RealMLP_TD_Classifier(device=_device(), random_state=seed, n_cv=1, n_refit=0,
-                                       n_epochs=self.n_epochs, verbosity=0)
+                                       n_epochs=self.n_epochs, verbosity=0, **self.extra)
         self.m.fit(Xtr, ytr, Xva, yva)
         self.fit_timing_data(Xtr, ytr)
         return self
@@ -427,7 +428,8 @@ class RealMLP(Base):
         configuration, trained for one epoch on a small subset, is timed on the CPU."""
         from pytabkit import RealMLP_TD_Classifier
         Xs, ys = self._timing_data
-        twin = RealMLP_TD_Classifier(device="cpu", random_state=0, n_cv=1, n_refit=0, n_epochs=1, verbosity=0)
+        twin = RealMLP_TD_Classifier(device="cpu", random_state=0, n_cv=1, n_refit=0, n_epochs=1, verbosity=0,
+                                     **self.extra)
         twin.fit(Xs, ys)
         return twin.predict
 
