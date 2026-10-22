@@ -28,11 +28,25 @@ def run(cmd):
     return proc.returncode, (proc.stdout + proc.stderr).strip()
 
 
+def failure_message(kernel):
+    """The session's failure message (only exposed through the Python API, not the CLI text)."""
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        api = KaggleApi()
+        api.authenticate()
+        r = api.kernels_status(kernel)
+        return getattr(r, "failure_message", None)
+    except Exception as exc:  # informational only
+        return f"(could not read failure message: {exc!r})"
+
+
 def get_status(kernel):
     code, out = run(["kaggle", "kernels", "status", kernel])
     m = re.search(r'status\s+"?([A-Za-z_.]+)"?', out)
     raw = m.group(1) if m else "unknown"
     status = raw.split(".")[-1].lower()  # e.g. KernelWorkerStatus.COMPLETE -> complete
+    if status == "error":
+        out += "\nfailure_message: " + str(failure_message(kernel))
     return status, out
 
 
