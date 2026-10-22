@@ -5,7 +5,8 @@
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
   svg { display: block; }
-  text { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; fill: #1a1a1a; }
+  svg { fill: #1a1a1a; }
+  text { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; }
   .lane-title { font-size: 21px; font-weight: 700; }
   .box-title { font-size: 19px; font-weight: 700; }
   .box-text { font-size: 16.5px; }
@@ -59,11 +60,11 @@
   </g>
 
   <!-- step 1: expert -->
-  <rect x="210" y="66" width="250" height="116" rx="10" fill="#E3F0FA" stroke="#0072B2" stroke-width="2"/>
-  <text x="226" y="96" class="box-title">&#9312; Train expert <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">E</tspan></text>
-  <text x="226" y="126" class="box-text">strong GBDT with vector leaves</text>
-  <text x="226" y="148" class="box-text">(one tree per round for all</text>
-  <text x="226" y="170" class="box-text">classes: cheap inference)</text>
+  <rect x="200" y="66" width="270" height="116" rx="10" fill="#E3F0FA" stroke="#0072B2" stroke-width="2"/>
+  <text x="214" y="96" class="box-title">&#9312; Train expert <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">E</tspan></text>
+  <text x="214" y="126" class="box-text">strong GBDT with vector leaves</text>
+  <text x="214" y="148" class="box-text">(one tree per round for all</text>
+  <text x="214" y="170" class="box-text">classes: cheap inference)</text>
 
   <!-- step 2: screener -->
   <rect x="510" y="66" width="270" height="116" rx="10" fill="#FCE9DC" stroke="#D55E00" stroke-width="2"/>
@@ -73,14 +74,14 @@
   <text x="526" y="170" class="box-text">leaf <tspan class="math">&#8467;</tspan> predicts one class <tspan class="math">c</tspan>(<tspan class="math">&#8467;</tspan>)</text>
 
   <!-- step 3: order -->
-  <rect x="210" y="208" width="570" height="82" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
-  <text x="226" y="238" class="box-title">&#9314; Order candidate exit leaves (3 orders, fixed before Calib. B)</text>
-  <text x="226" y="268" class="box-text">budget per traffic share &#183; clean-first &#183; attack-first (benign leaves last)</text>
+  <rect x="200" y="208" width="580" height="82" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
+  <text x="214" y="238" class="box-title">&#9314; Order candidate exit leaves (3 orders, fixed on Calib. A)</text>
+  <text x="214" y="268" class="box-text">budget per traffic share &#183; clean-first &#183; attack-first (benign leaves last)</text>
 
   <!-- step 4: certify -->
-  <rect x="210" y="306" width="570" height="76" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
-  <text x="226" y="335" class="box-title">&#9315; Learn-then-Test on Calib. B</text>
-  <text x="226" y="363" class="box-text">exact binomial p-value per risk, max over risks; fixed-sequence test at <tspan class="math">&#948;</tspan>/3</text>
+  <rect x="200" y="306" width="580" height="76" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
+  <text x="214" y="335" class="box-title">&#9315; Learn-then-Test on Calib. B</text>
+  <text x="214" y="363" class="box-text">exact binomial p-value per risk, max over risks; fixed-sequence test at <tspan class="math">&#948;</tspan>/3</text>
 
   <!-- step 5: exit set -->
   <rect x="830" y="236" width="230" height="118" rx="10" fill="#E8F5EF" stroke="#009E73" stroke-width="2.4"/>
@@ -103,10 +104,10 @@
   <text x="1120" y="366" class="box-text"><tspan font-weight="700">Secure mode:</tspan> benign leaves are never in <tspan class="math">S</tspan>.</text>
 
   <!-- arrows lane A -->
-  <line x1="158" y1="128" x2="206" y2="128" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="460" y1="124" x2="506" y2="124" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="158" y1="250" x2="206" y2="250" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="158" y1="342" x2="206" y2="342" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="158" y1="128" x2="196" y2="128" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="470" y1="124" x2="506" y2="124" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="158" y1="250" x2="196" y2="250" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="158" y1="342" x2="196" y2="342" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
   <line x1="645" y1="182" x2="645" y2="204" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
   <line x1="495" y1="290" x2="495" y2="302" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
   <line x1="780" y1="330" x2="826" y2="310" stroke="#009E73" stroke-width="2" marker-end="url(#arrG)"/>
@@ -153,7 +154,7 @@
   <text x="1306" y="626" class="box-text">attack class</text>
 
   <!-- cost note -->
-  <rect x="1512" y="500" width="160" height="186" rx="10" fill="#F4F6F8" stroke="#C9CFD6" stroke-width="1.4"/>
+  <rect x="1512" y="500" width="160" height="170" rx="10" fill="#F4F6F8" stroke="#C9CFD6" stroke-width="1.4"/>
   <text x="1526" y="530" class="box-title">Cost / flow</text>
   <text x="1526" y="560" class="box-text"><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">T</tspan><tspan dy="-5"> + (1 &#8722; </tspan><tspan class="math">e</tspan><tspan>)&#183;</tspan><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">E</tspan></text>
   <text x="1526" y="592" class="small"><tspan class="math">e</tspan> = share of flows</text>
@@ -164,15 +165,15 @@
   <line x1="234" y1="572" x2="286" y2="572" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="560" y1="572" x2="596" y2="572" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
   <polyline points="760,548 820,514 876,514" fill="none" stroke="#D55E00" stroke-width="2.6" marker-end="url(#arrV)"/>
-  <text x="800" y="500" class="box-title" fill="#D55E00">yes</text>
+  <text x="826" y="504" class="box-title" fill="#D55E00">yes</text>
   <polyline points="760,596 820,658 876,658" fill="none" stroke="#0072B2" stroke-width="2.6" marker-end="url(#arrB)"/>
-  <text x="806" y="694" class="box-title" fill="#0072B2">no</text>
+  <text x="828" y="648" class="box-title" fill="#0072B2">no</text>
   <polyline points="1210,514 1250,514 1250,570 1286,570" fill="none" stroke="#D55E00" stroke-width="2.4" marker-end="url(#arrV)"/>
   <polyline points="1210,658 1250,658 1250,614 1286,614" fill="none" stroke="#0072B2" stroke-width="2.4" marker-end="url(#arrB)"/>
 
   <!-- link offline -> online -->
   <path d="M945,354 C945,400 700,420 700,508" fill="none" stroke="#009E73" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrG)"/>
-  <text x="720" y="470" class="small" fill="#009E73">deploy <tspan class="math" fill="#009E73">S</tspan></text>
+  <text x="590" y="462" class="small" fill="#009E73">deploy exit set <tspan class="math" fill="#009E73">S</tspan></text>
 </svg>
 </body>
 </html>
