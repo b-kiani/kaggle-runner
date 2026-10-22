@@ -77,3 +77,24 @@ assessment, trust, IIoT, healthcare/wearable IoT, secure architectures.
 - Tsetlin machine IDS for IoMT (arXiv 2604.03205, 2026).
 - CNN-BiLSTM / CNN-Transformer hybrids (many), GBDTs (LightGBM/XGBoost/CatBoost) consistently strong.
 - LLM-based IDS (2024–2026) — heavy; not edge-friendly.
+
+## Drift / resilience (for related work + drift experiment)
+- ReCDA (Yang et al., KDD 2024; TDSC 2025): self-supervised concept-drift adaptation for NIDS.
+- FADES (Barrett et al., *Electronics* 2026): conformal-evaluation drift detection for streaming IDS.
+- Komarchesqui et al. 2026 (IEEE Access): survey of concept-drift-resilient NIDS.
+- Obaidat et al. 2026 (*Sensors*): RF + Isolation Forest + KS drift monitoring on CICIoT2023 with a
+  chronological file-level 80/20 split (natural 2.35% benign); leave-one-family-out (MITM) test.
+- ONIDS (Nitish et al., *Comput. Secur.* 2024): class-imbalance and drift invariant online botnet IDS.
+
+## Adversarial evasion (for the security discussion of exit policies)
+- Vitorino et al. 2023 (*Ann. Telecommun.*): realistic constrained evasion (A2PM) — tree ensembles
+  susceptible; adversarial training helps. SoK on realistic adversarial NID (Vitorino 2023).
+- Debicha et al. 2023 (*Comput. Secur.*): Adv-Bot realistic botnet evasion.
+- Yao et al. 2025 (IEEE IoT-J): packet-level adversarial traffic (PATG) vs DL NIDS on CICIoT23/Kitsune.
+- Catillo et al. 2024 (ARES): problem-space perturbations via traffic control.
+- Espindola et al. 2026 (*Comput. Sci. Rev.*) and Alatawi 2026 (IEEE Access, 186 studies): surveys —
+  most reported evasion is feature-space and optimistic about attacker knowledge.
+→ Design consequence for the cascade: a "secure" exit policy that never clears traffic as benign at
+  the cheap stage (benign leaves always defer) cannot be used to bypass the expert by evading the
+  screener; the full policy is efficient but its benign exits are a bypass surface (ε_miss certified
+  only for natural traffic).
