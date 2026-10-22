@@ -98,3 +98,13 @@ assessment, trust, IIoT, healthcare/wearable IoT, secure architectures.
   the cheap stage (benign leaves always defer) cannot be used to bypass the expert by evading the
   screener; the full policy is efficient but its benign exits are a bypass surface (ε_miss certified
   only for natural traffic).
+
+## Knowledge distillation / interpretable lightweight IDS (distinguish from our distilled screener)
+- Umair et al. 2025 (IEEE TCE): KD teacher→student DNN, N-BaIoT & CICIoT2023, 263k→120k params.
+- AL-Nomasy et al. 2025 (*Comput. Secur.*): DistillGuard, transformer teacher, selective gradient KD.
+- Yagiz et al. 2025 (arXiv): LENS-XAI, KD + VAE (Edge-IIoTset etc.).
+- Ma et al. 2026 (ICIoTML): LightKD on CICIoT2023 — KD + pruning + dynamic quantization, 49.4× smaller.
+- Badhan 2026 (*Discover Sensors*): neuro-symbolic distilled IDS on Edge-IIoTset (macro-F1 93.5%).
+- Le et al. 2022 (*Sensors*, 198 cit.): DT/RF + SHAP explanations for IoT IDS.
+→ All compress a model into ONE smaller model used for every flow; none decide per flow when the cheap
+  model's answer is trustworthy, and none certify the accuracy cost of using it.
