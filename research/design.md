@@ -135,3 +135,25 @@ so evading the screener cannot bypass the expert (R_miss ≡ 0).
 Algorithm 1 (offline): train f_E on train; train T on (X_train, f_E(X_train)) (distillation), depth D;
 on split A compute per-leaf loss counts → orders; on split B run multi-start FST → S.
 Algorithm 2 (online): ℓ ← T(x) (≤ D comparisons); if ℓ ∈ S return c(ℓ) else return f_E(x).
+
+---
+## Amendment 2 (2026-10-23, written BEFORE the pilot-3/4 results are seen)
+Lessons from pilots 1–2 (seed 0): (i) one-vs-all GBDT experts (XGBoost: 30k trees for 34 classes) cost
+~0.9 ms/flow on one CPU thread, so a cascade on them cannot be cheap; vector-leaf GBDTs (CatBoost
+multiclass; XGBoost multi_output_tree) pay one tree per round instead of one per class per round;
+(ii) inverse-frequency weighting makes LightGBM stop after ~30 rounds and lowers rare-class precision;
+(iii) CICIoMT2024's official capture split leaves benign traffic unrecognisable for every model
+(benign recall ≈ 0) → main protocol = merged vector-disjoint pool; the official capture split is kept
+as a capture-shift robustness analysis (CPU run, 3 seeds).
+Decision rules (made on cal-A of seed 0 — never on test):
+  D1 weighting: "none" vs "balanced" for every learner, by mean cal-A macro-F1 of the GBDTs and the MLP
+     over the three datasets; ties/mixed → "none" (library defaults; TabPFN/RealMLP have no weighting).
+  D2 expert: the vector-leaf GBDT configuration with the highest mean cal-A macro-F1 whose single-thread
+     cost is ≤ 15 µs/flow (batch 1024) at its early-stopped size; if none qualifies, truncate rounds to
+     the budget along the cal-A frontier.
+  D3 screener depth D = 20 (pilot 2: exits saturate between 20 and 24), min_leaf 20; budgets unchanged
+     (δ 0.05, ε_miss 0.001, ε_cons 0.01, ε_recall 0.01).
+Efficiency metric: primary = median single-thread CPU µs/flow at batch 1024 on the DE-DUPLICATED test
+split (the same flows as the detection metrics); secondary = the same benchmark on the natural traffic
+mix (vectors drawn by multiplicity) and on a benign-dominant mix (computed from per-class exit rates).
+All methods are timed in one process on one machine (stage C), interleaved over 3 rounds.
