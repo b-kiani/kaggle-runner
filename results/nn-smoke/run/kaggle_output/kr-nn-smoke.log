@@ -1,0 +1,287 @@
+[{"stream_name":"stdout","time":0.772927257,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":5.022751129,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.7/72.7 kB 2.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.01387663,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 364.0/364.0 kB 16.7 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.04226295,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 850.0/850.0 kB 41.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.069512093,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 123.2/123.2 kB 5.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.140137342,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 82.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.168463973,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 347.2/347.2 kB 16.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.192144011,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.8/80.8 kB 4.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.22291218,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 595.9/595.9 kB 27.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.251623431,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.3/40.3 kB 1.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.278447063,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.4/78.4 kB 4.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":6.351791902,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 921.4/921.4 kB 36.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":47.691398784,"data":"{'tabm': '0.0.3', 'rtdl_num_embeddings': '0.0.12', 'pytabkit': '?', 'tabpfn': '9.2.0', 'tabpfn_extensions': '0.6.3', 'pymoo': '0.6.2', 'threadpoolctl': '3.6.0'}\n"}
+,{"stream_name":"stdout","time":54.889270868,"data":"[     7.2s] MLP {'fit_s': 1.5591671466827393, 'macro_f1': 0.8641645864997869, 'timing': {'latency_us_b1_median': 10726.859, 'latency_us_b1_p95': 10963.9459, 'us_per_flow_b1024_median': 22.109767578125, 'throughput_flows_per_s_b1024': 45228.878886514474}, 'size': 560520, 'cx': {'params': 77326, 'macs_per_flow': 76800}}\n"}
+,{"stream_name":"stdout","time":66.586942261,"data":"[    18.9s] TabM {'fit_s': 8.933436632156372, 'macro_f1': 0.9450649416315987, 'timing': {'latency_us_b1_median': 11836.6355, 'latency_us_b1_p95': 12434.9288, 'us_per_flow_b1024_median': 641.511796875, 'throughput_flows_per_s_b1024': 1558.8177877184887}, 'size': 4948061, 'cx': {'params': 1170304, 'k': 32}}\n"}
+,{"stream_name":"stdout","time":74.164310202,"data":"[    26.5s] EarlyExit-DNN {'fit_s': 6.831043720245361, 'macro_f1': 0.9504997927572678, 'timing': {'latency_us_b1_median': 9753.050500000001, 'latency_us_b1_p95': 10669.529849999999, 'us_per_flow_b1024_median': 19.734017578125, 'throughput_flows_per_s_b1024': 50673.91857948338}, 'size': 607864, 'cx': {'params': 88924, 'macs_exit1': 2816, 'macs_full': 88320, 'threshold': 0.638497354506037}}\n"}
+,{"stream_name":"stderr","time":74.166412736,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":74.166441419,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":74.170782165,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":74.170817247,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":74.73251984,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":74.732937482,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":74.733893102,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":74.734848084,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":74.769157411,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.273370667,"data":"`Trainer.fit` stopped: `max_epochs=8` reached.\n"}
+,{"stream_name":"stderr","time":81.280145692,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.280165179,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.347426087,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":81.347457641,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":81.347502997,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":81.348537155,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":81.350065145,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.366477696,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.366493179,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.367272387,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.367282945,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.531665163,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":81.531698627,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":81.53170475,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":81.531724215,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":81.535396166,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.733975006,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":81.735460223,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.73547605,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.80082688,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":81.80084611,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":81.800851033,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":81.800862505,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":81.802470702,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.810556866,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.810570142,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.876157981,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":81.87617744,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":81.876266325,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":81.87645252,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":81.878021293,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.881061994,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.881074214,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.940320013,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":81.94033677,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":81.940398787,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":81.940467767,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":81.941915008,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":81.94496093,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":81.944973057,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.004662687,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.004683663,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.004688952,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.004750286,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.006424242,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.011679172,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.011690353,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.075332405,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.075350391,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.075388322,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.075534793,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.076988292,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.082184798,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.082201947,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.163528649,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.163594328,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.163699386,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.163773308,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.165416532,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.169364404,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.169382107,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.232903766,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.232944979,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.23307487,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.233121782,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.234847103,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.238438906,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.238457319,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.301699862,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.301720259,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.301821649,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.301910152,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.303353179,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.306573739,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.306589355,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.368367803,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.368383795,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.368518703,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.36862381,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.371767194,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.374961632,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.37497725,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.434069421,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.434099512,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.434222062,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.434294071,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.436005172,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.439063133,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.439079023,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.497415793,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.497438115,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.497539711,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.497611988,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.49905009,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.503465453,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.503478829,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.56332148,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.56333676,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.563473154,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.563505742,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.565012909,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.568273966,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.568288645,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.629867831,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.629884287,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.629978022,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.630025991,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.631453467,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.634604007,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.63461631,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.695289823,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.695306609,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.695342559,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.695459343,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.6969473,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.700207572,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.700223312,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.76140345,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.761420084,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.761525991,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.761592997,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.76313111,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.766474889,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.766491793,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.827907777,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.827926167,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.827993973,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.828077822,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.829667164,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.832932781,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.832950173,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.895770773,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.895808575,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.895897484,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.896051981,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.897520942,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.9009644,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.900982779,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":82.960511182,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":82.960526871,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":82.960629878,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":82.960707686,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":82.962090688,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":82.965440922,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":82.965467949,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.024150055,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.024167265,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.024203331,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.024369559,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.025848202,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.029005321,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.029018356,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.088425817,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.088451378,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.088563992,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.088624757,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.090104725,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.093134943,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.093150649,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.153019119,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.153053074,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.153061134,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.153118738,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.154626839,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.159265017,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.15928175,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.226171583,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.226193438,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.226313949,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.22637619,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.228120824,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.231752032,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.231764518,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.291571692,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.291589665,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.291595049,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.291599672,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.293071576,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.296185928,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.296198056,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.354903364,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.354920801,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.354936909,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.354949201,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.356545825,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.359893565,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.359906319,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.420740099,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.42075573,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.420760277,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.420828487,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.422253972,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.425709096,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.425726501,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.487309336,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.487325906,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.487469726,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.487477971,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.48906132,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.492244538,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.492256679,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.555579001,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.555598193,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.555624949,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.555762424,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.557596678,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.560941583,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.560960515,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.622064992,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.622081505,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.622109997,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.622216416,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.623715831,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.626758736,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.626774392,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.689077739,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.68911954,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.689252921,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.689294119,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.690834492,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.69392336,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.693947774,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.756910193,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.756930085,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.757117782,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.757219787,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.75901481,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.76250366,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.762520339,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.824452732,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.824470304,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.825177875,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.825195315,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.826128243,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.834739279,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.834758241,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.896257291,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.896274283,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.896300755,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.896390057,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.897860741,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":83.90573572,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.\n"}
+,{"stream_name":"stderr","time":83.905748621,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.966859123,"data":"GPU available: True (cuda), used: False\n"}
+,{"stream_name":"stderr","time":83.966876385,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":83.966881333,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.\n"}
+,{"stream_name":"stderr","time":83.966907719,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":83.968452049,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":84.281529716,"data":"[    36.6s] RealMLP {'fit_s': 7.115121364593506, 'macro_f1': 0.9755856134139883, 'timing': {'latency_us_b1_median': 66291.06, 'latency_us_b1_p95': 70850.36145, 'us_per_flow_b1024_median': 69.5940615234375, 'throughput_flows_per_s_b1024': 14369.042100858354}, 'size': 712729, 'cx': {}}\n"}
+,{"stream_name":"stderr","time":84.711054946,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":84.71107675,"data":"WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":623.529819161,"data":"[   575.8s] TabPFN-v2 {'fit_s': 0.335970401763916, 'macro_f1': 0.920649883423374, 'timing': {'latency_us_b1_median': 15181354.3145, 'latency_us_b1_p95': 15303756.873949999, 'us_per_flow_b1024_median': 61036.26104296875, 'throughput_flows_per_s_b1024': 16.383703439763664}, 'size': -1, 'cx': {}}\n"}
+,{"stream_name":"stdout","time":631.528546441,"data":"[   583.8s] XGBoost {'fit_s': 5.344172477722168, 'macro_f1': 0.927882726297488, 'timing': {'latency_us_b1_median': 719.1714999999999, 'latency_us_b1_p95': 808.8052499999999, 'us_per_flow_b1024_median': 43.3270869140625, 'throughput_flows_per_s_b1024': 23080.250051970008}, 'size': 10424311, 'cx': {'trees': 1400, 'nodes': 279470, 'best_iteration': 99, 'max_depth': 8}}\n"}
+,{"stream_name":"stdout","time":664.786808136,"data":"[   617.1s] TwoStage {'fit_s': 31.665547132492065, 'macro_f1': 0.8494023016683105, 'timing': {'latency_us_b1_median': 22349.952, 'latency_us_b1_p95': 23717.668299999998, 'us_per_flow_b1024_median': 111.5435068359375, 'throughput_flows_per_s_b1024': 8965.111716191948}, 'size': 120806537, 'cx': {'stage1_nodes': 4439, 'n_features': 20, 'rf_nodes': 715792}}\n"}
+,{"stream_name":"stderr","time":671.170111742,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":671.170142021,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":671.42317922,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":671.423206712,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":672.187107337,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":672.670518483,"data":"[NbConvertApp] Writing 301514 bytes to __results__.html\n"}
+]

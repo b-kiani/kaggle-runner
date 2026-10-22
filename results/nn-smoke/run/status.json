@@ -2,9 +2,20 @@
   "experiment": "nn-smoke",
   "kernel": "bkiani86/kr-nn-smoke",
   "url": "https://www.kaggle.com/code/bkiani86/kr-nn-smoke",
-  "status": "running",
-  "status_output": "bkiani86/kr-nn-smoke has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-22T12:18:30+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-nn-smoke has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T12:23:05+00:00",
+  "files": [
+    {
+      "file": "kr-nn-smoke.log",
+      "bytes": 52976
+    },
+    {
+      "file": "nn_smoke.json",
+      "bytes": 3251
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Output file downloaded to fetched/nn-smoke/kaggle_output/nn_smoke.json\nKernel log downloaded to fetched/nn-smoke/kaggle_output/kr-nn-smoke.log"
 }

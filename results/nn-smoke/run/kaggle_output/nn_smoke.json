@@ -1,0 +1,128 @@
+{
+  "env": {
+    "python": "3.13.15",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpus": 4,
+    "ram_gb": 33.7,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "torch": "2.11.0+cu128",
+    "cuda": true,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "tabm": "0.0.3",
+    "tabpfn": "9.2.0",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3"
+  },
+  "MLP": {
+    "fit_s": 1.5591671466827393,
+    "macro_f1": 0.8641645864997869,
+    "timing": {
+      "latency_us_b1_median": 10726.859,
+      "latency_us_b1_p95": 10963.9459,
+      "us_per_flow_b1024_median": 22.109767578125,
+      "throughput_flows_per_s_b1024": 45228.878886514474
+    },
+    "size": 560520,
+    "cx": {
+      "params": 77326,
+      "macs_per_flow": 76800
+    }
+  },
+  "TabM": {
+    "fit_s": 8.933436632156372,
+    "macro_f1": 0.9450649416315987,
+    "timing": {
+      "latency_us_b1_median": 11836.6355,
+      "latency_us_b1_p95": 12434.9288,
+      "us_per_flow_b1024_median": 641.511796875,
+      "throughput_flows_per_s_b1024": 1558.8177877184887
+    },
+    "size": 4948061,
+    "cx": {
+      "params": 1170304,
+      "k": 32
+    }
+  },
+  "EarlyExit-DNN": {
+    "fit_s": 6.831043720245361,
+    "macro_f1": 0.9504997927572678,
+    "timing": {
+      "latency_us_b1_median": 9753.050500000001,
+      "latency_us_b1_p95": 10669.529849999999,
+      "us_per_flow_b1024_median": 19.734017578125,
+      "throughput_flows_per_s_b1024": 50673.91857948338
+    },
+    "size": 607864,
+    "cx": {
+      "params": 88924,
+      "macs_exit1": 2816,
+      "macs_full": 88320,
+      "threshold": 0.638497354506037
+    }
+  },
+  "RealMLP": {
+    "fit_s": 7.115121364593506,
+    "macro_f1": 0.9755856134139883,
+    "timing": {
+      "latency_us_b1_median": 66291.06,
+      "latency_us_b1_p95": 70850.36145,
+      "us_per_flow_b1024_median": 69.5940615234375,
+      "throughput_flows_per_s_b1024": 14369.042100858354
+    },
+    "size": 712729,
+    "cx": {}
+  },
+  "TabPFN-v2": {
+    "fit_s": 0.335970401763916,
+    "macro_f1": 0.920649883423374,
+    "timing": {
+      "latency_us_b1_median": 15181354.3145,
+      "latency_us_b1_p95": 15303756.873949999,
+      "us_per_flow_b1024_median": 61036.26104296875,
+      "throughput_flows_per_s_b1024": 16.383703439763664
+    },
+    "size": -1,
+    "cx": {}
+  },
+  "XGBoost": {
+    "fit_s": 5.344172477722168,
+    "macro_f1": 0.927882726297488,
+    "timing": {
+      "latency_us_b1_median": 719.1714999999999,
+      "latency_us_b1_p95": 808.8052499999999,
+      "us_per_flow_b1024_median": 43.3270869140625,
+      "throughput_flows_per_s_b1024": 23080.250051970008
+    },
+    "size": 10424311,
+    "cx": {
+      "trees": 1400,
+      "nodes": 279470,
+      "best_iteration": 99,
+      "max_depth": 8
+    }
+  },
+  "TwoStage": {
+    "fit_s": 31.665547132492065,
+    "macro_f1": 0.8494023016683105,
+    "timing": {
+      "latency_us_b1_median": 22349.952,
+      "latency_us_b1_p95": 23717.668299999998,
+      "us_per_flow_b1024_median": 111.5435068359375,
+      "throughput_flows_per_s_b1024": 8965.111716191948
+    },
+    "size": 120806537,
+    "cx": {
+      "stage1_nodes": 4439,
+      "n_features": 20,
+      "rf_nodes": 715792
+    }
+  }
+}
