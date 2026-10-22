@@ -14,6 +14,8 @@ CTORS = {
     "RealMLP": M.RealMLP,
     "TabPFN-v2": M.TabPFNv2,
     "EarlyExit-DNN": M.EarlyExitDNN,
+    # vector-leaf XGBoost: one multi-output tree per round instead of one tree per class per round
+    "XGBvec": lambda **kw: M.XGB(**{"multi_strategy": "multi_output_tree", **kw}),
 }
 
 

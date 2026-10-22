@@ -53,7 +53,7 @@ def main():
             rec["error"] = repr(exc)
         (out / f"{key}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
         print(key, "ok" if "error" not in rec else rec["error"], flush=True)
-        time.sleep(0.5)
+        time.sleep(2.5)
 
 
 if __name__ == "__main__":

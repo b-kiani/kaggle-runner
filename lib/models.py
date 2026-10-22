@@ -125,11 +125,16 @@ class XGB(Base):
             random_state=seed, n_jobs=-1, max_bin=256, multi_strategy=self.p["multi_strategy"])
 
     def predict_proba(self, X):
-        return self.m.predict_proba(X)
+        """Bulk prediction (all cores); timing uses cpu_predict_fn (one thread)."""
+        b = self.m.get_booster()
+        b.set_param({"nthread": os.cpu_count() or 1, "device": "cpu"})
+        it = (0, int(self.m.best_iteration) + 1) if getattr(self.m, "best_iteration", None) is not None else (0, 0)
+        return np.asarray(b.inplace_predict(np.asarray(X, dtype=np.float32), iteration_range=it))
 
     def cpu_predict_fn(self):
-        """XGBoost's in-place predictor (no DMatrix construction), single thread, CPU."""
-        b = self.m.get_booster()
+        """XGBoost's in-place predictor (no DMatrix construction), single thread, CPU, on a private copy
+        of the booster so that bulk predictions elsewhere keep using all cores."""
+        b = self.m.get_booster().copy()
         b.set_param({"nthread": 1, "device": "cpu"})
         it = (0, int(self.m.best_iteration) + 1) if getattr(self.m, "best_iteration", None) is not None else (0, 0)
 
@@ -226,7 +231,14 @@ class LGBM(Base):
         return self
 
     def predict_proba(self, X):
-        return self.m.predict_proba(X, num_threads=1)
+        return self.m.predict_proba(X, num_threads=os.cpu_count() or 1)
+
+    def cpu_predict_fn(self):
+        m = self.m
+
+        def f(X):
+            return np.argmax(m.predict_proba(X, num_threads=1), axis=1)
+        return f
 
     def complexity(self):
         d = self.m.booster_.dump_model()

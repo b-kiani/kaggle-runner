@@ -1,0 +1,17 @@
+[
+ {"key": "geifman", "query": "Selective classification for deep neural networks Geifman El-Yaniv"},
+ {"key": "hinton_kd", "query": "Distilling the knowledge in a neural network Hinton Vinyals Dean"},
+ {"key": "shwartz", "doi": "10.1016/j.inffus.2021.11.011"},
+ {"key": "trepan", "query": "Extracting tree-structured representations of trained networks Craven Shavlik"},
+ {"key": "westfall", "query": "Optimally weighted, fixed sequence and gatekeeper multiple testing procedures Westfall Krishen"},
+ {"key": "dhaou", "doi": "10.1109/access.2026.3734121"},
+ {"key": "kumar_ee", "doi": "10.1109/iccubea69821.2026.11702467"},
+ {"key": "oliveira_reject", "doi": "10.1109/ijcnn60899.2024.10650735"},
+ {"key": "arp_sp", "doi": "10.1109/msec.2023.3287207"},
+ {"key": "frosst", "query": "Distilling a neural network into a soft decision tree Frosst Hinton"},
+ {"key": "classcond_cp", "doi": "10.52202/075280-2817"},
+ {"key": "cp_ids", "query": "conformal prediction risk control network intrusion detection guarantee"},
+ {"key": "iot_ids_edge_survey", "query": "lightweight intrusion detection Internet of Things edge survey resource constrained deployment 2025"},
+ {"key": "obaidat", "query": "Obaidat concept drift CICIoT2023 random forest isolation forest chronological split"},
+ {"key": "bauer", "query": "Multiple testing in clinical trials Bauer Statistics in Medicine 1991"}
+]
