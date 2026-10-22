@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Create the final experiments (stages G, T, C) for every dataset from one shared configuration.
+
+  python3 tools/make_final.py [--suffix v1]
+
+Every stage re-derives identical splits from (vector hash, seed); stage C reads stage G's models.
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PREP = {"ciciot2023": "bkiani86/kr-prep-data", "ciciomt2024": "bkiani86/kr-prep-data",
+        "ciciiot2025": "bkiani86/kr-prep-ciciiot2025"}
+POOL = {"ciciot2023": "native", "ciciomt2024": "merge", "ciciiot2025": "native"}
+
+SHARED = json.loads((ROOT / "tools" / "final_shared.json").read_text())
+
+
+def mk(template, name, cfg, exp):
+    subprocess.run([sys.executable, str(ROOT / "tools" / "mkexp.py"), template, name, json.dumps(cfg),
+                    "--experiment-json", json.dumps(exp)], check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suffix", default="")
+    ap.add_argument("--datasets", nargs="*", default=list(PREP))
+    a = ap.parse_args()
+    sfx = f"-{a.suffix}" if a.suffix else ""
+    S = SHARED
+    for ds in a.datasets:
+        base = {"dataset": ds, "seeds": S["seeds"], "pool_mode": POOL[ds], "weighting": S["weighting"],
+                "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
+        g = {**base, "models": S["g_models"], "model_kwargs": S["model_kwargs"]}
+        mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
+        t = {**base, "kwargs": S["tabpfn"]}
+        mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
+        c = {**base, "cpu_models": S["c_models"], "loaded_models": S["loaded_models"],
+             "realmlp_twin": S["model_kwargs"].get("RealMLP", {}), "model_kwargs": S["model_kwargs"],
+             "bench": S["bench"], "ours": S["ours"]}
+        c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
+        mk("cstage", f"c-{ds}{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
+                                         "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
+
+
+if __name__ == "__main__":
+    main()

@@ -37,6 +37,7 @@ from registry import make_model, test_subsample  # noqa: E402
 from validation import certify_plugin, positions, realised, resplit_validation_multi  # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, "cstage_config.json")))
+M.set_weighting(CFG.get("weighting", "none"))
 DS = CFG["dataset"]
 OURS_NAME = CFG.get("ours_name", "Ours")
 
@@ -177,6 +178,17 @@ def run_seed(seed):
     for k, v in timing.items():
         results.setdefault(k, {})["timing"] = v
         log(seed, k, f"{v['us_per_flow_b1024_median']:.2f} us/flow  b1 {v['latency_us_b1_median']:.1f} us")
+    save_json(results, tag, "c_results.json")
+    # the same benchmark on the natural traffic mix: test vectors drawn in proportion to how often they
+    # occur in the capture (duplicates are real repeated windows); matters for input-dependent cost
+    rng = np.random.default_rng(seed)
+    n_nat = bcfg.get("n_batches", 21) * 1024 + bcfg.get("n_single", 300) + 100
+    X_nat = Xte[rng.choice(len(Xte), size=n_nat, replace=True, p=cte / cte.sum())]
+    timing_nat = bench_all(cpu_fns, X_nat, rounds=bcfg.get("rounds", 3), n_single=bcfg.get("n_single", 300),
+                           n_batches=bcfg.get("n_batches", 21), seed=seed + 7, log=log)
+    for k, v in timing_nat.items():
+        results.setdefault(k, {})["timing_natural"] = v
+        log(seed, k, f"natural mix {v['us_per_flow_b1024_median']:.2f} us/flow")
     save_json(results, tag, "c_results.json")
     log(seed, "done")
 

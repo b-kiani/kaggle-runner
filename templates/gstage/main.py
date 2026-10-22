@@ -29,6 +29,7 @@ import models as M  # noqa: E402
 from registry import make_model, test_subsample  # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, "gstage_config.json")))
+M.set_weighting(CFG.get("weighting", "none"))
 DS = CFG["dataset"]
 NO_PICKLE = {"RealMLP"}
 
