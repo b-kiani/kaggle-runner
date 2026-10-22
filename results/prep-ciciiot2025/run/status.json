@@ -1,0 +1,29 @@
+{
+  "experiment": "prep-ciciiot2025",
+  "kernel": "bkiani86/kr-prep-ciciiot2025",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-prep-ciciiot2025",
+  "status": "complete",
+  "status_output": "bkiani86/kr-prep-ciciiot2025 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T15:36:05+00:00",
+  "files": [
+    {
+      "file": "ciciiot2025/meta.json",
+      "bytes": 11659
+    },
+    {
+      "file": "exp/prep_config.json",
+      "bytes": 2337
+    },
+    {
+      "file": "kr-prep-ciciiot2025.log",
+      "bytes": 1399
+    },
+    {
+      "file": "summaries/ciciiot2025.json",
+      "bytes": 11659
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|log|txt)$",
+  "download_output": "Output file downloaded to fetched/prep-ciciiot2025/kaggle_output/ciciiot2025/meta.json\nOutput file downloaded to fetched/prep-ciciiot2025/kaggle_output/exp/prep_config.json\nOutput file downloaded to fetched/prep-ciciiot2025/kaggle_output/summaries/ciciiot2025.json\nKernel log downloaded to fetched/prep-ciciiot2025/kaggle_output/kr-prep-ciciiot2025.log"
+}

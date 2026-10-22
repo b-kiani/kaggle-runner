@@ -1,0 +1,10 @@
+[{"stream_name":"stdout","time":67.913988177,"data":"[    65.5s] ciciiot2025 train {'rows': 148105, 'unique_vectors': 96226, 'duplicate_row_rate': 0.3502852705850579, 'conflicted_vectors': 26, 'rows_in_conflicted_vectors': 51556, 'unique_vectors_kept': 96200}\n"}
+,{"stream_name":"stdout","time":68.083214726,"data":"[    65.7s] ciciiot2025 test {'rows': 51251, 'unique_vectors': 51171, 'duplicate_row_rate': 0.0015609451522896611, 'conflicted_vectors': 1, 'rows_in_conflicted_vectors': 2, 'unique_vectors_kept': 51170}\n"}
+,{"stream_name":"stdout","time":68.136815676,"data":"[    65.7s] done\n"}
+,{"stream_name":"stderr","time":70.307062638,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":70.307091198,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":70.6201276,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":70.62015819,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":72.191004371,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":73.143095636,"data":"[NbConvertApp] Writing 312342 bytes to __results__.html\n"}
+]
