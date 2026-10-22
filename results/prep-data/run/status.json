@@ -1,0 +1,10 @@
+{
+  "experiment": "prep-data",
+  "kernel": "bkiani86/kr-prep-data",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-prep-data",
+  "status": "running",
+  "status_output": "bkiani86/kr-prep-data has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-10-22T12:35:47+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
