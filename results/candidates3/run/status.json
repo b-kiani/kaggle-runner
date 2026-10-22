@@ -2,9 +2,24 @@
   "experiment": "candidates3",
   "kernel": "bkiani86/kr-candidates3",
   "url": "https://www.kaggle.com/code/bkiani86/kr-candidates3",
-  "status": "running",
-  "status_output": "bkiani86/kr-candidates3 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-22T13:52:33+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-candidates3 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T14:08:39+00:00",
+  "files": [
+    {
+      "file": "candidates/datasense.json",
+      "bytes": 14993
+    },
+    {
+      "file": "candidates/error_diad.json",
+      "bytes": 2666
+    },
+    {
+      "file": "kr-candidates3.log",
+      "bytes": 22719
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Output file downloaded to fetched/candidates3/kaggle_output/candidates/datasense.json\nOutput file downloaded to fetched/candidates3/kaggle_output/candidates/error_diad.json\nKernel log downloaded to fetched/candidates3/kaggle_output/kr-candidates3.log"
 }

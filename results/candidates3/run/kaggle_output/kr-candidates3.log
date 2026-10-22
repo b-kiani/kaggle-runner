@@ -1,0 +1,115 @@
+[{"stream_name":"stdout","time":29.230656079,"data":"[    22.6s] DataSense rows 227191\n"}
+,{"stream_name":"stdout","time":184.706867996,"data":"[   178.1s] DataSense label2 {'random_split': (0.964815710456713, 0.9647593329932375), 'temporal_split': (0.9685067554906475, 0.9701575952829384)}\n"}
+,{"stream_name":"stdout","time":1032.580266198,"data":"[  1026.0s] DataSense label3 {'random_split': (0.771778301922117, 0.7387172304375162), 'temporal_split': (0.7693723085493979, 0.7324430536388733)}\n"}
+,{"stream_name":"stdout","time":1032.652605838,"data":"[  1026.1s] DIAD flow files 126\n"}
+,{"stream_name":"stderr","time":1036.347162276,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1036.347224351,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stdout","time":1039.276570198,"data":"[  1032.7s]   1/126\n"}
+,{"stream_name":"stderr","time":1041.349176601,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1041.349223046,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1046.839961249,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1046.840034585,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1058.257779394,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1058.257842142,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1067.235184109,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1067.235257978,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1071.362958529,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1071.363004799,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1075.285626542,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1075.285674969,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1082.560695154,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1082.560745161,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1083.199233566,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1083.199274688,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1083.850426696,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1083.850470031,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1084.527894594,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1084.527953848,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1085.150268419,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1085.150306542,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stdout","time":1085.2550984,"data":"[  1078.7s]   21/126\n"}
+,{"stream_name":"stderr","time":1085.746946385,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1085.746989922,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1089.053440785,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1089.053482251,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1090.227669758,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1090.227708469,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1090.837865573,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1090.837903949,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1091.41867485,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1091.418716325,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1092.006931789,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1092.006972585,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1092.692043906,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1092.692085279,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1093.297464593,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1093.297509158,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1093.901725427,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1093.901774302,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1094.696910168,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1094.696953373,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1095.341410603,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1095.341455431,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stdout","time":1096.920160237,"data":"[  1090.3s]   41/126\n"}
+,{"stream_name":"stderr","time":1107.645106554,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1107.645167231,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1108.551365767,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1108.551410306,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1110.553898584,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1110.553937161,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1111.35562819,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1111.355687864,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1112.197237038,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1112.197278193,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1112.862132915,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1112.862193352,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1113.625762058,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1113.625804723,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1114.386820947,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1114.386864528,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1115.154802633,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1115.154846228,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1117.528880732,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1117.528920647,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1118.191874861,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1118.191924733,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1118.912558095,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1118.91260295,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1119.784950759,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1119.784991611,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stdout","time":1198.490971471,"data":"[  1191.9s]   61/126\n"}
+,{"stream_name":"stderr","time":1230.31741587,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1230.317474942,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1276.997196157,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1276.99724779,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1398.430554316,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1398.430612158,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1457.761324894,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1457.761378186,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stderr","time":1474.845166082,"data":"main.py:136: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.\n"}
+,{"stream_name":"stderr","time":1474.845261334,"data":"  tt = pd.to_datetime(d.get(\"Timestamp\", pd.Series([None] * len(d))), errors=\"coerce\", dayfirst=True)\n"}
+,{"stream_name":"stdout","time":1490.971195438,"data":"[  1484.4s] diad FAILED Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1490.971239912,"data":"  File \"main.py\", line 184, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1490.971247852,"data":"    fn()\n"}
+,{"stream_name":"stdout","time":1490.97125375,"data":"    ~~^^\n"}
+,{"stream_name":"stdout","time":1490.971259441,"data":"  File \"main.py\", line 126, in diad\n"}
+,{"stream_name":"stdout","time":1490.971265661,"data":"    X = d[feats].apply(pd.to_numeric, errors=\"coerce\").to_numpy(np.float32)\n"}
+,{"stream_name":"stdout","time":1490.971272032,"data":"        ~^^^^^^^\n"}
+,{"stream_name":"stdout","time":1490.971277952,"data":"  File \"/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py\", line 4119, in __getitem__\n"}
+,{"stream_name":"stdout","time":1490.97128431,"data":"    indexer = self.columns._get_indexer_strict(key, \"columns\")[1]\n"}
+,{"stream_name":"stdout","time":1490.97129068,"data":"              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1490.971296567,"data":"  File \"/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py\", line 6212, in _get_indexer_strict\n"}
+,{"stream_name":"stdout","time":1490.971317961,"data":"    self._raise_if_missing(keyarr, indexer, axis_name)\n"}
+,{"stream_name":"stdout","time":1490.971322878,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1490.9713279,"data":"  File \"/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py\", line 6261, in _raise_if_missing\n"}
+,{"stream_name":"stdout","time":1490.971332853,"data":"    raise KeyError(f\"None of [{key}] are in the [{axis_name}]\")\n"}
+,{"stream_name":"stdout","time":1490.97134197,"data":"KeyError: \"None of [Index(['Protocol', 'Flow Duration', 'Total Fwd Packet', 'Total Bwd packets',\\n       'Total Length of Fwd Packet', 'Total Length of Bwd Packet',\\n       'Fwd Packet Length Max', 'Fwd Packet Length Min',\\n       'Fwd Packet Length Mean', 'Fwd Packet Length Std',\\n       'Bwd Packet Length Max', 'Bwd Packet Length Min',\\n       'Bwd Packet Length Mean', 'Bwd Packet Length Std', 'Flow Bytes/s',\\n       'Flow Packets/s', 'Flow IAT Mean', 'Flow IAT Std', 'Flow IAT Max',\\n       'Flow IAT Min', 'Fwd IAT Total', 'Fwd IAT Mean', 'Fwd IAT Std',\\n       'Fwd IAT Max', 'Fwd IAT Min', 'Bwd IAT Total', 'Bwd IAT Mean',\\n       'Bwd IAT Std', 'Bwd IAT Max', 'Bwd IAT Min', 'Fwd PSH Flags',\\n       'Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length',\\n       'Bwd Header Length', 'Fwd Packets/s', 'Bwd Packets/s',\\n       'Packet Length Min', 'Packet Length Max', 'Packet Length Mean',\\n       'Packet Length Std', 'Packet Length Variance', 'FIN Flag Count',\\n       'SYN Flag Count', 'RST Flag Count', 'PSH Flag Count', 'ACK Flag Count',\\n       'URG Flag Count', 'CWR Flag Count', 'ECE Flag Count', 'Down/Up Ratio',\\n       'Average Packet Size', 'Fwd Segment Size Avg', 'Bwd Segment Size Avg',\\n       'Fwd Bytes/Bulk Avg', 'Fwd Packet/Bulk Avg', 'Fwd Bulk Rate Avg',\\n       'Bwd Bytes/Bulk Avg', 'Bwd Packet/Bulk Avg', 'Bwd Bulk Rate Avg',\\n       'Subflow Fwd Packets', 'Subflow Fwd Bytes', 'Subflow Bwd Packets',\\n       'Subflow Bwd Bytes', 'FWD Init Win Bytes', 'Bwd Init Win Bytes',\\n       'Fwd Act Data Pkts', 'Fwd Seg Size Min', 'Active Mean', 'Active Std',\\n       'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max',\\n       'Idle Min'],\\n      dtype='object')] are in the [columns]\"\n"}
+,{"stream_name":"stdout","time":1490.971357057,"data":"\n"}
+,{"stream_name":"stdout","time":1490.978964209,"data":"[  1484.4s] done\n"}
+,{"stream_name":"stderr","time":1495.039282719,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1495.039322584,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1495.603390544,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1495.603419734,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1498.321420439,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1499.917755902,"data":"[NbConvertApp] Writing 310002 bytes to __results__.html\n"}
+]
