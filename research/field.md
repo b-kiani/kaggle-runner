@@ -108,3 +108,17 @@ assessment, trust, IIoT, healthcare/wearable IoT, secure architectures.
 - Le et al. 2022 (*Sensors*, 198 cit.): DT/RF + SHAP explanations for IoT IDS.
 → All compress a model into ONE smaller model used for every flow; none decide per flow when the cheap
   model's answer is trustworthy, and none certify the accuracy cost of using it.
+
+## Closest prior work found on 2026-10-23 (must be cited and differentiated)
+- Zhao, B.-G.; Zhan, Y. "Risk-Controlled Lightweight IoT Intrusion Detection via SHAP-Guided Feature
+  Pruning and Conformal Prediction", IEEE SmartIoT 2026, pp. 39–46, doi 10.1109/smartiot70864.2026.00014.
+  Grouped 8-class CICIoT2023; LightGBM pruned 46→15 features by SHAP; split conformal prediction as a
+  selective rule: singleton sets accepted, non-singleton/empty sets deferred (reject rate 0.08 at 90%
+  target coverage; accepted macro-F1 0.92). → marginal coverage guarantee of prediction sets on ONE
+  model with abstention; no expert fallback/cascade, no per-class recall or miss guarantee, no
+  efficiency gain from routing, no recalibration under drift, single dataset (grouped classes).
+- Kumar, S.; Musale, V. "An Early-Exit Hybrid Intrusion Detection Architecture for Resource-Constrained
+  IoT Edge Devices", ICCUBEA 2026, doi 10.1109/iccubea69821.2026.11702467 (heuristic early exit).
+- de Oliveira, Viegas, Santin et al., IJCNN 2024 (reject option for SCADA NIDS), doi 10.1109/ijcnn60899.2024.10650735.
+- Dhaou, F.M. IEEE Access 14:144218 (2026): correlation-based leakage screening is insufficient for
+  IoT/IIoT IDS benchmarks (redundant/shortcut features) → supports our leakage-aware protocol.
