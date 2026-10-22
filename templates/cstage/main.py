@@ -76,7 +76,7 @@ def run_seed(seed):
     sub = test_subsample(yte, CFG.get("test_sub_per_class", 200), seed)
     save_json({**environment(), "packages": PKG_VERSIONS, "config": CFG, "splits": D.summary(d),
                "test_sub_n": int(len(sub))}, tag, "c_run_info.json")
-    results, preds, cpu_fns = {}, {}, {}
+    results, preds, cpu_fns, fitted_cpu = {}, {}, {}, {}
 
     # ------------------------------------------------------------------ CPU baselines
     for name in CFG.get("cpu_models", []):
@@ -99,6 +99,7 @@ def run_seed(seed):
             results[name] = res
             preds[name] = p.astype(np.int16)
             cpu_fns[name] = m.cpu_predict_fn()
+            fitted_cpu[name] = m
             log(seed, name, f"F1={res['report']['macro_f1']:.4f} train={train_s:.0f}s")
         except Exception:
             results[name] = {"error": traceback.format_exc()}
@@ -141,7 +142,7 @@ def run_seed(seed):
     main_router = None
     for ei, ename in enumerate(([oc["expert"]] + oc.get("extra_experts", [])) if oc else []):
         try:
-            e = loaded.get(ename)
+            e = loaded.get(ename) or fitted_cpu.get(ename)
             if e is None:
                 log(seed, "fit expert", ename)
                 e = make_model(ename, d, CFG.get("model_kwargs", {})).fit(Xtr, ytr, Xva, yva, K, seed=seed)
