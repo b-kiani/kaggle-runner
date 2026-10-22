@@ -1,0 +1,112 @@
+{
+ "key": "hinton_kd",
+ "input": {
+  "key": "hinton_kd",
+  "query": "Distilling the knowledge in a neural network Hinton Vinyals Dean"
+ },
+ "candidates": [
+  {
+   "DOI": "10.7717/peerjcs.1650/fig-2",
+   "title": [
+    "Figure 2: The distinction between the conventional logits-based knowledge distillation (Hinton, Vinyals &amp; Dean, 2015) and TSKD proposed in this article."
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "component",
+   "URL": "https://doi.org/10.7717/peerjcs.1650/fig-2"
+  },
+  {
+   "DOI": "10.21437/interspeech.2023-190",
+   "title": [
+    "Distilling knowledge from Gaussian process teacher to neural network student"
+   ],
+   "author": [
+    {
+     "given": "Jeremy H. M.",
+     "family": "Wong",
+     "name": null
+    },
+    {
+     "given": "Huayun",
+     "family": "Zhang",
+     "name": null
+    },
+    {
+     "given": "Nancy F.",
+     "family": "Chen",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "INTERSPEECH 2023"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2023,
+      8,
+      20
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      8,
+      20
+     ]
+    ]
+   },
+   "page": "426-430",
+   "publisher": "ISCA",
+   "type": "proceedings-article",
+   "event": {
+    "name": "INTERSPEECH 2023",
+    "acronym": "interspeech_2023"
+   },
+   "URL": "https://doi.org/10.21437/interspeech.2023-190"
+  },
+  {
+   "DOI": "10.1002/essoar.10502348.1",
+   "title": [
+    "Distilling an Analog Ensemble into a Deep Neural Network"
+   ],
+   "author": [
+    {
+     "given": "Salvatore",
+     "family": "Candido",
+     "name": null
+    },
+    {
+     "given": "Aakanksha",
+     "family": "Singh",
+     "name": null
+    },
+    {
+     "given": "Luca Delle",
+     "family": "Monache",
+     "name": null
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      2,
+      20
+     ]
+    ]
+   },
+   "publisher": "Wiley",
+   "type": "posted-content",
+   "URL": "https://doi.org/10.1002/essoar.10502348.1"
+  }
+ ]
+}

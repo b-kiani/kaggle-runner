@@ -1,0 +1,119 @@
+{
+ "key": "westfall",
+ "input": {
+  "key": "westfall",
+  "query": "Optimally weighted, fixed sequence and gatekeeper multiple testing procedures Westfall Krishen"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1016/s0378-3758(01)00077-5",
+   "title": [
+    "Optimally weighted, fixed sequence and gatekeeper multiple testing procedures"
+   ],
+   "author": [
+    {
+     "given": "Peter H.",
+     "family": "Westfall",
+     "name": null
+    },
+    {
+     "given": "Alok",
+     "family": "Krishen",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Journal of Statistical Planning and Inference"
+   ],
+   "short-container-title": [
+    "Journal of Statistical Planning and Inference"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2001,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      11
+     ]
+    ]
+   },
+   "volume": "99",
+   "issue": "1",
+   "page": "25-40",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/s0378-3758(01)00077-5"
+  },
+  {
+   "DOI": "10.32614/cran.package.fixseqmtp",
+   "title": [
+    "FixSeqMTP: Fixed Sequence Multiple Testing Procedures"
+   ],
+   "author": [
+    {
+     "given": null,
+     "family": null,
+     "name": "Yalin Zhu, Wenge Guo"
+    }
+   ],
+   "container-title": [
+    "CRAN: Contributed Packages"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2016,
+      12,
+      1
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      12,
+      1
+     ]
+    ]
+   },
+   "publisher": "The R Foundation",
+   "type": "dataset",
+   "URL": "https://doi.org/10.32614/cran.package.fixseqmtp"
+  },
+  {
+   "DOI": "10.7287/peerj.15369v0.1/reviews/2",
+   "title": [
+    "Peer Review #2 of \"Weighted multiple testing procedures in genome-wide association studies (v0.1)\""
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023,
+      6,
+      15
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      6,
+      15
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "peer-review",
+   "URL": "https://doi.org/10.7287/peerj.15369v0.1/reviews/2"
+  }
+ ]
+}

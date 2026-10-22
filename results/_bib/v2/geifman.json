@@ -1,0 +1,286 @@
+{
+ "key": "geifman",
+ "input": {
+  "key": "geifman",
+  "query": "Selective classification for deep neural networks Geifman El-Yaniv"
+ },
+ "candidates": [
+  {
+   "DOI": "10.52202/075280-0996",
+   "title": [
+    "Window-Based Distribution Shift Detection for Deep Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Guy",
+     "family": "Bar-Shalom",
+     "name": null
+    },
+    {
+     "given": "Yonatan",
+     "family": "Geifman",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "El-Yaniv",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 36"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "page": "22978-22998",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 36",
+    "theme": "37th Conference on Neural Information Processing Systems (NeurIPS 2023)",
+    "location": "New Orleans, Louisiana, USA",
+    "acronym": "NeurIPS 2023",
+    "number": "36",
+    "start": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2023,
+       12,
+       16
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/075280-0996"
+  },
+  {
+   "DOI": "10.52202/079017-3526",
+   "title": [
+    "Hierarchical Selective Classification"
+   ],
+   "author": [
+    {
+     "given": "Shani",
+     "family": "Goren",
+     "name": null
+    },
+    {
+     "given": "Ido",
+     "family": "Galil",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "El-Yaniv",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 37"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "page": "111047-111073",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 37",
+    "theme": "38th Conference on Neural Information Processing Systems (NeurIPS 2024)",
+    "location": "Vancouver, BC, Canada",
+    "acronym": "NeurIPS 2024",
+    "number": "37",
+    "start": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       10
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2024,
+       12,
+       15
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/079017-3526"
+  },
+  {
+   "DOI": "10.52202/085713-3294",
+   "title": [
+    "FFN Fusion: Rethinking Sequential Computation in Large Language Models"
+   ],
+   "author": [
+    {
+     "given": "Akhiad",
+     "family": "Bercovich",
+     "name": null
+    },
+    {
+     "given": "Mohammed",
+     "family": "Dabbah",
+     "name": null
+    },
+    {
+     "given": "Omri",
+     "family": "Puny",
+     "name": null
+    },
+    {
+     "given": "Ido",
+     "family": "Galil",
+     "name": null
+    },
+    {
+     "given": "Amnon",
+     "family": "Geifman",
+     "name": null
+    },
+    {
+     "given": "Yonatan",
+     "family": "Geifman",
+     "name": null
+    },
+    {
+     "given": "Izik",
+     "family": "Golan",
+     "name": null
+    },
+    {
+     "given": "Ehud",
+     "family": "Karpas",
+     "name": null
+    },
+    {
+     "given": "Itay",
+     "family": "Levy",
+     "name": null
+    },
+    {
+     "given": "Zach",
+     "family": "Moshe",
+     "name": null
+    },
+    {
+     "given": "Najeeb",
+     "family": "Nabwani",
+     "name": null
+    },
+    {
+     "given": "Tomer",
+     "family": "Ronen",
+     "name": null
+    },
+    {
+     "given": "Itamar",
+     "family": "Schen",
+     "name": null
+    },
+    {
+     "given": "Ido",
+     "family": "Shahaf",
+     "name": null
+    },
+    {
+     "given": "Oren",
+     "family": "Tropp",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "Zilberstein",
+     "name": null
+    },
+    {
+     "given": "Ran",
+     "family": "El-Yaniv",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Advances in Neural Information Processing Systems 38"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "page": "109279-109305",
+   "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+   "type": "proceedings-article",
+   "event": {
+    "name": "Advances in Neural Information Processing Systems 38",
+    "theme": "39th Conference on Neural Information Processing Systems (NeurIPS 2025)",
+    "location": "San Diego, California, USA and Mexico City, Mexico",
+    "acronym": "NeurIPS 2025",
+    "number": "38",
+    "start": {
+     "date-parts": [
+      [
+       2025,
+       11,
+       30
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2025,
+       12,
+       7
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.52202/085713-3294"
+  }
+ ]
+}

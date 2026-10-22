@@ -1,0 +1,83 @@
+{
+ "key": "arp_sp",
+ "input": {
+  "key": "arp_sp",
+  "doi": "10.1109/msec.2023.3287207"
+ },
+ "match": {
+  "DOI": "10.1109/msec.2023.3287207",
+  "title": [
+   "Lessons Learned on Machine Learning for Computer Security"
+  ],
+  "author": [
+   {
+    "given": "Daniel",
+    "family": "Arp",
+    "name": null
+   },
+   {
+    "given": "Erwin",
+    "family": "Quiring",
+    "name": null
+   },
+   {
+    "given": "Feargus",
+    "family": "Pendlebury",
+    "name": null
+   },
+   {
+    "given": "Alexander",
+    "family": "Warnecke",
+    "name": null
+   },
+   {
+    "given": "Fabio",
+    "family": "Pierazzi",
+    "name": null
+   },
+   {
+    "given": "Christian",
+    "family": "Wressnegger",
+    "name": null
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Cavallaro",
+    "name": null
+   },
+   {
+    "given": "Konrad",
+    "family": "Rieck",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "IEEE Security &amp; Privacy"
+  ],
+  "short-container-title": [
+   "IEEE Secur. Privacy"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2023,
+     9
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     9
+    ]
+   ]
+  },
+  "volume": "21",
+  "issue": "5",
+  "page": "72-77",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article",
+  "URL": "https://doi.org/10.1109/msec.2023.3287207"
+ }
+}

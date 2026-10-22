@@ -1,0 +1,143 @@
+{
+ "key": "obaidat",
+ "input": {
+  "key": "obaidat",
+  "query": "Obaidat concept drift CICIoT2023 random forest isolation forest chronological split"
+ },
+ "candidates": [
+  {
+   "DOI": "10.7717/peerj-cs.3907/table-16",
+   "title": [
+    "Table 16: Generalization under a chronological split (drift-oriented evaluation)."
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "PeerJ",
+   "type": "component",
+   "URL": "https://doi.org/10.7717/peerj-cs.3907/table-16"
+  },
+  {
+   "DOI": "10.3390/e23070859",
+   "title": [
+    "Measuring the Effectiveness of Adaptive Random Forest for Handling Concept Drift in Big Data Streams"
+   ],
+   "author": [
+    {
+     "given": "Abdulaziz O.",
+     "family": "AlQabbany",
+     "name": null
+    },
+    {
+     "given": "Aqil M.",
+     "family": "Azmi",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Entropy"
+   ],
+   "short-container-title": [
+    "Entropy"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      7,
+      4
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      7,
+      4
+     ]
+    ]
+   },
+   "volume": "23",
+   "issue": "7",
+   "page": "859",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/e23070859"
+  },
+  {
+   "DOI": "10.1109/icaace65325.2025.11019964",
+   "title": [
+    "Unsupervised Concept Drift Detection and Adaptation Based on Random Forest"
+   ],
+   "author": [
+    {
+     "given": "Liusha",
+     "family": "Yang",
+     "name": null
+    },
+    {
+     "given": "Zhongwen",
+     "family": "Peng",
+     "name": null
+    },
+    {
+     "given": "Haosheng",
+     "family": "Yu",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "2025 8th International Conference on Advanced Algorithms and Control Engineering (ICAACE)"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      3,
+      21
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      3,
+      21
+     ]
+    ]
+   },
+   "page": "2540-2543",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "event": {
+    "name": "2025 8th International Conference on Advanced Algorithms and Control Engineering (ICAACE)",
+    "location": "Shanghai, China",
+    "start": {
+     "date-parts": [
+      [
+       2025,
+       3,
+       21
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2025,
+       3,
+       23
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.1109/icaace65325.2025.11019964"
+  }
+ ]
+}

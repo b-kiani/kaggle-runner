@@ -1,0 +1,141 @@
+{
+ "key": "trepan",
+ "input": {
+  "key": "trepan",
+  "query": "Extracting tree-structured representations of trained networks Craven Shavlik"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1016/b978-1-55860-335-6.50013-1",
+   "title": [
+    "Using Sampling and Queries to Extract Rules from Trained Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Mark W.",
+     "family": "Craven",
+     "name": null
+    },
+    {
+     "given": "Jude W.",
+     "family": "Shavlik",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Machine Learning Proceedings 1994"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1994
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1994
+     ]
+    ]
+   },
+   "page": "37-45",
+   "publisher": "Elsevier",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781558603356"
+   ],
+   "URL": "https://doi.org/10.1016/b978-1-55860-335-6.50013-1"
+  },
+  {
+   "DOI": "10.3390/computers9040079",
+   "title": [
+    "Structured (De)composable Representations Trained with Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Graham",
+     "family": "Spinks",
+     "name": null
+    },
+    {
+     "given": "Marie-Francine",
+     "family": "Moens",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Computers"
+   ],
+   "short-container-title": [
+    "Computers"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      2
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      10,
+      2
+     ]
+    ]
+   },
+   "volume": "9",
+   "issue": "4",
+   "page": "79",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.3390/computers9040079"
+  },
+  {
+   "DOI": "10.1016/b978-1-55860-307-3.50016-2",
+   "title": [
+    "Learning Symbolic Rules Using Artificial Neural Networks"
+   ],
+   "author": [
+    {
+     "given": "Mark W.",
+     "family": "Craven",
+     "name": null
+    },
+    {
+     "given": "Jude W.",
+     "family": "Shavlik",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Machine Learning Proceedings 1993"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1993
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1993
+     ]
+    ]
+   },
+   "page": "73-80",
+   "publisher": "Elsevier",
+   "type": "book-chapter",
+   "ISBN": [
+    "9781558603073"
+   ],
+   "URL": "https://doi.org/10.1016/b978-1-55860-307-3.50016-2"
+  }
+ ]
+}

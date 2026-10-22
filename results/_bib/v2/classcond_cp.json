@@ -1,0 +1,87 @@
+{
+ "key": "classcond_cp",
+ "input": {
+  "key": "classcond_cp",
+  "doi": "10.52202/075280-2817"
+ },
+ "match": {
+  "DOI": "10.52202/075280-2817",
+  "title": [
+   "Class-Conditional Conformal Prediction with Many Classes"
+  ],
+  "author": [
+   {
+    "given": "Tiffany",
+    "family": "Ding",
+    "name": null
+   },
+   {
+    "given": "Anastasios",
+    "family": "Angelopoulos",
+    "name": null
+   },
+   {
+    "given": "Stephen",
+    "family": "Bates",
+    "name": null
+   },
+   {
+    "given": "Michael",
+    "family": "Jordan",
+    "name": null
+   },
+   {
+    "given": "Ryan",
+    "family": "Tibshirani",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "Advances in Neural Information Processing Systems 36"
+  ],
+  "short-container-title": [],
+  "published-print": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "page": "64555-64576",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "type": "proceedings-article",
+  "event": {
+   "name": "Advances in Neural Information Processing Systems 36",
+   "theme": "37th Conference on Neural Information Processing Systems (NeurIPS 2023)",
+   "location": "New Orleans, Louisiana, USA",
+   "acronym": "NeurIPS 2023",
+   "number": "36",
+   "start": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      10
+     ]
+    ]
+   },
+   "end": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      16
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.52202/075280-2817"
+ }
+}

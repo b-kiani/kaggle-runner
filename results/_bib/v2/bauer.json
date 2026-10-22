@@ -1,0 +1,143 @@
+{
+ "key": "bauer",
+ "input": {
+  "key": "bauer",
+  "query": "Multiple testing in clinical trials Bauer Statistics in Medicine 1991"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1002/sim.4780100609",
+   "title": [
+    "Multiple testing in clinical trials"
+   ],
+   "author": [
+    {
+     "given": "P.",
+     "family": "Bauer",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Statistics in Medicine"
+   ],
+   "short-container-title": [
+    "Statistics in Medicine"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1991,
+      6
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2006,
+      10,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1991,
+      6
+     ]
+    ]
+   },
+   "volume": "10",
+   "issue": "6",
+   "page": "871-890",
+   "publisher": "Wiley",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1002/sim.4780100609"
+  },
+  {
+   "DOI": "10.1002/sim.4780100712",
+   "title": [
+    "Approximate multinormal probabilities applied to correlated multiple endpoints in clinical trials"
+   ],
+   "author": [
+    {
+     "given": "Susan",
+     "family": "James",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Statistics in Medicine"
+   ],
+   "short-container-title": [
+    "Statistics in Medicine"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      1991,
+      7
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2006,
+      10,
+      12
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      1991,
+      7
+     ]
+    ]
+   },
+   "volume": "10",
+   "issue": "7",
+   "page": "1123-1135",
+   "publisher": "Wiley",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1002/sim.4780100712"
+  },
+  {
+   "DOI": "10.1201/9781584889854-9",
+   "title": [
+    "Analysis of Multiple Endpoints in Clinical Trials"
+   ],
+   "container-title": [
+    "Multiple Testing Problems in Pharmaceutical Statistics"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2009,
+      12,
+      8
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      12,
+      8
+     ]
+    ]
+   },
+   "page": "149-182",
+   "publisher": "Chapman and Hall/CRC",
+   "type": "book-chapter",
+   "ISBN": [
+    "9780429191862"
+   ],
+   "URL": "https://doi.org/10.1201/9781584889854-9"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "key": "iot_ids_edge_survey",
+ "input": {
+  "key": "iot_ids_edge_survey",
+  "query": "lightweight intrusion detection Internet of Things edge survey resource constrained deployment 2025"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1109/jiot.2026.3744483",
+   "title": [
+    "Co-design of Lightweight Intrusion Detection and FPGA Deployment for Resource-Constrained In-Vehicle Networks"
+   ],
+   "author": [
+    {
+     "given": "Sha",
+     "family": "Huan",
+     "name": null
+    },
+    {
+     "given": "Ziyang",
+     "family": "Chen",
+     "name": null
+    },
+    {
+     "given": "Zhiquan",
+     "family": "Liu",
+     "name": null
+    },
+    {
+     "given": "Cong",
+     "family": "Peng",
+     "name": null
+    },
+    {
+     "given": "Yuanqin",
+     "family": "Xu",
+     "name": null
+    },
+    {
+     "given": "Yan",
+     "family": "He",
+     "name": null
+    },
+    {
+     "given": "Wenli",
+     "family": "Shang",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "IEEE Internet of Things Journal"
+   ],
+   "short-container-title": [
+    "IEEE Internet Things J."
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "page": "1-1",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1109/jiot.2026.3744483"
+  },
+  {
+   "DOI": "10.1007/s43926-026-00513-5",
+   "title": [
+    "A review of lightweight intrusion detection and security mechanisms for resource constrained IoT and WSNs"
+   ],
+   "author": [
+    {
+     "given": "Osama A.",
+     "family": "Khashan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Discover Internet of Things"
+   ],
+   "short-container-title": [
+    "Discov Internet Things"
+   ],
+   "published-online": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      26
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      9,
+      26
+     ]
+    ]
+   },
+   "volume": "6",
+   "issue": "1",
+   "article-number": "171",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s43926-026-00513-5"
+  },
+  {
+   "DOI": "10.1016/j.iot.2025.101818",
+   "title": [
+    "A lightweight edge-DL intrusion detection system for IoT sustainable smart-agriculture"
+   ],
+   "author": [
+    {
+     "given": "A.",
+     "family": "Villafranca",
+     "name": null
+    },
+    {
+     "given": "Maria-Dolores",
+     "family": "Cano",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Internet of Things"
+   ],
+   "short-container-title": [
+    "Internet of Things"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      11
+     ]
+    ]
+   },
+   "volume": "34",
+   "page": "101818",
+   "article-number": "101818",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1016/j.iot.2025.101818"
+  }
+ ]
+}

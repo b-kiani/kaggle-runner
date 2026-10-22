@@ -1,0 +1,52 @@
+{
+ "key": "shwartz",
+ "input": {
+  "key": "shwartz",
+  "doi": "10.1016/j.inffus.2021.11.011"
+ },
+ "match": {
+  "DOI": "10.1016/j.inffus.2021.11.011",
+  "title": [
+   "Tabular data: Deep learning is not all you need"
+  ],
+  "author": [
+   {
+    "given": "Ravid",
+    "family": "Shwartz-Ziv",
+    "name": null
+   },
+   {
+    "given": "Amitai",
+    "family": "Armon",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "Information Fusion"
+  ],
+  "short-container-title": [
+   "Information Fusion"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2022,
+     5
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     5
+    ]
+   ]
+  },
+  "volume": "81",
+  "page": "84-90",
+  "publisher": "Elsevier BV",
+  "type": "journal-article",
+  "URL": "https://doi.org/10.1016/j.inffus.2021.11.011"
+ }
+}

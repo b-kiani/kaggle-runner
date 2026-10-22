@@ -1,0 +1,71 @@
+{
+ "key": "kumar_ee",
+ "input": {
+  "key": "kumar_ee",
+  "doi": "10.1109/iccubea69821.2026.11702467"
+ },
+ "match": {
+  "DOI": "10.1109/iccubea69821.2026.11702467",
+  "title": [
+   "An Early-Exit Hybrid Intrusion Detection Architecture for Resource-Constrained Iot Edge Devices"
+  ],
+  "author": [
+   {
+    "given": "Sushant",
+    "family": "Kumar",
+    "name": null
+   },
+   {
+    "given": "Vinayak",
+    "family": "Musale",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "2026 10th International Conference on Computing, Communication, Control &amp; Automation (ICCUBEA)"
+  ],
+  "short-container-title": [],
+  "published-print": {
+   "date-parts": [
+    [
+     2026,
+     8
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     8
+    ]
+   ]
+  },
+  "page": "1-7",
+  "publisher": "IEEE",
+  "type": "proceedings-article",
+  "event": {
+   "name": "2026 10th International Conference on Computing, Communication, Control & Automation (ICCUBEA)",
+   "location": "Pune, India",
+   "start": {
+    "date-parts": [
+     [
+      2026,
+      8,
+      21
+     ]
+    ]
+   },
+   "end": {
+    "date-parts": [
+     [
+      2026,
+      8,
+      22
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.1109/iccubea69821.2026.11702467"
+ }
+}

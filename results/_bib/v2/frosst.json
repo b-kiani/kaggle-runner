@@ -1,0 +1,152 @@
+{
+ "key": "frosst",
+ "input": {
+  "key": "frosst",
+  "query": "Distilling a neural network into a soft decision tree Frosst Hinton"
+ },
+ "candidates": [
+  {
+   "DOI": "10.1007/s00500-019-04066-4",
+   "title": [
+    "Hybridized neural network and decision tree based classifier for prognostic decision making in breast cancers"
+   ],
+   "author": [
+    {
+     "given": "A.",
+     "family": "Suresh",
+     "name": null
+    },
+    {
+     "given": "R.",
+     "family": "Udendhran",
+     "name": null
+    },
+    {
+     "given": "M.",
+     "family": "Balamurgan",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Soft Computing"
+   ],
+   "short-container-title": [
+    "Soft Comput"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020,
+      6
+     ]
+    ]
+   },
+   "published-online": {
+    "date-parts": [
+     [
+      2019,
+      5,
+      17
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2019,
+      5,
+      17
+     ]
+    ]
+   },
+   "volume": "24",
+   "issue": "11",
+   "page": "7947-7953",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "URL": "https://doi.org/10.1007/s00500-019-04066-4"
+  },
+  {
+   "DOI": "10.1021/acs.jcim.4c01186.s001",
+   "title": [
+    "ChemXTree: A Feature-Enhanced Graph Neural Network-Neural Decision Tree Framework for ADMET Prediction"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      null
+     ]
+    ]
+   },
+   "publisher": "American Chemical Society (ACS)",
+   "type": "component",
+   "URL": "https://doi.org/10.1021/acs.jcim.4c01186.s001"
+  },
+  {
+   "DOI": "10.5220/0009351801940200",
+   "title": [
+    "Decision Tree Extraction using Trained Neural Network"
+   ],
+   "author": [
+    {
+     "given": "Nikola",
+     "family": "Vasilev",
+     "name": null
+    },
+    {
+     "given": "Zheni",
+     "family": "Mincheva",
+     "name": null
+    },
+    {
+     "given": "Ventsislav",
+     "family": "Nikolov",
+     "name": null
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 9th International Conference on Smart Cities and Green ICT Systems"
+   ],
+   "published-print": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   },
+   "issued": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   },
+   "page": "194-200",
+   "publisher": "SCITEPRESS - Science and Technology Publications",
+   "type": "proceedings-article",
+   "event": {
+    "name": "9th International Conference on Smart Cities and Green ICT Systems",
+    "start": {
+     "date-parts": [
+      [
+       2020,
+       5,
+       2
+      ]
+     ]
+    },
+    "location": "Prague, Czech Republic",
+    "end": {
+     "date-parts": [
+      [
+       2020,
+       5,
+       4
+      ]
+     ]
+    }
+   },
+   "URL": "https://doi.org/10.5220/0009351801940200"
+  }
+ ]
+}

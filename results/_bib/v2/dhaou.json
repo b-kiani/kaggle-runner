@@ -1,0 +1,45 @@
+{
+ "key": "dhaou",
+ "input": {
+  "key": "dhaou",
+  "doi": "10.1109/access.2026.3734121"
+ },
+ "match": {
+  "DOI": "10.1109/access.2026.3734121",
+  "title": [
+   "Correlation-Based Leakage Screening is Insufficient for IoT/IIoT Intrusion-Detection Benchmarks: Evidence of Redundant Shortcut Encoding in Edge-IIoTset"
+  ],
+  "author": [
+   {
+    "given": "Fatma Mohammed",
+    "family": "Dhaou",
+    "name": null
+   }
+  ],
+  "container-title": [
+   "IEEE Access"
+  ],
+  "short-container-title": [
+   "IEEE Access"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "volume": "14",
+  "page": "144218-144230",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article",
+  "URL": "https://doi.org/10.1109/access.2026.3734121"
+ }
+}
