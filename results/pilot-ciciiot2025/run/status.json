@@ -1,0 +1,10 @@
+{
+  "experiment": "pilot-ciciiot2025",
+  "kernel": "bkiani86/kr-pilot-ciciiot2025",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-pilot-ciciiot2025",
+  "status": "running",
+  "status_output": "bkiani86/kr-pilot-ciciiot2025 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-10-22T17:41:17+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
