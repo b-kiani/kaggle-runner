@@ -212,6 +212,7 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
              "expert_report": detection_report(yte, yhat["test"], classes, benign_index=benign),
              "expert_report_sub": detection_report(yte[sub], yhat["test"][sub], classes, benign_index=benign),
              "screener_train_seconds": screener_s, "screener_leaves": int(tree.get_n_leaves()),
+             "screener_size_bytes": int(M._pickle_size(tree)),
              "screener_nodes": int(tree.tree_.node_count), "screener_depth": int(tree.get_depth()),
              "screener_only_report": detection_report(yte, tree.predict(Xte), classes, benign_index=benign),
              "_screener_fn": tree.predict}
