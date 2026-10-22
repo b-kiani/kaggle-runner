@@ -18,6 +18,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FINISHED = {"complete", "error", "cancelacknowledged", "cancelrequested"}
+# Only small result files come back by default; data products (e.g. .parquet, .npy) stay on Kaggle
+# and are reused by later kernels through `kernels` sources.
+DEFAULT_PATTERN = r".*\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$"
 
 
 def run(cmd):
@@ -66,7 +69,13 @@ def main() -> int:
     if status in FINISHED:
         dl = out / "kaggle_output"
         dl.mkdir(exist_ok=True)
-        code, dl_out = run(["kaggle", "kernels", "output", kernel, "-p", str(dl), "-o"])
+        pattern = DEFAULT_PATTERN
+        cfg_path = Path("experiments") / args.name / "experiment.json"
+        if cfg_path.exists():
+            pattern = json.loads(cfg_path.read_text()).get("fetch_pattern", DEFAULT_PATTERN)
+        record["fetch_pattern"] = pattern
+        code, dl_out = run(["kaggle", "kernels", "output", kernel, "-p", str(dl), "-o",
+                            "--file-pattern", pattern])
         record["download_output"] = dl_out[-4000:]
         limit = args.max_file_mb * 1024 * 1024
         for p in sorted(dl.rglob("*")):

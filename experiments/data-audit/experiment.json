@@ -1,0 +1,12 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "datasets": [
+    "madhavmalhotra/unb-cic-iot-dataset",
+    "outstandard09/ciciomt2024",
+    "dhoogla/edgeiiotset",
+    "baderbotaiban/cic-iiot-2025-datasense-csv-mirror",
+    "mostafaaliogab/cic-iot-diad-2024-dataset"
+  ],
+  "timeout_seconds": 21600
+}
