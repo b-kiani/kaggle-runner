@@ -1,0 +1,10 @@
+{
+  "experiment": "nn-smoke",
+  "kernel": "bkiani86/kr-nn-smoke",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-nn-smoke",
+  "status": "running",
+  "status_output": "bkiani86/kr-nn-smoke has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-10-22T12:09:33+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
