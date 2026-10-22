@@ -75,6 +75,16 @@ class XGB(Base):
     def predict_proba(self, X):
         return self.m.predict_proba(X)
 
+    def cpu_predict_fn(self):
+        """XGBoost's in-place predictor (no DMatrix construction), single thread, CPU."""
+        b = self.m.get_booster()
+        b.set_param({"nthread": 1, "device": "cpu"})
+        it = (0, int(self.m.best_iteration) + 1) if getattr(self.m, "best_iteration", None) is not None else (0, 0)
+
+        def f(X):
+            return np.argmax(b.inplace_predict(X, iteration_range=it), axis=1)
+        return f
+
     def complexity(self):
         b = self.m.get_booster()
         trees = b.trees_to_dataframe()
@@ -175,15 +185,27 @@ def _expand(P, classes, K):
 
 # ============================================================================ neural nets (shared)
 class _Prep:
-    """Quantile normalisation fitted on training data only (standard for tabular NNs)."""
+    """Quantile normalisation to a standard normal, fitted on training data only (standard for
+    tabular NNs). Fitting uses sklearn's QuantileTransformer; inference uses an equivalent
+    per-feature linear interpolation onto precomputed normal scores, which avoids sklearn's
+    per-call overhead (~10 ms per call) so that timing reflects the models, not the wrapper."""
 
     def fit(self, X, seed=0):
+        from scipy.stats import norm
         self.qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal",
                                       subsample=200_000, random_state=seed).fit(X)
+        q = self.qt.quantiles_.T.astype(np.float64)          # (d, n_quantiles)
+        refs = norm.ppf(np.clip(self.qt.references_, 1e-7, 1 - 1e-7))
+        self.q = [np.ascontiguousarray(q[j]) for j in range(q.shape[0])]
+        self.r = refs.astype(np.float64)
         return self
 
     def __call__(self, X):
-        return np.clip(self.qt.transform(X), -5, 5).astype(np.float32)
+        X = np.asarray(X)
+        out = np.empty(X.shape, dtype=np.float32)
+        for j, qj in enumerate(self.q):
+            out[:, j] = np.interp(X[:, j], qj, self.r)
+        return np.clip(out, -5, 5, out=out)
 
 
 def _class_weights(y, K):
