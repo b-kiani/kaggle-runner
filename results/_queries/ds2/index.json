@@ -1,0 +1,74 @@
+[
+  {
+    "i": 0,
+    "query": "quota",
+    "file": "00_quota.txt",
+    "returncode": 0
+  },
+  {
+    "i": 1,
+    "query": "datasets list --user dhoogla",
+    "file": "01_datasets_list_user_dhoogla.txt",
+    "returncode": 0
+  },
+  {
+    "i": 2,
+    "query": "datasets metadata sohamkatlariwala/ciciot2023-preprocessed-leakage-fixed",
+    "file": "02_datasets_metadata_sohamkatlariwala_ciciot2023_preprocessed_leakage_fixed.txt",
+    "returncode": 0
+  },
+  {
+    "i": 3,
+    "query": "datasets metadata dhoogla/edgeiiotset",
+    "file": "03_datasets_metadata_dhoogla_edgeiiotset.txt",
+    "returncode": 0
+  },
+  {
+    "i": 4,
+    "query": "datasets metadata outstandard09/ciciomt2024",
+    "file": "04_datasets_metadata_outstandard09_ciciomt2024.txt",
+    "returncode": 0
+  },
+  {
+    "i": 5,
+    "query": "datasets metadata baderbotaiban/cic-iiot-2025-datasense-csv-mirror",
+    "file": "05_datasets_metadata_baderbotaiban_cic_iiot_2025_datasense_csv_mirror.txt",
+    "returncode": 0
+  },
+  {
+    "i": 6,
+    "query": "datasets files madhavmalhotra/unb-cic-iot-dataset --page-size 20",
+    "file": "06_datasets_files_madhavmalhotra_unb_cic_iot_dataset_page_size_20.txt",
+    "returncode": 0
+  },
+  {
+    "i": 7,
+    "query": "datasets files outstandard09/ciciomt2024 --page-size 60",
+    "file": "07_datasets_files_outstandard09_ciciomt2024_page_size_60.txt",
+    "returncode": 0
+  },
+  {
+    "i": 8,
+    "query": "datasets files mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot --page-size 60",
+    "file": "08_datasets_files_mohamedamineferrag_edgeiiotset_cyber_security_dataset_of_iot_iiot.txt",
+    "returncode": 0
+  },
+  {
+    "i": 9,
+    "query": "datasets files dhoogla/edgeiiotset --page-size 60",
+    "file": "09_datasets_files_dhoogla_edgeiiotset_page_size_60.txt",
+    "returncode": 0
+  },
+  {
+    "i": 10,
+    "query": "datasets files baderbotaiban/cic-iiot-2025-datasense-csv-mirror --page-size 60",
+    "file": "10_datasets_files_baderbotaiban_cic_iiot_2025_datasense_csv_mirror_page_size_60.txt",
+    "returncode": 0
+  },
+  {
+    "i": 11,
+    "query": "datasets files sohamkatlariwala/ciciot2023-preprocessed-leakage-fixed",
+    "file": "11_datasets_files_sohamkatlariwala_ciciot2023_preprocessed_leakage_fixed.txt",
+    "returncode": 0
+  }
+]

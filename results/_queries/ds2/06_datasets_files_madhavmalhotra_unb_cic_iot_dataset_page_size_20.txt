@@ -1,0 +1,25 @@
+$ kaggle datasets files madhavmalhotra/unb-cic-iot-dataset --page-size 20
+
+Next Page Token = CfDJ8JDwKpgsc5hJpcljKjpYpOGkwN3yF6oxpcbu9fdXJfg04CHshtlaArz4nk5DrJpJLYVMlEq_Y3rng7ExfXzrS3QC-AYdjWa51Z7Whs-6wqCR_OF2FahOuddaIrNz8gIkfI8TJLnrQSXDnEUcu_YzkUXrn-9YwrbNldxL0FqoZ6E8aq4RqIVqDAu2V0obD4lnocCZPy4nxHeWNGFf-vBrpSRDSKqb0ddnoA
+name                                                                                   size  creationDate                
+---------------------------------------------------------------------------------  --------  --------------------------  
+wataiData/README - README.pdf                                                       1280322  2023-09-06 14:06:28.339000  
+wataiData/csv/CICIoT2023/part-00000-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  70337132  2023-09-06 14:07:18.893000  
+wataiData/csv/CICIoT2023/part-00001-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  64480675  2023-09-06 14:06:39.901000  
+wataiData/csv/CICIoT2023/part-00002-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  81098243  2023-09-06 14:07:51.327000  
+wataiData/csv/CICIoT2023/part-00003-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  68051400  2023-09-06 14:06:56.872000  
+wataiData/csv/CICIoT2023/part-00004-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  67007207  2023-09-06 14:06:48.906000  
+wataiData/csv/CICIoT2023/part-00005-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  70729011  2023-09-06 14:07:24.483000  
+wataiData/csv/CICIoT2023/part-00006-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  68849887  2023-09-06 14:07:05.714000  
+wataiData/csv/CICIoT2023/part-00007-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  67153124  2023-09-06 14:06:50.879000  
+wataiData/csv/CICIoT2023/part-00008-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  72588116  2023-09-06 14:07:33.288000  
+wataiData/csv/CICIoT2023/part-00009-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  67055876  2023-09-06 14:06:49.839000  
+wataiData/csv/CICIoT2023/part-00010-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  74085935  2023-09-06 14:07:39.178000  
+wataiData/csv/CICIoT2023/part-00011-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  65390551  2023-09-06 14:06:42.111000  
+wataiData/csv/CICIoT2023/part-00012-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  70266581  2023-09-06 14:07:17.840000  
+wataiData/csv/CICIoT2023/part-00013-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  70324474  2023-09-06 14:07:18.443000  
+wataiData/csv/CICIoT2023/part-00014-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  63581910  2023-09-06 14:06:37.955000  
+wataiData/csv/CICIoT2023/part-00015-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  79141048  2023-09-06 14:07:50.175000  
+wataiData/csv/CICIoT2023/part-00016-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  68612370  2023-09-06 14:07:03.819000  
+wataiData/csv/CICIoT2023/part-00017-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  65811521  2023-09-06 14:06:43.954000  
+wataiData/csv/CICIoT2023/part-00018-363d1ba3-8ab5-4f96-bc25-4d5862db7cb9-c000.csv  69052134  2023-09-06 14:07:06.968000

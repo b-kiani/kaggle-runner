@@ -1,0 +1,11 @@
+$ kaggle datasets files dhoogla/edgeiiotset --page-size 60
+
+name                                                        size  creationDate                
+----------------------------------------------------  ----------  --------------------------  
+README.md                                                   2359  2026-09-02 17:15:17.110000  
+SOURCE_AUDIT.md                                             6420  2026-09-02 17:15:17.011000  
+VERSION.md                                                   242  2026-09-02 17:15:17.080000  
+edgeiiotset_scenarios_v1_ml_ready.manifest.json            13067  2026-09-02 17:15:17.055000  
+edgeiiotset_scenarios_v1_ml_ready.parquet              342805435  2026-09-02 17:15:26.374000  
+edgeiiotset_scenarios_v1_with_metadata.manifest.json       12219  2026-09-02 17:15:17.056000  
+edgeiiotset_scenarios_v1_with_metadata.parquet        1495940821  2026-09-02 17:15:52.728000

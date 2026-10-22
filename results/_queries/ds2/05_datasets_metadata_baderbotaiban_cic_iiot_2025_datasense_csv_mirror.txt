@@ -1,0 +1,3 @@
+$ kaggle datasets metadata baderbotaiban/cic-iiot-2025-datasense-csv-mirror
+
+Downloaded metadata to queries/ds2/meta_05/dataset-metadata.json

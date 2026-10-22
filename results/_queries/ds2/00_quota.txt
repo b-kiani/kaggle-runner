@@ -1,0 +1,6 @@
+$ kaggle quota
+
+resource  used   remaining  total   refreshAt            
+--------  -----  ---------  ------  -------------------  
+GPU       0.01h  29.99h     30.00h  2026-10-24T00:00:00  
+TPU       0.00h  20.00h     20.00h  2026-10-24T00:00:00

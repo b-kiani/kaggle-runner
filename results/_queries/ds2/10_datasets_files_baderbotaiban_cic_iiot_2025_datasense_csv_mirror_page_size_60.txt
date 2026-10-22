@@ -1,0 +1,45 @@
+$ kaggle datasets files baderbotaiban/cic-iiot-2025-datasense-csv-mirror --page-size 60
+
+name                                                                                           size  creationDate                
+----------------------------------------------------------------------------------------  ---------  --------------------------  
+README.pdf                                                                                   110924  2026-03-11 02:47:19.861000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_10sec.csv                          220263694  2026-03-11 02:47:30.365000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_1sec.csv                           759131083  2026-03-11 02:47:47.886000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_2sec.csv                           427819975  2026-03-11 02:47:42.874000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_3sec.csv                           307104588  2026-03-11 02:47:42.304000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_4sec.csv                           240813523  2026-03-11 02:47:41.926000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_5sec.csv                           202905952  2026-03-11 02:47:42.605000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_6sec.csv                           174994619  2026-03-11 02:47:42.830000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_7sec.csv                           144885437  2026-03-11 02:47:42.838000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_8sec.csv                           263715219  2026-03-11 02:47:48.642000  
+cic-iiot-2025/cic-iiot-2025/attack_data/attack_samples_9sec.csv                           214655807  2026-03-11 02:47:48.999000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_10sec.csv.tar.xz.sha256        199  2026-03-11 02:47:42.454000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_1sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.512000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_2sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.529000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_3sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.518000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_4sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.522000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_5sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.438000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_6sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.517000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_7sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.497000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_8sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.481000  
+cic-iiot-2025/cic-iiot-2025/attack_data/checksums/attack_samples_9sec.csv.tar.xz.sha256         198  2026-03-11 02:47:42.491000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_10sec.csv                           16011043  2026-03-11 02:47:42.797000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_1sec.csv                            97671120  2026-03-11 02:47:45.309000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_2sec.csv                            53980093  2026-03-11 02:47:44.423000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_3sec.csv                            39226897  2026-03-11 02:47:43.700000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_4sec.csv                            31532303  2026-03-11 02:47:44.143000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_5sec.csv                            26797998  2026-03-11 02:47:43.921000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_6sec.csv                            23455913  2026-03-11 02:47:44.140000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_7sec.csv                            20859948  2026-03-11 02:47:43.811000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_8sec.csv                            18872388  2026-03-11 02:47:44.107000  
+cic-iiot-2025/cic-iiot-2025/benign_data/benign_samples_9sec.csv                            17300444  2026-03-11 02:47:44.111000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_10sec.csv.tar.xz.sha256        187  2026-03-11 02:47:43.682000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_1sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.716000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_2sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.721000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_3sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.691000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_4sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.657000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_5sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.778000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_6sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.714000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_7sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.807000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_8sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.761000  
+cic-iiot-2025/cic-iiot-2025/benign_data/checksums/benign_samples_9sec.csv.tar.xz.sha256         186  2026-03-11 02:47:43.827000

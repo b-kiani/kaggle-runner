@@ -1,0 +1,24 @@
+$ kaggle datasets list --user dhoogla
+
+ref                             title                                 size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+------------------------------  ------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+dhoogla/cicids2017              CIC-IDS2017                      237925705  2022-08-11 22:03:13.570000          20275         99                1  
+dhoogla/unswnb15                UNSW-NB15                         12286680  2024-09-09 09:28:06.997000          20596        114                1  
+dhoogla/csecicids2018           CSE-CIC-IDS2018                  633773771  2022-08-11 22:13:03.093000           7387         53                1  
+dhoogla/cicidscollection        CIC-IDS-Collection               864681190  2022-11-09 15:59:09.177000           4260         39                1  
+dhoogla/cicddos2019             CIC-DDoS2019                      30141235  2022-08-11 22:21:08.757000          20253         82                1  
+dhoogla/nfbotiotv2              NF-BoT-IoT-V2                    441585668  2023-01-14 10:34:20.047000           3696          7                1  
+dhoogla/nftoniotv2              NF-ToN-IoT-V2                    182742035  2023-01-14 11:12:48.687000          27401         12                1  
+dhoogla/nfcsecicids2018v2       NF-CSE-CIC-IDS2018-V2            531522342  2023-01-14 11:24:57.123000          29021          8                1  
+dhoogla/nfunswnb15v2            NF-UNSW-NB15-V2                   49538453  2023-01-13 20:36:09.737000          63534         13                1  
+dhoogla/cicmalmem2022           CIC-MalMem2022                     3472673  2023-08-04 14:04:10.420000           1491          5                1  
+dhoogla/ember-2018-v2-features  Ember-2018-V2-features          2397694192  2024-04-23 13:24:16.017000           5531         28                1  
+dhoogla/distrinetcicids2017     Distrinet-CIC-IDS2017            228464283  2023-01-11 14:37:46.017000            784         15                1  
+dhoogla/bodmas                  BODMAS                           763292563  2025-02-20 12:32:38.223000           1248         11                1  
+dhoogla/ctu13                   CTU-13                           106892232  2022-08-12 10:46:28.350000           3839         21                1  
+dhoogla/nf-cse-cic-ids2018      NF-CSE-CIC-IDS2018                53056404  2023-01-13 17:52:39.820000            492          7                1  
+dhoogla/nslkdd                  NSL-KDD                            2006292  2022-11-09 10:28:11.390000           2106         24                1  
+dhoogla/cidds001                CIDDS-001                         23665522  2022-08-12 10:13:47.520000            964          9                1  
+dhoogla/cccscicandmal2020       CCCS-CIC-AndMal-2020              26145986  2022-09-08 12:11:16.047000           1532         10                1  
+dhoogla/nfbotiot                NF-BoT-IoT                         1843778  2023-01-13 17:37:28.630000            913          9                1  
+dhoogla/distrinetcsecicids2018  UNSW-Distrinet-CSE-CIC-IDS2018  5922975760  2023-01-12 00:49:14.510000            440          9                1

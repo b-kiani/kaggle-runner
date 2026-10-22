@@ -1,0 +1,8 @@
+$ kaggle datasets files sohamkatlariwala/ciciot2023-preprocessed-leakage-fixed
+
+name                 size  creationDate                
+--------------  ---------  --------------------------  
+description.md       6838  2026-09-14 07:25:39.488000  
+test.csv         37686012  2026-09-14 07:25:40.718000  
+train.csv       175865195  2026-09-14 07:25:43.931000  
+val.csv          37687852  2026-09-14 07:25:41.870000

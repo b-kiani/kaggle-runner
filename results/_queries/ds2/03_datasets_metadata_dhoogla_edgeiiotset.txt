@@ -1,0 +1,3 @@
+$ kaggle datasets metadata dhoogla/edgeiiotset
+
+Downloaded metadata to queries/ds2/meta_03/dataset-metadata.json

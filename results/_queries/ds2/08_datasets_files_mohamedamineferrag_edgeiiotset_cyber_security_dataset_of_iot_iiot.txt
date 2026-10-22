@@ -1,0 +1,56 @@
+$ kaggle datasets files mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot --page-size 60
+
+name                                                                                              size  creationDate                
+------------------------------------------------------------------------------------------  ----------  --------------------------  
+Edge-IIoTset dataset/Attack traffic/Backdoor_attack.csv                                       17889603  2022-03-18 14:43:43.542000  
+Edge-IIoTset dataset/Attack traffic/Backdoor_attack.pcap                                       6694092  2022-03-18 14:43:43.469000  
+Edge-IIoTset dataset/Attack traffic/DDoS HTTP Flood Attacks.pcap                              28307602  2022-03-18 14:43:44.009000  
+Edge-IIoTset dataset/Attack traffic/DDoS ICMP Flood Attacks.pcap                             212434878  2022-03-18 14:43:49.583000  
+Edge-IIoTset dataset/Attack traffic/DDoS TCP SYN Flood Attacks.pcap                          282613890  2022-03-18 14:43:51.788000  
+Edge-IIoTset dataset/Attack traffic/DDoS UDP Flood Attacks.pcap                              247560012  2022-03-18 14:43:53.207000  
+Edge-IIoTset dataset/Attack traffic/DDoS_HTTP_Flood_attack.csv                                95709749  2022-03-18 14:43:50.323000  
+Edge-IIoTset dataset/Attack traffic/DDoS_ICMP_Flood_attack.csv                               892080000  2022-03-18 14:44:06.614000  
+Edge-IIoTset dataset/Attack traffic/DDoS_TCP_SYN_Flood_attack.csv                            941188405  2022-03-18 14:44:10.943000  
+Edge-IIoTset dataset/Attack traffic/DDoS_UDP_Flood_attack.csv                                900233551  2022-03-18 14:44:12.568000  
+Edge-IIoTset dataset/Attack traffic/MITM (ARP spoofing + DNS) Attack.pcap                       127852  2022-03-18 14:43:56.680000  
+Edge-IIoTset dataset/Attack traffic/MITM_attack.csv                                             329947  2022-03-18 14:43:56.678000  
+Edge-IIoTset dataset/Attack traffic/OS Fingerprinting attack.pcap                               114041  2022-03-18 14:43:56.696000  
+Edge-IIoTset dataset/Attack traffic/OS_Fingerprinting_attack.csv                                311171  2022-03-18 14:43:56.708000  
+Edge-IIoTset dataset/Attack traffic/Password attacks.pcap                                    194557494  2022-03-18 14:44:01.497000  
+Edge-IIoTset dataset/Attack traffic/Password_attack.csv                                      653290138  2022-03-18 14:44:11.338000  
+Edge-IIoTset dataset/Attack traffic/Port Scanning attack.pcap                                  1801807  2022-03-18 14:43:59.904000  
+Edge-IIoTset dataset/Attack traffic/Port_Scanning_attack.csv                                   7335171  2022-03-18 14:43:59.960000  
+Edge-IIoTset dataset/Attack traffic/Ransomware attack.pcap                                     2842688  2022-03-18 14:43:59.940000  
+Edge-IIoTset dataset/Attack traffic/Ransomware_attack.csv                                      7592169  2022-03-18 14:44:00.093000  
+Edge-IIoTset dataset/Attack traffic/SQL injection attack.pcap                                  8173215  2022-03-18 14:44:00.198000  
+Edge-IIoTset dataset/Attack traffic/SQL_injection_attack.csv                                  26933868  2022-03-18 14:44:00.670000  
+Edge-IIoTset dataset/Attack traffic/Uploading attack.pcap                                      5488666  2022-03-18 14:44:00.311000  
+Edge-IIoTset dataset/Attack traffic/Uploading_attack.csv                                      17513308  2022-03-18 14:44:00.711000  
+Edge-IIoTset dataset/Attack traffic/Vulnerability scanner attack.pcap                        140377652  2022-03-18 14:44:03.476000  
+Edge-IIoTset dataset/Attack traffic/Vulnerability_scanner_attack.csv                         175747472  2022-03-18 14:44:04.728000  
+Edge-IIoTset dataset/Attack traffic/XSS attacks.pcap                                           2068899  2022-03-18 14:44:01.550000  
+Edge-IIoTset dataset/Attack traffic/XSS_attack.csv                                             6963363  2022-03-18 14:44:01.557000  
+Edge-IIoTset dataset/Normal traffic/Distance/Distance.csv                                    366056131  2022-03-18 14:44:09.417000  
+Edge-IIoTset dataset/Normal traffic/Distance/Distance.pcap                                    85424784  2022-03-18 14:44:05.096000  
+Edge-IIoTset dataset/Normal traffic/Flame_Sensor/Flame_Sensor.csv                            343523471  2022-03-18 14:44:10.460000  
+Edge-IIoTset dataset/Normal traffic/Flame_Sensor/Flame_Sensor.pcap                            79692841  2022-03-18 14:44:06.712000  
+Edge-IIoTset dataset/Normal traffic/Heart_Rate/Heart_Rate.csv                                 52569102  2022-03-18 14:44:06.189000  
+Edge-IIoTset dataset/Normal traffic/Heart_Rate/Heart_Rate.pcap                                12840229  2022-03-18 14:44:05.597000  
+Edge-IIoTset dataset/Normal traffic/IR_Receiver/IR_Receiver.csv                              412738438  2022-03-18 14:44:13.996000  
+Edge-IIoTset dataset/Normal traffic/IR_Receiver/IR_Receiver.pcap                              96912648  2022-03-18 14:44:09.291000  
+Edge-IIoTset dataset/Normal traffic/Modbus/Modbus.csv                                         67899662  2022-03-18 14:44:09.005000  
+Edge-IIoTset dataset/Normal traffic/Modbus/Modbus.pcap                                        21040950  2022-03-18 14:44:08.437000  
+Edge-IIoTset dataset/Normal traffic/Soil_Moisture/Soil_Moisture.csv                          381588722  2022-03-18 14:44:17.765000  
+Edge-IIoTset dataset/Normal traffic/Soil_Moisture/Soil_Moisture.pcap                          89832523  2022-03-18 14:44:12.850000  
+Edge-IIoTset dataset/Normal traffic/Sound_Sensor/Sound_Sensor.csv                            478970099  2022-03-18 14:44:20.939000  
+Edge-IIoTset dataset/Normal traffic/Sound_Sensor/Sound_Sensor.pcap                           112118593  2022-03-18 14:44:15.715000  
+Edge-IIoTset dataset/Normal traffic/Temperature_and_Humidity/Temperature_and_Humidity.csv    922587674  2022-03-18 14:44:45.248000  
+Edge-IIoTset dataset/Normal traffic/Temperature_and_Humidity/Temperature_and_Humidity.pcap   345868816  2022-03-18 14:44:30.926000  
+Edge-IIoTset dataset/Normal traffic/Water_Level/Water_Level.csv                              731458402  2022-03-18 14:44:45.925000  
+Edge-IIoTset dataset/Normal traffic/Water_Level/Water_Level.pcap                             172482137  2022-03-18 14:44:30.785000  
+Edge-IIoTset dataset/Normal traffic/phValue/phValue.csv                                      237328348  2022-03-18 14:44:12.917000  
+Edge-IIoTset dataset/Normal traffic/phValue/phValue.pcap                                      56548929  2022-03-18 14:44:10.350000  
+Edge-IIoTset dataset/Selected dataset for ML and DL/DNN-EdgeIIoT-dataset.csv                1217413981  2022-03-18 14:45:12.949000  
+Edge-IIoTset dataset/Selected dataset for ML and DL/ML-EdgeIIoT-dataset.csv                   82184390  2022-03-18 14:44:43.313000  
+Edge_IIoTset__DatasetFL.pdf                                                                    5445952  2022-03-18 14:43:43.158000  
+Readme.txt                                                                                        7348  2022-03-18 14:43:43.040000
