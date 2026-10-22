@@ -58,6 +58,7 @@ def collect(root):
             if not (g or c or o or t):
                 continue
             timing = {k: v.get("timing") for k, v in (c or {}).items() if isinstance(v, dict)}
+            timing_nat = {k: v.get("timing_natural") for k, v in (c or {}).items() if isinstance(v, dict)}
 
             def row(method, rep=None, rep_sub=None, size=None, train_s=None, extra=None):
                 r = {"dataset": ds, "seed": seed, "method": method, **_metrics(rep), **_metrics(rep_sub, "sub_"),
@@ -66,6 +67,10 @@ def collect(root):
                 if tm:
                     r.update({"us_per_flow": tm["us_per_flow_b1024_median"], "us_per_flow_mean": tm["us_per_flow_b1024_mean"],
                               "latency_b1_us": tm["latency_us_b1_median"], "latency_b1_p95_us": tm["latency_us_b1_p95"]})
+                tn = timing_nat.get(method)
+                if tn:
+                    r.update({"us_per_flow_natural": tn["us_per_flow_b1024_median"],
+                              "latency_b1_us_natural": tn["latency_us_b1_median"]})
                 r.update(extra or {})
                 rows.append(r)
             for m in G_MODELS:
