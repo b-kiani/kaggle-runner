@@ -34,9 +34,12 @@ def _load(path):
         return None
 
 
+SUFFIX = ""   # experiment-name suffix of the final runs, e.g. "-v1" (set from the command line)
+
+
 def _find(root, stage, ds, seed, fname):
-    hits = glob.glob(os.path.join(root, f"{stage}-{ds}*", "run", "kaggle_output", ds, f"seed{seed}", fname))
-    return sorted(hits)[-1] if hits else None
+    path = os.path.join(root, f"{stage}-{ds}{SUFFIX}", "run", "kaggle_output", ds, f"seed{seed}", fname)
+    return path if os.path.exists(path) else None
 
 
 def _metrics(rep, prefix=""):
@@ -127,7 +130,10 @@ def main():
     ap.add_argument("--root", default=".results/results")
     ap.add_argument("--out", default="analysis/out")
     ap.add_argument("--exclude", nargs="*", default=[OURS + "-secure"])
+    ap.add_argument("--suffix", default="")
     a = ap.parse_args()
+    global SUFFIX
+    SUFFIX = a.suffix
     os.makedirs(a.out, exist_ok=True)
     df = collect(a.root)
     df.to_csv(os.path.join(a.out, "rows.csv"), index=False)

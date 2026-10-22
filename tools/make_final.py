@@ -28,6 +28,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suffix", default="")
     ap.add_argument("--datasets", nargs="*", default=list(PREP))
+    ap.add_argument("--capture", action="store_true", help="also create the CICIoMT2024 capture-split run")
     a = ap.parse_args()
     sfx = f"-{a.suffix}" if a.suffix else ""
     S = SHARED
@@ -44,6 +45,25 @@ def main():
         c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
         mk("cstage", f"c-{ds}{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
                                          "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
+    if a.capture:
+        make_capture_split(sfx)
+
+
+def make_capture_split(sfx=""):
+    """CICIoMT2024 under the official capture split (secondary robustness analysis, CPU only): baselines
+    that train on CPU, CatBoost (CPU) as expert, source- vs target-pool calibration, label-free recal."""
+    S = SHARED
+    ds = "ciciomt2024"
+    o = dict(S["ours"])
+    o.update({"extra_experts": [], "ablations": False, "depth_sweep": [], "sweep_eps_cons": [], "sweep_delta": [],
+              "cal_sizes": [], "validation": {"R": 100, "n_cal": ["default"]}, "evasion": None})
+    c = {"dataset": ds, "seeds": S["seeds"][:3], "pool_mode": "native", "weighting": S["weighting"],
+         "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps"),
+         "cpu_models": ["DecisionTree", "LightGBM", "RandomForest", "CatBoost"], "loaded_models": [],
+         "realmlp_twin": None, "model_kwargs": S["model_kwargs"], "bench": {"rounds": 1, "n_single": 60, "n_batches": 6},
+         "ours": o}
+    mk("cstage", f"c-{ds}-capture{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds]],
+                                             "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
 
 
 if __name__ == "__main__":

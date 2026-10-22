@@ -36,9 +36,13 @@ def style(m):
     return FS.METHOD_STYLE.get(m, ("#555555", "o"))
 
 
-def load_ours(root, ds):
+SUFFIX = ""
+
+
+def load_ours(root, ds, suffix=None):
     out = []
-    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}*", "run", "kaggle_output", ds, "seed*", "ours.json"))):
+    sfx = SUFFIX if suffix is None else suffix
+    for f in sorted(glob.glob(os.path.join(root, f"c-{ds}{sfx}", "run", "kaggle_output", ds, "seed*", "ours.json"))):
         d = json.load(open(f))
         k = next(iter(d))
         if "error" not in d[k]:
@@ -207,7 +211,10 @@ def main():
     ap.add_argument("--agg", default="analysis/out")
     ap.add_argument("--out", default="paper/figures")
     ap.add_argument("--ours-name", default="Ours")
+    ap.add_argument("--suffix", default="")
     a = ap.parse_args()
+    global SUFFIX
+    SUFFIX = a.suffix
     FS.apply()
     os.makedirs(a.out, exist_ok=True)
     df = pd.read_csv(os.path.join(a.agg, "rows.csv"))
