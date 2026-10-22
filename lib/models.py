@@ -99,19 +99,30 @@ class XGB(Base):
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         import xgboost as xgb
         dev = "cuda" if _device() == "cuda" else "cpu"
-        if self.p["multi_strategy"] != "one_output_per_tree":
-            dev = "cpu"  # vector-leaf trees: CPU hist only
-        self.m = xgb.XGBClassifier(
+        self.m = self._make(xgb, dev, n_classes, seed)
+        self.weighting = WEIGHTING
+        sw_va = _sw(yva)
+        try:
+            self.m.fit(Xtr, ytr, sample_weight=_sw(ytr), eval_set=[(Xva, yva)],
+                       sample_weight_eval_set=[sw_va] if sw_va is not None else None, verbose=False)
+        except Exception as exc:
+            if dev != "cuda":
+                raise
+            # e.g. vector-leaf trees without GPU support in this build: train on the CPU instead
+            log("XGBoost GPU training failed, using CPU:", str(exc)[:200])
+            self.m = self._make(xgb, "cpu", n_classes, seed)
+            self.m.fit(Xtr, ytr, sample_weight=_sw(ytr), eval_set=[(Xva, yva)],
+                       sample_weight_eval_set=[sw_va] if sw_va is not None else None, verbose=False)
+        self.train_device = str(self.m.get_params().get("device"))
+        self.m.set_params(device="cpu", n_jobs=1)
+        return self
+
+    def _make(self, xgb, dev, n_classes, seed):
+        return xgb.XGBClassifier(
             n_estimators=self.p["n_estimators"], learning_rate=self.p["learning_rate"],
             max_depth=self.p["max_depth"], tree_method="hist", device=dev, objective="multi:softprob",
             num_class=n_classes, eval_metric="mlogloss", early_stopping_rounds=self.p["early"],
             random_state=seed, n_jobs=-1, max_bin=256, multi_strategy=self.p["multi_strategy"])
-        self.weighting = WEIGHTING
-        sw_va = _sw(yva)
-        self.m.fit(Xtr, ytr, sample_weight=_sw(ytr), eval_set=[(Xva, yva)],
-                   sample_weight_eval_set=[sw_va] if sw_va is not None else None, verbose=False)
-        self.m.set_params(device="cpu", n_jobs=1)
-        return self
 
     def predict_proba(self, X):
         return self.m.predict_proba(X)
