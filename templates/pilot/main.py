@@ -13,6 +13,9 @@ import traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "lib"))
 
+from setup_env import ensure  # noqa: E402
+PKG_VERSIONS = ensure()
+
 import numpy as np  # noqa: E402
 
 from bench import set_runtime_threads, time_predict  # noqa: E402
@@ -59,7 +62,7 @@ def make_model(name, d):
 
 def main():
     seed_everything(SEED)
-    save_json(environment(), DS, "environment.json")
+    save_json({**environment(), "packages": PKG_VERSIONS}, DS, "environment.json")
     d = D.load(DS, SEED, CFG.get("caps"))
     classes, benign = d["classes"], d["benign_index"]
     K = len(classes)

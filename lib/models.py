@@ -324,7 +324,10 @@ class TabM(Base):
         emb = None
         if self.cfg["use_ple"]:
             if Xt_tensor is not None:
-                self.bins = rne.compute_bins(Xt_tensor, n_bins=self.cfg["n_bins"])
+                try:
+                    self.bins = rne.compute_bins(Xt_tensor, n_bins=self.cfg["n_bins"])
+                except TypeError:
+                    self.bins = rne.compute_bins(Xt_tensor)
             emb = rne.PiecewiseLinearEmbeddings(self.bins, d_embedding=16, activation=False, version="B")
         return tabm.TabM.make(n_num_features=d, cat_cardinalities=[], d_out=K, num_embeddings=emb,
                               k=self.cfg["k"], n_blocks=self.cfg["n_blocks"], d_block=self.cfg["d_block"])
@@ -391,10 +394,24 @@ class RealMLP(Base):
         self.m = RealMLP_TD_Classifier(device=_device(), random_state=seed, n_cv=1, n_refit=0,
                                        n_epochs=self.n_epochs, verbosity=0)
         self.m.fit(Xtr, ytr, Xva, yva)
+        self.fit_timing_data(Xtr, ytr)
         return self
 
     def predict_proba(self, X):
         return _expand(self.m.predict_proba(X), getattr(self.m, "classes_", np.arange(self.K)), self.K)
+
+    def cpu_predict_fn(self):
+        """Inference cost depends only on the architecture, so a CPU twin with the same
+        configuration, trained for one epoch on a small subset, is timed on the CPU."""
+        from pytabkit import RealMLP_TD_Classifier
+        Xs, ys = self._timing_data
+        twin = RealMLP_TD_Classifier(device="cpu", random_state=0, n_cv=1, n_refit=0, n_epochs=1, verbosity=0)
+        twin.fit(Xs, ys)
+        return twin.predict
+
+    def fit_timing_data(self, X, y):
+        idx = _stratified_cap(y, 5000, 0)
+        self._timing_data = (X[idx], y[idx])
 
     def size_bytes(self):
         return _pickle_size(self.m)

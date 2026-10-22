@@ -10,12 +10,13 @@ import os
 import numpy as np
 import pandas as pd
 
-DEFAULT_CAPS = {"train": 30_000, "val": 5_000, "cal_a": 20_000, "cal_b": 20_000, "test": 20_000}
+DEFAULT_CAPS = {"train": 30_000, "val": 5_000, "cal_a": 20_000, "cal_b": 20_000, "cal_b_src": 20_000,
+                "test": 20_000}
 
 # fraction boundaries for a single pool, and for official train/test pools
 SINGLE_POOL = {"train": (0.00, 0.55), "val": (0.55, 0.60), "cal_a": (0.60, 0.70),
                "cal_b": (0.70, 0.80), "test": (0.80, 1.00)}
-TRAIN_POOL = {"train": (0.00, 0.80), "val": (0.80, 0.87), "cal_a": (0.87, 1.00)}
+TRAIN_POOL = {"train": (0.00, 0.75), "val": (0.75, 0.80), "cal_a": (0.80, 0.90), "cal_b_src": (0.90, 1.00)}
 TEST_POOL = {"cal_b": (0.00, 0.40), "test": (0.40, 1.00)}
 
 
