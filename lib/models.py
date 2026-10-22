@@ -199,6 +199,17 @@ class CatBoost(Base):
             return cl[np.argmax(m.predict(X, prediction_type="RawFormulaVal", thread_count=1), axis=1)]
         return f
 
+    def to_cpu(self):
+        """Re-load the fitted model into a plain CPU CatBoostClassifier (drops GPU training parameters)."""
+        from catboost import CatBoostClassifier
+        with tempfile.TemporaryDirectory() as td:
+            f = os.path.join(td, "m.cbm")
+            self.m.save_model(f)
+            m2 = CatBoostClassifier()
+            m2.load_model(f)
+        self.m = m2
+        return self
+
     def complexity(self):
         return {"trees": int(self.m.tree_count_), "depth": self.p["depth"],
                 "leaf_values": int(self.m.tree_count_ * (2 ** self.p["depth"]) * self.K),
