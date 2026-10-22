@@ -1,0 +1,5 @@
+{
+  "experiment": "smoke-test",
+  "ok": false,
+  "error": "KAGGLE_API_TOKEN is not set (add it as a repository secret)."
+}
