@@ -94,6 +94,20 @@ def main() -> int:
         accel = None
 
     build = Path(tempfile.mkdtemp(prefix="kr-build-"))
+    # Shared code: experiment.json "include": ["lib"] copies repo-level folders into the bundle.
+    includes = cfg.get("include", [])
+    if includes:
+        staged = Path(tempfile.mkdtemp(prefix="kr-stage-")) / name
+        shutil.copytree(folder, staged)
+        repo_root = Path(__file__).resolve().parent.parent
+        for inc in includes:
+            src = (repo_root / inc).resolve()
+            if not src.is_dir() or repo_root not in src.parents:
+                sys.exit(f"include '{inc}' must be a folder inside the repository")
+            shutil.copytree(src, staged / Path(inc).name, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        folder = staged
+        files = [p for p in folder.iterdir() if p.name not in SKIP]
     if entry == "main.py" and len(files) > 1:
         code_file, kernel_type = "run.py", "script"
         (build / code_file).write_text(bundle_wrapper(folder, entry))
