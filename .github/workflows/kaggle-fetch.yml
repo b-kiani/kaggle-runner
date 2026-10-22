@@ -1,0 +1,55 @@
+name: kaggle-fetch
+
+# Checks experiments on Kaggle; for finished ones, downloads the log and outputs
+# and commits them to the `results` branch under results/<name>/run/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiments:
+        description: "Folder name(s) under experiments/, comma-separated"
+        required: true
+      wait_minutes:
+        description: "Keep polling up to this many minutes for runs to finish (0 = check once)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME || 'bkiani86' }}
+      EXPERIMENTS: ${{ inputs.experiments }}
+      WAIT_MINUTES: ${{ inputs.wait_minutes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: pip install --quiet --upgrade "kaggle>=1.8.0"
+
+      - name: Fetch status and outputs
+        run: |
+          IFS=',' read -ra names <<< "$EXPERIMENTS"
+          for n in "${names[@]}"; do
+            n="$(echo "$n" | xargs)"
+            [ -z "$n" ] && continue
+            python tools/kaggle_fetch.py "$n" --out "fetched/$n" --wait-minutes "${WAIT_MINUTES:-0}"
+          done
+
+      - name: Save results to the results branch
+        if: always()
+        run: |
+          [ -d fetched ] || exit 0
+          for d in fetched/*/; do
+            n="$(basename "$d")"
+            bash tools/commit_results.sh "$d" "results/$n/run" "fetch $n (run ${{ github.run_id }})" replace
+          done

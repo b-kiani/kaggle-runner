@@ -1,0 +1,5 @@
+{
+  "accelerator": "NvidiaTeslaT4",
+  "internet": true,
+  "timeout_seconds": 1800
+}
