@@ -1,0 +1,254 @@
+{
+  "dataset": "ciciomt2024",
+  "features": [
+    "Header_Length",
+    "Protocol Type",
+    "Time_To_Live",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IGMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "Number",
+    "Variance"
+  ],
+  "classes": [
+    "Benign",
+    "ARP_Spoofing",
+    "MQTT-DDoS-Connect_Flood",
+    "MQTT-DDoS-Publish_Flood",
+    "MQTT-DoS-Connect_Flood",
+    "MQTT-DoS-Publish_Flood",
+    "MQTT-Malformed_Data",
+    "Recon-OS_Scan",
+    "Recon-Ping_Sweep",
+    "Recon-Port_Scan",
+    "Recon-VulScan",
+    "TCP_IP-DDoS-ICMP",
+    "TCP_IP-DDoS-SYN",
+    "TCP_IP-DDoS-TCP",
+    "TCP_IP-DDoS-UDP",
+    "TCP_IP-DoS-ICMP",
+    "TCP_IP-DoS-SYN",
+    "TCP_IP-DoS-TCP",
+    "TCP_IP-DoS-UDP"
+  ],
+  "benign_index": 0,
+  "dropped_features": [
+    "IAT"
+  ],
+  "drop_reasons": {
+    "IAT": "dropped for a uniform protocol with CICIoT2023 (same CIC extractor), where IAT encodes capture time; in CICIoMT2024 its single-feature macro-F1 is 0.066, so nothing informative is lost"
+  },
+  "cap_unique_per_class": 300000,
+  "pools": {
+    "train": {
+      "dedup": {
+        "rows": 6957003,
+        "unique_vectors": 1761500,
+        "duplicate_row_rate": 0.7468018915616395,
+        "conflicted_vectors": 82714,
+        "rows_in_conflicted_vectors": 4314527,
+        "unique_vectors_kept": 1678786
+      },
+      "classes_before_cap": {
+        "Benign": {
+          "unique_vectors": 19288,
+          "rows": 19290
+        },
+        "ARP_Spoofing": {
+          "unique_vectors": 15296,
+          "rows": 15678
+        },
+        "MQTT-DDoS-Connect_Flood": {
+          "unique_vectors": 173030,
+          "rows": 173030
+        },
+        "MQTT-DDoS-Publish_Flood": {
+          "unique_vectors": 27620,
+          "rows": 27620
+        },
+        "MQTT-DoS-Connect_Flood": {
+          "unique_vectors": 12773,
+          "rows": 12773
+        },
+        "MQTT-DoS-Publish_Flood": {
+          "unique_vectors": 44346,
+          "rows": 44376
+        },
+        "MQTT-Malformed_Data": {
+          "unique_vectors": 4507,
+          "rows": 4829
+        },
+        "Recon-OS_Scan": {
+          "unique_vectors": 10942,
+          "rows": 11121
+        },
+        "Recon-Ping_Sweep": {
+          "unique_vectors": 736,
+          "rows": 737
+        },
+        "Recon-Port_Scan": {
+          "unique_vectors": 51252,
+          "rows": 59412
+        },
+        "Recon-VulScan": {
+          "unique_vectors": 1825,
+          "rows": 1828
+        },
+        "TCP_IP-DDoS-ICMP": {
+          "unique_vectors": 118106,
+          "rows": 154346
+        },
+        "TCP_IP-DDoS-SYN": {
+          "unique_vectors": 461420,
+          "rows": 520498
+        },
+        "TCP_IP-DDoS-TCP": {
+          "unique_vectors": 83940,
+          "rows": 211609
+        },
+        "TCP_IP-DDoS-UDP": {
+          "unique_vectors": 118499,
+          "rows": 736018
+        },
+        "TCP_IP-DoS-ICMP": {
+          "unique_vectors": 73769,
+          "rows": 84586
+        },
+        "TCP_IP-DoS-SYN": {
+          "unique_vectors": 259628,
+          "rows": 275162
+        },
+        "TCP_IP-DoS-TCP": {
+          "unique_vectors": 66392,
+          "rows": 86580
+        },
+        "TCP_IP-DoS-UDP": {
+          "unique_vectors": 135417,
+          "rows": 202983
+        }
+      },
+      "written_unique_vectors": 1517366
+    },
+    "test": {
+      "dedup": {
+        "rows": 855777,
+        "unique_vectors": 722715,
+        "duplicate_row_rate": 0.155486768165071,
+        "conflicted_vectors": 7129,
+        "rows_in_conflicted_vectors": 44252,
+        "unique_vectors_kept": 715586
+      },
+      "classes_before_cap": {
+        "Benign": {
+          "unique_vectors": 34279,
+          "rows": 36569
+        },
+        "ARP_Spoofing": {
+          "unique_vectors": 5690,
+          "rows": 5812
+        },
+        "MQTT-DDoS-Connect_Flood": {
+          "unique_vectors": 289934,
+          "rows": 369815
+        },
+        "MQTT-DDoS-Publish_Flood": {
+          "unique_vectors": 65829,
+          "rows": 68166
+        },
+        "MQTT-DoS-Connect_Flood": {
+          "unique_vectors": 28936,
+          "rows": 29019
+        },
+        "MQTT-DoS-Publish_Flood": {
+          "unique_vectors": 56908,
+          "rows": 60665
+        },
+        "MQTT-Malformed_Data": {
+          "unique_vectors": 1530,
+          "rows": 1541
+        },
+        "Recon-OS_Scan": {
+          "unique_vectors": 2097,
+          "rows": 2101
+        },
+        "Recon-Ping_Sweep": {
+          "unique_vectors": 185,
+          "rows": 185
+        },
+        "Recon-Port_Scan": {
+          "unique_vectors": 10673,
+          "rows": 10852
+        },
+        "Recon-VulScan": {
+          "unique_vectors": 893,
+          "rows": 894
+        },
+        "TCP_IP-DDoS-ICMP": {
+          "unique_vectors": 18021,
+          "rows": 22810
+        },
+        "TCP_IP-DDoS-SYN": {
+          "unique_vectors": 75315,
+          "rows": 75755
+        },
+        "TCP_IP-DDoS-TCP": {
+          "unique_vectors": 5734,
+          "rows": 5790
+        },
+        "TCP_IP-DDoS-UDP": {
+          "unique_vectors": 10179,
+          "rows": 10393
+        },
+        "TCP_IP-DoS-ICMP": {
+          "unique_vectors": 5942,
+          "rows": 6002
+        },
+        "TCP_IP-DoS-SYN": {
+          "unique_vectors": 90428,
+          "rows": 91487
+        },
+        "TCP_IP-DoS-TCP": {
+          "unique_vectors": 5798,
+          "rows": 6283
+        },
+        "TCP_IP-DoS-UDP": {
+          "unique_vectors": 7215,
+          "rows": 7386
+        }
+      },
+      "written_unique_vectors": 715586
+    }
+  },
+  "rows_dropped_nonfinite": 85455,
+  "test_rows_removed_seen_in_train": 1264759
+}

@@ -1,0 +1,246 @@
+{
+  "dataset": "ciciot2023",
+  "features": [
+    "flow_duration",
+    "Header_Length",
+    "Protocol Type",
+    "Duration",
+    "Rate",
+    "Srate",
+    "Drate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "urg_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "Number",
+    "Magnitue",
+    "Radius",
+    "Covariance",
+    "Variance",
+    "Weight"
+  ],
+  "classes": [
+    "BenignTraffic",
+    "Backdoor_Malware",
+    "BrowserHijacking",
+    "CommandInjection",
+    "DDoS-ACK_Fragmentation",
+    "DDoS-HTTP_Flood",
+    "DDoS-ICMP_Flood",
+    "DDoS-ICMP_Fragmentation",
+    "DDoS-PSHACK_Flood",
+    "DDoS-RSTFINFlood",
+    "DDoS-SYN_Flood",
+    "DDoS-SlowLoris",
+    "DDoS-SynonymousIP_Flood",
+    "DDoS-TCP_Flood",
+    "DDoS-UDP_Flood",
+    "DDoS-UDP_Fragmentation",
+    "DNS_Spoofing",
+    "DictionaryBruteForce",
+    "DoS-HTTP_Flood",
+    "DoS-SYN_Flood",
+    "DoS-TCP_Flood",
+    "DoS-UDP_Flood",
+    "MITM-ArpSpoofing",
+    "Mirai-greeth_flood",
+    "Mirai-greip_flood",
+    "Mirai-udpplain",
+    "Recon-HostDiscovery",
+    "Recon-OSScan",
+    "Recon-PingSweep",
+    "Recon-PortScan",
+    "SqlInjection",
+    "Uploading_Attack",
+    "VulnerabilityScan",
+    "XSS"
+  ],
+  "benign_index": 0,
+  "dropped_features": [
+    "IAT"
+  ],
+  "drop_reasons": {
+    "IAT": "capture-time artefact: values are ~8.3e7/1.66e8 with narrow class-specific ranges; a single-feature tree reaches 0.861 macro-F1 over 34 classes (audit)"
+  },
+  "cap_unique_per_class": 300000,
+  "rows_dropped_nonfinite": 0,
+  "pools": {
+    "all": {
+      "dedup": {
+        "rows": 46686579,
+        "unique_vectors": 27789519,
+        "duplicate_row_rate": 0.4047642899686439,
+        "conflicted_vectors": 48574,
+        "rows_in_conflicted_vectors": 991233,
+        "unique_vectors_kept": 27740945
+      },
+      "classes_before_cap": {
+        "BenignTraffic": {
+          "unique_vectors": 1098155,
+          "rows": 1098195
+        },
+        "Backdoor_Malware": {
+          "unique_vectors": 3218,
+          "rows": 3218
+        },
+        "BrowserHijacking": {
+          "unique_vectors": 5859,
+          "rows": 5859
+        },
+        "CommandInjection": {
+          "unique_vectors": 5409,
+          "rows": 5409
+        },
+        "DDoS-ACK_Fragmentation": {
+          "unique_vectors": 273252,
+          "rows": 285104
+        },
+        "DDoS-HTTP_Flood": {
+          "unique_vectors": 28772,
+          "rows": 28790
+        },
+        "DDoS-ICMP_Flood": {
+          "unique_vectors": 1752348,
+          "rows": 7200504
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "unique_vectors": 442196,
+          "rows": 452489
+        },
+        "DDoS-PSHACK_Flood": {
+          "unique_vectors": 1621316,
+          "rows": 4094639
+        },
+        "DDoS-RSTFINFlood": {
+          "unique_vectors": 1053622,
+          "rows": 4045285
+        },
+        "DDoS-SYN_Flood": {
+          "unique_vectors": 1856747,
+          "rows": 3769578
+        },
+        "DDoS-SlowLoris": {
+          "unique_vectors": 23426,
+          "rows": 23426
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "unique_vectors": 3036059,
+          "rows": 3408210
+        },
+        "DDoS-TCP_Flood": {
+          "unique_vectors": 1511702,
+          "rows": 4225742
+        },
+        "DDoS-UDP_Flood": {
+          "unique_vectors": 5412287,
+          "rows": 5412287
+        },
+        "DDoS-UDP_Fragmentation": {
+          "unique_vectors": 286925,
+          "rows": 286925
+        },
+        "DNS_Spoofing": {
+          "unique_vectors": 178800,
+          "rows": 178911
+        },
+        "DictionaryBruteForce": {
+          "unique_vectors": 13064,
+          "rows": 13064
+        },
+        "DoS-HTTP_Flood": {
+          "unique_vectors": 71782,
+          "rows": 71856
+        },
+        "DoS-SYN_Flood": {
+          "unique_vectors": 1601646,
+          "rows": 1930963
+        },
+        "DoS-TCP_Flood": {
+          "unique_vectors": 1747259,
+          "rows": 2529695
+        },
+        "DoS-UDP_Flood": {
+          "unique_vectors": 2956625,
+          "rows": 3318595
+        },
+        "MITM-ArpSpoofing": {
+          "unique_vectors": 307587,
+          "rows": 307593
+        },
+        "Mirai-greeth_flood": {
+          "unique_vectors": 656611,
+          "rows": 991866
+        },
+        "Mirai-greip_flood": {
+          "unique_vectors": 541614,
+          "rows": 751682
+        },
+        "Mirai-udpplain": {
+          "unique_vectors": 890576,
+          "rows": 890576
+        },
+        "Recon-HostDiscovery": {
+          "unique_vectors": 134282,
+          "rows": 134378
+        },
+        "Recon-OSScan": {
+          "unique_vectors": 97916,
+          "rows": 98256
+        },
+        "Recon-PingSweep": {
+          "unique_vectors": 2254,
+          "rows": 2262
+        },
+        "Recon-PortScan": {
+          "unique_vectors": 81911,
+          "rows": 82264
+        },
+        "SqlInjection": {
+          "unique_vectors": 5245,
+          "rows": 5245
+        },
+        "Uploading_Attack": {
+          "unique_vectors": 1252,
+          "rows": 1252
+        },
+        "VulnerabilityScan": {
+          "unique_vectors": 37382,
+          "rows": 37382
+        },
+        "XSS": {
+          "unique_vectors": 3846,
+          "rows": 3846
+        }
+      },
+      "written_unique_vectors": 6054595
+    }
+  }
+}

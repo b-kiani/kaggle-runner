@@ -1,0 +1,255 @@
+{
+  "dataset": "edgeiiotset",
+  "features": [
+    "arp.opcode",
+    "arp.hw.size",
+    "icmp.unused",
+    "http.content_length",
+    "http.request.method",
+    "http.referer",
+    "http.request.version",
+    "http.response",
+    "tcp.connection.fin",
+    "tcp.connection.rst",
+    "tcp.connection.syn",
+    "tcp.connection.synack",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "tcp.len",
+    "udp.time_delta",
+    "dns.qry.name.len",
+    "dns.qry.qu",
+    "dns.qry.type",
+    "dns.retransmission",
+    "dns.retransmit_request",
+    "dns.retransmit_request_in",
+    "mqtt.conack.flags",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflags",
+    "mqtt.hdrflags",
+    "mqtt.len",
+    "mqtt.msg_decoded_as",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.protoname",
+    "mqtt.topic",
+    "mqtt.topic_len",
+    "mqtt.ver",
+    "mbtcp.len",
+    "mbtcp.unit_id"
+  ],
+  "classes": [
+    "Normal",
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "MITM",
+    "OS_Fingerprinting",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Uploading",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "benign_index": 0,
+  "dropped_features": [
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.seq",
+    "tcp.checksum",
+    "udp.stream",
+    "icmp.checksum",
+    "icmp.seq_le",
+    "dns.qry.name",
+    "mbtcp.trans_id",
+    "http.tls_port"
+  ],
+  "drop_reasons": {
+    "tcp.ack/tcp.ack_raw/tcp.seq": "TCP session counters; act as session identifiers (single-feature macro-F1 0.46/0.22/0.44; Kim 2026)",
+    "tcp.checksum/icmp.checksum": "per-packet checksums (identifiers)",
+    "udp.stream": "Wireshark stream index (identifier)",
+    "icmp.seq_le": "ICMP sequence counter (session identifier)",
+    "dns.qry.name": "303,573 distinct query strings (high-cardinality identifier)",
+    "mbtcp.trans_id": "Modbus transaction counter (identifier)",
+    "http.tls_port": "port number (identifier-like; ports already removed by the curator)"
+  },
+  "cap_unique_per_class": 300000,
+  "pools": {
+    "all": {
+      "dedup": {
+        "rows": 14168745,
+        "unique_vectors": 103875,
+        "duplicate_row_rate": 0.9926687226003432,
+        "conflicted_vectors": 373,
+        "rows_in_conflicted_vectors": 9873069,
+        "unique_vectors_kept": 103502
+      },
+      "classes_before_cap": {
+        "Normal": {
+          "unique_vectors": 101973,
+          "rows": 2838062
+        },
+        "Backdoor": {
+          "unique_vectors": 1,
+          "rows": 2
+        },
+        "DDoS_HTTP": {
+          "unique_vectors": 212,
+          "rows": 2631
+        },
+        "DDoS_ICMP": {
+          "unique_vectors": 0,
+          "rows": 0
+        },
+        "DDoS_TCP": {
+          "unique_vectors": 1,
+          "rows": 1175682
+        },
+        "DDoS_UDP": {
+          "unique_vectors": 0,
+          "rows": 0
+        },
+        "MITM": {
+          "unique_vectors": 117,
+          "rows": 366
+        },
+        "OS_Fingerprinting": {
+          "unique_vectors": 0,
+          "rows": 0
+        },
+        "Password": {
+          "unique_vectors": 10,
+          "rows": 141926
+        },
+        "Port_Scanning": {
+          "unique_vectors": 0,
+          "rows": 0
+        },
+        "Ransomware": {
+          "unique_vectors": 0,
+          "rows": 0
+        },
+        "SQL_injection": {
+          "unique_vectors": 169,
+          "rows": 8706
+        },
+        "Uploading": {
+          "unique_vectors": 3,
+          "rows": 3813
+        },
+        "Vulnerability_scanner": {
+          "unique_vectors": 998,
+          "rows": 122012
+        },
+        "XSS": {
+          "unique_vectors": 18,
+          "rows": 2476
+        }
+      },
+      "written_unique_vectors": 103502
+    }
+  },
+  "rows_dropped_nonfinite": 0,
+  "categorical_codes": {
+    "http.request.method": {
+      "n": 8,
+      "values": [
+        "GET",
+        "OPTIONS",
+        "POST",
+        "PROPFIND",
+        "PUT",
+        "SEARCH",
+        "TRACE",
+        "__MISSING__"
+      ]
+    },
+    "http.referer": {
+      "n": 5,
+      "values": [
+        "() { _; } >_[$($())] { echo 93e4r0-CVE-2014-6278: true; echo;echo; }",
+        "1.0",
+        "127.0.0.1",
+        "TESTING_PURPOSES_ONLY",
+        "__MISSING__"
+      ]
+    },
+    "http.request.version": {
+      "n": 13,
+      "values": [
+        "-a HTTP/1.1",
+        "-al&ABSOLUTE_PATH_STUDIP=http://cirt.net/rfiinc.txt?? HTTP/1.1",
+        "-al&_PHPLIB[libdir]=http://cirt.net/rfiinc.txt?? HTTP/1.1",
+        "/etc/passwd|?data=Download HTTP/1.1",
+        "0x0000511a",
+        "> HTTP/1.1",
+        "By Dr HTTP/1.1",
+        "HTTP/1.0",
+        "HTTP/1.1",
+        "Src=javascript:alert('Vulnerable')><Img Src=\\\" HTTP/1.1",
+        "__MISSING__",
+        "name=a><input name=i value=XSS>&lt;script>alert('Vulnerable')</script> HTTP/1.1",
+        "script>alert(1)/script><\\\" HTTP/1.1"
+      ]
+    },
+    "http.response": {
+      "n": 2,
+      "values": [
+        "1.0",
+        "__MISSING__"
+      ]
+    },
+    "mqtt.conack.flags": {
+      "n": 12,
+      "values": [
+        "12",
+        "1461073",
+        "1461074",
+        "1461383",
+        "1461384",
+        "1461589",
+        "1461591",
+        "1471198",
+        "1471199",
+        "1574358",
+        "1574359",
+        "__MISSING__"
+      ]
+    },
+    "mqtt.msg_decoded_as": {
+      "n": 2,
+      "values": [
+        "39.0",
+        "__MISSING__"
+      ]
+    },
+    "mqtt.protoname": {
+      "n": 3,
+      "values": [
+        "3",
+        "MQTT",
+        "__MISSING__"
+      ]
+    },
+    "mqtt.topic": {
+      "n": 11,
+      "values": [
+        "14",
+        "Distance",
+        "Flame_Sensor",
+        "Heart_Rate",
+        "IR_Receiver",
+        "Soil_Moisture",
+        "Sound_Sensor",
+        "Temperature_and_Humidity",
+        "Water_Level",
+        "__MISSING__",
+        "phValue"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "run": ["ciciomt2024", "edgeiiotset", "ciciot2023"],
+  "ciciot2023": {
+    "benign": "BenignTraffic",
+    "drop": ["IAT"],
+    "drop_reasons": {"IAT": "capture-time artefact: values are ~8.3e7/1.66e8 with narrow class-specific ranges; a single-feature tree reaches 0.861 macro-F1 over 34 classes (audit)"},
+    "cap": 300000
+  },
+  "ciciomt2024": {
+    "benign": "Benign",
+    "drop": ["IAT"],
+    "drop_reasons": {"IAT": "dropped for a uniform protocol with CICIoT2023 (same CIC extractor), where IAT encodes capture time; in CICIoMT2024 its single-feature macro-F1 is 0.066, so nothing informative is lost"},
+    "cap": 300000
+  },
+  "edgeiiotset": {
+    "benign": "Normal",
+    "label_col": "Attack_type",
+    "label_cols": ["Attack_label", "Attack_type"],
+    "drop": ["tcp.ack", "tcp.ack_raw", "tcp.seq", "tcp.checksum", "udp.stream", "icmp.checksum", "icmp.seq_le",
+             "dns.qry.name", "mbtcp.trans_id", "http.tls_port"],
+    "drop_reasons": {
+      "tcp.ack/tcp.ack_raw/tcp.seq": "TCP session counters; act as session identifiers (single-feature macro-F1 0.46/0.22/0.44; Kim 2026)",
+      "tcp.checksum/icmp.checksum": "per-packet checksums (identifiers)",
+      "udp.stream": "Wireshark stream index (identifier)",
+      "icmp.seq_le": "ICMP sequence counter (session identifier)",
+      "dns.qry.name": "303,573 distinct query strings (high-cardinality identifier)",
+      "mbtcp.trans_id": "Modbus transaction counter (identifier)",
+      "http.tls_port": "port number (identifier-like; ports already removed by the curator)"
+    },
+    "missing_tokens": ["", "0", "0.0", "0x00000000", "nan", "NaN", "None", "-", "__MISSING__"],
+    "cap": 300000
+  }
+}
