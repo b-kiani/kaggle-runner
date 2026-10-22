@@ -96,6 +96,7 @@ def run_seed(seed):
             for extra in ("exit_rate", "stage1_exit_rate"):
                 if hasattr(m, extra):
                     res[extra] = getattr(m, extra)(Xte)
+                    res[extra + "_per_class"] = {classes[k]: getattr(m, extra)(Xte[yte == k]) for k in np.unique(yte)}
             results[name] = res
             preds[name] = p.astype(np.int16)
             cpu_fns[name] = m.cpu_predict_fn()

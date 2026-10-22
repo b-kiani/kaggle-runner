@@ -64,6 +64,8 @@ def run_seed(seed):
             for extra in ("exit_rate", "stage1_exit_rate"):
                 if hasattr(m, extra):
                     res[extra] = getattr(m, extra)(Xte)
+                    # per-class rates give the expected cost under any class mix (e.g. benign-dominant)
+                    res[extra + "_per_class"] = {classes[k]: getattr(m, extra)(Xte[yte == k]) for k in np.unique(yte)}
             preds[name] = p.astype(np.int16)
             if name not in NO_PICKLE:
                 m.to_cpu()
