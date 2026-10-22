@@ -1,0 +1,432 @@
+{
+  "docs": {
+    "README.md": "# Edge-IIoTset v2 \u2014 Parquet-only release\n\nThis compact version contains only the two curated Parquet files and the\ninformation needed to interpret and use them. It intentionally excludes the\nraw CSVs, notebooks, and pipeline code from v1. Those remain available in the\ndataset's earlier versions for reproduction and source-level inspection.\n\n## Choose one file\n\n- **`edgeiiotset_scenarios_v1_ml_ready.parquet`** \u2014 use for conventional\n  tabular classification. It contains 14,168,745 rows and 48 columns. Capture\n  identifiers, timestamps, ports, payload/high-cardinality request content,\n  and all source-provenance fields are removed before exact de-duplication.\n- **`edgeiiotset_scenarios_v1_with_metadata.parquet`** \u2014 use for audit, QA,\n  source-aware analysis, or grouped splits. It contains 20,936,990 rows and\n  67 columns, including capture/context fields and `source_release`,\n  `source_file`, `source_group`, and `source_scenario`. Do **not** feed those\n  metadata fields directly into a model.\n\nBoth files have zero null values. Rows are dropped only when labels are\ninvalid or missing (none in this source snapshot); protocol-structural numeric\nabsence is represented by `0.0`, and textual absence by `__MISSING__`.\n\nThe smaller ML-ready row count primarily results from exact de-duplication\nafter metadata removal: records that differ only by discarded capture-context\nfields become identical feature rows.\n\n## Labels and splits\n\n`Attack_label` is binary (`0` normal, `1` attack). `Attack_type` retains the\nsource attack family/normal label. Prefer grouped splits by scenario or source\nfile when using the metadata view; random row-level splits can overstate\nperformance in this capture corpus.\n\n## Provenance\n\nThe files derive from the 24 labelled scenario CSVs in the original\nEdge-IIoTset release: 14 attack scenarios and 10 normal-device scenarios.\nSee `SOURCE_AUDIT.md` for the paper-to-file mapping, source counts, and known\ndocumentation discrepancies.\n\nCitation: Ferrag et al., *Edge-IIoTset: A New Comprehensive Realistic Cyber\nSecurity Dataset of IoT and IIoT Applications for Centralized and Federated\nLearning*, IEEE Access 10 (2022), DOI\n[10.1109/ACCESS.2022.3165809](https://doi.org/10.1109/ACCESS.2022.3165809).\n\nThe original Kaggle release declares CC-BY-NC-SA-4.0. Follow its licence,\nattribution, and academic-use terms.\n",
+    "SOURCE_AUDIT.md": "# Edge-IIoTset source audit\n\n## Scope and provenance\n\nThis audit covers the immutable Kaggle snapshot at\n`datasets/sources/kaggle/mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot/2026-09-02T12-04-40Z`.\n\n- Kaggle ref: `mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot`\n- Kaggle dataset version timestamp: 2022-03-18 14:43:23 UTC\n- Download: 1.63 GiB ZIP; extracted source payload: 11 GiB / 52 files\n- Integrity: `metadata/SHA256SUMS` has a SHA-256 of `f56a93e3fa7b8ca13e1df82eb6c1214b6b4882cf4801cbd02ff7e807310a89d5`.\n- Source licence: Kaggle declares `CC-BY-NC-SA-4.0`. The bundled TechRxiv paper is CC BY 4.0, while the bundled README grants academic use and says commercial use requires asking the lead author. Treat the data as constrained by the Kaggle/README terms.\n\nThe bundled PDF is the TechRxiv preprint (DOI `10.36227/techrxiv.18857336.v1`). The supplied paper URL refers to the published IEEE Access article, DOI `10.1109/ACCESS.2022.3165809`; its dataset description, directory structure, Table V attack taxonomy, and Table VI normal-device table agree with the bundled preprint.\n\n## What the files represent\n\nThe paper describes a capture -> feature-extraction -> processing workflow:\n\n1. Capture scenario traffic in PCAP with Wireshark.\n2. Extract features with Zeek and TShark into CSV.\n3. Add `Attack_label` (0=normal, 1=attack) and `Attack_type`.\n4. Merge CSVs, then remove corrupt/missing/infinite and duplicate rows, remove some flow-identifying fields, encode categorical fields, and split/model.\n\nThe Kaggle payload has 52 physical files:\n\n- 10 normal-device scenario directories, each with a PCAP and a CSV: 20 files.\n- 14 attack scenario pairs: 28 files.\n- `DNN-EdgeIIoT-dataset.csv` and `ML-EdgeIIoT-dataset.csv`: 2 files.\n- The bundled paper and README: 2 files.\n\nAll 26 CSVs use the *same* 63-column schema: 61 protocol/flow fields plus `Attack_label` and `Attack_type`. Therefore each scenario CSV is already labelled, and its paired PCAP is the raw capture for the same scenario.\n\n## Paper-to-file mapping\n\n| Paper threat family | Attack scenarios in Table V | Kaggle CSV/PCAP pairs |\n| --- | --- | --- |\n| DoS/DDoS | TCP SYN flood, UDP flood, HTTP flood, ICMP flood | `DDoS_TCP_SYN_Flood_attack`, `DDoS_UDP_Flood_attack`, `DDoS_HTTP_Flood_attack`, `DDoS_ICMP_Flood_attack` |\n| Information gathering | Port scanning, OS fingerprinting, vulnerability scanning | `Port_Scanning_attack`, `OS_Fingerprinting_attack`, `Vulnerability_scanner_attack` |\n| Man in the middle | DNS spoofing and ARP spoofing | one combined pair: `MITM_attack.csv` / `MITM (ARP spoofing + DNS) Attack.pcap` |\n| Injection | XSS, SQL injection, uploading | `XSS_attack`, `SQL_injection_attack`, `Uploading_attack` |\n| Malware | Backdoor, password cracking, ransomware | `Backdoor_attack`, `Password_attack`, `Ransomware_attack` |\n\nNormal traffic maps directly from the paper's Table VI device/topic names to the 10 paired folders: `Temperature_and_Humidity` (DHT11), `Distance` (HC-SR04), `phValue` (PH-4502C), `Heart_Rate`, `Water_Level`, `IR_Receiver`, `Sound_Sensor` (LM393), `Flame_Sensor` (G1006), `Modbus`, and `Soil_Moisture`.\n\n## Counts and the two combined datasets\n\nPhysical-line counts, excluding CSV headers:\n\n| Dataset layer | Rows |\n| --- | ---: |\n| 14 attack scenario CSVs | 9,729,709 |\n| 10 normal-device CSVs | 11,209,913 |\n| All 24 scenario CSVs | 20,939,622 |\n| `DNN-EdgeIIoT-dataset.csv` | 2,219,201 |\n| `ML-EdgeIIoT-dataset.csv` | 157,800 |\n\n`DNN-EdgeIIoT-dataset.csv` is a selected, labelled release rather than a simple concatenation of all scenario CSVs. It keeps the same 63 raw columns (including the fields the README later tells users to drop), so it is **not** the final model-ready output of the paper's whole processing pipeline. Its `Attack_type` distribution is heavily selective: 1,615,643 normal rows and 603,558 attack rows. Several small classes are almost complete (for example Backdoor 24,862, Fingerprinting 1,001, Port Scanning 22,564, Ransomware 10,925, SQL injection 51,203, Uploading 37,634, and XSS 15,915), whereas DDoS, Password, and most normal-device data are materially downsampled.\n\n`ML-EdgeIIoT-dataset.csv` is a smaller class-selective subset consistent with being derived from the DNN selection: it retains the rare classes in full (Fingerprinting 1,001; MITM 1,214; Ransomware 10,925) and holds most other classes near 10k rows. It should not be used as a source-of-truth replacement for raw scenario files.\n\n## Documentation inconsistencies to preserve in metadata\n\n- The paper text says \"fourteen attacks\", but Table V enumerates 15 scenario names because it splits the single MITM file into ARP- and DNS-spoofing. The Kaggle payload correctly has 14 attack file pairs and collapses those two MITM scenarios into one pair.\n- The paper says the dataset contains 49 files, but its own directory list implies 20 normal PCAP/CSV files + 28 attack PCAP/CSV files + 2 selected CSVs = 50 data files. The Kaggle archive contains those 50 plus the paper and README = 52 files.\n- Table VI's listed CSV row count for `Temperature_and_Humidity` is 1,629,749, while this snapshot contains 1,615,722 data rows (1,615,723 physical lines). The other normal CSV counts inspected align with the table after accounting for the header.\n- The README mistakenly describes `Heart_Rate` as `Flame_Sensor` in one bullet. The payload filenames and Table VI identify it correctly as Heart Rate.\n\n## Cleanup implication\n\nStart the new cleanup from the 24 per-scenario CSVs and retain PCAP-pair provenance in every output partition. Do not concatenate `DNN-EdgeIIoT-dataset.csv` or `ML-EdgeIIoT-dataset.csv` into the canonical cleaned corpus; treat them as author-provided benchmark selections that can be reproduced or compared separately. Before writing curated data, establish row-level lineage, an explicit policy for the two MITM sub-scenarios, and a documented policy for identifiers/payload fields and known label/provenance leakage.\n\nFor a closely aligned historical cleanup pattern, the Kaggle notebook source was pulled to `scratch/edgeiiotset-reference-notebooks/cic-ton-iot-00-cleaning.ipynb`. Its baseline sequence is: normalize column names, remove identifiers/time fields, shrink types, replace infinities, drop missing rows and duplicates, then write Parquet. Edge-IIoTset needs the extra scenario-provenance and leakage controls noted above.\n",
+    "VERSION.md": "# Edge-IIoTset v2\n\nParquet-only consumption release: two curated scenario views, their manifests,\na compact usage/provenance README, and the detailed source audit. No raw CSVs,\nPCAPs, notebooks, or pipeline code are included in this version.\n"
+  },
+  "ml_ready_rows": 14168745,
+  "ml_ready_columns": {
+    "arp.opcode": "float64",
+    "arp.hw.size": "float64",
+    "icmp.checksum": "float64",
+    "icmp.seq_le": "float64",
+    "icmp.unused": "float64",
+    "http.content_length": "float64",
+    "http.request.method": "category",
+    "http.referer": "category",
+    "http.request.version": "category",
+    "http.response": "category",
+    "http.tls_port": "float64",
+    "tcp.ack": "float64",
+    "tcp.ack_raw": "float64",
+    "tcp.checksum": "float64",
+    "tcp.connection.fin": "float64",
+    "tcp.connection.rst": "float64",
+    "tcp.connection.syn": "float64",
+    "tcp.connection.synack": "float64",
+    "tcp.flags": "float64",
+    "tcp.flags.ack": "float64",
+    "tcp.len": "float64",
+    "tcp.seq": "float64",
+    "udp.stream": "float64",
+    "udp.time_delta": "float64",
+    "dns.qry.name": "category",
+    "dns.qry.name.len": "float64",
+    "dns.qry.qu": "float64",
+    "dns.qry.type": "float64",
+    "dns.retransmission": "float64",
+    "dns.retransmit_request": "float64",
+    "dns.retransmit_request_in": "float64",
+    "mqtt.conack.flags": "category",
+    "mqtt.conflag.cleansess": "float64",
+    "mqtt.conflags": "float64",
+    "mqtt.hdrflags": "float64",
+    "mqtt.len": "float64",
+    "mqtt.msg_decoded_as": "category",
+    "mqtt.msgtype": "float64",
+    "mqtt.proto_len": "float64",
+    "mqtt.protoname": "category",
+    "mqtt.topic": "category",
+    "mqtt.topic_len": "float64",
+    "mqtt.ver": "float64",
+    "mbtcp.len": "float64",
+    "mbtcp.trans_id": "float64",
+    "mbtcp.unit_id": "float64",
+    "Attack_label": "uint8",
+    "Attack_type": "category"
+  },
+  "label_columns": [
+    "Attack_label",
+    "Attack_type"
+  ],
+  "counts_Attack_label": {
+    "0": 7527498,
+    "1": 6641247
+  },
+  "counts_Attack_type": {
+    "Normal": 7527498,
+    "DDoS_UDP": 3201116,
+    "DDoS_TCP": 2018441,
+    "Password": 932701,
+    "DDoS_HTTP": 145007,
+    "Vulnerability_scanner": 142223,
+    "DDoS_ICMP": 65538,
+    "SQL_injection": 44587,
+    "Uploading": 26930,
+    "Backdoor": 23153,
+    "Port_Scanning": 19977,
+    "XSS": 12102,
+    "Ransomware": 8965,
+    "MITM": 367,
+    "OS_Fingerprinting": 140
+  },
+  "string_columns_cardinality": {
+    "http.request.method": 9,
+    "http.referer": 6,
+    "http.request.version": 14,
+    "http.response": 2,
+    "dns.qry.name": 303573,
+    "mqtt.conack.flags": 14,
+    "mqtt.msg_decoded_as": 2,
+    "mqtt.protoname": 4,
+    "mqtt.topic": 12
+  },
+  "duplicates": {
+    "rows": 14168745,
+    "unique_vectors": 14077719,
+    "unique_vector_label_pairs": 14077832,
+    "duplicate_row_rate": 0.006424,
+    "conflicted_vectors": 91,
+    "rows_in_conflicted_vectors": 204
+  },
+  "shortcut_scan_single_feature": [
+    {
+      "feature": "tcp.ack",
+      "macro_f1": 0.4609
+    },
+    {
+      "feature": "tcp.seq",
+      "macro_f1": 0.4404
+    },
+    {
+      "feature": "tcp.len",
+      "macro_f1": 0.3283
+    },
+    {
+      "feature": "tcp.ack_raw",
+      "macro_f1": 0.2177
+    },
+    {
+      "feature": "http.request.version",
+      "macro_f1": 0.1422
+    },
+    {
+      "feature": "http.request.method",
+      "macro_f1": 0.1394
+    },
+    {
+      "feature": "udp.stream",
+      "macro_f1": 0.1177
+    },
+    {
+      "feature": "http.content_length",
+      "macro_f1": 0.1162
+    },
+    {
+      "feature": "dns.qry.name",
+      "macro_f1": 0.1116
+    },
+    {
+      "feature": "icmp.seq_le",
+      "macro_f1": 0.1107
+    },
+    {
+      "feature": "udp.time_delta",
+      "macro_f1": 0.1105
+    },
+    {
+      "feature": "tcp.flags.ack",
+      "macro_f1": 0.1061
+    },
+    {
+      "feature": "mqtt.conack.flags",
+      "macro_f1": 0.1043
+    },
+    {
+      "feature": "mqtt.protoname",
+      "macro_f1": 0.1043
+    },
+    {
+      "feature": "mqtt.topic",
+      "macro_f1": 0.1043
+    },
+    {
+      "feature": "dns.qry.name.len",
+      "macro_f1": 0.0994
+    },
+    {
+      "feature": "dns.qry.qu",
+      "macro_f1": 0.0994
+    },
+    {
+      "feature": "http.referer",
+      "macro_f1": 0.0941
+    },
+    {
+      "feature": "tcp.connection.rst",
+      "macro_f1": 0.0735
+    },
+    {
+      "feature": "http.response",
+      "macro_f1": 0.0527
+    },
+    {
+      "feature": "arp.opcode",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "arp.hw.size",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "icmp.checksum",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "icmp.unused",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "http.tls_port",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "tcp.checksum",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "tcp.connection.fin",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "tcp.connection.syn",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "tcp.connection.synack",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "tcp.flags",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "dns.qry.type",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "dns.retransmission",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "dns.retransmit_request",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "dns.retransmit_request_in",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.conflag.cleansess",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.conflags",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.hdrflags",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.len",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.msg_decoded_as",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.msgtype",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.proto_len",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.topic_len",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mqtt.ver",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mbtcp.len",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mbtcp.trans_id",
+      "macro_f1": 0.0439
+    },
+    {
+      "feature": "mbtcp.unit_id",
+      "macro_f1": 0.0439
+    }
+  ],
+  "hgb_all_features_macro_f1": 0.5604,
+  "dropped_for_check": [
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.checksum",
+    "tcp.seq"
+  ],
+  "hgb_without_seq_ack_macro_f1": 0.3656,
+  "with_metadata_columns": [
+    "frame.time",
+    "ip.src_host",
+    "ip.dst_host",
+    "arp.dst.proto_ipv4",
+    "arp.opcode",
+    "arp.hw.size",
+    "arp.src.proto_ipv4",
+    "icmp.checksum",
+    "icmp.seq_le",
+    "icmp.transmit_timestamp",
+    "icmp.unused",
+    "http.file_data",
+    "http.content_length",
+    "http.request.uri.query",
+    "http.request.method",
+    "http.referer",
+    "http.request.full_uri",
+    "http.request.version",
+    "http.response",
+    "http.tls_port",
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.checksum",
+    "tcp.connection.fin",
+    "tcp.connection.rst",
+    "tcp.connection.syn",
+    "tcp.connection.synack",
+    "tcp.dstport",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "tcp.len",
+    "tcp.options",
+    "tcp.payload",
+    "tcp.seq",
+    "tcp.srcport",
+    "udp.port",
+    "udp.stream",
+    "udp.time_delta",
+    "dns.qry.name",
+    "dns.qry.name.len",
+    "dns.qry.qu",
+    "dns.qry.type",
+    "dns.retransmission",
+    "dns.retransmit_request",
+    "dns.retransmit_request_in",
+    "mqtt.conack.flags",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflags",
+    "mqtt.hdrflags",
+    "mqtt.len",
+    "mqtt.msg_decoded_as",
+    "mqtt.msg",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.protoname",
+    "mqtt.topic",
+    "mqtt.topic_len",
+    "mqtt.ver",
+    "mbtcp.len",
+    "mbtcp.trans_id",
+    "mbtcp.unit_id",
+    "Attack_label",
+    "Attack_type",
+    "source_release",
+    "source_file",
+    "source_group",
+    "source_scenario"
+  ],
+  "source_columns_cardinality": {
+    "source_release": 1,
+    "source_file": 24,
+    "source_group": 2,
+    "source_scenario": 24
+  },
+  "source_examples": {
+    "source_release": [
+      "scenario_csvs_with_metadata"
+    ],
+    "source_file": [
+      "Backdoor_attack.csv",
+      "DDoS_HTTP_Flood_attack.csv",
+      "DDoS_ICMP_Flood_attack.csv",
+      "DDoS_TCP_SYN_Flood_attack.csv",
+      "DDoS_UDP_Flood_attack.csv",
+      "MITM_attack.csv",
+      "OS_Fingerprinting_attack.csv",
+      "Password_attack.csv",
+      "Port_Scanning_attack.csv",
+      "Ransomware_attack.csv",
+      "SQL_injection_attack.csv",
+      "Uploading_attack.csv",
+      "Vulnerability_scanner_attack.csv",
+      "XSS_attack.csv",
+      "Distance.csv",
+      "Flame_Sensor.csv",
+      "Heart_Rate.csv",
+      "IR_Receiver.csv",
+      "Modbus.csv",
+      "Soil_Moisture.csv",
+      "Sound_Sensor.csv",
+      "Temperature_and_Humidity.csv",
+      "Water_Level.csv",
+      "phValue.csv"
+    ],
+    "source_group": [
+      "attack",
+      "normal"
+    ],
+    "source_scenario": [
+      "Backdoor",
+      "DDoS_HTTP_Flood",
+      "DDoS_ICMP_Flood",
+      "DDoS_TCP_SYN_Flood",
+      "DDoS_UDP_Flood",
+      "MITM",
+      "OS_Fingerprinting",
+      "Password",
+      "Port_Scanning",
+      "Ransomware",
+      "SQL_injection",
+      "Uploading",
+      "Vulnerability_scanner",
+      "XSS",
+      "Distance",
+      "Flame_Sensor",
+      "Heart_Rate",
+      "IR_Receiver",
+      "Modbus",
+      "Soil_Moisture",
+      "Sound_Sensor",
+      "Temperature_and_Humidity",
+      "Water_Level",
+      "phValue"
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "features": [
+    "Header_Length",
+    "Protocol Type",
+    "Time_To_Live",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IGMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "IAT",
+    "Number",
+    "Variance"
+  ],
+  "n_features": 39,
+  "classes": [
+    "ARP_Spoofing",
+    "Benign",
+    "MQTT-DDoS-Connect_Flood",
+    "MQTT-DDoS-Publish_Flood",
+    "MQTT-DoS-Connect_Flood",
+    "MQTT-DoS-Publish_Flood",
+    "MQTT-Malformed_Data",
+    "Recon-OS_Scan",
+    "Recon-Ping_Sweep",
+    "Recon-Port_Scan",
+    "Recon-VulScan",
+    "TCP_IP-DDoS-ICMP",
+    "TCP_IP-DDoS-SYN",
+    "TCP_IP-DDoS-TCP",
+    "TCP_IP-DDoS-UDP",
+    "TCP_IP-DoS-ICMP",
+    "TCP_IP-DoS-SYN",
+    "TCP_IP-DoS-TCP",
+    "TCP_IP-DoS-UDP"
+  ],
+  "train": {
+    "rows": 6987390,
+    "files": 51,
+    "class_counts": {
+      "TCP_IP-DDoS-UDP": 1635956,
+      "TCP_IP-DDoS-ICMP": 1537476,
+      "TCP_IP-DDoS-TCP": 804465,
+      "TCP_IP-DDoS-SYN": 801962,
+      "TCP_IP-DoS-UDP": 566950,
+      "TCP_IP-DoS-SYN": 441903,
+      "TCP_IP-DoS-ICMP": 416292,
+      "TCP_IP-DoS-TCP": 380384,
+      "MQTT-DDoS-Connect_Flood": 173036,
+      "Recon-Port_Scan": 83981,
+      "MQTT-DoS-Publish_Flood": 44376,
+      "MQTT-DDoS-Publish_Flood": 27623,
+      "Benign": 19291,
+      "Recon-OS_Scan": 16832,
+      "ARP_Spoofing": 16047,
+      "MQTT-DoS-Connect_Flood": 12773,
+      "MQTT-Malformed_Data": 5130,
+      "Recon-VulScan": 2173,
+      "Recon-Ping_Sweep": 740
+    },
+    "nan_values": 110,
+    "inf_values": 30387,
+    "duplicates": {
+      "rows": 6987390,
+      "unique_vectors": 2809357,
+      "unique_vector_label_pairs": 2944200,
+      "duplicate_row_rate": 0.597939,
+      "conflicted_vectors": 134808,
+      "rows_in_conflicted_vectors": 2838877
+    }
+  },
+  "test": {
+    "rows": 2175604,
+    "files": 21,
+    "class_counts": {
+      "MQTT-DDoS-Connect_Flood": 419006,
+      "TCP_IP-DDoS-UDP": 362070,
+      "TCP_IP-DDoS-ICMP": 349699,
+      "TCP_IP-DDoS-TCP": 182598,
+      "TCP_IP-DDoS-SYN": 172397,
+      "TCP_IP-DoS-UDP": 137553,
+      "TCP_IP-DoS-SYN": 98595,
+      "TCP_IP-DoS-ICMP": 98432,
+      "MQTT-DoS-Publish_Flood": 84931,
+      "MQTT-DDoS-Publish_Flood": 84036,
+      "TCP_IP-DoS-TCP": 82096,
+      "Benign": 37607,
+      "MQTT-DoS-Connect_Flood": 31293,
+      "Recon-Port_Scan": 22622,
+      "ARP_Spoofing": 5868,
+      "Recon-OS_Scan": 3834,
+      "MQTT-Malformed_Data": 1747,
+      "Recon-VulScan": 1034,
+      "Recon-Ping_Sweep": 186
+    },
+    "nan_values": 52,
+    "inf_values": 55068,
+    "duplicates": {
+      "rows": 2175604,
+      "unique_vectors": 1170925,
+      "unique_vector_label_pairs": 1211540,
+      "duplicate_row_rate": 0.461793,
+      "conflicted_vectors": 40446,
+      "rows_in_conflicted_vectors": 475301
+    }
+  },
+  "test_rows_with_vector_seen_in_train": 1068334,
+  "test_rows_with_vector_seen_in_train_rate": 0.491052,
+  "shortcut_scan_single_feature": [
+    {
+      "feature": "Header_Length",
+      "macro_f1": 0.2034
+    },
+    {
+      "feature": "Max",
+      "macro_f1": 0.164
+    },
+    {
+      "feature": "AVG",
+      "macro_f1": 0.1472
+    },
+    {
+      "feature": "Tot size",
+      "macro_f1": 0.1472
+    },
+    {
+      "feature": "Std",
+      "macro_f1": 0.1203
+    },
+    {
+      "feature": "Variance",
+      "macro_f1": 0.1203
+    },
+    {
+      "feature": "Protocol Type",
+      "macro_f1": 0.1043
+    },
+    {
+      "feature": "syn_count",
+      "macro_f1": 0.0933
+    },
+    {
+      "feature": "psh_flag_number",
+      "macro_f1": 0.0809
+    },
+    {
+      "feature": "Time_To_Live",
+      "macro_f1": 0.0747
+    },
+    {
+      "feature": "Rate",
+      "macro_f1": 0.0728
+    },
+    {
+      "feature": "ack_flag_number",
+      "macro_f1": 0.0718
+    },
+    {
+      "feature": "syn_flag_number",
+      "macro_f1": 0.0705
+    },
+    {
+      "feature": "IAT",
+      "macro_f1": 0.0657
+    },
+    {
+      "feature": "UDP",
+      "macro_f1": 0.0646
+    },
+    {
+      "feature": "TCP",
+      "macro_f1": 0.0583
+    },
+    {
+      "feature": "ICMP",
+      "macro_f1": 0.0577
+    },
+    {
+      "feature": "fin_flag_number",
+      "macro_f1": 0.0576
+    },
+    {
+      "feature": "Min",
+      "macro_f1": 0.0556
+    },
+    {
+      "feature": "ARP",
+      "macro_f1": 0.0456
+    },
+    {
+      "feature": "IPv",
+      "macro_f1": 0.0456
+    },
+    {
+      "feature": "LLC",
+      "macro_f1": 0.0456
+    },
+    {
+      "feature": "Tot sum",
+      "macro_f1": 0.041
+    },
+    {
+      "feature": "HTTPS",
+      "macro_f1": 0.0376
+    },
+    {
+      "feature": "rst_flag_number",
+      "macro_f1": 0.0321
+    },
+    {
+      "feature": "rst_count",
+      "macro_f1": 0.0295
+    },
+    {
+      "feature": "ack_count",
+      "macro_f1": 0.0285
+    },
+    {
+      "feature": "Number",
+      "macro_f1": 0.0223
+    },
+    {
+      "feature": "fin_count",
+      "macro_f1": 0.0204
+    },
+    {
+      "feature": "HTTP",
+      "macro_f1": 0.0196
+    },
+    {
+      "feature": "DNS",
+      "macro_f1": 0.0184
+    },
+    {
+      "feature": "SSH",
+      "macro_f1": 0.0172
+    },
+    {
+      "feature": "ece_flag_number",
+      "macro_f1": 0.0121
+    },
+    {
+      "feature": "cwr_flag_number",
+      "macro_f1": 0.0105
+    },
+    {
+      "feature": "DHCP",
+      "macro_f1": 0.0101
+    },
+    {
+      "feature": "Telnet",
+      "macro_f1": 0.0092
+    },
+    {
+      "feature": "IRC",
+      "macro_f1": 0.0092
+    },
+    {
+      "feature": "SMTP",
+      "macro_f1": 0.0091
+    },
+    {
+      "feature": "IGMP",
+      "macro_f1": 0.0091
+    }
+  ],
+  "hgb_official_split_unique_unseen_macro_f1": 0.3519,
+  "hgb_without_IAT_macro_f1": 0.3552
+}

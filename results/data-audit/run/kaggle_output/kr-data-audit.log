@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":5.164830903,"data":"[    0.0s] environment {'python': '3.13.15', 'cpus': 4, 'ram_gb': 33.7, 'input_dirs': ['datasets']}\n"}
+,{"stream_name":"stdout","time":20.446650813,"data":"[   15.3s] CICIoMT2024 train files 51 test files 21\n"}
+,{"stream_name":"stdout","time":169.795124851,"data":"[  164.6s] CICIoMT2024 shortcut scan on 400000 / 400000\n"}
+,{"stream_name":"stdout","time":215.042938196,"data":"[  209.9s] CICIoMT2024 done\n"}
+,{"stream_name":"stdout","time":2019.991859137,"data":"[ 2014.8s] Edge-IIoTset shortcut scan on 400000 / 400000\n"}
+,{"stream_name":"stdout","time":2723.587783575,"data":"[ 2718.4s] Edge-IIoTset done\n"}
+,{"stream_name":"stdout","time":2786.526805758,"data":"[ 2781.4s] DataSense done\n"}
+,{"stream_name":"stdout","time":2787.937777224,"data":"[ 2782.8s] IoT-DIAD done\n"}
+,{"stream_name":"stdout","time":2788.040707873,"data":"[ 2782.9s] CICIoT2023 files: 169\n"}
+,{"stream_name":"stdout","time":2791.493843584,"data":"[ 2786.3s]   file 1/169 rows so far 238,687\n"}
+,{"stream_name":"stdout","time":2859.816043052,"data":"[ 2854.7s]   file 21/169 rows so far 4,960,973\n"}
+,{"stream_name":"stdout","time":2939.409229908,"data":"[ 2934.2s]   file 41/169 rows so far 10,518,089\n"}
+,{"stream_name":"stdout","time":3011.152699637,"data":"[ 3006.0s]   file 61/169 rows so far 15,892,076\n"}
+,{"stream_name":"stdout","time":3087.452278791,"data":"[ 3082.3s]   file 81/169 rows so far 21,965,805\n"}
+,{"stream_name":"stdout","time":3159.285650252,"data":"[ 3154.1s]   file 101/169 rows so far 27,325,348\n"}
+,{"stream_name":"stdout","time":3229.209033639,"data":"[ 3224.0s]   file 121/169 rows so far 32,320,782\n"}
+,{"stream_name":"stdout","time":3309.580489134,"data":"[ 3304.4s]   file 141/169 rows so far 38,424,979\n"}
+,{"stream_name":"stdout","time":3383.396921579,"data":"[ 3378.2s]   file 161/169 rows so far 43,977,438\n"}
+,{"stream_name":"stdout","time":3465.145324094,"data":"[ 3460.0s] CICIoT2023 duplicates: {'rows': 46686579, 'unique_vectors': 28098546, 'unique_vector_label_pairs': 28098546, 'duplicate_row_rate': 0.398145, 'conflicted_vectors': 0, 'rows_in_conflicted_vectors': 0}\n"}
+,{"stream_name":"stdout","time":3474.639188759,"data":"[ 3469.5s] CICIoT2023 shortcut scan on 400000 / 400000\n"}
+,{"stream_name":"stdout","time":3584.224194926,"data":"[ 3579.1s] CICIoT2023 done\n"}
+,{"stream_name":"stdout","time":3584.460457572,"data":"[ 3579.3s] all done\n"}
+,{"stream_name":"stderr","time":3588.913529786,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3588.913578476,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3589.393749583,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3589.393796661,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3591.446705839,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3593.017132892,"data":"[NbConvertApp] Writing 377600 bytes to __results__.html\n"}
+]

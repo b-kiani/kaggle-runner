@@ -2,9 +2,40 @@
   "experiment": "data-audit",
   "kernel": "bkiani86/kr-data-audit",
   "url": "https://www.kaggle.com/code/bkiani86/kr-data-audit",
-  "status": "running",
-  "status_output": "bkiani86/kr-data-audit has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-22T12:22:19+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-data-audit has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T12:30:51+00:00",
+  "files": [
+    {
+      "file": "audit/ciciomt2024.json",
+      "bytes": 5934
+    },
+    {
+      "file": "audit/ciciot2023.json",
+      "bytes": 15096
+    },
+    {
+      "file": "audit/datasense.json",
+      "bytes": 58848
+    },
+    {
+      "file": "audit/edgeiiotset.json",
+      "bytes": 18554
+    },
+    {
+      "file": "audit/environment.json",
+      "bytes": 94
+    },
+    {
+      "file": "audit/iot_diad_2024.json",
+      "bytes": 17752
+    },
+    {
+      "file": "kr-data-audit.log",
+      "bytes": 3256
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Output file downloaded to fetched/data-audit/kaggle_output/audit/ciciomt2024.json\nOutput file downloaded to fetched/data-audit/kaggle_output/audit/ciciot2023.json\nOutput file downloaded to fetched/data-audit/kaggle_output/audit/datasense.json\nOutput file downloaded to fetched/data-audit/kaggle_output/audit/edgeiiotset.json\nOutput file downloaded to fetched/data-audit/kaggle_output/audit/environment.json\nOutput file downloaded to fetched/data-audit/kaggle_output/audit/iot_diad_2024.json\nKernel log downloaded to fetched/data-audit/kaggle_output/kr-data-audit.log"
 }
