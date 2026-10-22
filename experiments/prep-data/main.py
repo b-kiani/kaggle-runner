@@ -22,7 +22,8 @@ import pyarrow as pa
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from common import log, out_dir, save_json  # noqa: E402
-from prep_common import canonical_hash, cap_per_class, class_table, unique_vectors, write_pool  # noqa: E402
+from prep_common import (canonical_hash, cap_per_class, class_table, dedup_index,  # noqa: E402
+                         unique_vectors, write_pool)
 
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prep_config.json")))
 
@@ -55,11 +56,12 @@ def finish(name, X, y, names, feats, pools, extra):
 
 # ----------------------------------------------------------------------------- CICIoT2023
 def prep_ciciot2023():
+    """Memory-lean path for 46.7M rows: hash per file, deduplicate on hashes, gather kept rows only."""
     name = "ciciot2023"
     c = CFG[name]
     files = [f for f in find("part-*.csv") if "CICIoT2023" in f]
     log(name, "files", len(files))
-    Xs, ys, label_map, feats = [], [], {}, None
+    Xs, ys, hs, label_codes, feats = [], [], [], {}, None
     n_bad = 0
     for i, f in enumerate(files):
         df = pacsv.read_csv(f).to_pandas()
@@ -72,23 +74,45 @@ def prep_ciciot2023():
         ok = np.isfinite(X).all(1)
         n_bad += int((~ok).sum())
         for v in ylab.unique():
-            label_map.setdefault(v, None)
-        Xs.append(X[ok])
-        ys.append(ylab.to_numpy()[ok])
+            label_codes.setdefault(v, len(label_codes))
+        X = np.ascontiguousarray(X[ok])
+        Xs.append(X)
+        ys.append(ylab.map(label_codes).to_numpy(np.int16)[ok])
+        hs.append(canonical_hash(X))
         if i % 40 == 0:
             log(f"  {i + 1}/{len(files)}")
         del df
         gc.collect()
-    names = sorted(label_map)
-    if c["benign"] in names:
-        names.remove(c["benign"])
-        names = [c["benign"]] + names
-    lut = {n: i for i, n in enumerate(names)}
-    X = np.concatenate(Xs)
-    y = np.array([lut[v] for v in np.concatenate(ys)], dtype=np.int64)
-    del Xs, ys
-    gc.collect()
-    finish(name, X, y, names, feats, {"all": np.ones(len(y), dtype=bool)}, {"rows_dropped_nonfinite": n_bad})
+    names = sorted(label_codes)
+    names.remove(c["benign"])
+    names = [c["benign"]] + names
+    remap = np.zeros(len(label_codes), dtype=np.int64)
+    for lab, code in label_codes.items():
+        remap[code] = names.index(lab)
+    y = remap[np.concatenate(ys)]
+    h = np.concatenate(hs)
+    offsets = np.cumsum([0] + [len(x) for x in Xs])
+    del ys, hs
+    first, count, st = dedup_index(h, y)
+    yu, hu = y[first], h[first]
+    log(name, "dedup", st)
+    keep = cap_per_class(yu, hu, c["cap"])
+    sel = first[keep]
+    # gather the kept rows file by file
+    fidx = np.searchsorted(offsets, sel, side="right") - 1
+    Xu = np.empty((len(sel), len(feats)), dtype=np.float32)
+    for fi in np.unique(fidx):
+        m = fidx == fi
+        Xu[m] = Xs[fi][sel[m] - offsets[fi]]
+    od = out_dir(name)
+    n = write_pool(os.path.join(od, "all.parquet"), Xu, feats, yu[keep], count[keep], hu[keep], "all")
+    meta = {"dataset": name, "features": feats, "classes": names, "benign_index": 0,
+            "dropped_features": c["drop"], "drop_reasons": c.get("drop_reasons", {}),
+            "cap_unique_per_class": c["cap"], "rows_dropped_nonfinite": n_bad,
+            "pools": {"all": {"dedup": st, "classes_before_cap": class_table(yu, count, names),
+                              "written_unique_vectors": n}}}
+    json.dump(meta, open(os.path.join(od, "meta.json"), "w"), indent=2, default=str)
+    save_json(meta, "summaries", f"{name}.json")
 
 
 # ----------------------------------------------------------------------------- CICIoMT2024
@@ -143,11 +167,15 @@ def prep_edgeiiotset():
     drop = [col for col in c["drop"] if col in df.columns] + [col for col in c.get("label_cols", []) if col in df.columns]
     df = df.drop(columns=drop)
     cat_maps = {}
+    missing_tokens = set(c.get("missing_tokens", []))
     for col in list(df.columns):
         if df[col].dtype == object or str(df[col].dtype) == "category":
-            cats = sorted(df[col].astype(str).unique())
-            cat_maps[col] = cats[:200]
-            df[col] = pd.Categorical(df[col].astype(str), categories=cats).codes.astype(np.float32)
+            s = df[col].astype(str).str.strip()
+            # canonicalise the different spellings of 'absent' (a known capture-file artefact)
+            s = s.where(~s.isin(missing_tokens), "__MISSING__")
+            cats = sorted(s.unique())
+            cat_maps[col] = {"n": len(cats), "values": cats[:60]}
+            df[col] = pd.Categorical(s, categories=cats).codes.astype(np.float32)
     feats = list(df.columns)
     X = df.to_numpy(np.float32)
     ok = np.isfinite(X).all(1)

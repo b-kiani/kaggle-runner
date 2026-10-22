@@ -19,6 +19,36 @@ def canonical_hash(X: np.ndarray) -> np.ndarray:
     return pd.util.hash_pandas_object(pd.DataFrame(X), index=False).to_numpy(np.uint64)
 
 
+def dedup_index(h: np.ndarray, y: np.ndarray):
+    """Index-level deduplication: first-occurrence row index of every unique vector that carries a
+    single label, its multiplicity, and statistics. Works on hashes only (no feature matrix needed)."""
+    order = np.lexsort((y, h))
+    hs, ys = h[order], y[order]
+    n = len(h)
+    if n == 0:
+        return np.zeros(0, np.int64), np.zeros(0, np.int64), {"rows": 0}
+    new_vec = np.ones(n, dtype=bool)
+    new_vec[1:] = hs[1:] != hs[:-1]
+    vec_id = np.cumsum(new_vec) - 1
+    n_vec = int(vec_id[-1] + 1)
+    new_pair = new_vec.copy()
+    new_pair[1:] |= ys[1:] != ys[:-1]
+    labels_per_vec = np.bincount(vec_id, weights=new_pair.astype(np.int64), minlength=n_vec)
+    conflicted = labels_per_vec > 1
+    first = order[new_vec]
+    count = np.bincount(vec_id, minlength=n_vec).astype(np.int64)
+    keep = ~conflicted
+    stats = {
+        "rows": int(n),
+        "unique_vectors": n_vec,
+        "duplicate_row_rate": float(1 - n_vec / max(n, 1)),
+        "conflicted_vectors": int(conflicted.sum()),
+        "rows_in_conflicted_vectors": int(count[conflicted].sum()),
+        "unique_vectors_kept": int(keep.sum()),
+    }
+    return first[keep], count[keep], stats
+
+
 def unique_vectors(X: np.ndarray, y: np.ndarray, h: np.ndarray | None = None):
     """Collapse rows to unique (vector) groups. Returns X_u, y_u, count_u, h_u, stats."""
     if h is None:

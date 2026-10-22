@@ -1,0 +1,12 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": ["lib"],
+  "datasets": [
+    "madhavmalhotra/unb-cic-iot-dataset",
+    "outstandard09/ciciomt2024",
+    "dhoogla/edgeiiotset"
+  ],
+  "timeout_seconds": 21600,
+  "fetch_pattern": ".*\\.(json|log|txt)$"
+}
