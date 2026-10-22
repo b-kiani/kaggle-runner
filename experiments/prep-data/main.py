@@ -188,11 +188,51 @@ def prep_edgeiiotset():
            {"rows_dropped_nonfinite": int((~ok).sum()), "categorical_codes": cat_maps})
 
 
+# ----------------------------------------------------------------------------- CIC IIoT 2025 (DataSense)
+def prep_ciciiot2025():
+    """1-s device windows; technique-level labels (port variants merged); temporal protocol: within every
+    scenario, the earliest 65% of windows form the 'train' pool and the latest 35% the 'test' pool;
+    vectors of the test pool that also occur in the train pool are removed."""
+    name = "ciciiot2025"
+    c = CFG[name]
+    files = [f for f in find("*_samples_1sec.csv")]
+    df = pd.concat([pd.read_csv(f, low_memory=False) for f in files], ignore_index=True)
+    drop = set(c["drop"]) | {"label_full", "label1", "label2", "label3", "label4"}
+    feats = [col for col in df.columns if col not in drop and pd.api.types.is_numeric_dtype(df[col])]
+    non_numeric = [col for col in df.columns if col not in drop and col not in feats]
+    X = df[feats].to_numpy(np.float32)
+    ok = np.isfinite(X).all(1)
+    tech = df["label3"].astype(str).str.replace(r"-port-\d+$", "", regex=True).to_numpy()
+    names = sorted(set(tech[ok]))
+    names.remove(c["benign"])
+    names = [c["benign"]] + names
+    lut = {n: i for i, n in enumerate(names)}
+    y = np.array([lut[v] for v in tech[ok]], dtype=np.int64)
+    scen = df["label_full"].astype(str).to_numpy()[ok]
+    ts = pd.to_datetime(df["timestamp_start"], errors="coerce").astype("int64").to_numpy()[ok]
+    X = X[ok]
+    pool = np.empty(len(y), dtype=object)
+    for s in np.unique(scen):
+        ii = np.flatnonzero(scen == s)
+        o = ii[np.argsort(ts[ii], kind="stable")]
+        cut = int(np.ceil(c.get("train_fraction", 0.65) * len(o)))
+        pool[o[:cut]] = "train"
+        pool[o[cut:]] = "test"
+    h = canonical_hash(X)
+    overlap = (pool == "test") & np.isin(h, h[pool == "train"])
+    keep = ~overlap
+    finish(name, X[keep], y[keep], names, feats,
+           {"train": (pool == "train")[keep], "test": (pool == "test")[keep]},
+           {"rows_dropped_nonfinite": int((~ok).sum()), "test_rows_removed_seen_in_train": int(overlap.sum()),
+            "non_numeric_dropped": non_numeric, "label_level": "technique (label3 with port suffix merged)",
+            "split_protocol": "temporal within scenario: earliest 65% -> train pool, latest 35% -> test pool"})
+
+
 if __name__ == "__main__":
     for ds in CFG["run"]:
         try:
             {"ciciot2023": prep_ciciot2023, "ciciomt2024": prep_ciciomt2024,
-             "edgeiiotset": prep_edgeiiotset}[ds]()
+             "edgeiiotset": prep_edgeiiotset, "ciciiot2025": prep_ciciiot2025}[ds]()
         except Exception:
             log(ds, "FAILED\n" + traceback.format_exc())
             save_json({"traceback": traceback.format_exc()}, "summaries", f"error_{ds}.json")

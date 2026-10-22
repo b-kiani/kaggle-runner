@@ -1,0 +1,12 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "datasets": [
+    "baderbotaiban/cic-iiot-2025-datasense-csv-mirror"
+  ],
+  "timeout_seconds": 7200,
+  "fetch_pattern": ".*\\.(json|log|txt)$"
+}
