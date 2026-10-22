@@ -523,6 +523,9 @@ class EarlyExitDNN(Base):
     where the operator picks a Pareto point. No reject option: every flow receives a label."""
     name = "EarlyExit-DNN"
 
+    def __init__(self, epochs=100):
+        self.epochs = epochs
+
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         from sklearn.metrics import f1_score
         self.prep = _Prep().fit(Xtr, seed)
@@ -535,7 +538,8 @@ class EarlyExitDNN(Base):
             a, b = m(x)
             return F.cross_entropy(a, y, weight=w) + F.cross_entropy(b, y, weight=w)
         ev = lambda m, x: m(x)[1]
-        self.net, self.info = _train_torch(self.net, lf, Xt, ytr, Xv, yva, n_classes, seed, eval_fn=ev)
+        self.net, self.info = _train_torch(self.net, lf, Xt, ytr, Xv, yva, n_classes, seed, epochs=self.epochs,
+                                           eval_fn=ev)
         with torch.no_grad():
             a, b = self.net(torch.tensor(Xv, device=next(self.net.parameters()).device))
             pa, pb = F.softmax(a, 1).cpu().numpy(), F.softmax(b, 1).cpu().numpy()

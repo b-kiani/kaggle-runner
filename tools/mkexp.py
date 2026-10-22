@@ -25,7 +25,8 @@ dst.mkdir(parents=True, exist_ok=True)
 for p in src.iterdir():
     if p.is_file():
         shutil.copy(p, dst / p.name)
-cfg = json.loads(Path(a.config).read_text()) if Path(a.config).exists() else json.loads(a.config)
+cfg_src = a.config.strip()
+cfg = json.loads(cfg_src) if cfg_src.startswith("{") else json.loads(Path(cfg_src).read_text())
 (dst / f"{a.template}_config.json").write_text(json.dumps(cfg, indent=2))
 exp = {"accelerator": "NvidiaTeslaT4", "internet": True, "include": ["lib"], "timeout_seconds": 43200}
 exp.update(json.loads(a.experiment_json))

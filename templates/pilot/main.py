@@ -46,17 +46,18 @@ def timed_cpu(fn, X):
 
 def make_model(name, d):
     fam = [i for i, c in enumerate(d["classes"]) if "DDoS" in c or "ddos" in c.lower()]
+    kw = CFG.get("model_kwargs", {}).get(name, {})
     return {
-        "XGBoost": lambda: M.XGB(),
-        "LightGBM": lambda: M.LGBM(),
-        "RandomForest": lambda: M.RF(),
-        "DecisionTree": lambda: M.DT(),
-        "MLP": lambda: M.MLP(),
-        "TabM": lambda: M.TabM(),
-        "RealMLP": lambda: M.RealMLP(),
-        "TabPFN-v2": lambda: M.TabPFNv2(context=CFG.get("tabpfn_context", 10_000)),
-        "EarlyExit-DNN": lambda: M.EarlyExitDNN(),
-        "TwoStage-DT-Ens": lambda: M.TwoStage(family_classes=fam),
+        "XGBoost": lambda: M.XGB(**kw),
+        "LightGBM": lambda: M.LGBM(**kw),
+        "RandomForest": lambda: M.RF(**kw),
+        "DecisionTree": lambda: M.DT(**kw),
+        "MLP": lambda: M.MLP(**kw),
+        "TabM": lambda: M.TabM(**kw),
+        "RealMLP": lambda: M.RealMLP(**kw),
+        "TabPFN-v2": lambda: M.TabPFNv2(**kw),
+        "EarlyExit-DNN": lambda: M.EarlyExitDNN(**kw),
+        "TwoStage-DT-Ens": lambda: M.TwoStage(family_classes=fam, **kw),
     }[name]()
 
 
@@ -70,6 +71,8 @@ def main():
     log("splits", D.summary(d))
     Xtr, ytr, Xva, yva = d["train"]["X"], d["train"]["y"], d["val"]["X"], d["val"]["y"]
     Xte, yte, cte = d["test"]["X"], d["test"]["y"], d["test"]["count"]
+    # stratified test subsample shared by all methods (TabPFN is too slow for the full test set)
+    sub = M._stratified_cap(yte, CFG.get("test_sub_per_class", 300) * len(classes), SEED)
     results, fitted = {}, {}
     for name in CFG["models"]:
         try:
@@ -78,24 +81,32 @@ def main():
             t0 = time.time()
             m.fit(Xtr, ytr, Xva, yva, K, seed=SEED)
             train_s = time.time() - t0
+            heavy = name == "TabPFN-v2"
             t0 = time.time()
-            pred = m.predict(Xte)
+            pred_sub = m.predict(Xte[sub])
             pred_s = time.time() - t0
-            rep = detection_report(yte, pred, classes, benign_index=benign)
-            rep_nat = detection_report(yte, pred, classes, benign_index=benign, sample_weight=cte)
-            Xt_time = Xte if name != "TabPFN-v2" else Xte[:2048]
-            tim = timed_cpu(m.cpu_predict_fn(), Xt_time) if name != "TabPFN-v2" else \
-                time_predict(m.predict, Xt_time, n_single=5, n_batches=2, batch=256)
-            res = {"train_seconds": train_s, "predict_seconds_test": pred_s, "size_bytes": m.size_bytes(),
+            rep_sub = detection_report(yte[sub], pred_sub, classes, benign_index=benign)
+            rep = rep_nat = None
+            if not heavy:
+                pred = m.predict(Xte)
+                rep = detection_report(yte, pred, classes, benign_index=benign)
+                rep_nat = detection_report(yte, pred, classes, benign_index=benign, sample_weight=cte)
+            tim = timed_cpu(m.cpu_predict_fn(), Xte) if not heavy else \
+                time_predict(m.predict, Xte[sub], n_single=3, n_batches=2, batch=256)
+            if heavy:
+                tim["device"] = "gpu"
+            res = {"train_seconds": train_s, "predict_seconds_sub": pred_s, "size_bytes": m.size_bytes(),
                    "complexity": m.complexity(), "timing": tim, "report": rep, "report_natural": rep_nat,
-                   "info": getattr(m, "info", None)}
+                   "report_sub": rep_sub, "info": getattr(m, "info", None)}
             if name == "EarlyExit-DNN":
                 res["exit1_rate_test"] = m.exit_rate(Xte)
             if name == "TwoStage-DT-Ens":
                 res["stage1_exit_rate_test"] = m.stage1_exit_rate(Xte)
             results[name] = res
-            fitted[name] = m
-            log(name, f"macroF1={rep['macro_f1']:.4f} us/flow={tim['us_per_flow_b1024_median']:.2f} "
+            if not heavy:
+                fitted[name] = m
+            f1 = rep["macro_f1"] if rep else float("nan")
+            log(name, f"macroF1={f1:.4f} sub={rep_sub['macro_f1']:.4f} us/flow={tim['us_per_flow_b1024_median']:.2f} "
                       f"size={res['size_bytes'] / 1e6:.2f}MB train={train_s:.0f}s")
         except Exception:
             results[name] = {"error": traceback.format_exc()}
@@ -125,8 +136,10 @@ def main():
             yhat = {s: e_pred(d[s]["X"]) for s in ("cal_a", "cal_b", "test")}
             ytr_e = e_pred(Xtr)
             exp_rep = detection_report(yte, yhat["test"], classes, benign_index=benign)
+            exp_rep_sub = detection_report(yte[sub], yhat["test"][sub], classes, benign_index=benign)
             exp_t = timed_cpu(cpu_fn, Xte)
-            casc[ename] = {"expert_report": exp_rep, "expert_timing": exp_t, "screeners": {}}
+            casc[ename] = {"expert_report": exp_rep, "expert_report_sub": exp_rep_sub, "expert_timing": exp_t,
+                           "screeners": {}}
             for depth in CFG["depths"]:
                 for target in ("distilled", "labels"):
                     tgt = ytr_e if target == "distilled" else ytr
@@ -135,6 +148,9 @@ def main():
                         key = f"d{depth}_{target}_{mode}"
                         ev = evaluate_cascade(tree, e_pred, d, yhat, classes, benign, budgets, order_mode=mode)
                         router = ev.pop("router")
+                        ex_s, lp_s = router.route(Xte[sub])
+                        ev["report_sub"] = detection_report(yte[sub], np.where(ex_s, lp_s, yhat["test"][sub]),
+                                                            classes, benign_index=benign)
                         ev["timing"] = timed_cpu(cascade_cpu_fn(router, cpu_fn), Xte)
                         ev["screener_only_macro_f1"] = detection_report(yte, tree.predict(Xte), classes)["macro_f1"]
                         casc[ename]["screeners"][key] = ev
