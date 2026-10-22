@@ -11,6 +11,9 @@ PKGS = {
     "tabpfn_extensions": "tabpfn-extensions",
     "pymoo": "pymoo",
     "threadpoolctl": "threadpoolctl",
+    "catboost": "catboost",
+    "xgboost": "xgboost",
+    "lightgbm": "lightgbm",
 }
 
 

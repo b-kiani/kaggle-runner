@@ -9,8 +9,11 @@ Class imbalance is handled the same way everywhere: inverse-frequency sample/cla
 from __future__ import annotations
 
 import io
+import json
 import math
+import os
 import pickle
+import tempfile
 import time
 
 import numpy as np
@@ -56,17 +59,20 @@ class Base:
 class XGB(Base):
     name = "XGBoost"
 
-    def __init__(self, n_estimators=2000, lr=0.1, max_depth=8, early=50):
-        self.p = dict(n_estimators=n_estimators, learning_rate=lr, max_depth=max_depth, early=early)
+    def __init__(self, n_estimators=2000, lr=0.1, max_depth=8, early=50, multi_strategy="one_output_per_tree"):
+        self.p = dict(n_estimators=n_estimators, learning_rate=lr, max_depth=max_depth, early=early,
+                      multi_strategy=multi_strategy)
 
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         import xgboost as xgb
         dev = "cuda" if _device() == "cuda" else "cpu"
+        if self.p["multi_strategy"] != "one_output_per_tree":
+            dev = "cpu"  # vector-leaf trees: CPU hist only
         self.m = xgb.XGBClassifier(
             n_estimators=self.p["n_estimators"], learning_rate=self.p["learning_rate"],
             max_depth=self.p["max_depth"], tree_method="hist", device=dev, objective="multi:softprob",
             num_class=n_classes, eval_metric="mlogloss", early_stopping_rounds=self.p["early"],
-            random_state=seed, n_jobs=-1, max_bin=256)
+            random_state=seed, n_jobs=-1, max_bin=256, multi_strategy=self.p["multi_strategy"])
         self.m.fit(Xtr, ytr, sample_weight=compute_sample_weight("balanced", ytr),
                    eval_set=[(Xva, yva)], sample_weight_eval_set=[compute_sample_weight("balanced", yva)],
                    verbose=False)
@@ -88,13 +94,71 @@ class XGB(Base):
 
     def complexity(self):
         b = self.m.get_booster()
-        trees = b.trees_to_dataframe()
-        return {"trees": int(trees["Tree"].nunique()), "nodes": int(len(trees)),
-                "best_iteration": int(getattr(self.m, "best_iteration", -1) or -1),
-                "max_depth": self.p["max_depth"]}
+        out = {"best_iteration": int(getattr(self.m, "best_iteration", -1) or -1),
+               "max_depth": self.p["max_depth"], "multi_strategy": self.p["multi_strategy"]}
+        try:
+            trees = b.trees_to_dataframe()
+            out.update({"trees": int(trees["Tree"].nunique()), "nodes": int(len(trees))})
+        except Exception:  # vector-leaf trees cannot be dumped to a dataframe
+            cfg = json.loads(b.save_config())
+            out["trees"] = int(cfg["learner"]["gradient_booster"]["gbtree_model_param"]["num_trees"])
+        return out
 
     def size_bytes(self):
         return len(self.m.get_booster().save_raw("ubj"))
+
+
+class CatBoost(Base):
+    """CatBoost multiclass: ONE oblivious tree per boosting round with K-dimensional leaf values, so
+    inference cost grows with the number of rounds, not rounds x classes (unlike one-vs-all GBDTs)."""
+    name = "CatBoost"
+
+    def __init__(self, iterations=3000, lr=0.15, depth=6, early=100, border_count=254, l2=3.0):
+        self.p = dict(iterations=iterations, lr=lr, depth=depth, early=early, border_count=border_count, l2=l2)
+
+    def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
+        from catboost import CatBoostClassifier, Pool
+        gpu = _device() == "cuda"
+        params = dict(loss_function="MultiClass", iterations=self.p["iterations"], depth=self.p["depth"],
+                      learning_rate=self.p["lr"], l2_leaf_reg=self.p["l2"], border_count=self.p["border_count"],
+                      random_seed=seed, verbose=0, od_type="Iter", od_wait=self.p["early"], use_best_model=True,
+                      task_type="GPU" if gpu else "CPU", thread_count=-1, allow_writing_files=False)
+        if gpu:
+            params["devices"] = "0"
+        self.m = CatBoostClassifier(**params)
+        self.m.fit(Pool(Xtr, ytr, weight=compute_sample_weight("balanced", ytr)),
+                   eval_set=Pool(Xva, yva, weight=compute_sample_weight("balanced", yva)))
+        self.classes_ = np.asarray(self.m.classes_).astype(np.int64)
+        self.K = n_classes
+        self.info = {"device": "gpu" if gpu else "cpu", "best_iteration": int(self.m.get_best_iteration() or -1),
+                     "tree_count": int(self.m.tree_count_)}
+        return self
+
+    def predict_proba(self, X):
+        P = self.m.predict_proba(np.asarray(X, dtype=np.float32))
+        return _expand(P, self.classes_, self.K)
+
+    def predict(self, X):
+        raw = self.m.predict(np.asarray(X, dtype=np.float32), prediction_type="RawFormulaVal")
+        return self.classes_[np.argmax(raw, axis=1)]
+
+    def cpu_predict_fn(self):
+        m, cl = self.m, self.classes_
+
+        def f(X):
+            return cl[np.argmax(m.predict(X, prediction_type="RawFormulaVal", thread_count=1), axis=1)]
+        return f
+
+    def complexity(self):
+        return {"trees": int(self.m.tree_count_), "depth": self.p["depth"],
+                "leaf_values": int(self.m.tree_count_ * (2 ** self.p["depth"]) * self.K),
+                "best_iteration": int(self.m.get_best_iteration() or -1)}
+
+    def size_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            f = os.path.join(td, "m.cbm")
+            self.m.save_model(f)
+            return os.path.getsize(f)
 
 
 class LGBM(Base):
