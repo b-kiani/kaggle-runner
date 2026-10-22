@@ -1,0 +1,15 @@
+{
+  "runs": [
+    {"dataset": "ciciot2023", "pool_mode": "native"},
+    {"dataset": "ciciomt2024", "pool_mode": "merge"},
+    {"dataset": "ciciiot2025", "pool_mode": "native"}
+  ],
+  "weightings": ["none", "balanced"],
+  "models": {
+    "XGB-d8": {"cls": "XGB", "kw": {"n_estimators": 3000, "lr": 0.1, "max_depth": 8, "early": 100}},
+    "CatBoost-d8": {"cls": "CatBoost", "kw": {"iterations": 6000, "lr": 0.1, "depth": 8, "early": 200}},
+    "LightGBM": {"cls": "LightGBM", "kw": {"n_estimators": 3000, "lr": 0.1, "early": 100}},
+    "MLP": {"cls": "MLP", "kw": {}}
+  },
+  "stages": [10, 25, 50, 100, 200, 300, 400, 600, 800, 1200, 1600, 2400, 3200, 4800]
+}

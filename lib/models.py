@@ -30,6 +30,26 @@ except Exception:  # torch optional for tree-only runs
     torch = None
 
 
+# ---------------------------------------------------------------- class-imbalance handling (one switch for all)
+WEIGHTING = "balanced"   # "balanced": inverse-frequency weights in every learner; "none": library defaults
+
+
+def set_weighting(mode: str):
+    global WEIGHTING
+    assert mode in ("balanced", "none")
+    WEIGHTING = mode
+
+
+def _sw(y):
+    """Per-sample weights (or None) under the current weighting mode."""
+    return compute_sample_weight("balanced", y) if WEIGHTING == "balanced" else None
+
+
+def _cw(kind="balanced"):
+    """sklearn class_weight argument under the current weighting mode."""
+    return kind if WEIGHTING == "balanced" else None
+
+
 def _pickle_size(obj) -> int:
     buf = io.BytesIO()
     pickle.dump(obj, buf, protocol=pickle.HIGHEST_PROTOCOL)
@@ -86,9 +106,10 @@ class XGB(Base):
             max_depth=self.p["max_depth"], tree_method="hist", device=dev, objective="multi:softprob",
             num_class=n_classes, eval_metric="mlogloss", early_stopping_rounds=self.p["early"],
             random_state=seed, n_jobs=-1, max_bin=256, multi_strategy=self.p["multi_strategy"])
-        self.m.fit(Xtr, ytr, sample_weight=compute_sample_weight("balanced", ytr),
-                   eval_set=[(Xva, yva)], sample_weight_eval_set=[compute_sample_weight("balanced", yva)],
-                   verbose=False)
+        self.weighting = WEIGHTING
+        sw_va = _sw(yva)
+        self.m.fit(Xtr, ytr, sample_weight=_sw(ytr), eval_set=[(Xva, yva)],
+                   sample_weight_eval_set=[sw_va] if sw_va is not None else None, verbose=False)
         self.m.set_params(device="cpu", n_jobs=1)
         return self
 
@@ -139,8 +160,8 @@ class CatBoost(Base):
         if gpu:
             params["devices"] = "0"
         self.m = CatBoostClassifier(**params)
-        self.m.fit(Pool(Xtr, ytr, weight=compute_sample_weight("balanced", ytr)),
-                   eval_set=Pool(Xva, yva, weight=compute_sample_weight("balanced", yva)))
+        self.weighting = WEIGHTING
+        self.m.fit(Pool(Xtr, ytr, weight=_sw(ytr)), eval_set=Pool(Xva, yva, weight=_sw(yva)))
         self.classes_ = np.asarray(self.m.classes_).astype(np.int64)
         self.K = n_classes
         self.info = {"device": "gpu" if gpu else "cpu", "best_iteration": int(self.m.get_best_iteration() or -1),
@@ -184,9 +205,11 @@ class LGBM(Base):
         import lightgbm as lgb
         self.m = lgb.LGBMClassifier(
             n_estimators=self.p["n_estimators"], learning_rate=self.p["learning_rate"],
-            num_leaves=self.p["num_leaves"], objective="multiclass", class_weight="balanced",
+            num_leaves=self.p["num_leaves"], objective="multiclass", class_weight=_cw(),
             random_state=seed, n_jobs=-1, verbose=-1)
-        self.m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_sample_weight=[compute_sample_weight("balanced", yva)],
+        sw_va = _sw(yva)
+        self.weighting = WEIGHTING
+        self.m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_sample_weight=[sw_va] if sw_va is not None else None,
                    callbacks=[lgb.early_stopping(self.p["early"], verbose=False)])
         self.m.set_params(n_jobs=1)
         return self
@@ -212,7 +235,7 @@ class RF(Base):
 
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         from sklearn.ensemble import RandomForestClassifier
-        self.m = RandomForestClassifier(class_weight="balanced_subsample", n_jobs=-1, random_state=seed, **self.p)
+        self.m = RandomForestClassifier(class_weight=_cw("balanced_subsample"), n_jobs=-1, random_state=seed, **self.p)
         self.m.fit(Xtr, ytr)
         self.m.set_params(n_jobs=1)
         self.K = n_classes
@@ -233,12 +256,15 @@ class RF(Base):
 class DT(Base):
     name = "DecisionTree"
 
-    def __init__(self, max_depth=None, min_samples_leaf=1, class_weight="balanced"):
+    def __init__(self, max_depth=None, min_samples_leaf=1, class_weight="auto"):
         self.p = dict(max_depth=max_depth, min_samples_leaf=min_samples_leaf, class_weight=class_weight)
 
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         from sklearn.tree import DecisionTreeClassifier
-        self.m = DecisionTreeClassifier(random_state=seed, **self.p).fit(Xtr, ytr)
+        p = dict(self.p)
+        if p["class_weight"] == "auto":
+            p["class_weight"] = _cw()
+        self.m = DecisionTreeClassifier(random_state=seed, **p).fit(Xtr, ytr)
         self.K = n_classes
         return self
 
@@ -291,6 +317,8 @@ class _Prep:
 
 
 def _class_weights(y, K):
+    if WEIGHTING != "balanced":
+        return np.ones(K)
     cnt = np.bincount(y, minlength=K).astype(float)
     w = np.where(cnt > 0, cnt.sum() / (K * np.maximum(cnt, 1)), 0.0)
     return w / w[cnt > 0].mean()
@@ -737,7 +765,7 @@ class TwoStage(Base):
         OTHER = n_classes                                  # extra label for "not DDoS family"
         in_fam = np.isin(ytr, self.family)
         y1 = np.where(in_fam, ytr, OTHER)
-        self.s1 = DecisionTreeClassifier(class_weight="balanced", random_state=seed).fit(X1, y1)
+        self.s1 = DecisionTreeClassifier(class_weight=_cw(), random_state=seed).fit(X1, y1)
         rest = ~in_fam
         rest_classes = np.unique(ytr[rest])
         self.rest_map = rest_classes
@@ -745,11 +773,15 @@ class TwoStage(Base):
         xg = xgb.XGBClassifier(n_estimators=200, max_depth=8, learning_rate=0.1, tree_method="hist",
                                random_state=seed, n_jobs=-1)
         self.s2 = VotingClassifier([
-            ("rf", RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample", n_jobs=-1, random_state=seed)),
+            ("rf", RandomForestClassifier(n_estimators=100, class_weight=_cw("balanced_subsample"), n_jobs=-1, random_state=seed)),
             ("xgb", xg),
             ("ada", AdaBoostClassifier(n_estimators=100, random_state=seed)),
         ], voting="soft")
-        self.s2.fit(X1[rest], y2, sample_weight=compute_sample_weight("balanced", y2))
+        sw2 = _sw(y2)
+        if sw2 is None:
+            self.s2.fit(X1[rest], y2)
+        else:
+            self.s2.fit(X1[rest], y2, sample_weight=sw2)
         for est in self.s2.estimators_:
             if hasattr(est, "set_params"):
                 try:
