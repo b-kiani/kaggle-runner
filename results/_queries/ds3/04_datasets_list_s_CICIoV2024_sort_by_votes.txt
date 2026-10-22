@@ -1,0 +1,11 @@
+$ kaggle datasets list -s CICIoV2024 --sort-by votes
+
+ref                                                       title                                               size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+--------------------------------------------------------  --------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+pushpakattarde/ciciov2024decimalcsv                       CICIoV2024DecimalCSV                             2043162  2024-06-11 08:45:10.553000            996          7  0.64705884       
+tusharchauhan1898/ciciov2024                              CICIoV2024                                      25292455  2024-05-22 16:10:00.663000            379          0  0.23529412       
+amalmirza48/hybrid-synthetic-data-of-ciciov2024           Hybrid-Synthetic data of CICIoV2024              1796264  2026-06-09 12:06:59.453000              5          0  0.23529412       
+amalmirza48/pattern-based-synthetic-data-of-ciciov2024    Pattern-based-synthetic data of CICIoV2024       1768526  2026-06-09 12:05:53.803000              5          0  0.23529412       
+amalmirza48/gans-based-synthetic-data-of-ciciov2024       GANs-based synthetic data of CICIoV2024          2893334  2026-06-09 12:04:12.263000              7          0  0.23529412       
+amalmirza48/corssover-based-synthetic-data-of-ciciov2024  Corssover-based-synthetic-data of CICIoV2024     1055614  2026-06-09 11:55:25.937000              3          0  0.11764706       
+islamlasfer/uov-dataset                                   IOV dataset                                      8594155  2024-10-08 19:31:37.970000             27          0  0.23529412

@@ -1,0 +1,3 @@
+$ kaggle datasets metadata dhoogla/x-iiotid
+
+Downloaded metadata to queries/ds3/meta_01/dataset-metadata.json

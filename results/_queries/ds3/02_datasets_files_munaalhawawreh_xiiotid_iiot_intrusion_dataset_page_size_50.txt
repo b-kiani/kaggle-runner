@@ -1,0 +1,5 @@
+$ kaggle datasets files munaalhawawreh/xiiotid-iiot-intrusion-dataset --page-size 50
+
+name                       size  creationDate                
+--------------------  ---------  --------------------------  
+X-IIoTID dataset.csv  355308902  2021-10-08 00:21:53.925000

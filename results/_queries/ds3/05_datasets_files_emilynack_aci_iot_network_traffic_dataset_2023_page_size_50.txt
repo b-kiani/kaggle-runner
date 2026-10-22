@@ -1,0 +1,55 @@
+$ kaggle datasets files emilynack/aci-iot-network-traffic-dataset-2023 --page-size 50
+
+Next Page Token = CfDJ8JDwKpgsc5hJpcljKjpYpOHgxaDLQONnKFNyPNypLEPF4yNPW-82132DdHFOYhvSRG2eVHFvtanKDfOkmlzTmJk_Pf3f0C3xzi-NH9Uq3-DHPQ0Ifqvz47iX_y71FyIqQRWUfOW1-afyu4KxihhENAluTF0pKrLmoxtOlhVGPqNxLEjWU9wozVp4zdMyuAmtaSsgylYuRgeC6WWWVsiYkg
+name                                                                                           size  creationDate                
+---------------------------------------------------------------------------------------  ----------  --------------------------  
+ACI-IoT-2023-Payload.csv                                                                 5532418561  2024-04-24 12:16:33.968000  
+ACI-IoT-2023-README.docx                                                                    1846232  2024-04-24 12:15:05.811000  
+ACI-IoT-2023-README.txt                                                                        5064  2024-04-24 12:15:05.802000  
+ACI-IoT-2023.csv                                                                          625901428  2024-04-24 12:15:15.675000  
+Timesheets/Timesheets/ACI-IoT-2023 Data Collection Timesheet - Benign 1.csv                     866  2024-04-24 12:15:05.922000  
+Timesheets/Timesheets/ACI-IoT-2023 Data Collection Timesheet - Benign 2.csv                    1136  2024-04-24 12:15:05.868000  
+Timesheets/Timesheets/ACI-IoT-2023 Data Collection Timesheet - Brute Force+Spoofing.csv         597  2024-04-24 12:15:05.976000  
+Timesheets/Timesheets/ACI-IoT-2023 Data Collection Timesheet - DoS.csv                          963  2024-04-24 12:15:05.978000  
+Timesheets/Timesheets/ACI-IoT-2023 Data Collection Timesheet - Recon.csv                       1633  2024-04-24 12:15:06.030000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-08_59_06_wireless.pcap                   42261  2024-04-24 12:28:01.269000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-08_59_09_wired.pcap                     362711  2024-04-24 12:22:40.776000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_00_06_wireless.pcap                   19319  2024-04-24 12:30:37.854000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_00_09_wired.pcap                    6166792  2024-04-24 12:28:15.093000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_01_06_wireless.pcap                   33675  2024-04-24 12:25:41.521000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_01_09_wired.pcap                     508417  2024-04-24 12:30:42.785000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_02_06_wireless.pcap                   70293  2024-04-24 12:26:20.558000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_02_10_wired.pcap                   38246667  2024-04-24 12:31:26.359000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_03_06_wireless.pcap                   68216  2024-04-24 12:25:07.828000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_03_10_wired.pcap                   34820360  2024-04-24 12:29:38.543000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_04_06_wireless.pcap                   26563  2024-04-24 12:23:41.738000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_04_10_wired.pcap                   25214288  2024-04-24 12:27:05.662000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_05_06_wireless.pcap                   62157  2024-04-24 12:31:10.364000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_05_10_wired.pcap                   41329251  2024-04-24 12:25:28.027000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_06_06_wireless.pcap                   53526  2024-04-24 12:25:52.530000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_06_10_wired.pcap                   30012394  2024-04-24 12:25:50.849000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_07_06_wireless.pcap                  100845  2024-04-24 12:29:15.275000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_07_10_wired.pcap                   26897597  2024-04-24 12:23:29.334000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_08_06_wireless.pcap                   70837  2024-04-24 12:22:25.964000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_08_10_wired.pcap                   27974582  2024-04-24 12:24:38.728000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_09_06_wireless.pcap                   66768  2024-04-24 12:29:35.683000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_09_10_wired.pcap                   25542999  2024-04-24 12:29:13.673000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_10_06_wireless.pcap                   26426  2024-04-24 12:31:55.151000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_10_10_wired.pcap                   24750052  2024-04-24 12:24:43.743000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_11_06_wireless.pcap                   50434  2024-04-24 12:24:44.681000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_11_10_wired.pcap                   24817643  2024-04-24 12:22:19.303000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_12_06_wireless.pcap                   62663  2024-04-24 12:27:43.524000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_12_10_wired.pcap                   24686251  2024-04-24 12:23:33.144000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_13_06_wireless.pcap                   31516  2024-04-24 12:30:36.455000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_13_10_wired.pcap                   24688835  2024-04-24 12:25:52.601000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_14_06_wireless.pcap                   63965  2024-04-24 12:25:57.119000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_14_10_wired.pcap                   24832994  2024-04-24 12:23:59.862000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_15_06_wireless.pcap                   41169  2024-04-24 12:29:15.263000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_15_10_wired.pcap                   23206337  2024-04-24 12:29:01.031000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_16_06_wireless.pcap                   32130  2024-04-24 12:25:59.866000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_16_10_wired.pcap                   24641018  2024-04-24 12:30:26.290000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_17_06_wireless.pcap                   67643  2024-04-24 12:22:18.035000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_17_10_wired.pcap                   22943271  2024-04-24 12:30:22.233000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_18_06_wireless.pcap                   39821  2024-04-24 12:29:22.181000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_18_10_wired.pcap                   24594856  2024-04-24 12:29:21.363000  
+pcap_combined/Combined_Pcaps/Benign Pcaps/2023-10-31-09_19_06_wireless.pcap                   49414  2024-04-24 12:29:50.647000

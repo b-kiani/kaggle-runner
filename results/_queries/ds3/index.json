@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "query": "datasets files dhoogla/x-iiotid --page-size 50",
+    "file": "00_datasets_files_dhoogla_x_iiotid_page_size_50.txt",
+    "returncode": 0
+  },
+  {
+    "i": 1,
+    "query": "datasets metadata dhoogla/x-iiotid",
+    "file": "01_datasets_metadata_dhoogla_x_iiotid.txt",
+    "returncode": 0
+  },
+  {
+    "i": 2,
+    "query": "datasets files munaalhawawreh/xiiotid-iiot-intrusion-dataset --page-size 50",
+    "file": "02_datasets_files_munaalhawawreh_xiiotid_iiot_intrusion_dataset_page_size_50.txt",
+    "returncode": 0
+  },
+  {
+    "i": 3,
+    "query": "datasets list -s IIoT intrusion 2025 --sort-by votes",
+    "file": "03_datasets_list_s_IIoT_intrusion_2025_sort_by_votes.txt",
+    "returncode": 2
+  },
+  {
+    "i": 4,
+    "query": "datasets list -s CICIoV2024 --sort-by votes",
+    "file": "04_datasets_list_s_CICIoV2024_sort_by_votes.txt",
+    "returncode": 0
+  },
+  {
+    "i": 5,
+    "query": "datasets files emilynack/aci-iot-network-traffic-dataset-2023 --page-size 50",
+    "file": "05_datasets_files_emilynack_aci_iot_network_traffic_dataset_2023_page_size_50.txt",
+    "returncode": 0
+  }
+]
