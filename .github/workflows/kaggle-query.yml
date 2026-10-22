@@ -1,0 +1,41 @@
+name: kaggle-query
+
+# Read-only Kaggle API queries (dataset search, file lists, metadata, kernel lists).
+# Each line of `queries` is run as `kaggle <line>`; output is saved to results/_queries/<tag>/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Folder name for the output"
+        required: true
+      queries:
+        description: "One kaggle CLI command per line (without the leading 'kaggle'), separated by ';'"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME || 'bkiani86' }}
+      QUERIES: ${{ inputs.queries }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Kaggle CLI
+        run: pip install --quiet --upgrade "kaggle>=1.8.0"
+      - name: Run read-only queries
+        run: python tools/kaggle_query.py --out "queries/$TAG"
+      - name: Save output to the results branch
+        if: always()
+        run: |
+          [ -d "queries/$TAG" ] || exit 0
+          bash tools/commit_results.sh "queries/$TAG" "results/_queries/$TAG" "query $TAG (run ${{ github.run_id }})" replace

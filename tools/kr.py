@@ -99,11 +99,19 @@ def log_text(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["push", "fetch", "show"])
-    ap.add_argument("names", nargs="+")
+    ap.add_argument("cmd", choices=["push", "fetch", "show", "query"])
+    ap.add_argument("names", nargs="+", help="experiment names; for query: TAG then one quoted query per arg")
     ap.add_argument("--wait", type=float, default=0, help="fetch: minutes to keep polling Kaggle")
     a = ap.parse_args()
     names = ",".join(a.names)
+    if a.cmd == "query":
+        tag, queries = a.names[0], a.names[1:]
+        dispatch("kaggle-query.yml", {"tag": tag, "queries": ";".join(queries)})
+        pull_results()
+        qdir = RESULTS / "results" / "_queries" / tag
+        for f in sorted(qdir.glob("*.txt")):
+            print(f.read_text()[:6000])
+        return
     if a.cmd == "push":
         dispatch("kaggle-push.yml", {"experiments": names})
     elif a.cmd == "fetch":
