@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":0.963635325,"data":"nvidia-smi: ['Tesla T4, 15360 MiB, 580.178.04', 'Tesla T4, 15360 MiB, 580.178.04']\n"}
+,{"stream_name":"stdout","time":11.245783053,"data":"GPU {'index': 0, 'name': 'Tesla T4', 'memory_gb': 15.6, 'fp32_tflops': 3.85, 'fp16_tflops': 26.4}\n"}
+,{"stream_name":"stdout","time":12.38196775,"data":"GPU {'index': 1, 'name': 'Tesla T4', 'memory_gb': 15.6, 'fp32_tflops': 4.06, 'fp16_tflops': 23.07}\n"}
+,{"stream_name":"stdout","time":18.84727057,"data":"toy losses: [2.3322, 0.8137, 0.0649, 0.0207, 0.0114]\n"}
+,{"stream_name":"stdout","time":18.964252361,"data":"{\n"}
+,{"stream_name":"stdout","time":18.964296057,"data":"  \"python\": \"3.13.15\",\n"}
+,{"stream_name":"stdout","time":18.964302256,"data":"  \"nvidia_smi\": [\n"}
+,{"stream_name":"stdout","time":18.964306148,"data":"    \"Tesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":18.964309921999998,"data":"    \"Tesla T4, 15360 MiB, 580.178.04\"\n"}
+,{"stream_name":"stdout","time":18.964313587,"data":"  ],\n"}
+,{"stream_name":"stdout","time":18.964317075,"data":"  \"torch\": \"2.11.0+cu128\",\n"}
+,{"stream_name":"stdout","time":18.964320792,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":18.964324505,"data":"  \"gpus\": [\n"}
+,{"stream_name":"stdout","time":18.964333579,"data":"    {\n"}
+,{"stream_name":"stdout","time":18.96433657,"data":"      \"index\": 0,\n"}
+,{"stream_name":"stdout","time":18.964339045,"data":"      \"name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":18.964341480999998,"data":"      \"memory_gb\": 15.6,\n"}
+,{"stream_name":"stdout","time":18.964343935,"data":"      \"fp32_tflops\": 3.85,\n"}
+,{"stream_name":"stdout","time":18.964346288,"data":"      \"fp16_tflops\": 26.4\n"}
+,{"stream_name":"stdout","time":18.964349031,"data":"    },\n"}
+,{"stream_name":"stdout","time":18.964351295,"data":"    {\n"}
+,{"stream_name":"stdout","time":18.964353557,"data":"      \"index\": 1,\n"}
+,{"stream_name":"stdout","time":18.96435589,"data":"      \"name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":18.964358395,"data":"      \"memory_gb\": 15.6,\n"}
+,{"stream_name":"stdout","time":18.964360733,"data":"      \"fp32_tflops\": 4.06,\n"}
+,{"stream_name":"stdout","time":18.964363093,"data":"      \"fp16_tflops\": 23.07\n"}
+,{"stream_name":"stdout","time":18.964365446,"data":"    }\n"}
+,{"stream_name":"stdout","time":18.964367735,"data":"  ],\n"}
+,{"stream_name":"stdout","time":18.964369989,"data":"  \"cuda\": \"12.8\",\n"}
+,{"stream_name":"stdout","time":18.964372378,"data":"  \"toy_training_losses\": [\n"}
+,{"stream_name":"stdout","time":18.964374811,"data":"    2.3322,\n"}
+,{"stream_name":"stdout","time":18.964377121,"data":"    0.8137,\n"}
+,{"stream_name":"stdout","time":18.964379399,"data":"    0.0649,\n"}
+,{"stream_name":"stdout","time":18.964381655,"data":"    0.0207,\n"}
+,{"stream_name":"stdout","time":18.964383921,"data":"    0.0114\n"}
+,{"stream_name":"stdout","time":18.964386231,"data":"  ],\n"}
+,{"stream_name":"stdout","time":18.96438855,"data":"  \"internet\": true\n"}
+,{"stream_name":"stdout","time":18.964390955,"data":"}\n"}
+,{"stream_name":"stderr","time":25.01789407,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.01792376,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25.329432825,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25.329473046,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.139461444,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27.202228351,"data":"[NbConvertApp] Writing 289783 bytes to __results__.html\n"}
+]

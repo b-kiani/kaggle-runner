@@ -2,9 +2,19 @@
   "experiment": "smoke-test",
   "kernel": "bkiani86/kr-smoke-test",
   "url": "https://www.kaggle.com/code/bkiani86/kr-smoke-test",
-  "status": "queued",
-  "status_output": "bkiani86/kr-smoke-test has status \"KernelWorkerStatus.QUEUED\"",
-  "checked_at": "2026-10-22T11:03:02+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-smoke-test has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-22T11:10:04+00:00",
+  "files": [
+    {
+      "file": "kr-smoke-test.log",
+      "bytes": 3952
+    },
+    {
+      "file": "metrics.json",
+      "bytes": 594
+    }
+  ],
+  "dropped_large_files": [],
+  "download_output": "Output file downloaded to fetched/smoke-test/kaggle_output/metrics.json\nKernel log downloaded to fetched/smoke-test/kaggle_output/kr-smoke-test.log"
 }
