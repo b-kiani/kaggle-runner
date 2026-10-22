@@ -1,0 +1,26 @@
+{
+  "experiment": "pilot5",
+  "kernel": "bkiani86/kr-pilot5",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-pilot5",
+  "accelerator": "NvidiaTeslaT4",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-pilot5",
+  "metadata": {
+    "id": "bkiani86/kr-pilot5",
+    "title": "kr-pilot5",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-data",
+      "bkiani86/kr-prep-ciciiot2025"
+    ],
+    "model_sources": [],
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}
