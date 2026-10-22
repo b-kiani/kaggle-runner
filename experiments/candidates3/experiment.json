@@ -1,0 +1,7 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": ["lib"],
+  "datasets": ["baderbotaiban/cic-iiot-2025-datasense-csv-mirror", "mostafaaliogab/cic-iot-diad-2024-dataset"],
+  "timeout_seconds": 21600
+}
