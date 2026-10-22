@@ -1,0 +1,10 @@
+{
+  "experiment": "pilot3",
+  "kernel": "bkiani86/kr-pilot3",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-pilot3",
+  "status": "running",
+  "status_output": "bkiani86/kr-pilot3 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-10-22T18:40:09+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
