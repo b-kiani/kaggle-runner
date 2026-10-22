@@ -78,3 +78,16 @@
   protocol; implementation); 4 Results (main comparison & Pareto; guarantee validation; per-class;
   ablations; drift & recalibration; efficiency deep-dive); 5 Discussion (why it works, deployment,
   limitations/threats to validity); 6 Conclusions; back matter.
+
+## Template obtained (2026-10-22)
+- Official MDPI IoT Word template fetched via the repo's fetch-asset workflow from
+  https://mdpi-res.com/files/word-templates/IoT-template.dot → results/_assets/IoT-template.dot
+  (OOXML, 80,135 bytes, sha256 5471af87…132d). Styles: MDPI_1.1_article_type, 1.2_title,
+  1.3_authornames, 1.4_history, 1.5_academic_editor, 1.6_affiliation, 1.7_abstract, 1.8_keywords,
+  2.1–2.3 headings, 3.1_text, 3.2_text_no_indent, 3.5/3.6 list helpers, 3.7_itemize, 3.8_bullet,
+  3.9_equation + 3.a_equation_number, 4.1_table_caption, 4.2_table_body, 4.3_table_footer,
+  5.1_figure_caption, 5.2_figure, 6.1_citation, 6.2_back_matter, 6.3_notes, 8.1_references,
+  8.2_theorem, 8.3_proof, MDPI_table (three-line table style).
+- Back matter order in template: Supplementary Materials, Author Contributions, Funding, Data
+  Availability Statement, Acknowledgments, Conflicts of Interest, Abbreviations, Appendix, References,
+  Disclaimer/Publisher's Note.
