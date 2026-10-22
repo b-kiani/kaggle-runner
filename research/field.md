@@ -122,3 +122,12 @@ assessment, trust, IIoT, healthcare/wearable IoT, secure architectures.
 - de Oliveira, Viegas, Santin et al., IJCNN 2024 (reject option for SCADA NIDS), doi 10.1109/ijcnn60899.2024.10650735.
 - Dhaou, F.M. IEEE Access 14:144218 (2026): correlation-based leakage screening is insufficient for
   IoT/IIoT IDS benchmarks (redundant/shortcut features) → supports our leakage-aware protocol.
+- Jang, S. et al. "Compute-Adaptive Risk Control: A Finite-Sample Calibration Layer for Early-Exit and
+  Cascade Inference", IEEE Access 2026 — general (vision/LM/diagnostic) cascade/early-exit certification:
+  lowest declared-cost policy certified within pre-specified chains (multi-chain), reports infeasibility.
+  → closest methodological relative of our multi-start fixed-sequence testing; NOT security-specific:
+  no attack-miss risk, no per-class (rare attack / benign false-alarm) recall control, no secure policy,
+  no label-free recalibration, no interpretable tree fast path, no IDS evaluation. Cite + differentiate;
+  do not claim multi-chain testing itself as new.
+- Khazem, S. "SAFE-KD: Risk-Controlled Early-Exit Distillation for Vision Backbones", arXiv 2026 (CRC on
+  selective misclassification among early exits; vision).

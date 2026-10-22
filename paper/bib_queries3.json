@@ -1,0 +1,8 @@
+[
+ {"key": "jang_carc", "query": "Compute-Adaptive Risk Control: A Finite-Sample Calibration Layer for Early-Exit and Cascade Inference"},
+ {"key": "zhao_cp_ids", "doi": "10.1109/smartiot70864.2026.00014"},
+ {"key": "khashan", "doi": "10.1007/s43926-026-00513-5"},
+ {"key": "safekd", "query": "SAFE-KD: Risk-Controlled Early-Exit Distillation for Vision Backbones Khazem"},
+ {"key": "geifman2", "query": "Geifman El-Yaniv selective classification deep neural networks NIPS 2017"},
+ {"key": "hinton2", "query": "Hinton Vinyals Dean distilling knowledge neural network 2015"}
+]
