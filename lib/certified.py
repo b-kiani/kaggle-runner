@@ -1,0 +1,227 @@
+"""Certified exit routing for a two-stage intrusion detector.
+
+Stage 1 (screener): a shallow decision tree. Each leaf predicts one class.
+Stage 2 (expert): any strong classifier.
+Router: a leaf either *exits* (its prediction is final) or *defers* the flow to the expert.
+
+Which leaves exit is decided with Learn-then-Test (Angelopoulos et al.): leaves are ordered once on
+calibration split A by a lower confidence bound on their agreement with the expert; the nested
+policies "exit the first j leaves" are then tested in that fixed order on calibration split B with
+Hoeffding-Bentkus p-values. Several risks are controlled at once (max p-value). With probability at
+least 1 - delta over split B, every controlled risk of the selected policy is below its budget.
+
+Risks (losses are in {0,1}; all are monotone in j):
+  miss      P(exit with 'benign' while the expert flags an attack)                    label-free
+  cons      P(exit with a class different from the expert's)                           label-free
+  recall_k  P(expert right on class k, cascade wrong | y = k)  for each attack class k  needs labels
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.stats import beta as beta_dist
+from scipy.stats import binom
+
+
+# --------------------------------------------------------------------------- p-values
+def _h1(a, b):
+    a = min(max(a, 1e-12), 1 - 1e-12)
+    return a * math.log(a / b) + (1 - a) * math.log((1 - a) / (1 - b))
+
+
+def hb_pvalue(risk_hat: float, n: int, alpha: float) -> float:
+    """Hoeffding-Bentkus p-value for H0: R > alpha, given empirical risk on n i.i.d. losses in [0,1]."""
+    if n <= 0:
+        return 1.0
+    if risk_hat >= alpha:
+        return 1.0
+    hoeff = math.exp(-n * _h1(min(risk_hat, alpha), alpha))
+    bentkus = math.e * binom.cdf(math.ceil(n * risk_hat), n, alpha)
+    return float(min(hoeff, bentkus, 1.0))
+
+
+def min_certifiable_eps(n: int, delta: float) -> float:
+    """Smallest budget that can be certified with zero observed loss on n samples (Bentkus term)."""
+    if n <= 0:
+        return 1.0
+    return float(1.0 - (delta / math.e) ** (1.0 / n))
+
+
+# --------------------------------------------------------------------------- leaf statistics
+def wilson_lower(k, n, z=1.6449):
+    """One-sided Wilson lower bound for a binomial proportion (vectorised)."""
+    k = np.asarray(k, dtype=float)
+    n = np.asarray(n, dtype=float)
+    out = np.zeros_like(k)
+    m = n > 0
+    p = k[m] / n[m]
+    denom = 1 + z * z / n[m]
+    centre = p + z * z / (2 * n[m])
+    rad = z * np.sqrt(p * (1 - p) / n[m] + z * z / (4 * n[m] ** 2))
+    out[m] = (centre - rad) / denom
+    return out
+
+
+@dataclass
+class CertificationResult:
+    exit_leaves: np.ndarray            # leaf ids that exit
+    order: np.ndarray                  # all candidate leaves in testing order
+    j_hat: int                         # number of leaves accepted along the order
+    budgets: dict
+    delta: float
+    path: list = field(default_factory=list)   # per-step diagnostics (risk estimates, p-values)
+
+
+class CertifiedRouter:
+    """Fits leaf ordering on cal-A and certifies the exit set on cal-B."""
+
+    def __init__(self, tree, benign_index: int, delta: float = 0.05, eps_miss: float = 0.001,
+                 eps_cons: float | None = 0.01, eps_recall: float | None = 0.01,
+                 min_leaf_cal_a: int = 5, recall_classes: list[int] | None = None,
+                 adapt_eps_to_n: bool = True):
+        self.tree = tree
+        self.benign = benign_index
+        self.delta = delta
+        self.eps_miss = eps_miss
+        self.eps_cons = eps_cons
+        self.eps_recall = eps_recall
+        self.min_leaf_cal_a = min_leaf_cal_a
+        self.recall_classes = recall_classes
+        self.adapt = adapt_eps_to_n
+        self.leaf_class_ = None
+        self.exit_mask_ = None
+
+    # leaves: the tree's internal node ids of leaves; prediction of each leaf = argmax value
+    def _leaf_info(self):
+        t = self.tree.tree_
+        leaves = np.flatnonzero(t.children_left == -1)
+        leaf_class = np.full(t.node_count, -1, dtype=np.int64)
+        leaf_class[leaves] = self.tree.classes_[np.argmax(t.value[leaves, 0, :], axis=1)]
+        return leaves, leaf_class
+
+    def order_leaves(self, X_a, yhat_expert_a, y_a=None, mode="budget"):
+        """Order candidate exit leaves on calibration split A.
+
+        mode="agreement": by a Wilson lower bound on leaf agreement with the expert.
+        mode="budget"   : greedy budget-per-traffic order. For each leaf, the loss it would add to every
+                          controlled risk is estimated on split A (with a +0.5 pseudo-count) and divided
+                          by that risk's budget; leaves are sorted by this budget consumption per unit of
+                          traffic they would remove from the expert.
+        """
+        leaves, leaf_class = self._leaf_info()
+        self.leaf_class_ = leaf_class
+        la = self.tree.apply(X_a)
+        n_nodes = len(leaf_class)
+        n = np.bincount(la, minlength=n_nodes).astype(float)
+        agree = np.bincount(la, weights=(leaf_class[la] == yhat_expert_a).astype(float), minlength=n_nodes)
+        lcb = wilson_lower(agree, n)
+        cand = leaves[n[leaves] >= self.min_leaf_cal_a]
+        self.leaf_lcb_ = lcb
+        self.leaf_mass_a_ = n
+        if mode == "agreement":
+            order = cand[np.lexsort((-n[cand], -lcb[cand]))]
+        else:
+            N = len(la)
+            lp = leaf_class[la]
+            cons = np.zeros(n_nodes)
+            cost = np.zeros(n_nodes)
+            miss = (lp == self.benign) & (yhat_expert_a != self.benign)
+            c_miss = np.bincount(la, weights=miss.astype(float), minlength=n_nodes)
+            is_benign_leaf = leaf_class == self.benign
+            cost += np.where(is_benign_leaf, (c_miss + 0.5) / (N * self.eps_miss), 0.0)
+            if self.eps_cons is not None:
+                cons = np.bincount(la, weights=(lp != yhat_expert_a).astype(float), minlength=n_nodes)
+                cost += (cons + 0.5) / (N * self.eps_cons)
+            if self.eps_recall is not None and y_a is not None:
+                for k in np.unique(y_a):
+                    if k == self.benign:
+                        continue
+                    mk = y_a == k
+                    nk = mk.sum()
+                    loss = mk & (yhat_expert_a == k) & (lp != k)
+                    c = np.bincount(la, weights=loss.astype(float), minlength=n_nodes)
+                    present = np.bincount(la, weights=mk.astype(float), minlength=n_nodes) > 0
+                    cost += np.where(present, (c + 0.5) / (max(nk, 1) * self.eps_recall), 0.0)
+            ratio = cost / np.maximum(n, 1.0)
+            order = cand[np.lexsort((-n[cand], ratio[cand]))]
+            self.leaf_cost_ = cost
+        self.order_ = order
+        return order
+
+    def _risks_along_path(self, X_b, yhat_expert_b, y_b=None):
+        """Cumulative per-step losses when leaves are added in self.order_."""
+        lb = self.tree.apply(X_b)
+        pos = np.full(len(self.leaf_class_), -1, dtype=np.int64)
+        pos[self.order_] = np.arange(len(self.order_))
+        p = pos[lb]                                  # step at which each sample starts exiting (-1: never)
+        leaf_pred = self.leaf_class_[lb]
+        n = len(lb)
+        L = len(self.order_)
+        risks = {}
+
+        def cum(loss_mask, denom):
+            # number of losses incurred once the first j leaves exit, for j = 1..L
+            idx = p[loss_mask & (p >= 0)]
+            c = np.bincount(idx, minlength=L).cumsum()
+            return c / max(denom, 1), denom
+
+        miss = (leaf_pred == self.benign) & (yhat_expert_b != self.benign)
+        risks["miss"] = (*cum(miss, n), self.eps_miss)
+        if self.eps_cons is not None:
+            risks["cons"] = (*cum(leaf_pred != yhat_expert_b, n), self.eps_cons)
+        if self.eps_recall is not None and y_b is not None:
+            classes = self.recall_classes
+            if classes is None:
+                classes = [int(k) for k in np.unique(y_b) if k != self.benign]
+            for k in classes:
+                mk = y_b == k
+                nk = int(mk.sum())
+                if nk == 0:
+                    continue
+                loss = mk & (yhat_expert_b == k) & (leaf_pred != k)
+                eps_k = self.eps_recall
+                if self.adapt:
+                    eps_k = max(eps_k, 2.0 * min_certifiable_eps(nk, self.delta))
+                risks[f"recall_{k}"] = (*cum(loss, nk), min(eps_k, 1.0))
+        exit_frac = np.bincount(p[p >= 0], minlength=L).cumsum() / n
+        return risks, exit_frac
+
+    def certify(self, X_b, yhat_expert_b, y_b=None) -> CertificationResult:
+        risks, exit_frac = self._risks_along_path(X_b, yhat_expert_b, y_b)
+        L = len(self.order_)
+        j_hat = 0
+        path = []
+        for j in range(L):
+            pv = {}
+            for name, (r, n, eps) in risks.items():
+                pv[name] = hb_pvalue(float(r[j]), int(n), float(eps))
+            pmax = max(pv.values()) if pv else 0.0
+            if len(path) < 400 or j % 10 == 0:
+                path.append({"j": j + 1, "exit_frac": float(exit_frac[j]), "p_max": pmax,
+                             "worst": max(pv, key=pv.get) if pv else None,
+                             "risks": {k: float(v[0][j]) for k, v in risks.items() if k in ("miss", "cons")}})
+            if pmax <= self.delta:
+                j_hat = j + 1
+            else:
+                break                                # fixed-sequence testing stops at first acceptance of H0
+        exit_leaves = self.order_[:j_hat]
+        mask = np.zeros(len(self.leaf_class_), dtype=bool)
+        mask[exit_leaves] = True
+        self.exit_mask_ = mask
+        budgets = {k: float(v[2]) for k, v in risks.items()}
+        return CertificationResult(exit_leaves, self.order_, j_hat, budgets, self.delta, path)
+
+    # ------------------------------------------------------------------ inference
+    def route(self, X):
+        leaf = self.tree.apply(X)
+        return self.exit_mask_[leaf], self.leaf_class_[leaf]
+
+    def predict(self, X, expert_predict):
+        exits, pred = self.route(X)
+        out = pred.copy()
+        d = ~exits
+        if d.any():
+            out[d] = expert_predict(X[d])
+        return out, exits
