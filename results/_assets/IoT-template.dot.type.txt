@@ -1,0 +1,1 @@
+out/IoT-template.dot: Microsoft Word 2007+
