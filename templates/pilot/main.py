@@ -45,7 +45,9 @@ def timed_cpu(fn, X):
 
 
 def make_model(name, d):
-    fam = [i for i, c in enumerate(d["classes"]) if "DDoS" in c or "ddos" in c.lower()]
+    fam = [i for i, c in enumerate(d["classes"]) if "ddos" in c.lower()]
+    if not fam:  # technique-level labels without a DDoS prefix (CIC IIoT 2025): flood techniques
+        fam = [i for i, c in enumerate(d["classes"]) if "flood" in c.lower()]
     kw = CFG.get("model_kwargs", {}).get(name, {})
     return {
         "XGBoost": lambda: M.XGB(**kw),

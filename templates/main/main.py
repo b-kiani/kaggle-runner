@@ -51,6 +51,8 @@ def timed_cpu(fn, X, heavy=False):
 
 def make_model(name, d):
     fam = [i for i, c in enumerate(d["classes"]) if "ddos" in c.lower()]
+    if not fam:  # technique-level labels without a DDoS prefix (CIC IIoT 2025): flood techniques
+        fam = [i for i, c in enumerate(d["classes"]) if "flood" in c.lower()]
     kw = CFG.get("model_kwargs", {}).get(name, {})
     ctor = {"XGBoost": M.XGB, "LightGBM": M.LGBM, "RandomForest": M.RF, "DecisionTree": M.DT, "MLP": M.MLP,
             "TabM": M.TabM, "RealMLP": M.RealMLP, "TabPFN-v2": M.TabPFNv2, "EarlyExit-DNN": M.EarlyExitDNN}
