@@ -167,10 +167,25 @@ class CertifiedRouter:
                     present = np.bincount(la, weights=mk.astype(float), minlength=n_nodes) > 0
                     cost += np.where(present, (c + 0.5) / (max(nk, 1) * self.eps_recall), 0.0)
             ratio = cost / np.maximum(n, 1.0)
-            order = cand[np.lexsort((-n[cand], ratio[cand]))]
+            if mode == "clean_first":
+                # leaves with no observed loss on split A for any controlled risk go first (largest first),
+                # then the rest by budget consumption per unit of traffic
+                lossy = np.zeros(n_nodes, dtype=bool)
+                lossy |= is_benign_leaf & (c_miss > 0)
+                if self.eps_cons is not None:
+                    lossy |= cons > 0
+                if self.eps_recall is not None and y_a is not None:
+                    lossy |= self._recall_loss_any(la, lp, y_a, yhat_expert_a, n_nodes)
+                order = cand[np.lexsort((-n[cand], ratio[cand], lossy[cand]))]
+            else:
+                order = cand[np.lexsort((-n[cand], ratio[cand]))]
             self.leaf_cost_ = cost
         self.order_ = order
         return order
+
+    def _recall_loss_any(self, la, lp, y_a, yhat_a, n_nodes):
+        loss = (y_a != self.benign) & (yhat_a == y_a) & (lp != y_a)
+        return np.bincount(la, weights=loss.astype(float), minlength=n_nodes) > 0
 
     def _risks_along_path(self, X_b, yhat_expert_b, y_b=None):
         """Cumulative per-step losses when leaves are added in self.order_."""
@@ -234,6 +249,32 @@ class CertifiedRouter:
         self.exit_mask_ = mask
         budgets = {k: float(v[2]) for k, v in risks.items()}
         return CertificationResult(exit_leaves, self.order_, j_hat, budgets, self.delta, path)
+
+    def fit_multistart(self, X_a, yhat_a, y_a, X_b, yhat_b, y_b=None, modes=("budget", "clean_first")):
+        """Multi-start fixed-sequence testing (Learn-then-Test, Bonferroni over starts): every leaf order
+        is fixed on split A and tested on split B at level delta/len(modes); the certified policy with the
+        largest exit fraction on split B is kept. All tested policies are simultaneously valid with
+        probability >= 1 - delta, so choosing among the certified ones keeps the guarantee."""
+        base_delta = self.delta
+        m = len(modes)
+        best = None
+        info = {}
+        for mode in modes:
+            self.order_leaves(X_a, yhat_a, y_a, mode=mode)
+            self.delta = base_delta / m
+            try:
+                res = self.certify(X_b, yhat_b, y_b)
+            finally:
+                self.delta = base_delta
+            lb = self.tree.apply(X_b)
+            frac = float(self.exit_mask_[lb].mean())
+            info[mode] = {"j_hat": int(res.j_hat), "exit_frac_cal_b": frac}
+            if best is None or frac > best[0]:
+                best = (frac, mode, self.order_.copy(), self.exit_mask_.copy(), res)
+        frac, mode, order, mask, res = best
+        self.order_, self.exit_mask_ = order, mask
+        self.chosen_mode_, self.multistart_info_ = mode, info
+        return res
 
     # ------------------------------------------------------------------ inference
     def route(self, X):

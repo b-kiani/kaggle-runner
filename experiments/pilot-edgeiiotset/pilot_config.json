@@ -39,6 +39,7 @@
     16
   ],
   "order_modes": [
+    "multi",
     "budget",
     "agreement"
   ],

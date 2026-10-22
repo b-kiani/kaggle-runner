@@ -14,10 +14,12 @@ DEFAULT_CAPS = {"train": 30_000, "val": 5_000, "cal_a": 20_000, "cal_b": 20_000,
                 "test": 20_000}
 
 # fraction boundaries for a single pool, and for official train/test pools
-SINGLE_POOL = {"train": (0.00, 0.55), "val": (0.55, 0.60), "cal_a": (0.60, 0.70),
-               "cal_b": (0.70, 0.80), "test": (0.80, 1.00)}
+# cal_b and test get EQUAL fractions so that, with equal per-class caps, their class mixes match
+# (cal_b must be exchangeable with test for the marginal risks).
+SINGLE_POOL = {"train": (0.00, 0.50), "val": (0.50, 0.55), "cal_a": (0.55, 0.70),
+               "cal_b": (0.70, 0.85), "test": (0.85, 1.00)}
 TRAIN_POOL = {"train": (0.00, 0.75), "val": (0.75, 0.80), "cal_a": (0.80, 0.90), "cal_b_src": (0.90, 1.00)}
-TEST_POOL = {"cal_b": (0.00, 0.40), "test": (0.40, 1.00)}
+TEST_POOL = {"cal_b": (0.00, 0.50), "test": (0.50, 1.00)}
 
 
 def _uniform(h: np.ndarray, seed: int) -> np.ndarray:

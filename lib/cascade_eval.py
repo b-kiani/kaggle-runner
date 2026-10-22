@@ -19,8 +19,13 @@ def evaluate_cascade(tree, expert_pred_fn, d, yhat_expert, classes, benign, budg
     r = CertifiedRouter(tree, benign_index=benign, delta=budgets["delta"], eps_miss=budgets["eps_miss"],
                         eps_cons=budgets["eps_cons"], eps_recall=budgets["eps_recall"] if use_labels else None,
                         secure=secure, pvalue=pvalue)
-    r.order_leaves(d["cal_a"]["X"], yhat_expert["cal_a"], d["cal_a"]["y"] if use_labels else None, mode=order_mode)
-    res = r.certify(d["cal_b"]["X"], yhat_expert["cal_b"], d["cal_b"]["y"] if use_labels else None)
+    ya = d["cal_a"]["y"] if use_labels else None
+    yb = d["cal_b"]["y"] if use_labels else None
+    if order_mode == "multi":
+        res = r.fit_multistart(d["cal_a"]["X"], yhat_expert["cal_a"], ya, d["cal_b"]["X"], yhat_expert["cal_b"], yb)
+    else:
+        r.order_leaves(d["cal_a"]["X"], yhat_expert["cal_a"], ya, mode=order_mode)
+        res = r.certify(d["cal_b"]["X"], yhat_expert["cal_b"], yb)
     Xte, yte, cnt = d["test"]["X"], d["test"]["y"], d["test"]["count"]
     exits, leaf_pred = r.route(Xte)
     final = np.where(exits, leaf_pred, yhat_expert["test"])

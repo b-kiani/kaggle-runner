@@ -139,3 +139,41 @@ def positions(router, X):
     pos = np.full(len(router.leaf_class_), -1, dtype=np.int64)
     pos[router.order_] = np.arange(len(router.order_))
     return pos[leaf], router.leaf_class_[leaf]
+
+
+def resplit_validation_multi(p_list, leaf_pred, yhat_e, y, benign, L_list, n_cal, R, delta, eps_miss, eps_cons,
+                             eps_recall, seed=0, pvalue="binom"):
+    """Re-split validation of multi-start testing: each start is certified at delta/len(p_list); the
+    certified policy with the largest calibration exit fraction is evaluated."""
+    rng = np.random.default_rng(seed)
+    N = len(leaf_pred)
+    m = len(p_list)
+    rows = []
+    for _ in range(R):
+        cal = []
+        frac = n_cal / N
+        for k in np.unique(y):
+            idx = np.flatnonzero(y == k)
+            cal.append(rng.choice(idx, min(max(1, int(round(frac * len(idx)))), len(idx)), replace=False))
+        cal = np.concatenate(cal)
+        ev = np.ones(N, dtype=bool)
+        ev[cal] = False
+        best = None
+        for p, L in zip(p_list, L_list):
+            j, bud = certify_from_positions(p[cal], leaf_pred[cal], yhat_e[cal], y[cal], benign, L, delta / m,
+                                            eps_miss, eps_cons, eps_recall, pvalue=pvalue)
+            f = float(((p[cal] >= 0) & (p[cal] < j)).mean())
+            if best is None or f > best[0]:
+                best = (f, p, j, bud)
+        _, p, j, bud = best
+        res = realised(p[ev], leaf_pred[ev], yhat_e[ev], y[ev], benign, j, bud)
+        res["viol_miss"] = res["miss"] > eps_miss
+        res["viol_cons"] = eps_cons is not None and res["cons"] > eps_cons
+        res["viol_recall"] = res["recall_worst_excess"] > 0
+        rows.append(res)
+    agg = {k: float(np.mean([r[k] for r in rows])) for k in ("exit_rate", "miss", "cons", "viol_miss",
+                                                              "viol_cons", "viol_recall")}
+    agg["viol_any"] = float(np.mean([r["viol_miss"] or r["viol_cons"] or r["viol_recall"] for r in rows]))
+    agg["exit_rate_sd"] = float(np.std([r["exit_rate"] for r in rows]))
+    agg["R"], agg["n_cal"] = R, int(n_cal)
+    return agg, rows
