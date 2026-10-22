@@ -78,3 +78,60 @@ validation only; test used once per final configuration.
 ## 8. Pilot (before final protocol is frozen)
 P0 data audit (running). P1 per dataset: train classical + TabM (+ TabPFN-3 feasibility) on one seed,
 validation metrics + timing; screener candidates' coverage–disagreement curves vs expert.
+
+---
+## Amendment 1 (2026-10-22, after audit + prep; before any pilot result)
+- Datasets: CICIoT2023 (34 classes; IAT dropped; vector-disjoint split), CICIoMT2024 (19 classes;
+  official capture-level split, test vectors seen in train removed, conflicted vectors dropped).
+  Edge-IIoTset excluded: after removing session identifiers 14.17M packets collapse to 103,502 unique
+  unambiguous vectors and several attack classes have none (DDoS_UDP/ICMP, Port_Scanning, Ransomware,
+  OS_Fingerprinting = 0; DDoS_TCP = 1). Third dataset to be chosen from DataSense (CIC IIoT 2025) and
+  CIC IoT-DIAD 2024 by the viability check (kernel kr-candidates3).
+- Splits: single pool → train 50% / val 5% / cal-A 15% / cal-B 15% / test 15% (cal-B and test equal so
+  class mixes match under equal caps); CICIoMT2024 → official train: train 75 / val 5 / cal-A 10 /
+  cal-B(src) 10; official test: cal-B 50 / test 50. Caps per class: train 30k, val 5k, cal-A/B, test 20k.
+- p-values: exact one-sided binomial (all controlled losses are 0/1) — uniformly tighter than HB.
+- Leaf orders: budget-greedy, clean-first, attack-first; multi-start fixed-sequence testing at δ/3 each.
+
+## Formal method (for the paper)
+Setting. Flow feature vector x ∈ R^d, label y ∈ {0,…,K−1}, 0 = benign. Expert f_E: R^d → [K] (strong,
+costly c_E per flow). Screener: decision tree T with leaves ℓ ∈ L; leaf prediction c(ℓ); cost c_T ≪ c_E.
+Policy: exit set S ⊆ L. Cascade output f_S(x) = c(ℓ(x)) if ℓ(x) ∈ S else f_E(x).
+Expected cost: C(S) = c_T + c_E · P(ℓ(X) ∉ S).
+
+Controlled risks (all losses binary, all nondecreasing in S):
+  R_miss(S)  = P( ℓ(X) ∈ S, c(ℓ(X)) = 0, f_E(X) ≠ 0 )                      (label-free; security)
+  R_cons(S)  = P( ℓ(X) ∈ S, c(ℓ(X)) ≠ f_E(X) )                            (label-free)
+  R_k(S)     = P( f_E(X) = k, ℓ(X) ∈ S, c(ℓ(X)) ≠ k | Y = k ),  k ≥ 1     (labelled; per attack class)
+Budgets ε_miss, ε_cons, ε_k = max(ε_rec, 2·ε_min(n_k)), ε_min(n) = 1 − δ^{1/n} (smallest budget
+certifiable with zero observed losses).
+
+Consequences of R ≤ budgets: P(f_S ≠ f_E) ≤ ε_cons; P(cascade clears an attack the expert flags) ≤
+ε_miss; for every attack class k, Recall_S(k) ≥ Recall_E(k) − ε_k (the cascade can only lose recall on
+points the expert gets right and an exit leaf gets wrong).
+
+Procedure (Learn-then-Test). Split A: build orders π^(1..m) of candidate leaves (fixed before seeing
+split B). For start s and prefix length j: S_j^(s) = first j leaves of π^(s). Null H_{s,j}: some risk of
+S_j^(s) exceeds its budget. p-value p_{s,j} = max_r BinomCDF(n_r·R̂_r ; n_r, ε_r) on split B (n_r = |B|
+or n_k). For each start, fixed-sequence test at level δ/m; ĵ_s = largest prefix whose hypotheses are
+all rejected. Choose ŝ = argmax_s exit fraction of S_{ĵ_s}^(s) on split B.
+
+Proposition. If split B is i.i.d. (exchangeable) with test traffic and independent of T, f_E and the
+orders, then with probability ≥ 1 − δ over split B, every controlled risk of the selected policy
+S_ĵŝ^(ŝ) is within its budget.
+Proof sketch. (i) For binary losses with mean R ≥ ε, P(Bin(n,R) ≤ k) ≤ P(Bin(n,ε) ≤ k) → each per-risk
+p-value is valid; class-conditional ones are valid conditionally on n_k (class-k samples i.i.d. from
+P(X|Y=k)), and ε_k depends on n_k only. (ii) max over risks is valid for the composite null (union).
+(iii) Fixed-sequence testing controls FWER at δ/m within a start; Bonferroni over m starts → FWER ≤ δ
+for all tested hypotheses jointly. (iv) On the event that no true null is rejected (prob ≥ 1−δ),
+every certified policy (in particular the selected one, chosen after testing) satisfies all budgets.
+(ĵ = 0 gives S = ∅, which trivially satisfies all budgets.)
+
+Label-free recalibration. R_miss and R_cons need only f_E's outputs, so S can be re-certified on
+unlabelled recent traffic after drift (running the expert on the calibration sample once).
+Secure policy. Restrict candidates to attack leaves (c(ℓ) ≠ 0): the cheap stage never clears traffic,
+so evading the screener cannot bypass the expert (R_miss ≡ 0).
+
+Algorithm 1 (offline): train f_E on train; train T on (X_train, f_E(X_train)) (distillation), depth D;
+on split A compute per-leaf loss counts → orders; on split B run multi-start FST → S.
+Algorithm 2 (online): ℓ ← T(x) (≤ D comparisons); if ℓ ∈ S return c(ℓ) else return f_E(x).
