@@ -28,6 +28,7 @@ import numpy as np  # noqa: E402
 
 from bench import bench_all  # noqa: E402
 from cascade_eval import cascade_cpu_fn, export_rules, train_screener  # noqa: E402
+from evasion import evasion_curve  # noqa: E402
 from certified import CertifiedRouter  # noqa: E402
 from common import environment, log, out_dir, save_json, seed_everything  # noqa: E402
 import data as D  # noqa: E402
@@ -148,7 +149,10 @@ def run_seed(seed):
             splits = ["cal_a", "cal_b", "test"] + (["cal_b_src"] if "cal_b_src" in d else [])
             yhat = {s: e.predict(d[s]["X"]) for s in splits}
             ytr_e = e.predict(Xtr)
-            entry, variants = run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=(ei == 0))
+            oc_run = dict(oc)
+            if oc.get("evasion"):
+                oc_run["evasion"] = {**oc["evasion"], "_expert": e.predict}
+            entry, variants = run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc_run, full=(ei == 0))
             ours_all[ename] = entry
             if ei == 0:
                 main_router = variants.pop("_router")
@@ -252,6 +256,20 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
     entry["variants"] = variants
     if not full:
         return entry, variants
+    # ---------------------------------------------------------------- screener-guided evasion (feature space)
+    ev_cfg = oc.get("evasion")
+    if ev_cfg:
+        try:
+            att = np.flatnonzero((yte != benign) & (yhat["test"] != benign))
+            att = att[M._stratified_cap(yte[att], ev_cfg.get("n", 2000), seed)]
+            scale = d["train"]["X"].std(0)
+            entry["evasion"] = evasion_curve(tree, r_main.exit_mask_, r_main.leaf_class_, benign, ev_cfg["_expert"],
+                                             Xte[att], scale, ev_cfg.get("taus", [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]),
+                                             k_nearest=ev_cfg.get("k_nearest", 10))
+            log(seed, ename, "evasion", {k: entry["evasion"][k] for k in ("efficient", "secure")})
+        except Exception:
+            entry["evasion"] = {"error": traceback.format_exc()}
+            log(seed, ename, "evasion FAILED", traceback.format_exc()[-1500:])
     B_ = B
     if oc.get("ablations", True):
         run_variant("abl_agreement_order", order="agreement")
