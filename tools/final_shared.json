@@ -16,7 +16,7 @@
   "bench": {"rounds": 3, "n_single": 300, "n_batches": 21},
   "ours": {
     "expert": "CatBoost",
-    "extra_experts": ["XGBoost", "LightGBM"],
+    "extra_experts": ["XGBoost"],
     "depth": 20,
     "min_leaf": 20,
     "budgets": {"delta": 0.05, "eps_miss": 0.001, "eps_cons": 0.01, "eps_recall": 0.01},
