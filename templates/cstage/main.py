@@ -34,6 +34,7 @@ from common import environment, log, out_dir, save_json, seed_everything  # noqa
 import data as D  # noqa: E402
 from metrics import confusion, detection_report  # noqa: E402
 import models as M  # noqa: E402
+import ours as O  # noqa: E402
 from registry import make_model, test_subsample  # noqa: E402
 from validation import (plugin_router, realised_router, resplit_validation_plugin,  # noqa: E402
                         resplit_validation_router)
@@ -54,6 +55,23 @@ def g_preds(seed):
     hits = glob.glob(f"/kaggle/input/**/{DS}/seed{seed}/g_preds.npz", recursive=True) + \
         glob.glob(f"g_out/{DS}/seed{seed}/g_preds.npz")
     return dict(np.load(hits[0])) if hits else {}
+
+
+def ours_artifacts(seed):
+    """Stage-G artefacts of the proposed detector for one seed (reference predictions, screener, certified
+    routers and specialists), or None."""
+    hits = glob.glob(f"/kaggle/input/**/{DS}/seed{seed}/ours/screener.pkl", recursive=True) + \
+        glob.glob(f"g_out/{DS}/seed{seed}/ours/screener.pkl")
+    if not hits:
+        return None
+    base = os.path.dirname(hits[0])
+    rp = np.load(os.path.join(base, "ref_preds.npz"))
+    art = {"ref_preds": {k: rp[k].astype(np.int64) for k in rp.files}, "tree": O.load(hits[0]), "routers": {},
+           "specs": {}, "dir": base}
+    for key in ("certified", "certified_secure"):
+        art["routers"][key] = O.load(os.path.join(base, f"router_{key}.pkl"))
+        art["specs"][key] = O.load(os.path.join(base, f"spec_{key}.pkl"))
+    return art
 
 
 def realmlp_twin(Xtr, ytr, extra):
@@ -141,35 +159,33 @@ def run_seed(seed):
     # ------------------------------------------------------------------ ours
     ours_all = {}
     oc = CFG.get("ours")
-    main_router = None
-    for ei, ename in enumerate(([oc["expert"]] + oc.get("extra_experts", [])) if oc else []):
+    if oc:
+        ename = oc["expert"]
         try:
-            e = loaded.get(ename) or fitted_cpu.get(ename)
-            if e is None:
-                log(seed, "fit expert", ename)
-                e = make_model(ename, d, CFG.get("model_kwargs", {})).fit(Xtr, ytr, Xva, yva, K, seed=seed)
-            e_cpu = e.cpu_predict_fn()
-            splits = ["cal_a", "cal_b", "test"] + (["cal_b_src"] if "cal_b_src" in d else [])
-            yhat = {s: e.predict(d[s]["X"]) for s in splits}
-            ytr_e = e.predict(Xtr)
+            e = loaded.get(ename) or fitted_cpu.get(ename)          # reference expert (not deployed)
+            art = ours_artifacts(seed)
+            if art is None:
+                raise FileNotFoundError("no stage-G artefacts of the proposed detector (screener, routers, specialists)")
+            yhat = art["ref_preds"]
             oc_run = dict(oc)
             if oc.get("evasion"):
                 oc_run["evasion"] = {**oc["evasion"], "_expert": e.predict}
-            entry, variants = run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc_run, full=(ei == 0))
+            entry, variants = run_ours(seed, d, sub, ename, yhat, oc_run, art)
             ours_all[ename] = entry
-            if ei == 0:
-                main_router = variants.pop("_router")
-                preds[OURS_NAME] = entry["variants"]["certified"].pop("_final").astype(np.int16)
-                preds[OURS_NAME + "-secure"] = entry["variants"]["certified_secure"].pop("_final").astype(np.int16)
-                cpu_fns[OURS_NAME] = cascade_cpu_fn(main_router, e_cpu)
-                cpu_fns[OURS_NAME + "-secure"] = cascade_cpu_fn(variants.pop("_router_secure"), e_cpu)
-                cpu_fns[OURS_NAME + "-screener"] = entry.pop("_screener_fn")
-            else:
-                cpu_fns[f"{OURS_NAME}[{ename}]"] = cascade_cpu_fn(variants.pop("_router"), e_cpu)
-                variants.pop("_router_secure", None)
-                entry.pop("_screener_fn", None)
-                for v in entry["variants"].values():
-                    v.pop("_final", None)
+            tree, routers, specs = art["tree"], art["routers"], art["specs"]
+            preds[OURS_NAME] = entry["variants"]["certified"].pop("_final").astype(np.int16)
+            preds[OURS_NAME + "-secure"] = entry["variants"]["certified_secure"].pop("_final").astype(np.int16)
+            for v in entry["variants"].values():
+                v.pop("_final", None)
+            cpu_fns[OURS_NAME] = O.cascade_cpu_fn(routers["certified"], tree, specs["certified"].cpu_predict_fn())
+            cpu_fns[OURS_NAME + "-secure"] = O.cascade_cpu_fn(routers["certified_secure"], tree,
+                                                              specs["certified_secure"].cpu_predict_fn())
+            cpu_fns[OURS_NAME + "-refslow"] = O.cascade_cpu_fn(routers["certified"], tree, e.cpu_predict_fn())
+            cpu_fns[OURS_NAME + "-screener"] = tree.predict
+            for key in ("certified", "certified_secure"):
+                results[OURS_NAME + ("" if key == "certified" else "-secure")] = {
+                    "size_bytes": int(M._pickle_size(tree)) + int(specs[key].size_bytes()),
+                    "specialist": specs[key].complexity()}
         except Exception:
             ours_all[ename] = {"error": traceback.format_exc()}
             log(seed, "ours", ename, "FAILED", traceback.format_exc()[-2500:])
@@ -200,24 +216,25 @@ def run_seed(seed):
     log(seed, "done")
 
 
-def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
+def run_ours(seed, d, sub, ename, yhat, oc, art):
+    """Analyses of the proposed detector. The screener, the two deployed exit policies (main and secure) and
+    their specialists come from stage G (art); every other variant is re-certified here against the
+    reference expert's predictions (yhat) and uses the reference expert as its slow path."""
     classes, benign, feats = d["classes"], d["benign_index"], d["features"]
     Xtr, ytr = d["train"]["X"], d["train"]["y"]
     Xte, yte, cte = d["test"]["X"], d["test"]["y"], d["test"]["count"]
+    ytr_e = yhat["train"]
     B = oc["budgets"]
     depth, min_leaf = oc["depth"], oc.get("min_leaf", 20)
     starts = tuple(tuple(x) for x in oc.get("starts", DEFAULT_STARTS))
-    t0 = time.time()
-    tree = train_screener(Xtr, ytr_e, depth, min_leaf=min_leaf, seed=seed)
-    screener_s = time.time() - t0
+    tree = art["tree"]
     entry = {"expert": ename, "depth": depth, "min_leaf": min_leaf, "budgets": B, "starts": [list(x) for x in starts],
              "expert_report": detection_report(yte, yhat["test"], classes, benign_index=benign),
              "expert_report_sub": detection_report(yte[sub], yhat["test"][sub], classes, benign_index=benign),
-             "screener_train_seconds": screener_s, "screener_leaves": int(tree.get_n_leaves()),
+             "screener_leaves": int(tree.get_n_leaves()),
              "screener_size_bytes": int(M._pickle_size(tree)),
              "screener_nodes": int(tree.tree_.node_count), "screener_depth": int(tree.get_depth()),
-             "screener_only_report": detection_report(yte, tree.predict(Xte), classes, benign_index=benign),
-             "_screener_fn": tree.predict}
+             "screener_only_report": detection_report(yte, tree.predict(Xte), classes, benign_index=benign)}
     split_names = [s_ for s_ in ("cal_a", "cal_b", "cal_b_src", "test") if s_ in d]
     leaves_cache = {id(tree): {s_: tree.apply(d[s_]["X"]) for s_ in split_names}}
 
@@ -235,7 +252,7 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
     variants = {}
 
     def run_variant(key, secure=False, starts_=starts, use_labels=True, pvalue="binom", budgets=B, tree_=tree,
-                    cal_b_key="cal_b", keep_final=False, rules=False, cal_idx=None):
+                    cal_b_key="cal_b", keep_final=False, rules=False, cal_idx=None, deployed=None):
         r = make_router(budgets, secure, use_labels, pvalue, tree_)
         ya = d["cal_a"]["y"] if use_labels else None
         lb, eb, yb = leaves_of(tree_, cal_b_key), yhat[cal_b_key], d[cal_b_key]["y"] if use_labels else None
@@ -244,8 +261,24 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
         res = r.fit_multistart_leaves(leaves_of(tree_, "cal_a"), yhat["cal_a"], ya, lb, eb, yb, starts=starts_,
                                       split_seed=seed)
         lt = leaves_of(tree_, "test")
+        slow = yhat["test"]
+        extra = {}
+        if deployed is not None:
+            # deployed policy: stage G's router (identical procedure and inputs) and its specialist slow path
+            rg, spec = art["routers"][deployed], art["specs"][deployed]
+            extra["matches_stage_g"] = bool(np.array_equal(rg.exit_mask_, r.exit_mask_))
+            r = rg
+            dte = ~r.exit_mask_[lt]
+            slow = yhat["test"].copy()
+            if dte.any():
+                slow[dte] = spec.predict(Xte[dte])
+            final_ref = np.where(r.exit_mask_[lt], r.leaf_class_[lt], yhat["test"])
+            extra["report_reference_slow_path"] = detection_report(yte, final_ref, classes, benign_index=benign)
+            extra["specialist"] = spec.complexity()
+            extra["deferred_accuracy"] = {"specialist": float(np.mean(slow[dte] == yte[dte])) if dte.any() else None,
+                                          "reference": float(np.mean(yhat["test"][dte] == yte[dte])) if dte.any() else None}
         ex, lp = r.exit_mask_[lt], r.leaf_class_[lt]
-        final = np.where(ex, lp, yhat["test"])
+        final = np.where(ex, lp, slow)
         rr = realised_router(r, lt, yhat["test"], yte, benign) if use_labels else \
             realised_router(r, lt, yhat["test"], yte, benign)
         v = {"j_hat": int(res.j_hat), "candidate_leaves": int(len(res.order)), "chosen_start": r.chosen_mode_,
@@ -259,7 +292,7 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
              "report": detection_report(yte, final, classes, benign_index=benign),
              "report_natural": detection_report(yte, final, classes, benign_index=benign, sample_weight=cte),
              "report_sub": detection_report(yte[sub], final[sub], classes, benign_index=benign),
-             "path_tail": res.path[-5:]}
+             "path_tail": res.path[-5:], **extra}
         if keep_final:
             v["_final"] = final
         if rules:
@@ -270,12 +303,10 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
                               f"realised={ {k: round(x, 5) for k, x in rr.items()} }")
         return r, final, v
 
-    r_main, _, _ = run_variant("certified", keep_final=True, rules=full)
-    r_sec, _, _ = run_variant("certified_secure", secure=True, keep_final=True)
-    variants["_router"], variants["_router_secure"] = r_main, r_sec
+    r_main, _, _ = run_variant("certified", keep_final=True, rules=True, deployed="certified")
+    r_sec, _, _ = run_variant("certified_secure", secure=True, keep_final=True, deployed="certified_secure")
+    run_variant("certified_refslow")          # same policy, reference expert as the slow path (no specialist)
     entry["variants"] = variants
-    if not full:
-        return entry, variants
     # ---------------------------------------------------------------- screener-guided evasion (feature space)
     ev_cfg = oc.get("evasion")
     if ev_cfg:
@@ -283,9 +314,15 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
             att = np.flatnonzero((yte != benign) & (yhat["test"] != benign))
             att = att[M._stratified_cap(yte[att], ev_cfg.get("n", 2000), seed)]
             scale = d["train"]["X"].std(0)
-            entry["evasion"] = evasion_curve(tree, r_main.exit_mask_, r_main.leaf_class_, benign, ev_cfg["_expert"],
+            # slow paths as deployed: each policy's specialist
+            entry["evasion"] = evasion_curve(tree, r_main.exit_mask_, r_main.leaf_class_, benign,
+                                             art["specs"]["certified_secure"].predict,
                                              Xte[att], scale, ev_cfg.get("taus", [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]),
-                                             k_nearest=ev_cfg.get("k_nearest", 10))
+                                             k_nearest=ev_cfg.get("k_nearest", 10),
+                                             expert_predict_efficient=art["specs"]["certified"].predict)
+            entry["evasion_reference_slow_path"] = evasion_curve(
+                tree, r_main.exit_mask_, r_main.leaf_class_, benign, ev_cfg["_expert"], Xte[att], scale,
+                ev_cfg.get("taus", [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]), k_nearest=ev_cfg.get("k_nearest", 10))
             log(seed, ename, "evasion", {k: entry["evasion"][k] for k in ("efficient", "secure")})
         except Exception:
             entry["evasion"] = {"error": traceback.format_exc()}

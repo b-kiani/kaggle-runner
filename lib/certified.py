@@ -163,7 +163,7 @@ class CertificationResult:
     stop: str | None = None                    # risk that stopped the fixed-sequence test
 
 
-DEFAULT_STARTS = (("A", "feasible_budget"), ("A", "feasible_agreement"),
+DEFAULT_STARTS = (("A", "feasible_budget"), ("A", "attack_first"), ("A", "feasible_agreement"),
                   ("B1", "feasible_budget"), ("B1", "feasible_agreement"))
 LEGACY_STARTS = (("A", "budget"), ("A", "clean_first"), ("A", "attack_first"))
 
@@ -440,6 +440,7 @@ class CertifiedRouter:
         frac, key, order, mask, res, ceps = best
         self.order_, self.exit_mask_, self.class_eps_ = order, mask, ceps
         self.chosen_mode_, self.multistart_info_ = key, info
+        self.result_ = res
         self.split_b1_ = h1
         return res
 

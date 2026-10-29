@@ -505,7 +505,10 @@ class TabM(Base):
         Xt, Xv = self.prep(Xtr), self.prep(Xva)
         self.K, self.d = n_classes, Xt.shape[1]
         torch.manual_seed(seed)
-        sub = torch.tensor(Xt[np.random.default_rng(seed).choice(len(Xt), min(len(Xt), 200_000), replace=False)])
+        # bins from the whole training split: every kept feature is non-constant there (a random subsample can
+        # make a rarely non-zero feature constant, which rtdl_num_embeddings.compute_bins rejects)
+        sub = torch.tensor(Xt if len(Xt) <= 1_500_000 else
+                           Xt[np.random.default_rng(seed).choice(len(Xt), 1_500_000, replace=False)])
         self.net = self._make(self.d, n_classes, sub)
         w = torch.tensor(_class_weights(ytr, n_classes), dtype=torch.float32, device=_device())
         k = self.cfg["k"]

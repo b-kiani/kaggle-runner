@@ -43,7 +43,10 @@ def _project(X, lo, hi):
 
 
 def evasion_curve(tree, exit_mask, leaf_class, benign, expert_predict, X_att, scale, taus, k_nearest=10,
-                  chunk=96):
+                  chunk=96, expert_predict_efficient=None):
+    """expert_predict: slow path of the secure policy; expert_predict_efficient: slow path of the efficient
+    policy (defaults to the same function)."""
+    expert_eff = expert_predict_efficient or expert_predict
     lo, hi = leaf_boxes(tree)
     leaves = np.flatnonzero(tree.tree_.children_left == -1)
     ben_leaves = leaves[leaf_class[leaves] == benign]
@@ -52,6 +55,7 @@ def evasion_curve(tree, exit_mask, leaf_class, benign, expert_predict, X_att, sc
     n = len(X_att)
     d_exit = np.full(n, np.inf)
     best_secure = np.full(n, np.inf)          # smallest tau at which some projection is cleared by the expert
+    best_eff = np.full(n, np.inf)             # same with the efficient policy's slow path
     for a in range(0, n, chunk):
         X = X_att[a:a + chunk].astype(np.float64)
         if len(ben_exit):
@@ -68,13 +72,14 @@ def evasion_curve(tree, exit_mask, leaf_class, benign, expert_predict, X_att, sc
             P = _project(np.repeat(X, kk, axis=0), lo[cand], hi[cand])
             cleared = expert_predict(P) == benign
             dd = dist[rows, near.ravel()]
-            dd = np.where(cleared, dd, np.inf).reshape(len(X), kk)
-            best_secure[a:a + chunk] = dd.min(1)
+            best_secure[a:a + chunk] = np.where(cleared, dd, np.inf).reshape(len(X), kk).min(1)
+            cleared_e = cleared if expert_eff is expert_predict else (expert_eff(P) == benign)
+            best_eff[a:a + chunk] = np.where(cleared_e, dd, np.inf).reshape(len(X), kk).min(1)
     out = {"n_attack_flows": int(n), "benign_exit_leaves": int(len(ben_exit)), "benign_leaves": int(len(ben_leaves)),
            "taus": [float(t) for t in taus], "efficient": [], "secure": []}
     # efficient policy: a benign exit leaf clears the flow on the fast path, and a deferred benign leaf
     # clears it if the expert agrees; secure policy: only the latter
-    d_eff = np.minimum(d_exit, best_secure)
+    d_eff = np.minimum(d_exit, best_eff)
     for t in taus:
         out["efficient"].append(float(np.mean(d_eff <= t)))
         out["secure"].append(float(np.mean(best_secure <= t)))
