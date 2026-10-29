@@ -1,0 +1,8 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": ["lib"],
+  "timeout_seconds": 3600,
+  "kernels": ["bkiani86/kr-prep-ciciiot2025"],
+  "fetch_pattern": ".*\\.(json|log|txt|npz)$"
+}
