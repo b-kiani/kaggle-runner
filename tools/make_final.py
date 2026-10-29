@@ -33,6 +33,17 @@ def ours_for(ds):
     return o
 
 
+def ours_g_for(ds):
+    """Stage-G part of the proposed detector: screener, certified exit sets, specialists."""
+    o = ours_for(ds)
+    g = {"reference": o["expert"], "depth": o["depth"], "min_leaf": o["min_leaf"], "budgets": o["budgets"],
+         "specialist": dict(SHARED["specialist"])}
+    g["specialist"].update(SHARED.get("dataset_overrides", {}).get(ds, {}).get("specialist", {}))
+    if "starts" in o:
+        g["starts"] = o["starts"]
+    return g
+
+
 def mk(template, name, cfg, exp):
     subprocess.run([sys.executable, str(ROOT / "tools" / "mkexp.py"), template, name, json.dumps(cfg),
                     "--experiment-json", json.dumps(exp)], check=True)
@@ -49,7 +60,7 @@ def main():
     for ds in a.datasets:
         base = {"dataset": ds, "seeds": S["seeds"], "pool_mode": POOL[ds], "weighting": S["weighting"],
                 "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
-        g = {**base, "models": S["g_models"], "model_kwargs": kwargs_for(ds)}
+        g = {**base, "models": S["g_models"], "model_kwargs": kwargs_for(ds), "ours_g": ours_g_for(ds)}
         mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         t = {**base, "seeds": S.get("tabpfn_seeds", S["seeds"]), "kwargs": S["tabpfn"]}
         mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
@@ -67,19 +78,25 @@ def main():
 
 
 def make_capture_split(sfx=""):
-    """CICIoMT2024 under the official capture split (secondary robustness analysis, CPU only): baselines
-    that train on CPU, CatBoost (CPU) as expert, source- vs target-pool calibration, label-free recal."""
+    """CICIoMT2024 under the official capture split (secondary robustness analysis, 3 seeds): a small stage G
+    (reference expert, screener, certified exit sets, specialists) and a CPU stage C with the CPU baselines,
+    source- vs target-pool calibration and label-free recalibration."""
     S = SHARED
     ds = "ciciomt2024"
+    gname = f"g-{ds}-capture{sfx}"
+    g = {"dataset": ds, "seeds": S["seeds"][:3], "pool_mode": "native", "weighting": S["weighting"],
+         "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps"), "models": [ours_for(ds)["expert"]],
+         "model_kwargs": kwargs_for(ds), "ours_g": ours_g_for(ds)}
+    mk("gstage", gname, g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
     o = ours_for(ds)
     o.update({"extra_experts": [], "ablations": False, "depth_sweep": [], "sweep_eps_cons": [], "sweep_delta": [],
               "cal_sizes": [], "validation": {"R": 100, "n_cal": ["default"]}, "evasion": None})
     c = {"dataset": ds, "seeds": S["seeds"][:3], "pool_mode": "native", "weighting": S["weighting"],
          "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps"),
-         "cpu_models": ["DecisionTree", "LightGBM", "RandomForest", "CatBoost"], "loaded_models": [],
+         "cpu_models": ["DecisionTree", "LightGBM", "RandomForest"], "loaded_models": [ours_for(ds)["expert"]],
          "realmlp_twin": None, "model_kwargs": kwargs_for(ds), "bench": {"rounds": 1, "n_single": 60, "n_batches": 6},
          "ours": o}
-    mk("cstage", f"c-{ds}-capture{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds]],
+    mk("cstage", f"c-{ds}-capture{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds], f"bkiani86/kr-{gname}"],
                                              "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
 
 

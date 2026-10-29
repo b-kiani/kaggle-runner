@@ -120,7 +120,8 @@ def run_ours_g(seed, d, sub, ref, oc, tag):
     y = {s_: d[s_]["y"] for s_ in splits}
     for key, secure in (("certified", False), ("certified_secure", True)):
         t0 = time.time()
-        r, res = O.certify(tree, leaves, yref, y, benign, oc["budgets"], secure=secure, seed=seed)
+        starts = tuple(tuple(x) for x in oc["starts"]) if oc.get("starts") else O.DEFAULT_STARTS
+        r, res = O.certify(tree, leaves, yref, y, benign, oc["budgets"], starts=starts, secure=secure, seed=seed)
         cert_s = time.time() - t0
         dtr, dva = O.deferred(r, leaves["train"]), O.deferred(r, leaves["val"])
         t0 = time.time()

@@ -55,9 +55,9 @@
       "batch_size": 1024
     },
     "XGBvec": {
-      "n_estimators": "TBD",
-      "lr": "TBD",
-      "max_depth": "TBD",
+      "n_estimators": 4000,
+      "lr": 0.1,
+      "max_depth": 8,
       "early": 50
     }
   },
@@ -72,11 +72,8 @@
   },
   "ours": {
     "expert": "XGBvec",
-    "extra_experts": [
-      "XGBoost"
-    ],
-    "depth": 20,
-    "min_leaf": 20,
+    "depth": 30,
+    "min_leaf": 5,
     "budgets": {
       "delta": 0.05,
       "eps_miss": 0.001,
@@ -86,9 +83,8 @@
     "order": "multi",
     "ablations": true,
     "depth_sweep": [
-      12,
-      16,
-      24
+      20,
+      40
     ],
     "validation": {
       "R": 200,
@@ -140,11 +136,57 @@
         5
       ],
       "k_nearest": 10
-    }
+    },
+    "starts": [
+      [
+        "A",
+        "feasible_budget"
+      ],
+      [
+        "A",
+        "attack_first"
+      ],
+      [
+        "A",
+        "feasible_agreement"
+      ],
+      [
+        "B1",
+        "feasible_budget"
+      ],
+      [
+        "B1",
+        "feasible_agreement"
+      ]
+    ]
   },
   "tabpfn_seeds": [
     0,
     1,
     2
-  ]
+  ],
+  "specialist": {
+    "n_estimators": "TBD",
+    "lr": 0.1,
+    "max_depth": 8,
+    "early": 50,
+    "min_class_flows": 2
+  },
+  "dataset_overrides": {
+    "ciciot2023": {
+      "specialist": {
+        "n_estimators": "TBD"
+      }
+    },
+    "ciciomt2024": {
+      "specialist": {
+        "n_estimators": "TBD"
+      }
+    },
+    "ciciiot2025": {
+      "specialist": {
+        "n_estimators": "TBD"
+      }
+    }
+  }
 }

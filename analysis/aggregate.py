@@ -92,9 +92,13 @@ def collect(root):
                 exp_name = next(iter(o))
                 e = o[exp_name]
                 if "error" not in e:
-                    for key, name in (("certified", OURS), ("certified_secure", OURS + "-secure")):
-                        v = e["variants"][key]
-                        row(name, v["report"], v.get("report_sub"), None, None,
+                    for key, name in (("certified", OURS), ("certified_secure", OURS + "-secure"),
+                                      ("certified_refslow", OURS + "-refslow")):
+                        v = e["variants"].get(key)
+                        if not v:
+                            continue
+                        size = ((c or {}).get(name) or {}).get("size_bytes")
+                        row(name, v["report"], v.get("report_sub"), size, None,
                             {"exit_rate": v["exit_rate"], "exit_rate_natural": v["exit_rate_natural"],
                              "expert": exp_name, "cons_realised": v["realised"]["cons"],
                              "miss_realised": v["realised"]["miss"]})
@@ -133,7 +137,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".results/results")
     ap.add_argument("--out", default="analysis/out")
-    ap.add_argument("--exclude", nargs="*", default=[OURS + "-secure"])
+    # not competitors: the secure variant and the reference-slow-path variant of ours, and the reference
+    # expert alone (it defines the guarantee but is not deployed)
+    ap.add_argument("--exclude", nargs="*", default=[OURS + "-secure", OURS + "-refslow", "XGBvec"])
     ap.add_argument("--suffix", default="")
     a = ap.parse_args()
     global SUFFIX
