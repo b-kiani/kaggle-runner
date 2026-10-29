@@ -21,6 +21,8 @@ METHOD_STYLE = {
     "EarlyExit-DNN": (OKABE_ITO["green"], "^"),
     "TwoStage-DT-Ens": (OKABE_ITO["orange"], "s"),
     "XGBoost": ("#4D4D4D", "o"),
+    "XGBvec": (OKABE_ITO["vermillion"], "o"),
+    "CatBoost": ("#666666", "o"),
     "LightGBM": ("#7F7F7F", "o"),
     "RandomForest": ("#A6A6A6", "o"),
     "DecisionTree": ("#BFBFBF", "o"),

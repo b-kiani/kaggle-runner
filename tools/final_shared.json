@@ -10,6 +10,7 @@
   "test_sub_per_class": 100,
   "caps": null,
   "g_models": [
+    "XGBvec",
     "XGBoost",
     "CatBoost",
     "MLP",
@@ -24,6 +25,7 @@
     "TwoStage-DT-Ens"
   ],
   "loaded_models": [
+    "XGBvec",
     "XGBoost",
     "CatBoost",
     "MLP",
@@ -51,6 +53,12 @@
     "RealMLP": {
       "n_epochs": 20,
       "batch_size": 1024
+    },
+    "XGBvec": {
+      "n_estimators": "TBD",
+      "lr": "TBD",
+      "max_depth": "TBD",
+      "early": 50
     }
   },
   "tabpfn": {
@@ -63,7 +71,7 @@
     "n_batches": 21
   },
   "ours": {
-    "expert": "CatBoost",
+    "expert": "XGBvec",
     "extra_experts": [
       "XGBoost"
     ],

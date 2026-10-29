@@ -22,7 +22,7 @@ DATASETS = {
     "ciciiot2025": "CIC IIoT 2025",
 }
 OURS = "Ours"            # key used in the runs; renamed for display by the paper scripts
-G_MODELS = ["XGBoost", "CatBoost", "MLP", "EarlyExit-DNN", "TabM", "RealMLP"]
+G_MODELS = ["XGBvec", "XGBoost", "CatBoost", "MLP", "EarlyExit-DNN", "TabM", "RealMLP"]
 C_MODELS = ["DecisionTree", "LightGBM", "RandomForest", "TwoStage-DT-Ens"]
 
 

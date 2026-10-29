@@ -12,9 +12,10 @@ import pandas as pd
 
 from aggregate import DATASETS, OURS
 
-ORDER = ["XGBoost", "LightGBM", "CatBoost", "RandomForest", "DecisionTree", "MLP", "TabPFN-v2", "TabM", "RealMLP",
+ORDER = ["XGBoost", "LightGBM", "CatBoost", "XGBvec", "RandomForest", "DecisionTree", "MLP", "TabPFN-v2", "TabM", "RealMLP",
          "EarlyExit-DNN", "TwoStage-DT-Ens", OURS, OURS + "-secure"]
-LABEL = {"XGBoost": "XGBoost", "LightGBM": "LightGBM", "CatBoost": "CatBoost (expert alone)",
+LABEL = {"XGBoost": "XGBoost", "LightGBM": "LightGBM", "CatBoost": "CatBoost",
+         "XGBvec": "Expert alone (vector-leaf XGBoost)",
          "RandomForest": "Random forest", "DecisionTree": "Decision tree", "MLP": "MLP", "TabPFN-v2": "TabPFN-v2 †",
          "TabM": "TabM", "RealMLP": "RealMLP", "EarlyExit-DNN": "Early-exit DNN", "TwoStage-DT-Ens": "Two-stage DT→ens.",
          OURS: "Ours", OURS + "-secure": "Ours (secure mode)"}

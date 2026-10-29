@@ -19,7 +19,7 @@ import stats as ST  # noqa: E402
 
 DISPLAY = {OURS: "Ours", OURS + "-secure": "Ours (secure)", "TwoStage-DT-Ens": "Two-stage DT→Ens.",
            "EarlyExit-DNN": "Early-exit DNN", "DecisionTree": "Decision tree", "RandomForest": "Random forest",
-           "CatBoost": "CatBoost (expert)"}
+           "CatBoost": "CatBoost", "XGBvec": "Expert alone"}
 
 
 def disp(m, ours_name):
