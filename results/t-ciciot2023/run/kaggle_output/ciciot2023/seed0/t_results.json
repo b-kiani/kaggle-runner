@@ -1,0 +1,229 @@
+{
+  "fit_seconds": 0.6525957584381104,
+  "predict_seconds": 361.7649760246277,
+  "n_sub": 3400,
+  "predict_mode": "single_call",
+  "us_per_flow_gpu": 106401.46353665521,
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "context": 10000,
+  "n_estimators": 4,
+  "version": "/root/.cache/tabpfn/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "report_sub": {
+    "n": 3400,
+    "accuracy": 0.7164705882352941,
+    "macro_f1": 0.7144696473526155,
+    "weighted_f1": 0.7144696473526154,
+    "balanced_accuracy": 0.7164705882352941,
+    "mcc": 0.7089177789263633,
+    "per_class": {
+      "BenignTraffic": {
+        "precision": 0.5461538461538461,
+        "recall": 0.71,
+        "f1": 0.6173913043478261,
+        "support": 100
+      },
+      "Backdoor_Malware": {
+        "precision": 0.3942307692307692,
+        "recall": 0.41,
+        "f1": 0.4019607843137255,
+        "support": 100
+      },
+      "BrowserHijacking": {
+        "precision": 0.47959183673469385,
+        "recall": 0.47,
+        "f1": 0.47474747474747475,
+        "support": 100
+      },
+      "CommandInjection": {
+        "precision": 0.5,
+        "recall": 0.19,
+        "f1": 0.2753623188405797,
+        "support": 100
+      },
+      "DDoS-ACK_Fragmentation": {
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.9949748743718593,
+        "support": 100
+      },
+      "DDoS-HTTP_Flood": {
+        "precision": 0.898989898989899,
+        "recall": 0.89,
+        "f1": 0.8944723618090452,
+        "support": 100
+      },
+      "DDoS-ICMP_Flood": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "support": 100
+      },
+      "DDoS-ICMP_Fragmentation": {
+        "precision": 0.9897959183673469,
+        "recall": 0.97,
+        "f1": 0.9797979797979798,
+        "support": 100
+      },
+      "DDoS-PSHACK_Flood": {
+        "precision": 0.99,
+        "recall": 0.99,
+        "f1": 0.99,
+        "support": 100
+      },
+      "DDoS-RSTFINFlood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "DDoS-SYN_Flood": {
+        "precision": 0.6870229007633588,
+        "recall": 0.9,
+        "f1": 0.7792207792207793,
+        "support": 100
+      },
+      "DDoS-SlowLoris": {
+        "precision": 0.9158878504672897,
+        "recall": 0.98,
+        "f1": 0.9468599033816425,
+        "support": 100
+      },
+      "DDoS-SynonymousIP_Flood": {
+        "precision": 0.963855421686747,
+        "recall": 0.8,
+        "f1": 0.8743169398907104,
+        "support": 100
+      },
+      "DDoS-TCP_Flood": {
+        "precision": 0.7441860465116279,
+        "recall": 0.96,
+        "f1": 0.8384279475982532,
+        "support": 100
+      },
+      "DDoS-UDP_Flood": {
+        "precision": 0.7168141592920354,
+        "recall": 0.81,
+        "f1": 0.7605633802816901,
+        "support": 100
+      },
+      "DDoS-UDP_Fragmentation": {
+        "precision": 1.0,
+        "recall": 0.97,
+        "f1": 0.9847715736040609,
+        "support": 100
+      },
+      "DNS_Spoofing": {
+        "precision": 0.676923076923077,
+        "recall": 0.44,
+        "f1": 0.5333333333333333,
+        "support": 100
+      },
+      "DictionaryBruteForce": {
+        "precision": 0.43564356435643564,
+        "recall": 0.44,
+        "f1": 0.43781094527363185,
+        "support": 100
+      },
+      "DoS-HTTP_Flood": {
+        "precision": 0.9183673469387755,
+        "recall": 0.9,
+        "f1": 0.9090909090909091,
+        "support": 100
+      },
+      "DoS-SYN_Flood": {
+        "precision": 0.8735632183908046,
+        "recall": 0.76,
+        "f1": 0.8128342245989305,
+        "support": 100
+      },
+      "DoS-TCP_Flood": {
+        "precision": 0.9436619718309859,
+        "recall": 0.67,
+        "f1": 0.783625730994152,
+        "support": 100
+      },
+      "DoS-UDP_Flood": {
+        "precision": 0.7674418604651163,
+        "recall": 0.66,
+        "f1": 0.7096774193548387,
+        "support": 100
+      },
+      "MITM-ArpSpoofing": {
+        "precision": 0.8048780487804879,
+        "recall": 0.66,
+        "f1": 0.7252747252747253,
+        "support": 100
+      },
+      "Mirai-greeth_flood": {
+        "precision": 0.9680851063829787,
+        "recall": 0.91,
+        "f1": 0.9381443298969072,
+        "support": 100
+      },
+      "Mirai-greip_flood": {
+        "precision": 0.9134615384615384,
+        "recall": 0.95,
+        "f1": 0.9313725490196079,
+        "support": 100
+      },
+      "Mirai-udpplain": {
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1": 0.9950248756218906,
+        "support": 100
+      },
+      "Recon-HostDiscovery": {
+        "precision": 0.7236842105263158,
+        "recall": 0.55,
+        "f1": 0.625,
+        "support": 100
+      },
+      "Recon-OSScan": {
+        "precision": 0.3870967741935484,
+        "recall": 0.24,
+        "f1": 0.2962962962962963,
+        "support": 100
+      },
+      "Recon-PingSweep": {
+        "precision": 0.3785310734463277,
+        "recall": 0.67,
+        "f1": 0.48375451263537905,
+        "support": 100
+      },
+      "Recon-PortScan": {
+        "precision": 0.5,
+        "recall": 0.3,
+        "f1": 0.375,
+        "support": 100
+      },
+      "SqlInjection": {
+        "precision": 0.4095238095238095,
+        "recall": 0.43,
+        "f1": 0.4195121951219512,
+        "support": 100
+      },
+      "Uploading_Attack": {
+        "precision": 0.3023255813953488,
+        "recall": 0.65,
+        "f1": 0.4126984126984127,
+        "support": 100
+      },
+      "VulnerabilityScan": {
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "f1": 0.9411764705882353,
+        "support": 100
+      },
+      "XSS": {
+        "precision": 0.17045454545454544,
+        "recall": 0.15,
+        "f1": 0.1595744680851064,
+        "support": 100
+      }
+    },
+    "benign_fpr": 0.29,
+    "attack_detection_rate": 0.9821212121212122,
+    "attack_miss_rate": 0.017878787878787827
+  }
+}

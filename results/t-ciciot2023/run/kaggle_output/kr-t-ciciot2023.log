@@ -1,0 +1,12 @@
+[{"stream_name":"stdout","time":0.673641904,"data":"pip install ['tabpfn', 'tabpfn-extensions']\n"}
+,{"stream_name":"stdout","time":395.990933491,"data":"[   376.5s] 0 TabPFN-v2 sub F1=0.7145 106401 us/flow (362s for 3400)\n"}
+,{"stream_name":"stdout","time":764.049843005,"data":"[   744.6s] 1 TabPFN-v2 sub F1=0.7044 106880 us/flow (363s for 3400)\n"}
+,{"stream_name":"stdout","time":1127.37742226,"data":"[  1107.9s] 2 TabPFN-v2 sub F1=0.7090 105557 us/flow (359s for 3400)\n"}
+,{"stream_name":"stdout","time":1127.380162258,"data":"[  1107.9s] done\n"}
+,{"stream_name":"stderr","time":1132.323054562,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1132.323090421,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1132.550563939,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1132.550602755,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1133.326038218,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1133.806507058,"data":"[NbConvertApp] Writing 324710 bytes to __results__.html\n"}
+]
