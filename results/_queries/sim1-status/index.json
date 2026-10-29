@@ -1,0 +1,7 @@
+[
+  {
+    "i": 0,
+    "query": "status",
+    "error": "not an allowed read-only command"
+  }
+]
