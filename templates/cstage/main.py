@@ -29,13 +29,14 @@ import numpy as np  # noqa: E402
 from bench import bench_all  # noqa: E402
 from cascade_eval import cascade_cpu_fn, export_rules, train_screener  # noqa: E402
 from evasion import evasion_curve  # noqa: E402
-from certified import CertifiedRouter  # noqa: E402
+from certified import DEFAULT_STARTS, LEGACY_STARTS, CertifiedRouter  # noqa: E402
 from common import environment, log, out_dir, save_json, seed_everything  # noqa: E402
 import data as D  # noqa: E402
 from metrics import confusion, detection_report  # noqa: E402
 import models as M  # noqa: E402
 from registry import make_model, test_subsample  # noqa: E402
-from validation import certify_plugin, positions, realised, resplit_validation_multi  # noqa: E402
+from validation import (plugin_router, realised_router, resplit_validation_plugin,  # noqa: E402
+                        resplit_validation_router)
 
 CFG = json.load(open(os.path.join(HERE, "cstage_config.json")))
 M.set_weighting(CFG.get("weighting", "none"))
@@ -205,10 +206,11 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
     Xte, yte, cte = d["test"]["X"], d["test"]["y"], d["test"]["count"]
     B = oc["budgets"]
     depth, min_leaf = oc["depth"], oc.get("min_leaf", 20)
+    starts = tuple(tuple(x) for x in oc.get("starts", DEFAULT_STARTS))
     t0 = time.time()
     tree = train_screener(Xtr, ytr_e, depth, min_leaf=min_leaf, seed=seed)
     screener_s = time.time() - t0
-    entry = {"expert": ename, "depth": depth, "min_leaf": min_leaf, "budgets": B,
+    entry = {"expert": ename, "depth": depth, "min_leaf": min_leaf, "budgets": B, "starts": [list(x) for x in starts],
              "expert_report": detection_report(yte, yhat["test"], classes, benign_index=benign),
              "expert_report_sub": detection_report(yte[sub], yhat["test"][sub], classes, benign_index=benign),
              "screener_train_seconds": screener_s, "screener_leaves": int(tree.get_n_leaves()),
@@ -216,30 +218,44 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
              "screener_nodes": int(tree.tree_.node_count), "screener_depth": int(tree.get_depth()),
              "screener_only_report": detection_report(yte, tree.predict(Xte), classes, benign_index=benign),
              "_screener_fn": tree.predict}
+    split_names = [s_ for s_ in ("cal_a", "cal_b", "cal_b_src", "test") if s_ in d]
+    leaves_cache = {id(tree): {s_: tree.apply(d[s_]["X"]) for s_ in split_names}}
+
+    def leaves_of(tree_, split):
+        c = leaves_cache.setdefault(id(tree_), {})
+        if split not in c:
+            c[split] = tree_.apply(d[split]["X"])
+        return c[split]
+
+    def make_router(budgets=B, secure=False, use_labels=True, pvalue="binom", tree_=tree):
+        return CertifiedRouter(tree_, benign_index=benign, delta=budgets["delta"], eps_miss=budgets["eps_miss"],
+                               eps_cons=budgets["eps_cons"], eps_recall=budgets["eps_recall"] if use_labels else None,
+                               secure=secure, pvalue=pvalue)
+
     variants = {}
 
-    def run_variant(key, secure=False, order=oc.get("order", "multi"), use_labels=True, pvalue="binom", budgets=B,
-                    tree_=tree, cal_b_key="cal_b", keep_final=False, rules=False):
-        r = CertifiedRouter(tree_, benign_index=benign, delta=budgets["delta"], eps_miss=budgets["eps_miss"],
-                            eps_cons=budgets["eps_cons"], eps_recall=budgets["eps_recall"] if use_labels else None,
-                            secure=secure, pvalue=pvalue)
+    def run_variant(key, secure=False, starts_=starts, use_labels=True, pvalue="binom", budgets=B, tree_=tree,
+                    cal_b_key="cal_b", keep_final=False, rules=False, cal_idx=None):
+        r = make_router(budgets, secure, use_labels, pvalue, tree_)
         ya = d["cal_a"]["y"] if use_labels else None
-        yb = d[cal_b_key]["y"] if use_labels else None
-        if order == "multi":
-            res = r.fit_multistart(d["cal_a"]["X"], yhat["cal_a"], ya, d[cal_b_key]["X"], yhat[cal_b_key], yb)
-        else:
-            r.order_leaves(d["cal_a"]["X"], yhat["cal_a"], ya, mode=order)
-            res = r.certify(d[cal_b_key]["X"], yhat[cal_b_key], yb)
-        ex, lp = r.route(Xte)
+        lb, eb, yb = leaves_of(tree_, cal_b_key), yhat[cal_b_key], d[cal_b_key]["y"] if use_labels else None
+        if cal_idx is not None:
+            lb, eb, yb = lb[cal_idx], eb[cal_idx], (None if yb is None else yb[cal_idx])
+        res = r.fit_multistart_leaves(leaves_of(tree_, "cal_a"), yhat["cal_a"], ya, lb, eb, yb, starts=starts_,
+                                      split_seed=seed)
+        lt = leaves_of(tree_, "test")
+        ex, lp = r.exit_mask_[lt], r.leaf_class_[lt]
         final = np.where(ex, lp, yhat["test"])
-        pt, lpt = positions(r, Xte)
-        v = {"j_hat": int(res.j_hat), "candidate_leaves": int(len(res.order)),
-             "chosen_order": getattr(r, "chosen_mode_", order), "multistart": getattr(r, "multistart_info_", None),
+        rr = realised_router(r, lt, yhat["test"], yte, benign) if use_labels else \
+            realised_router(r, lt, yhat["test"], yte, benign)
+        v = {"j_hat": int(res.j_hat), "candidate_leaves": int(len(res.order)), "chosen_start": r.chosen_mode_,
+             "multistart": r.multistart_info_, "stop": res.stop,
              "exit_rate": float(ex.mean()), "exit_rate_natural": float((ex * cte).sum() / cte.sum()),
-             "exit_rate_cal_b": float(r.exit_mask_[tree_.apply(d[cal_b_key]["X"])].mean()),
+             "exit_rate_cal_b": float(r.exit_mask_[leaves_of(tree_, cal_b_key)].mean()),
              "per_class_exit": {classes[k]: float(ex[yte == k].mean()) for k in np.unique(yte)},
-             "budgets": res.budgets,
-             "realised": realised(pt, lpt, yhat["test"], yte, benign, res.j_hat, res.budgets),
+             "budgets": res.budgets, "realised": rr,
+             "per_class_recall_loss": {classes[k]: float(np.mean((yhat["test"][yte == k] == k) & ex[yte == k]
+                                                                 & (lp[yte == k] != k))) for k in np.unique(yte)},
              "report": detection_report(yte, final, classes, benign_index=benign),
              "report_natural": detection_report(yte, final, classes, benign_index=benign, sample_weight=cte),
              "report_sub": detection_report(yte[sub], final[sub], classes, benign_index=benign),
@@ -250,7 +266,8 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
             v["rules"] = export_rules(tree_, r, feats, classes, Xte, top=oc.get("rules_top", 25))
         variants[key] = v
         log(seed, ename, key, f"exit={v['exit_rate']:.3f} F1={v['report']['macro_f1']:.4f} "
-                              f"(expert {entry['expert_report']['macro_f1']:.4f}) realised={ {k: round(x, 5) for k, x in v['realised'].items()} }")
+                              f"(expert {entry['expert_report']['macro_f1']:.4f}) start={r.chosen_mode_} "
+                              f"realised={ {k: round(x, 5) for k, x in rr.items()} }")
         return r, final, v
 
     r_main, _, _ = run_variant("certified", keep_final=True, rules=full)
@@ -275,8 +292,10 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
             log(seed, ename, "evasion FAILED", traceback.format_exc()[-1500:])
     B_ = B
     if oc.get("ablations", True):
-        run_variant("abl_agreement_order", order="agreement")
-        run_variant("abl_budget_order_only", order="budget")
+        run_variant("abl_legacy_procedure", starts_=LEGACY_STARTS)
+        run_variant("abl_A_starts_only", starts_=tuple(x for x in starts if x[0] == "A"))
+        run_variant("abl_B1_starts_only", starts_=tuple(x for x in starts if x[0] == "B1"))
+        run_variant("abl_no_feasibility", starts_=tuple((a, m.replace("feasible_", "")) for a, m in starts))
         run_variant("abl_no_class_conditional", use_labels=False)
         run_variant("abl_hb_pvalues", pvalue="hb")
         tree_lab = train_screener(Xtr, ytr, depth, min_leaf=min_leaf, seed=seed)
@@ -285,55 +304,39 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
             if dd != depth:
                 t_d = train_screener(Xtr, ytr_e, dd, min_leaf=min_leaf, seed=seed)
                 run_variant(f"abl_depth_{dd}", tree_=t_d)
-        # uncertified plug-in rule on the same calibration data (largest prefix with empirical risks within budget)
-        pb, lpb = positions(r_main, d["cal_b"]["X"])
-        L = len(r_main.order_)
-        jp, bud = certify_plugin(pb, lpb, yhat["cal_b"], d["cal_b"]["y"], benign, L, B_["eps_miss"], B_["eps_cons"],
-                                 B_["eps_recall"])
-        pt, lpt = positions(r_main, Xte)
-        variants["abl_plugin_uncertified"] = {"j_hat": int(jp), "realised": realised(pt, lpt, yhat["test"], yte, benign,
-                                                                                   jp, bud)}
+        # uncertified plug-in rule on the same calibration data (longest prefix with empirical risks within budget)
+        rp = make_router()
+        jp = plugin_router(rp, leaves_of(tree, "cal_a"), yhat["cal_a"], d["cal_a"]["y"], leaves_of(tree, "cal_b"),
+                           yhat["cal_b"], d["cal_b"]["y"])
+        variants["abl_plugin_uncertified"] = {"j_hat": int(jp), "realised": realised_router(
+            rp, leaves_of(tree, "test"), yhat["test"], yte, benign)}
     # ---------------------------------------------------------------- guarantee validation by re-splitting
     val = oc.get("validation", {"R": 200})
-    Xpool = np.concatenate([d["cal_b"]["X"], Xte])
+    lpool = np.concatenate([leaves_of(tree, "cal_b"), leaves_of(tree, "test")])
     ypool = np.concatenate([d["cal_b"]["y"], yte])
     epool = np.concatenate([yhat["cal_b"], yhat["test"]])
-    p_list, L_list, lpp = [], [], None
-    for mode in ("budget", "clean_first", "attack_first"):
-        rr = CertifiedRouter(tree, benign_index=benign, delta=B_["delta"], eps_miss=B_["eps_miss"],
-                             eps_cons=B_["eps_cons"], eps_recall=B_["eps_recall"])
-        rr.order_leaves(d["cal_a"]["X"], yhat["cal_a"], d["cal_a"]["y"], mode=mode)
-        pm, lpp = positions(rr, Xpool)
-        p_list.append(pm)
-        L_list.append(len(rr.order_))
+    la = leaves_of(tree, "cal_a")
     entry["validation"] = {}
     n_cal_default = len(d["cal_b"]["y"])
     for n_cal in val.get("n_cal", ["default"]):
         n_cal = n_cal_default if n_cal == "default" else int(min(n_cal, n_cal_default))
-        agg, rows = resplit_validation_multi(p_list, lpp, epool, ypool, benign, L_list, n_cal=n_cal, R=val.get("R", 200),
-                                             delta=B_["delta"], eps_miss=B_["eps_miss"], eps_cons=B_["eps_cons"],
-                                             eps_recall=B_["eps_recall"], seed=seed)
+        t0 = time.time()
+        agg, rows = resplit_validation_router(make_router, la, yhat["cal_a"], d["cal_a"]["y"], lpool, epool, ypool,
+                                              benign, n_cal, val.get("R", 200), seed=seed, starts=starts)
         agg["exit_rates"] = [float(r_["exit_rate"]) for r_ in rows]
         agg["cons_values"] = [float(r_["cons"]) for r_ in rows]
+        agg["miss_values"] = [float(r_["miss"]) for r_ in rows]
         agg["recall_excess_values"] = [float(r_["recall_worst_excess"]) for r_ in rows]
+        agg["recall_worst_loss_values"] = [float(r_["recall_worst_loss"]) for r_ in rows]
+        agg["seconds"] = time.time() - t0
         entry["validation"][str(n_cal)] = agg
-        log(seed, ename, "validation n_cal", n_cal, {k: agg[k] for k in ("exit_rate", "viol_any", "viol_cons", "viol_recall")})
-    # plug-in rule on the same re-splits (fixed budget-order, as a practitioner would tune it)
-    rng = np.random.default_rng(seed)
-    viol, exr, cons_v = [], [], []
-    pp, L = p_list[0], L_list[0]
-    for _ in range(val.get("R", 200)):
-        perm = rng.permutation(len(pp))
-        c_i, e_i = perm[:n_cal_default], perm[n_cal_default:]
-        jp, bud = certify_plugin(pp[c_i], lpp[c_i], epool[c_i], ypool[c_i], benign, L, B_["eps_miss"], B_["eps_cons"],
-                                 B_["eps_recall"])
-        rr_ = realised(pp[e_i], lpp[e_i], epool[e_i], ypool[e_i], benign, jp, bud)
-        viol.append(rr_["miss"] > B_["eps_miss"] or rr_["cons"] > B_["eps_cons"] or rr_["recall_worst_excess"] > 0)
-        exr.append(rr_["exit_rate"])
-        cons_v.append(rr_["cons"])
-    entry["validation_plugin"] = {"viol_any": float(np.mean(viol)), "exit_rate": float(np.mean(exr)),
-                                  "exit_rates": [float(x) for x in exr], "cons_values": [float(x) for x in cons_v]}
-    log(seed, ename, "plug-in violation frequency", entry["validation_plugin"]["viol_any"])
+        log(seed, ename, "validation n_cal", n_cal, {k: agg[k] for k in ("exit_rate", "viol_any", "viol_cons", "viol_recall", "seconds")})
+    agg, rows = resplit_validation_plugin(make_router, la, yhat["cal_a"], d["cal_a"]["y"], lpool, epool, ypool, benign,
+                                          n_cal_default, val.get("R", 200), seed=seed)
+    agg["exit_rates"] = [float(r_["exit_rate"]) for r_ in rows]
+    agg["cons_values"] = [float(r_["cons"]) for r_ in rows]
+    entry["validation_plugin"] = agg
+    log(seed, ename, "plug-in violation frequency", agg["viol_any"])
     # ---------------------------------------------------------------- budget sweeps (tree and expert fixed)
     sweeps = {}
     for eps in oc.get("sweep_eps_cons", []):
@@ -347,14 +350,10 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
     # ---------------------------------------------------------------- calibration size (cal-B subsamples)
     entry["calibration_size"] = {}
     for n in oc.get("cal_sizes", []):
-        rr = CertifiedRouter(tree, benign_index=benign, delta=B_["delta"], eps_miss=B_["eps_miss"],
-                             eps_cons=B_["eps_cons"], eps_recall=B_["eps_recall"])
-        idx = M._stratified_cap(d["cal_b"]["y"], n, seed)
-        res = rr.fit_multistart(d["cal_a"]["X"], yhat["cal_a"], d["cal_a"]["y"], d["cal_b"]["X"][idx],
-                                yhat["cal_b"][idx], d["cal_b"]["y"][idx])
-        pt, lpt = positions(rr, Xte)
-        entry["calibration_size"][str(n)] = {"n": int(len(idx)), **realised(pt, lpt, yhat["test"], yte, benign,
-                                                                            res.j_hat, res.budgets)}
+        idx = np.sort(np.random.default_rng(seed).permutation(len(d["cal_b"]["y"]))[: min(n, len(d["cal_b"]["y"]))])
+        r_, _, v = run_variant(f"calsize_{n}", cal_idx=idx)
+        entry["calibration_size"][str(n)] = {"n": int(len(idx)), "chosen_start": v["chosen_start"], **v["realised"]}
+        variants.pop(f"calsize_{n}", None)
     # ---------------------------------------------------------------- drift: source vs target calibration
     if "cal_b_src" in d:
         run_variant("drift_source_calibrated", cal_b_key="cal_b_src")
@@ -362,12 +361,10 @@ def run_ours(seed, d, sub, ename, e_cpu, yhat, ytr_e, oc, full=True):
         run_variant("drift_source_labelfree", use_labels=False, cal_b_key="cal_b_src")
         entry["drift_recal_n"] = {}
         for n in oc.get("recal_n", [500, 1000, 2000, 5000, 10000]):
-            idx = np.random.default_rng(seed).choice(len(d["cal_b"]["y"]), min(n, len(d["cal_b"]["y"])), replace=False)
-            rr = CertifiedRouter(tree, benign_index=benign, delta=B_["delta"], eps_miss=B_["eps_miss"],
-                                 eps_cons=B_["eps_cons"], eps_recall=None)
-            res = rr.fit_multistart(d["cal_a"]["X"], yhat["cal_a"], None, d["cal_b"]["X"][idx], yhat["cal_b"][idx], None)
-            pt, lpt = positions(rr, Xte)
-            entry["drift_recal_n"][str(n)] = realised(pt, lpt, yhat["test"], yte, benign, res.j_hat, res.budgets)
+            idx = np.sort(np.random.default_rng(seed).choice(len(d["cal_b"]["y"]), min(n, len(d["cal_b"]["y"])), replace=False))
+            r_, _, v = run_variant(f"recal_{n}", use_labels=False, cal_idx=idx)
+            entry["drift_recal_n"][str(n)] = {"chosen_start": v["chosen_start"], **v["realised"]}
+            variants.pop(f"recal_{n}", None)
     return entry, variants
 
 

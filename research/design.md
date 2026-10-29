@@ -157,3 +157,27 @@ Efficiency metric: primary = median single-thread CPU µs/flow at batch 1024 on 
 split (the same flows as the detection metrics); secondary = the same benchmark on the natural traffic
 mix (vectors drawn by multiplicity) and on a benign-dominant mix (computed from per-class exit rates).
 All methods are timed in one process on one machine (stage C), interleaved over 3 rounds.
+
+---
+## Amendment 3 (2026-10-29, written BEFORE any final run; evidence: pilot 6 / sim1 calibration data and a
+## local re-analysis of CIC IIoT 2025 seed 0 — calibration splits only for every decision)
+Diagnosis. With unweighted experts the certified exit set was limited by the ORDER, not by the budgets:
+on CIC IIoT 2025 the fixed-sequence test stopped after 25–28 leaves (exit 0.53–0.70) while the realised
+disagreement was 0.04% against a 1% budget. Cause: one leaf with a few losses for a small class (e.g.
+mirai-udp vs mirai-syn) placed early in the order blocks every later leaf; split A is also not
+exchangeable with deployment traffic under the temporal IIoT protocol (A comes from the earlier period).
+An order learned on the calibration data itself reaches 0.80–0.86 (oracle, not valid) — the headroom.
+Changes (procedure only; the guarantee and the budgets are unchanged):
+  C1 Feasibility pass: after the base order (budget-per-traffic or agreement lower bound), every leaf whose
+     losses would push any cumulative risk past the binomial critical count of the testing split (counts
+     rescaled from the ordering split) is moved to the back.
+  C2 Two kinds of starts: orders learned on split A and tested on all of split B; orders learned on a
+     uniformly random half B1 of split B and tested on the other half B2. Four starts
+     {A, B1} x {budget, agreement}, each tested at delta/4; the certified policy with the largest exit
+     fraction on B is kept (valid: every order is independent of the data it is tested on; Bonferroni).
+  C3 Per-class budgets eps_k = max(eps_rec, 2 eps_min(n_k)) use the class counts of each start's testing
+     split; the kept policy reports the budgets it was certified at.
+  C4 Candidates: every leaf with at least one flow in the ordering split (was: >= 5 flows in A).
+  Ablations keep the Amendment-1 procedure (three orders on A, no feasibility pass) for comparison.
+Local evidence (IIoT seed 0, d8 lr0.1 expert, depth-30/min-leaf-5 screener): exit 0.678 -> 0.775 (macro-F1
+0.7782 vs expert 0.7812); re-split validation (R = 100): 0 violations; uncertified plug-in rule: 20%.

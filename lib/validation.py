@@ -169,3 +169,114 @@ def resplit_validation_multi(p_list, leaf_pred, yhat_e, y, benign, L_list, n_cal
     agg["exit_rate_sd"] = float(np.std([r["exit_rate"] for r in rows]))
     agg["R"], agg["n_cal"] = R, int(n_cal)
     return agg, rows
+
+
+def realised_router(router, leaf, yhat_e, y, benign):
+    """Realised risks of a fitted router's exit set on (leaf ids, expert predictions, labels), with every
+    per-class recall loss compared to the budget the kept policy was certified at."""
+    ex = router.exit_mask_[leaf]
+    lp = router.leaf_class_[leaf]
+    out = {"exit_rate": float(ex.mean()),
+           "miss": float(np.mean(ex & (lp == benign) & (yhat_e != benign))),
+           "cons": float(np.mean(ex & (lp != yhat_e)))}
+    worst, worst_loss = -1.0, 0.0
+    for k, b in (router.class_eps_ or {}).items():
+        mk = y == k
+        if mk.sum() == 0:
+            continue
+        loss = float(np.mean((yhat_e[mk] == k) & ex[mk] & (lp[mk] != k)))
+        worst = max(worst, loss - b)
+        worst_loss = max(worst_loss, loss)
+    out["recall_worst_excess"] = worst
+    out["recall_worst_loss"] = worst_loss
+    return out
+
+
+def resplit_validation_router(make_router, la, ea, ya, lpool, epool, ypool, benign, n_cal, R, seed=0,
+                              starts=None, label_free=False):
+    """Re-split validation of the full certification procedure (multi-start, both kinds of starts).
+
+    The pool (calibration split B and test) is re-partitioned R times uniformly at random into a
+    calibration part of size n_cal and an evaluation part; the complete procedure is re-run on the
+    calibration part (new random half for the B1 starts each time) and the kept policy's realised risks
+    are measured on the evaluation part. Theory: the fraction of repetitions in which any realised risk
+    exceeds its budget should be <= delta (up to the finite size of the evaluation part)."""
+    from certified import DEFAULT_STARTS
+    starts = starts or DEFAULT_STARTS
+    rng = np.random.default_rng(seed)
+    N = len(lpool)
+    rows = []
+    for r in range(R):
+        perm = rng.permutation(N)
+        cal, ev = perm[:n_cal], perm[n_cal:]
+        router = make_router()
+        router.fit_multistart_leaves(la, ea, None if label_free else ya, lpool[cal], epool[cal],
+                                     None if label_free else ypool[cal], starts=starts, split_seed=seed * 1000 + r)
+        res = realised_router(router, lpool[ev], epool[ev], ypool[ev], benign)
+        res["chosen"] = router.chosen_mode_
+        res["viol_miss"] = res["miss"] > router.eps_miss
+        res["viol_cons"] = router.eps_cons is not None and res["cons"] > router.eps_cons
+        res["viol_recall"] = res["recall_worst_excess"] > 0
+        rows.append(res)
+    agg = {k: float(np.mean([r_[k] for r_ in rows])) for k in ("exit_rate", "miss", "cons", "viol_miss",
+                                                               "viol_cons", "viol_recall")}
+    agg["viol_any"] = float(np.mean([r_["viol_miss"] or r_["viol_cons"] or r_["viol_recall"] for r_ in rows]))
+    agg["exit_rate_sd"] = float(np.std([r_["exit_rate"] for r_ in rows]))
+    agg["chosen_counts"] = {c: int(sum(r_["chosen"] == c for r_ in rows)) for c in sorted({r_["chosen"] for r_ in rows})}
+    agg["R"], agg["n_cal"] = R, int(n_cal)
+    return agg, rows
+
+
+def plugin_router(router, la, ea, ya, lb, eb, yb, mode="feasible_budget"):
+    """Uncertified baseline on the same screener: order the leaves on split A (same order family as the
+    certified procedure), then keep the longest prefix whose EMPIRICAL risks on split B are all within the
+    nominal budgets (what a practitioner tuning on a validation set would do; no finite-sample correction).
+    Sets router.exit_mask_ and router.class_eps_ (nominal budgets) and returns the prefix length."""
+    st = router.stats_from_leaves(la, ea, ya)
+    router.class_eps_ = {k: router.eps_recall for k in np.unique(yb)} if (yb is not None and router.eps_recall) else {}
+    router.order_from_stats(st, mode, n_test=len(lb), delta_test=router.delta)
+    order = router.order_
+    L = len(order)
+    pos = np.full(len(router.leaf_class_), -1, dtype=np.int64)
+    pos[order] = np.arange(L)
+    p = pos[lb]
+    lp = router.leaf_class_[lb]
+    n = len(lb)
+    ok = np.ones(L, dtype=bool)
+    ok &= _cum(p, (lp == router.benign) & (eb != router.benign), L) / n <= router.eps_miss
+    if router.eps_cons is not None:
+        ok &= _cum(p, lp != eb, L) / n <= router.eps_cons
+    for k, b in router.class_eps_.items():
+        mk = yb == k
+        nk = int(mk.sum())
+        if nk:
+            ok &= _cum(p, mk & (eb == k) & (lp != k), L) / nk <= b
+    bad = np.flatnonzero(~ok)
+    j = int(bad[0]) if len(bad) else L
+    mask = np.zeros(len(router.leaf_class_), dtype=bool)
+    mask[order[:j]] = True
+    router.exit_mask_ = mask
+    return j
+
+
+def resplit_validation_plugin(make_router, la, ea, ya, lpool, epool, ypool, benign, n_cal, R, seed=0):
+    """Same re-splits as resplit_validation_router, for the uncertified plug-in rule (nominal budgets)."""
+    rng = np.random.default_rng(seed)
+    N = len(lpool)
+    rows = []
+    for r in range(R):
+        perm = rng.permutation(N)
+        cal, ev = perm[:n_cal], perm[n_cal:]
+        router = make_router()
+        plugin_router(router, la, ea, ya, lpool[cal], epool[cal], ypool[cal])
+        res = realised_router(router, lpool[ev], epool[ev], ypool[ev], benign)
+        res["viol_miss"] = res["miss"] > router.eps_miss
+        res["viol_cons"] = router.eps_cons is not None and res["cons"] > router.eps_cons
+        res["viol_recall"] = res["recall_worst_excess"] > 0
+        rows.append(res)
+    agg = {k: float(np.mean([r_[k] for r_ in rows])) for k in ("exit_rate", "miss", "cons", "viol_miss",
+                                                               "viol_cons", "viol_recall")}
+    agg["viol_any"] = float(np.mean([r_["viol_miss"] or r_["viol_cons"] or r_["viol_recall"] for r_ in rows]))
+    agg["exit_rate_sd"] = float(np.std([r_["exit_rate"] for r_ in rows]))
+    agg["R"], agg["n_cal"] = R, int(n_cal)
+    return agg, rows
