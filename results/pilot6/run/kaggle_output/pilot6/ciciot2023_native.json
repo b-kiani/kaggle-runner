@@ -1,0 +1,2333 @@
+{
+  "splits": {
+    "train": {
+      "n": 754679,
+      "classes_present": 34
+    },
+    "val": {
+      "n": 119018,
+      "classes_present": 34
+    },
+    "cal_a": {
+      "n": 457514,
+      "classes_present": 34
+    },
+    "cal_b": {
+      "n": 457446,
+      "classes_present": 34
+    },
+    "test": {
+      "n": 457426,
+      "classes_present": 34
+    }
+  },
+  "experts": {
+    "XGBvec-d8-lr0.1": {
+      "train_seconds": 186.70046210289001,
+      "train_device": "cuda",
+      "best_rounds": 600,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.6617856446111684,
+          "f1_test": 0.6602896856413484,
+          "us_per_flow": 2.01710400390625
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.6740952828362705,
+          "f1_test": 0.671690372885488,
+          "us_per_flow": 3.0126547851562497
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.6972500100638795,
+          "f1_test": 0.6934855251262523,
+          "us_per_flow": 5.5123442382812495
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7057681019880228,
+          "f1_test": 0.7027554148724128,
+          "us_per_flow": 8.02791015625
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7145042583885557,
+          "f1_test": 0.7114368058714345,
+          "us_per_flow": 9.98594384765625
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7208856143163915,
+          "f1_test": 0.7173670384183636,
+          "us_per_flow": 11.717107421875
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7253318517688291,
+          "f1_test": 0.7207883193008935,
+          "us_per_flow": 13.72537744140625
+        },
+        {
+          "rounds": 400,
+          "f1_cal_a": 0.7300688597053221,
+          "f1_test": 0.7263555362163285,
+          "us_per_flow": 17.82287060546875
+        },
+        {
+          "rounds": 500,
+          "f1_cal_a": 0.7329442353749579,
+          "f1_test": 0.7287191713641772,
+          "us_per_flow": 22.1396669921875
+        },
+        {
+          "rounds": 600,
+          "f1_cal_a": 0.7359217944981578,
+          "f1_test": 0.7310424831337379,
+          "us_per_flow": 28.83267236328125
+        }
+      ]
+    },
+    "XGBvec-d8-lr0.2": {
+      "train_seconds": 173.4222331047058,
+      "train_device": "cuda",
+      "best_rounds": 599,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.6751605574811219,
+          "f1_test": 0.6748360040789003,
+          "us_per_flow": 2.1052119140625
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.695865618223022,
+          "f1_test": 0.6937889776520004,
+          "us_per_flow": 2.9647197265625
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7136355881916738,
+          "f1_test": 0.7118590113299282,
+          "us_per_flow": 5.2773505859375
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7226567722378376,
+          "f1_test": 0.7199089481110199,
+          "us_per_flow": 7.155580078125
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7284277258160597,
+          "f1_test": 0.7239509107751632,
+          "us_per_flow": 9.81509912109375
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7320625935073333,
+          "f1_test": 0.7270436407498733,
+          "us_per_flow": 10.98266552734375
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7348582737460335,
+          "f1_test": 0.728936875349444,
+          "us_per_flow": 13.23760888671875
+        },
+        {
+          "rounds": 400,
+          "f1_cal_a": 0.7368921803099687,
+          "f1_test": 0.7313228076913972,
+          "us_per_flow": 19.33294384765625
+        },
+        {
+          "rounds": 500,
+          "f1_cal_a": 0.738298254018758,
+          "f1_test": 0.7316519573924981,
+          "us_per_flow": 22.47025048828125
+        },
+        {
+          "rounds": 599,
+          "f1_cal_a": 0.7389955684706733,
+          "f1_test": 0.7335767914980038,
+          "us_per_flow": 25.11118408203125
+        }
+      ]
+    },
+    "XGBvec-d8-lr0.3": {
+      "train_seconds": 144.5580279827118,
+      "train_device": "cuda",
+      "best_rounds": 458,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.6859381019416192,
+          "f1_test": 0.6849425995208486,
+          "us_per_flow": 1.9477939453125002
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7019233819584452,
+          "f1_test": 0.7007118262311014,
+          "us_per_flow": 3.21553271484375
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7203821576416537,
+          "f1_test": 0.7177138073027611,
+          "us_per_flow": 5.63095947265625
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7272557016483299,
+          "f1_test": 0.7231316194280167,
+          "us_per_flow": 7.16899560546875
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7309640294007199,
+          "f1_test": 0.7265143144751034,
+          "us_per_flow": 9.876616210937499
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7329288607090666,
+          "f1_test": 0.7278380166868061,
+          "us_per_flow": 11.15091552734375
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7340283543264003,
+          "f1_test": 0.7297014211371666,
+          "us_per_flow": 14.2661328125
+        },
+        {
+          "rounds": 400,
+          "f1_cal_a": 0.7359424826618762,
+          "f1_test": 0.7321226123629007,
+          "us_per_flow": 17.07346240234375
+        },
+        {
+          "rounds": 458,
+          "f1_cal_a": 0.7377970842126736,
+          "f1_test": 0.7331440366763934,
+          "us_per_flow": 19.33775439453125
+        }
+      ]
+    },
+    "XGBvec-d10-lr0.2": {
+      "train_seconds": 205.3263177871704,
+      "train_device": "cuda",
+      "best_rounds": 455,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.6933169739051807,
+          "f1_test": 0.6914051149907654,
+          "us_per_flow": 2.32472802734375
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7077370494794786,
+          "f1_test": 0.7047408235227683,
+          "us_per_flow": 3.9050732421875
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7195461405255439,
+          "f1_test": 0.717326931321157,
+          "us_per_flow": 6.7866015625
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7284246188447928,
+          "f1_test": 0.7252825503147623,
+          "us_per_flow": 10.68353271484375
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7330902341024991,
+          "f1_test": 0.7286987422841087,
+          "us_per_flow": 13.909640625
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7358768143496334,
+          "f1_test": 0.7311984166321721,
+          "us_per_flow": 15.324351562499999
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7368122040175346,
+          "f1_test": 0.7314479348580818,
+          "us_per_flow": 19.475138671875
+        },
+        {
+          "rounds": 400,
+          "f1_cal_a": 0.7391318156644857,
+          "f1_test": 0.7327633357114565,
+          "us_per_flow": 23.93753857421875
+        },
+        {
+          "rounds": 455,
+          "f1_cal_a": 0.7396828538945139,
+          "f1_test": 0.7330135285770962,
+          "us_per_flow": 29.34203271484375
+        }
+      ]
+    },
+    "XGBvec-d10-lr0.3": {
+      "train_seconds": 155.6577444076538,
+      "train_device": "cuda",
+      "best_rounds": 337,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.6988751527891591,
+          "f1_test": 0.6950546201391385,
+          "us_per_flow": 2.486970703125
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7091536990981946,
+          "f1_test": 0.7057550170274479,
+          "us_per_flow": 4.275619140625
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7252227293374188,
+          "f1_test": 0.7189704189198888,
+          "us_per_flow": 6.7006884765625
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7284711407300951,
+          "f1_test": 0.7220241515142793,
+          "us_per_flow": 9.61665283203125
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7315422099461268,
+          "f1_test": 0.7243712519406195,
+          "us_per_flow": 12.64058935546875
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7324612425204439,
+          "f1_test": 0.7263314169300594,
+          "us_per_flow": 14.83664306640625
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7333743755834083,
+          "f1_test": 0.7278372036561506,
+          "us_per_flow": 18.4350224609375
+        },
+        {
+          "rounds": 337,
+          "f1_cal_a": 0.7341560528209682,
+          "f1_test": 0.7284992180299116,
+          "us_per_flow": 19.7281416015625
+        }
+      ]
+    }
+  },
+  "refs": {
+    "DecisionTree": {
+      "train_seconds": 41.31650495529175,
+      "f1_cal_a": 0.6624316286826968,
+      "f1_test": 0.66066199147465,
+      "us_per_flow": 0.8107695312500001
+    },
+    "MLP": {
+      "train_seconds": 72.71159243583679,
+      "f1_cal_a": 0.7076280318341893,
+      "f1_test": 0.7045068722444838,
+      "us_per_flow": 4.2338564453125
+    },
+    "EarlyExit-DNN": {
+      "train_seconds": 83.40371751785278,
+      "f1_cal_a": 0.6966520659709954,
+      "f1_test": 0.6952118735903113,
+      "us_per_flow": 3.60925048828125
+    }
+  },
+  "cascades": {
+    "XGBvec-d8-lr0.2@300_d20_ml5": {
+      "j_hat": 545,
+      "n_candidate_leaves": 3037,
+      "tree_leaves": 5504,
+      "tree_depth": 20,
+      "exit_rate": 0.7490260719766695,
+      "exit_rate_natural": 0.8344865889963726,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.0178,
+        "Backdoor_Malware": 0.0,
+        "BrowserHijacking": 0.005868544600938967,
+        "CommandInjection": 0.002466091245376079,
+        "DDoS-ACK_Fragmentation": 0.9613,
+        "DDoS-HTTP_Flood": 0.4693970420932878,
+        "DDoS-ICMP_Flood": 0.9958,
+        "DDoS-ICMP_Fragmentation": 0.978,
+        "DDoS-PSHACK_Flood": 0.9907,
+        "DDoS-RSTFINFlood": 0.9962,
+        "DDoS-SYN_Flood": 0.8534,
+        "DDoS-SlowLoris": 0.18351955307262569,
+        "DDoS-SynonymousIP_Flood": 0.97085,
+        "DDoS-TCP_Flood": 0.93685,
+        "DDoS-UDP_Flood": 0.891,
+        "DDoS-UDP_Fragmentation": 0.97535,
+        "DNS_Spoofing": 0.2398,
+        "DictionaryBruteForce": 0.05916585838991271,
+        "DoS-HTTP_Flood": 0.6399852452969385,
+        "DoS-SYN_Flood": 0.86585,
+        "DoS-TCP_Flood": 0.9272,
+        "DoS-UDP_Flood": 0.8689,
+        "MITM-ArpSpoofing": 0.46135,
+        "Mirai-greeth_flood": 0.9593,
+        "Mirai-greip_flood": 0.94895,
+        "Mirai-udpplain": 0.9872,
+        "Recon-HostDiscovery": 0.43075,
+        "Recon-OSScan": 0.09053526146254541,
+        "Recon-PingSweep": 0.0,
+        "Recon-PortScan": 0.1701468189233279,
+        "SqlInjection": 0.0,
+        "Uploading_Attack": 0.0,
+        "VulnerabilityScan": 0.7689278682656167,
+        "XSS": 0.0016233766233766235
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.003336058728624958
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.00125,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.0035211267605633804,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0012330456226880395,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.0007,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.005005688282138794,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.00245,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.008379888268156424,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.00225,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00085,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.00345,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.0006,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.00625,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0030431575064551824,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.005,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.0042,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00445,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.0027,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.00125,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.0014,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.0004,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.001439243369200192,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.002691680261011419,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.0032217648111687847,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7278357913014114,
+        "accuracy": 0.8633746223432861,
+        "mcc": 0.8577710648036688,
+        "benign_fpr": 0.2248
+      },
+      "report_natural": {
+        "macro_f1": 0.7236246646979353,
+        "accuracy": 0.8906443123560229,
+        "mcc": 0.8843492576350847,
+        "benign_fpr": 0.2248
+      },
+      "exit_rate_cal_b": 0.7492534637968198,
+      "us_per_flow": 4.604740234375,
+      "screener_us": 0.506423828125,
+      "seconds": 32.48574233055115
+    },
+    "XGBvec-d8-lr0.2@300_d20_ml20": {
+      "j_hat": 795,
+      "n_candidate_leaves": 3129,
+      "tree_leaves": 3198,
+      "tree_depth": 20,
+      "exit_rate": 0.7564130591614818,
+      "exit_rate_natural": 0.8393758750138491,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.0196,
+        "Backdoor_Malware": 0.008032128514056224,
+        "BrowserHijacking": 0.015258215962441314,
+        "CommandInjection": 0.004932182490752158,
+        "DDoS-ACK_Fragmentation": 0.95715,
+        "DDoS-HTTP_Flood": 0.5205915813424346,
+        "DDoS-ICMP_Flood": 0.99525,
+        "DDoS-ICMP_Fragmentation": 0.97855,
+        "DDoS-PSHACK_Flood": 0.9897,
+        "DDoS-RSTFINFlood": 0.99615,
+        "DDoS-SYN_Flood": 0.85615,
+        "DDoS-SlowLoris": 0.37513966480446925,
+        "DDoS-SynonymousIP_Flood": 0.96725,
+        "DDoS-TCP_Flood": 0.9336,
+        "DDoS-UDP_Flood": 0.8841,
+        "DDoS-UDP_Fragmentation": 0.97175,
+        "DNS_Spoofing": 0.29635,
+        "DictionaryBruteForce": 0.06547041707080505,
+        "DoS-HTTP_Flood": 0.6348210992253781,
+        "DoS-SYN_Flood": 0.8652,
+        "DoS-TCP_Flood": 0.92605,
+        "DoS-UDP_Flood": 0.86285,
+        "MITM-ArpSpoofing": 0.485,
+        "Mirai-greeth_flood": 0.9669,
+        "Mirai-greip_flood": 0.95325,
+        "Mirai-udpplain": 0.9858,
+        "Recon-HostDiscovery": 0.4774,
+        "Recon-OSScan": 0.09553834555547941,
+        "Recon-PingSweep": 0.006042296072507553,
+        "Recon-PortScan": 0.17267536704730832,
+        "SqlInjection": 0.008706467661691543,
+        "Uploading_Attack": 0.005128205128205128,
+        "VulnerabilityScan": 0.7954179344907821,
+        "XSS": 0.00974025974025974
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.003972227201776899
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.0015,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.002347417840375587,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.005233219567690558,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.0006,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 5e-05,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.00315,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.008379888268156424,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.00165,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00075,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.0038,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.0074,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0033198081888601992,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.0056,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.00385,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.005,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.00585,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.0024,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.00185,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.002467274347200329,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.006042296072507553,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.002936378466557912,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.0023268301413996778,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7275627879785908,
+        "accuracy": 0.8632303367102001,
+        "mcc": 0.8576218131029342,
+        "benign_fpr": 0.22505
+      },
+      "report_natural": {
+        "macro_f1": 0.7233521007155121,
+        "accuracy": 0.8905450302091112,
+        "mcc": 0.8842440473136054,
+        "benign_fpr": 0.22505
+      },
+      "exit_rate_cal_b": 0.7566510582669868,
+      "us_per_flow": 4.46920361328125,
+      "screener_us": 0.41749560546875,
+      "seconds": 31.704004764556885
+    },
+    "XGBvec-d8-lr0.2@300_d30_ml5": {
+      "j_hat": 1518,
+      "n_candidate_leaves": 7586,
+      "tree_leaves": 18531,
+      "tree_depth": 30,
+      "exit_rate": 0.7825877846908571,
+      "exit_rate_natural": 0.8567545673384759,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.034,
+        "Backdoor_Malware": 0.014056224899598393,
+        "BrowserHijacking": 0.022300469483568074,
+        "CommandInjection": 0.009864364981504316,
+        "DDoS-ACK_Fragmentation": 0.97525,
+        "DDoS-HTTP_Flood": 0.5717861205915813,
+        "DDoS-ICMP_Flood": 0.99575,
+        "DDoS-ICMP_Fragmentation": 0.9788,
+        "DDoS-PSHACK_Flood": 0.9939,
+        "DDoS-RSTFINFlood": 0.9964,
+        "DDoS-SYN_Flood": 0.87965,
+        "DDoS-SlowLoris": 0.5402234636871508,
+        "DDoS-SynonymousIP_Flood": 0.9744,
+        "DDoS-TCP_Flood": 0.94325,
+        "DDoS-UDP_Flood": 0.91695,
+        "DDoS-UDP_Fragmentation": 0.97815,
+        "DNS_Spoofing": 0.3669,
+        "DictionaryBruteForce": 0.07710960232783705,
+        "DoS-HTTP_Flood": 0.7635558834378459,
+        "DoS-SYN_Flood": 0.8871,
+        "DoS-TCP_Flood": 0.93965,
+        "DoS-UDP_Flood": 0.8988,
+        "MITM-ArpSpoofing": 0.5289,
+        "Mirai-greeth_flood": 0.9679,
+        "Mirai-greip_flood": 0.9559,
+        "Mirai-udpplain": 0.98875,
+        "Recon-HostDiscovery": 0.5231,
+        "Recon-OSScan": 0.1990953327393599,
+        "Recon-PingSweep": 0.03625377643504532,
+        "Recon-PortScan": 0.2532626427406199,
+        "SqlInjection": 0.017412935323383085,
+        "Uploading_Attack": 0.015384615384615385,
+        "VulnerabilityScan": 0.8122427062824413,
+        "XSS": 0.01461038961038961
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.004420387122725862
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.0031,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.004016064257028112,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.004694835680751174,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0012330456226880395,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.0005,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.005688282138794084,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.0006,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.0029,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.005027932960893855,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.0016,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00165,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.00435,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.0005,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.00575,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.002909796314258002,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0024898561416451495,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.00605,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.0032,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00575,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.00465,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.0017,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.00165,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.0011,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.0025358097457336714,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.003915171288743882,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0024875621890547263,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.002863790943261142,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7279046432050412,
+        "accuracy": 0.8635779339171801,
+        "mcc": 0.8579818615213606,
+        "benign_fpr": 0.22665
+      },
+      "report_natural": {
+        "macro_f1": 0.7236496953583517,
+        "accuracy": 0.8907435945029346,
+        "mcc": 0.8844533761651163,
+        "benign_fpr": 0.22665
+      },
+      "exit_rate_cal_b": 0.7827918486553604,
+      "us_per_flow": 4.143423828125,
+      "screener_us": 0.5668642578125,
+      "seconds": 38.55204963684082
+    },
+    "XGBvec-d8-lr0.2@300_d30_ml20": {
+      "j_hat": 1318,
+      "n_candidate_leaves": 7602,
+      "tree_leaves": 7839,
+      "tree_depth": 30,
+      "exit_rate": 0.7671623388263894,
+      "exit_rate_natural": 0.8464939732859081,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.02455,
+        "Backdoor_Malware": 0.008032128514056224,
+        "BrowserHijacking": 0.01995305164319249,
+        "CommandInjection": 0.006165228113440197,
+        "DDoS-ACK_Fragmentation": 0.9683,
+        "DDoS-HTTP_Flood": 0.5690557451649602,
+        "DDoS-ICMP_Flood": 0.99505,
+        "DDoS-ICMP_Fragmentation": 0.97835,
+        "DDoS-PSHACK_Flood": 0.9926,
+        "DDoS-RSTFINFlood": 0.99625,
+        "DDoS-SYN_Flood": 0.85895,
+        "DDoS-SlowLoris": 0.4435754189944134,
+        "DDoS-SynonymousIP_Flood": 0.9675,
+        "DDoS-TCP_Flood": 0.93155,
+        "DDoS-UDP_Flood": 0.89745,
+        "DDoS-UDP_Fragmentation": 0.9733,
+        "DNS_Spoofing": 0.3034,
+        "DictionaryBruteForce": 0.06886517943743937,
+        "DoS-HTTP_Flood": 0.7267613426779787,
+        "DoS-SYN_Flood": 0.8701,
+        "DoS-TCP_Flood": 0.9252,
+        "DoS-UDP_Flood": 0.8767,
+        "MITM-ArpSpoofing": 0.50785,
+        "Mirai-greeth_flood": 0.9675,
+        "Mirai-greip_flood": 0.95715,
+        "Mirai-udpplain": 0.98605,
+        "Recon-HostDiscovery": 0.49015,
+        "Recon-OSScan": 0.16160646974162154,
+        "Recon-PingSweep": 0.02416918429003021,
+        "Recon-PortScan": 0.23148450244698204,
+        "SqlInjection": 0.01616915422885572,
+        "Uploading_Attack": 0.010256410256410256,
+        "VulnerabilityScan": 0.7513871487381422,
+        "XSS": 0.00974025974025974
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.003956924180085959
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.00215,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.007042253521126761,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.0005,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.007053469852104664,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.00025,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.00065,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.00025,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.0037,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.003072625698324022,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.0013,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.0009,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.0043,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.0004,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.0048,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.0019398642095053346,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0011066027296200663,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.00505,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.00325,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.0059,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.0036,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.003,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.002,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.0007,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.0020560619560002743,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.006042296072507553,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.002202283849918434,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.001431895471630571,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7279243198882066,
+        "accuracy": 0.8636544490256347,
+        "mcc": 0.8580615653266108,
+        "benign_fpr": 0.2257
+      },
+      "report_natural": {
+        "macro_f1": 0.7237108887528195,
+        "accuracy": 0.8908198547027363,
+        "mcc": 0.8845338130197034,
+        "benign_fpr": 0.2257
+      },
+      "exit_rate_cal_b": 0.7675987985467138,
+      "us_per_flow": 4.2462236328125,
+      "screener_us": 0.5417167968750001,
+      "seconds": 36.296022176742554
+    },
+    "XGBvec-d10-lr0.2@455_d20_ml5": {
+      "j_hat": 563,
+      "n_candidate_leaves": 3498,
+      "tree_leaves": 6419,
+      "tree_depth": 20,
+      "exit_rate": 0.7317686358012007,
+      "exit_rate_natural": 0.8222604962092925,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.0148,
+        "Backdoor_Malware": 0.002008032128514056,
+        "BrowserHijacking": 0.009389671361502348,
+        "CommandInjection": 0.0012330456226880395,
+        "DDoS-ACK_Fragmentation": 0.9434,
+        "DDoS-HTTP_Flood": 0.4593856655290102,
+        "DDoS-ICMP_Flood": 0.9955,
+        "DDoS-ICMP_Fragmentation": 0.97765,
+        "DDoS-PSHACK_Flood": 0.9885,
+        "DDoS-RSTFINFlood": 0.99625,
+        "DDoS-SYN_Flood": 0.77825,
+        "DDoS-SlowLoris": 0.2631284916201117,
+        "DDoS-SynonymousIP_Flood": 0.96,
+        "DDoS-TCP_Flood": 0.89335,
+        "DDoS-UDP_Flood": 0.8483,
+        "DDoS-UDP_Fragmentation": 0.97075,
+        "DNS_Spoofing": 0.2312,
+        "DictionaryBruteForce": 0.0892337536372454,
+        "DoS-HTTP_Flood": 0.6418295831796386,
+        "DoS-SYN_Flood": 0.8219,
+        "DoS-TCP_Flood": 0.90345,
+        "DoS-UDP_Flood": 0.82445,
+        "MITM-ArpSpoofing": 0.4596,
+        "Mirai-greeth_flood": 0.9497,
+        "Mirai-greip_flood": 0.9217,
+        "Mirai-udpplain": 0.9883,
+        "Recon-HostDiscovery": 0.41685,
+        "Recon-OSScan": 0.07785621273387705,
+        "Recon-PingSweep": 0.0,
+        "Recon-PortScan": 0.11729200652528549,
+        "SqlInjection": 0.0,
+        "Uploading_Attack": 0.005128205128205128,
+        "VulnerabilityScan": 0.7807410059065688,
+        "XSS": 0.0
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.003274846641861197
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.00115,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.00115,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.0027303754266211604,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.00025,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.0003,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.00295,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.006424581005586592,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.0021,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.0041,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.00075,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.00555,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.003780892659535227,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.0065,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.00305,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00285,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.00195,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.00105,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.0013,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.0011651017750668221,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.0020391517128874386,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.001968856273492035,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7322838293174021,
+        "accuracy": 0.8658733871708211,
+        "mcc": 0.8603423500817928,
+        "benign_fpr": 0.22535
+      },
+      "report_natural": {
+        "macro_f1": 0.7277969067511804,
+        "accuracy": 0.8918069206850756,
+        "mcc": 0.8855321887184084,
+        "benign_fpr": 0.22535
+      },
+      "exit_rate_cal_b": 0.7320995265014887,
+      "us_per_flow": 10.37493896484375,
+      "screener_us": 0.446482421875,
+      "seconds": 33.46449637413025
+    },
+    "XGBvec-d10-lr0.2@455_d20_ml20": {
+      "j_hat": 897,
+      "n_candidate_leaves": 3610,
+      "tree_leaves": 3686,
+      "tree_depth": 20,
+      "exit_rate": 0.7389282638066048,
+      "exit_rate_natural": 0.826778553329621,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.02075,
+        "Backdoor_Malware": 0.006024096385542169,
+        "BrowserHijacking": 0.004694835680751174,
+        "CommandInjection": 0.002466091245376079,
+        "DDoS-ACK_Fragmentation": 0.9407,
+        "DDoS-HTTP_Flood": 0.4602957906712173,
+        "DDoS-ICMP_Flood": 0.99495,
+        "DDoS-ICMP_Fragmentation": 0.97755,
+        "DDoS-PSHACK_Flood": 0.98645,
+        "DDoS-RSTFINFlood": 0.9961,
+        "DDoS-SYN_Flood": 0.79405,
+        "DDoS-SlowLoris": 0.4164804469273743,
+        "DDoS-SynonymousIP_Flood": 0.95445,
+        "DDoS-TCP_Flood": 0.9118,
+        "DDoS-UDP_Flood": 0.8588,
+        "DDoS-UDP_Fragmentation": 0.9711,
+        "DNS_Spoofing": 0.2646,
+        "DictionaryBruteForce": 0.09408341416100872,
+        "DoS-HTTP_Flood": 0.6535411287347842,
+        "DoS-SYN_Flood": 0.8173,
+        "DoS-TCP_Flood": 0.90805,
+        "DoS-UDP_Flood": 0.83335,
+        "MITM-ArpSpoofing": 0.46215,
+        "Mirai-greeth_flood": 0.94665,
+        "Mirai-greip_flood": 0.9298,
+        "Mirai-udpplain": 0.98605,
+        "Recon-HostDiscovery": 0.4537,
+        "Recon-OSScan": 0.07943252690014392,
+        "Recon-PingSweep": 0.0030211480362537764,
+        "Recon-PortScan": 0.13140293637846656,
+        "SqlInjection": 0.007462686567164179,
+        "Uploading_Attack": 0.005128205128205128,
+        "VulnerabilityScan": 0.7614104170395561,
+        "XSS": 0.003246753246753247
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.004072789915745935
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.0025,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.002008032128514056,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.0011737089201877935,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.0014,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.0031854379977246873,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 5e-05,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.0029,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.0067039106145251395,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.00205,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.0005,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.00575,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.0052,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.00048496605237633366,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.003965326447805238,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.00765,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.00485,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00345,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.0032,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.0013,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.0011,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.00025,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.00055,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.0020560619560002743,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0030211480362537764,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.002365415986949429,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.001968856273492035,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7320001799112607,
+        "accuracy": 0.8657968720623663,
+        "mcc": 0.8602673985012573,
+        "benign_fpr": 0.2267
+      },
+      "report_natural": {
+        "macro_f1": 0.7274849885740198,
+        "accuracy": 0.891750804688995,
+        "mcc": 0.8854768404692255,
+        "benign_fpr": 0.2267
+      },
+      "exit_rate_cal_b": 0.7393528416468829,
+      "us_per_flow": 10.17106982421875,
+      "screener_us": 0.4907451171875,
+      "seconds": 32.430001735687256
+    },
+    "XGBvec-d10-lr0.2@455_d30_ml5": {
+      "j_hat": 915,
+      "n_candidate_leaves": 8540,
+      "tree_leaves": 20764,
+      "tree_depth": 30,
+      "exit_rate": 0.7424479587955211,
+      "exit_rate_natural": 0.8290893812707827,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.2191,
+        "Backdoor_Malware": 0.006024096385542169,
+        "BrowserHijacking": 0.011737089201877934,
+        "CommandInjection": 0.0036991368680641184,
+        "DDoS-ACK_Fragmentation": 0.97245,
+        "DDoS-HTTP_Flood": 0.5101251422070535,
+        "DDoS-ICMP_Flood": 0.99545,
+        "DDoS-ICMP_Fragmentation": 0.97695,
+        "DDoS-PSHACK_Flood": 0.989,
+        "DDoS-RSTFINFlood": 0.9961,
+        "DDoS-SYN_Flood": 0.74115,
+        "DDoS-SlowLoris": 0.32150837988826814,
+        "DDoS-SynonymousIP_Flood": 0.95085,
+        "DDoS-TCP_Flood": 0.8707,
+        "DDoS-UDP_Flood": 0.8403,
+        "DDoS-UDP_Fragmentation": 0.972,
+        "DNS_Spoofing": 0.25865,
+        "DictionaryBruteForce": 0.0965082444228904,
+        "DoS-HTTP_Flood": 0.6409074142382885,
+        "DoS-SYN_Flood": 0.788,
+        "DoS-TCP_Flood": 0.88885,
+        "DoS-UDP_Flood": 0.8118,
+        "MITM-ArpSpoofing": 0.47295,
+        "Mirai-greeth_flood": 0.9505,
+        "Mirai-greip_flood": 0.91825,
+        "Mirai-udpplain": 0.98785,
+        "Recon-HostDiscovery": 0.47605,
+        "Recon-OSScan": 0.1042423411692139,
+        "Recon-PingSweep": 0.0030211480362537764,
+        "Recon-PortScan": 0.15513866231647636,
+        "SqlInjection": 0.006218905472636816,
+        "Uploading_Attack": 0.005128205128205128,
+        "VulnerabilityScan": 0.7315195990692679,
+        "XSS": 0.0016233766233766235
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.00021205615771731384,
+        "cons": 0.0025971413955481323
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.00105,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.0022753128555176336,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.00185,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.0033519553072625698,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.00105,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00075,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.0037,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.0025,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0016599040944300996,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.00445,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.0021,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00265,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.00205,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.00095,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.00105,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.0001,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.003221163731067096,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.0015497553017944535,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.0007159477358152855,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.732710295223188,
+        "accuracy": 0.8662319151075802,
+        "mcc": 0.860713864873897,
+        "benign_fpr": 0.22435
+      },
+      "report_natural": {
+        "macro_f1": 0.7282337121249314,
+        "accuracy": 0.8920428956429526,
+        "mcc": 0.8857800672113141,
+        "benign_fpr": 0.22435
+      },
+      "exit_rate_cal_b": 0.7430538249323417,
+      "us_per_flow": 9.3651484375,
+      "screener_us": 0.5806748046875001,
+      "seconds": 39.83216834068298
+    },
+    "XGBvec-d10-lr0.2@455_d30_ml20": {
+      "j_hat": 1889,
+      "n_candidate_leaves": 8429,
+      "tree_leaves": 8657,
+      "tree_depth": 30,
+      "exit_rate": 0.7656429673870746,
+      "exit_rate_natural": 0.844463725325149,
+      "per_class_exit_rate": {
+        "BenignTraffic": 0.28225,
+        "Backdoor_Malware": 0.008032128514056224,
+        "BrowserHijacking": 0.012910798122065728,
+        "CommandInjection": 0.002466091245376079,
+        "DDoS-ACK_Fragmentation": 0.96735,
+        "DDoS-HTTP_Flood": 0.5174061433447099,
+        "DDoS-ICMP_Flood": 0.99505,
+        "DDoS-ICMP_Fragmentation": 0.9771,
+        "DDoS-PSHACK_Flood": 0.98755,
+        "DDoS-RSTFINFlood": 0.99615,
+        "DDoS-SYN_Flood": 0.81575,
+        "DDoS-SlowLoris": 0.3952513966480447,
+        "DDoS-SynonymousIP_Flood": 0.9579,
+        "DDoS-TCP_Flood": 0.90655,
+        "DDoS-UDP_Flood": 0.8771,
+        "DDoS-UDP_Fragmentation": 0.974,
+        "DNS_Spoofing": 0.3108,
+        "DictionaryBruteForce": 0.10184287099903007,
+        "DoS-HTTP_Flood": 0.6816672814459609,
+        "DoS-SYN_Flood": 0.83945,
+        "DoS-TCP_Flood": 0.9146,
+        "DoS-UDP_Flood": 0.85475,
+        "MITM-ArpSpoofing": 0.50225,
+        "Mirai-greeth_flood": 0.955,
+        "Mirai-greip_flood": 0.93645,
+        "Mirai-udpplain": 0.98705,
+        "Recon-HostDiscovery": 0.4911,
+        "Recon-OSScan": 0.1407031731889521,
+        "Recon-PingSweep": 0.021148036253776436,
+        "Recon-PortScan": 0.17871125611745514,
+        "SqlInjection": 0.012437810945273632,
+        "Uploading_Attack": 0.010256410256410256,
+        "VulnerabilityScan": 0.7315195990692679,
+        "XSS": 0.00487012987012987
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.017684236134114295,
+        "recall_2": 0.01,
+        "recall_3": 0.010034557047044146,
+        "recall_4": 0.01,
+        "recall_5": 0.01,
+        "recall_6": 0.01,
+        "recall_7": 0.01,
+        "recall_8": 0.01,
+        "recall_9": 0.01,
+        "recall_10": 0.01,
+        "recall_11": 0.01,
+        "recall_12": 0.01,
+        "recall_13": 0.01,
+        "recall_14": 0.01,
+        "recall_15": 0.01,
+        "recall_16": 0.01,
+        "recall_17": 0.01,
+        "recall_18": 0.01,
+        "recall_19": 0.01,
+        "recall_20": 0.01,
+        "recall_21": 0.01,
+        "recall_22": 0.01,
+        "recall_23": 0.01,
+        "recall_24": 0.01,
+        "recall_25": 0.01,
+        "recall_26": 0.01,
+        "recall_27": 0.01,
+        "recall_28": 0.024586863478857524,
+        "recall_29": 0.01,
+        "recall_30": 0.01044410433009002,
+        "recall_31": 0.04241646638277441,
+        "recall_32": 0.01,
+        "recall_33": 0.014517674123902147
+      },
+      "realised": {
+        "miss": 0.00039787856396444454,
+        "cons": 0.005010646530804983
+      },
+      "recall_loss": {
+        "BenignTraffic": {
+          "loss": 0.00285,
+          "budget": 0.01
+        },
+        "Backdoor_Malware": {
+          "loss": 0.0,
+          "budget": 0.017684236134114295
+        },
+        "BrowserHijacking": {
+          "loss": 0.0035211267605633804,
+          "budget": 0.01
+        },
+        "CommandInjection": {
+          "loss": 0.0,
+          "budget": 0.010034557047044146
+        },
+        "DDoS-ACK_Fragmentation": {
+          "loss": 0.00035,
+          "budget": 0.01
+        },
+        "DDoS-HTTP_Flood": {
+          "loss": 0.005233219567690558,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Flood": {
+          "loss": 0.0002,
+          "budget": 0.01
+        },
+        "DDoS-ICMP_Fragmentation": {
+          "loss": 0.00025,
+          "budget": 0.01
+        },
+        "DDoS-PSHACK_Flood": {
+          "loss": 0.00015,
+          "budget": 0.01
+        },
+        "DDoS-RSTFINFlood": {
+          "loss": 5e-05,
+          "budget": 0.01
+        },
+        "DDoS-SYN_Flood": {
+          "loss": 0.0039,
+          "budget": 0.01
+        },
+        "DDoS-SlowLoris": {
+          "loss": 0.006145251396648044,
+          "budget": 0.01
+        },
+        "DDoS-SynonymousIP_Flood": {
+          "loss": 0.00135,
+          "budget": 0.01
+        },
+        "DDoS-TCP_Flood": {
+          "loss": 0.00125,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Flood": {
+          "loss": 0.0068,
+          "budget": 0.01
+        },
+        "DDoS-UDP_Fragmentation": {
+          "loss": 0.0004,
+          "budget": 0.01
+        },
+        "DNS_Spoofing": {
+          "loss": 0.0048,
+          "budget": 0.01
+        },
+        "DictionaryBruteForce": {
+          "loss": 0.001454898157129001,
+          "budget": 0.01
+        },
+        "DoS-HTTP_Flood": {
+          "loss": 0.0017521209885651052,
+          "budget": 0.01
+        },
+        "DoS-SYN_Flood": {
+          "loss": 0.00875,
+          "budget": 0.01
+        },
+        "DoS-TCP_Flood": {
+          "loss": 0.00385,
+          "budget": 0.01
+        },
+        "DoS-UDP_Flood": {
+          "loss": 0.00525,
+          "budget": 0.01
+        },
+        "MITM-ArpSpoofing": {
+          "loss": 0.00515,
+          "budget": 0.01
+        },
+        "Mirai-greeth_flood": {
+          "loss": 0.0018,
+          "budget": 0.01
+        },
+        "Mirai-greip_flood": {
+          "loss": 0.0017,
+          "budget": 0.01
+        },
+        "Mirai-udpplain": {
+          "loss": 0.0004,
+          "budget": 0.01
+        },
+        "Recon-HostDiscovery": {
+          "loss": 0.00085,
+          "budget": 0.01
+        },
+        "Recon-OSScan": {
+          "loss": 0.006990610650400932,
+          "budget": 0.01
+        },
+        "Recon-PingSweep": {
+          "loss": 0.0030211480362537764,
+          "budget": 0.024586863478857524
+        },
+        "Recon-PortScan": {
+          "loss": 0.0035073409461663946,
+          "budget": 0.01
+        },
+        "SqlInjection": {
+          "loss": 0.0024875621890547263,
+          "budget": 0.01044410433009002
+        },
+        "Uploading_Attack": {
+          "loss": 0.0,
+          "budget": 0.04241646638277441
+        },
+        "VulnerabilityScan": {
+          "loss": 0.0016108824055843924,
+          "budget": 0.01
+        },
+        "XSS": {
+          "loss": 0.0,
+          "budget": 0.014517674123902147
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7320697890585434,
+        "accuracy": 0.8658034305002339,
+        "mcc": 0.8602717831791991,
+        "benign_fpr": 0.22535
+      },
+      "report_natural": {
+        "macro_f1": 0.7275602292120337,
+        "accuracy": 0.8917493658173007,
+        "mcc": 0.885473013174094,
+        "benign_fpr": 0.22535
+      },
+      "exit_rate_cal_b": 0.7657887488359282,
+      "us_per_flow": 8.490351562499999,
+      "screener_us": 0.5367119140625,
+      "seconds": 37.8092257976532
+    }
+  },
+  "picks": [
+    {
+      "expert": "XGBvec-d8-lr0.2",
+      "rounds": 300,
+      "f1_cal_a": 0.7348582737460335,
+      "us_per_flow": 13.23760888671875
+    },
+    {
+      "expert": "XGBvec-d10-lr0.2",
+      "rounds": 455,
+      "f1_cal_a": 0.7396828538945139,
+      "us_per_flow": 29.34203271484375
+    }
+  ]
+}

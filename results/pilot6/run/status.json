@@ -2,9 +2,36 @@
   "experiment": "pilot6",
   "kernel": "bkiani86/kr-pilot6",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot6",
-  "status": "running",
-  "status_output": "bkiani86/kr-pilot6 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-29T16:26:36+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-pilot6 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-29T16:32:29+00:00",
+  "files": [
+    {
+      "file": "exp/pilot6_config.json",
+      "bytes": 1045
+    },
+    {
+      "file": "kr-pilot6.log",
+      "bytes": 13623
+    },
+    {
+      "file": "pilot6/ciciiot2025_native.json",
+      "bytes": 36200
+    },
+    {
+      "file": "pilot6/ciciomt2024_merge.json",
+      "bytes": 42914
+    },
+    {
+      "file": "pilot6/ciciot2023_native.json",
+      "bytes": 64191
+    },
+    {
+      "file": "pilot6/environment.json",
+      "bytes": 472
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading pilot6_config.json to fetched/pilot6/kaggle_output/exp\n\nOutput file downloaded to fetched/pilot6/kaggle_output/exp/pilot6_config.json\nDownloading ciciiot2025_native.json to fetched/pilot6/kaggle_output/pilot6\n\nOutput file downloaded to fetched/pilot6/kaggle_output/pilot6/ciciiot2025_native.json\nDownloading ciciomt2024_merge.json to fetched/pilot6/kaggle_output/pilot6\n\nOutput file downloaded to fetched/pilot6/kaggle_output/pilot6/ciciomt2024_merge.json\nDownloading ciciot2023_native.json to fetched/pilot6/kaggle_output/pilot6\n\nOutput file downloaded to fetched/pilot6/kaggle_output/pilot6/ciciot2023_native.json\nDownloading environment.json to fetched/pilot6/kaggle_output/pilot6\n\nOutput file downloaded to fetched/pilot6/kaggle_output/pilot6/environment.json\nKernel log downloaded to fetched/pilot6/kaggle_output/kr-pilot6.log \n\n  0%|          | 0.00/1.02k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.02k/1.02k [00:00<00:00, 5.78MB/s]\n\n  0%|          | 0.00/35.4k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 35.4k/35.4k [00:00<00:00, 1.12MB/s]\n\n  0%|          | 0.00/41.9k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 41.9k/41.9k [00:00<00:00, 1.13MB/s]\n\n  0%|          | 0.00/62.7k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 62.7k/62.7k [00:00<00:00, 982kB/s]\n\n  0%|          | 0.00/472 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 472/472 [00:00<00:00, 3.70MB/s]"
 }

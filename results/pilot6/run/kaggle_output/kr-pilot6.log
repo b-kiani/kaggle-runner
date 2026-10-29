@@ -1,0 +1,74 @@
+[{"stream_name":"stdout","time":4.28136163,"data":"pip install ['pymoo']\n"}
+,{"stream_name":"stdout","time":30.091930051,"data":"[    20.2s] ciciot2023_native loaded {'train': {'n': 754679, 'classes_present': 34}, 'val': {'n': 119018, 'classes_present': 34}, 'cal_a': {'n': 457514, 'classes_present': 34}, 'cal_b': {'n': 457446, 'classes_present': 34}, 'test': {'n': 457426, 'classes_present': 34}}\n"}
+,{"stream_name":"stdout","time":72.112021165,"data":"[    62.2s] ciciot2023_native DecisionTree {'train_seconds': 41.31650495529175, 'f1_cal_a': 0.6624316286826968, 'f1_test': 0.66066199147465, 'us_per_flow': 0.8107695312500001}\n"}
+,{"stream_name":"stdout","time":147.203120879,"data":"[   137.3s] ciciot2023_native MLP {'train_seconds': 72.71159243583679, 'f1_cal_a': 0.7076280318341893, 'f1_test': 0.7045068722444838, 'us_per_flow': 4.2338564453125}\n"}
+,{"stream_name":"stdout","time":233.038854038,"data":"[   223.1s] ciciot2023_native EarlyExit-DNN {'train_seconds': 83.40371751785278, 'f1_cal_a': 0.6966520659709954, 'f1_test': 0.6952118735903113, 'us_per_flow': 3.60925048828125}\n"}
+,{"stream_name":"stdout","time":233.03934126,"data":"[   223.1s] ciciot2023_native XGBvec-d8-lr0.1 fit start\n"}
+,{"stream_name":"stdout","time":472.489723436,"data":"[   462.6s] ciciot2023_native XGBvec-d8-lr0.1 train=187s {'rounds': 600, 'f1_cal_a': 0.7359217944981578, 'f1_test': 0.7310424831337379, 'us_per_flow': 28.83267236328125}\n"}
+,{"stream_name":"stdout","time":472.490320653,"data":"[   462.6s] ciciot2023_native XGBvec-d8-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":697.402045685,"data":"[   687.5s] ciciot2023_native XGBvec-d8-lr0.2 train=173s {'rounds': 599, 'f1_cal_a': 0.7389955684706733, 'f1_test': 0.7335767914980038, 'us_per_flow': 25.11118408203125}\n"}
+,{"stream_name":"stdout","time":697.402702819,"data":"[   687.5s] ciciot2023_native XGBvec-d8-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":881.295228978,"data":"[   871.4s] ciciot2023_native XGBvec-d8-lr0.3 train=145s {'rounds': 458, 'f1_cal_a': 0.7377970842126736, 'f1_test': 0.7331440366763934, 'us_per_flow': 19.33775439453125}\n"}
+,{"stream_name":"stdout","time":881.296298835,"data":"[   871.4s] ciciot2023_native XGBvec-d10-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":1136.496005051,"data":"[  1126.6s] ciciot2023_native XGBvec-d10-lr0.2 train=205s {'rounds': 455, 'f1_cal_a': 0.7396828538945139, 'f1_test': 0.7330135285770962, 'us_per_flow': 29.34203271484375}\n"}
+,{"stream_name":"stdout","time":1136.497097082,"data":"[  1126.6s] ciciot2023_native XGBvec-d10-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":1328.569594421,"data":"[  1318.7s] ciciot2023_native XGBvec-d10-lr0.3 train=156s {'rounds': 337, 'f1_cal_a': 0.7341560528209682, 'f1_test': 0.7284992180299116, 'us_per_flow': 19.7281416015625}\n"}
+,{"stream_name":"stdout","time":1328.570972996,"data":"[  1318.7s] ciciot2023_native picks [{'expert': 'XGBvec-d8-lr0.2', 'rounds': 300, 'f1_cal_a': 0.7348582737460335, 'us_per_flow': 13.23760888671875}, {'expert': 'XGBvec-d10-lr0.2', 'rounds': 455, 'f1_cal_a': 0.7396828538945139, 'us_per_flow': 29.34203271484375}]\n"}
+,{"stream_name":"stdout","time":1373.263691635,"data":"[  1363.4s] ciciot2023_native XGBvec-d8-lr0.2@300_d20_ml5 exit_calB=0.749 exit_test=0.749 F1=0.7278 us=4.60 leaves=5504\n"}
+,{"stream_name":"stdout","time":1404.969489036,"data":"[  1395.1s] ciciot2023_native XGBvec-d8-lr0.2@300_d20_ml20 exit_calB=0.757 exit_test=0.756 F1=0.7276 us=4.47 leaves=3198\n"}
+,{"stream_name":"stdout","time":1443.523479502,"data":"[  1433.6s] ciciot2023_native XGBvec-d8-lr0.2@300_d30_ml5 exit_calB=0.783 exit_test=0.783 F1=0.7279 us=4.14 leaves=18531\n"}
+,{"stream_name":"stdout","time":1479.821914536,"data":"[  1469.9s] ciciot2023_native XGBvec-d8-lr0.2@300_d30_ml20 exit_calB=0.768 exit_test=0.767 F1=0.7279 us=4.25 leaves=7839\n"}
+,{"stream_name":"stdout","time":1535.339304894,"data":"[  1525.4s] ciciot2023_native XGBvec-d10-lr0.2@455_d20_ml5 exit_calB=0.732 exit_test=0.732 F1=0.7323 us=10.37 leaves=6419\n"}
+,{"stream_name":"stdout","time":1567.772907786,"data":"[  1557.9s] ciciot2023_native XGBvec-d10-lr0.2@455_d20_ml20 exit_calB=0.739 exit_test=0.739 F1=0.7320 us=10.17 leaves=3686\n"}
+,{"stream_name":"stdout","time":1607.608781568,"data":"[  1597.7s] ciciot2023_native XGBvec-d10-lr0.2@455_d30_ml5 exit_calB=0.743 exit_test=0.742 F1=0.7327 us=9.37 leaves=20764\n"}
+,{"stream_name":"stdout","time":1645.422382474,"data":"[  1635.5s] ciciot2023_native XGBvec-d10-lr0.2@455_d30_ml20 exit_calB=0.766 exit_test=0.766 F1=0.7321 us=8.49 leaves=8657\n"}
+,{"stream_name":"stdout","time":1647.484137363,"data":"[  1637.6s] ciciomt2024_merge loaded {'train': {'n': 429742, 'classes_present': 19}, 'val': {'n': 61772, 'classes_present': 19}, 'cal_a': {'n': 215477, 'classes_present': 19}, 'cal_b': {'n': 214457, 'classes_present': 19}, 'test': {'n': 215015, 'classes_present': 19}}\n"}
+,{"stream_name":"stdout","time":1655.846889954,"data":"[  1646.0s] ciciomt2024_merge DecisionTree {'train_seconds': 7.9138689041137695, 'f1_cal_a': 0.7443068840568504, 'f1_test': 0.7473467225621555, 'us_per_flow': 0.71350048828125}\n"}
+,{"stream_name":"stdout","time":1682.305628141,"data":"[  1672.4s] ciciomt2024_merge MLP {'train_seconds': 25.389047861099243, 'f1_cal_a': 0.7646453542506285, 'f1_test': 0.771794166363354, 'us_per_flow': 3.9536640624999997}\n"}
+,{"stream_name":"stdout","time":1728.818260007,"data":"[  1718.9s] ciciomt2024_merge EarlyExit-DNN {'train_seconds': 45.4676787853241, 'f1_cal_a': 0.7607555047425839, 'f1_test': 0.7717587754082846, 'us_per_flow': 3.3014150390625003}\n"}
+,{"stream_name":"stdout","time":1728.818780674,"data":"[  1718.9s] ciciomt2024_merge XGBvec-d8-lr0.1 fit start\n"}
+,{"stream_name":"stdout","time":1811.242180289,"data":"[  1801.4s] ciciomt2024_merge XGBvec-d8-lr0.1 train=58s {'rounds': 598, 'f1_cal_a': 0.8073859361773971, 'f1_test': 0.8090342578952952, 'us_per_flow': 23.54223974609375}\n"}
+,{"stream_name":"stdout","time":1811.242933337,"data":"[  1801.4s] ciciomt2024_merge XGBvec-d8-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":1852.99858934,"data":"[  1843.1s] ciciomt2024_merge XGBvec-d8-lr0.2 train=31s {'rounds': 275, 'f1_cal_a': 0.8053034295883242, 'f1_test': 0.8067726822930201, 'us_per_flow': 11.75439453125}\n"}
+,{"stream_name":"stdout","time":1852.99950865,"data":"[  1843.1s] ciciomt2024_merge XGBvec-d8-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":1887.778544484,"data":"[  1877.9s] ciciomt2024_merge XGBvec-d8-lr0.3 train=26s {'rounds': 232, 'f1_cal_a': 0.8040657703780404, 'f1_test': 0.8068068515217297, 'us_per_flow': 9.835109375}\n"}
+,{"stream_name":"stdout","time":1887.779621279,"data":"[  1877.9s] ciciomt2024_merge XGBvec-d10-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":1927.647751882,"data":"[  1917.8s] ciciomt2024_merge XGBvec-d10-lr0.2 train=33s {'rounds': 172, 'f1_cal_a': 0.8020968886956402, 'f1_test': 0.8072432916714183, 'us_per_flow': 10.0411708984375}\n"}
+,{"stream_name":"stdout","time":1927.648766226,"data":"[  1917.8s] ciciomt2024_merge XGBvec-d10-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":1956.28342756,"data":"[  1946.4s] ciciomt2024_merge XGBvec-d10-lr0.3 train=24s {'rounds': 118, 'f1_cal_a': 0.7991840718185534, 'f1_test': 0.8036989377700818, 'us_per_flow': 6.72858740234375}\n"}
+,{"stream_name":"stdout","time":1956.284590114,"data":"[  1946.4s] ciciomt2024_merge picks [{'expert': 'XGBvec-d8-lr0.2', 'rounds': 275, 'f1_cal_a': 0.8053034295883242, 'us_per_flow': 11.75439453125}, {'expert': 'XGBvec-d8-lr0.1', 'rounds': 598, 'f1_cal_a': 0.8073859361773971, 'us_per_flow': 23.54223974609375}]\n"}
+,{"stream_name":"stdout","time":1968.880199176,"data":"[  1959.0s] ciciomt2024_merge XGBvec-d8-lr0.2@275_d20_ml5 exit_calB=0.821 exit_test=0.822 F1=0.8064 us=3.03 leaves=6532\n"}
+,{"stream_name":"stdout","time":1975.764331157,"data":"[  1965.9s] ciciomt2024_merge XGBvec-d8-lr0.2@275_d20_ml20 exit_calB=0.798 exit_test=0.798 F1=0.8064 us=3.39 leaves=3436\n"}
+,{"stream_name":"stdout","time":1983.324977243,"data":"[  1973.4s] ciciomt2024_merge XGBvec-d8-lr0.2@275_d30_ml5 exit_calB=0.889 exit_test=0.889 F1=0.8060 us=2.24 leaves=8334\n"}
+,{"stream_name":"stdout","time":1990.455874939,"data":"[  1980.6s] ciciomt2024_merge XGBvec-d8-lr0.2@275_d30_ml20 exit_calB=0.863 exit_test=0.862 F1=0.8060 us=2.59 leaves=4036\n"}
+,{"stream_name":"stdout","time":2009.049599463,"data":"[  1999.2s] ciciomt2024_merge XGBvec-d8-lr0.1@598_d20_ml5 exit_calB=0.825 exit_test=0.825 F1=0.8085 us=5.54 leaves=6528\n"}
+,{"stream_name":"stdout","time":2015.903879578,"data":"[  2006.0s] ciciomt2024_merge XGBvec-d8-lr0.1@598_d20_ml20 exit_calB=0.811 exit_test=0.811 F1=0.8085 us=5.62 leaves=3421\n"}
+,{"stream_name":"stdout","time":2023.403499951,"data":"[  2013.5s] ciciomt2024_merge XGBvec-d8-lr0.1@598_d30_ml5 exit_calB=0.876 exit_test=0.874 F1=0.8078 us=4.29 leaves=8343\n"}
+,{"stream_name":"stdout","time":2030.644401615,"data":"[  2020.8s] ciciomt2024_merge XGBvec-d8-lr0.1@598_d30_ml20 exit_calB=0.864 exit_test=0.864 F1=0.8083 us=5.10 leaves=4022\n"}
+,{"stream_name":"stdout","time":2030.927444627,"data":"[  2021.0s] ciciiot2025_native loaded {'train': {'n': 69368, 'classes_present': 36}, 'val': {'n': 4891, 'classes_present': 36}, 'cal_a': {'n': 9596, 'classes_present': 36}, 'cal_b': {'n': 25510, 'classes_present': 36}, 'test': {'n': 25660, 'classes_present': 36}}\n"}
+,{"stream_name":"stdout","time":2034.174224203,"data":"[  2024.3s] ciciiot2025_native DecisionTree {'train_seconds': 3.007284641265869, 'f1_cal_a': 0.7275267774703282, 'f1_test': 0.753065523546783, 'us_per_flow': 0.41267333984375}\n"}
+,{"stream_name":"stdout","time":2044.746304368,"data":"[  2034.9s] ciciiot2025_native MLP {'train_seconds': 10.137845993041992, 'f1_cal_a': 0.7131339325652255, 'f1_test': 0.7649983478653548, 'us_per_flow': 6.161263671875}\n"}
+,{"stream_name":"stdout","time":2052.06882734,"data":"[  2042.2s] ciciiot2025_native EarlyExit-DNN {'train_seconds': 6.862344026565552, 'f1_cal_a': 0.6696628746419437, 'f1_test': 0.6837659333883861, 'us_per_flow': 5.40473486328125}\n"}
+,{"stream_name":"stdout","time":2052.069189654,"data":"[  2042.2s] ciciiot2025_native XGBvec-d8-lr0.1 fit start\n"}
+,{"stream_name":"stdout","time":2105.813623246,"data":"[  2095.9s] ciciiot2025_native XGBvec-d8-lr0.1 train=50s {'rounds': 312, 'f1_cal_a': 0.7573803137994531, 'f1_test': 0.7811677714293681, 'us_per_flow': 13.80619970703125}\n"}
+,{"stream_name":"stdout","time":2105.814541577,"data":"[  2095.9s] ciciiot2025_native XGBvec-d8-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":2133.275868977,"data":"[  2123.4s] ciciiot2025_native XGBvec-d8-lr0.2 train=26s {'rounds': 147, 'f1_cal_a': 0.7544912149264984, 'f1_test': 0.7721578401723527, 'us_per_flow': 7.28816845703125}\n"}
+,{"stream_name":"stdout","time":2133.276663795,"data":"[  2123.4s] ciciiot2025_native XGBvec-d8-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":2153.335747046,"data":"[  2143.4s] ciciiot2025_native XGBvec-d8-lr0.3 train=19s {'rounds': 95, 'f1_cal_a': 0.7492225774437045, 'f1_test': 0.7687852614806157, 'us_per_flow': 4.74808544921875}\n"}
+,{"stream_name":"stdout","time":2153.336497361,"data":"[  2143.4s] ciciiot2025_native XGBvec-d10-lr0.2 fit start\n"}
+,{"stream_name":"stdout","time":2182.738219665,"data":"[  2172.8s] ciciiot2025_native XGBvec-d10-lr0.2 train=28s {'rounds': 76, 'f1_cal_a': 0.7503029130011839, 'f1_test': 0.7694983026883346, 'us_per_flow': 4.8784658203125}\n"}
+,{"stream_name":"stdout","time":2182.739335667,"data":"[  2172.8s] ciciiot2025_native XGBvec-d10-lr0.3 fit start\n"}
+,{"stream_name":"stdout","time":2203.198510977,"data":"[  2193.3s] ciciiot2025_native XGBvec-d10-lr0.3 train=20s {'rounds': 41, 'f1_cal_a': 0.7416051750334592, 'f1_test': 0.7621472411546338, 'us_per_flow': 2.9740830078125002}\n"}
+,{"stream_name":"stdout","time":2203.199607149,"data":"[  2193.3s] ciciiot2025_native picks [{'expert': 'XGBvec-d8-lr0.1', 'rounds': 300, 'f1_cal_a': 0.7578683245485108, 'us_per_flow': 13.22054296875}]\n"}
+,{"stream_name":"stdout","time":2207.237471189,"data":"[  2197.3s] ciciiot2025_native XGBvec-d8-lr0.1@300_d20_ml5 exit_calB=0.526 exit_test=0.527 F1=0.7787 us=7.05 leaves=1503\n"}
+,{"stream_name":"stdout","time":2210.331375934,"data":"[  2200.4s] ciciiot2025_native XGBvec-d8-lr0.1@300_d20_ml20 exit_calB=0.545 exit_test=0.546 F1=0.7783 us=6.56 leaves=681\n"}
+,{"stream_name":"stdout","time":2213.750465064,"data":"[  2203.9s] ciciiot2025_native XGBvec-d8-lr0.1@300_d30_ml5 exit_calB=0.526 exit_test=0.527 F1=0.7787 us=6.85 leaves=2382\n"}
+,{"stream_name":"stdout","time":2216.90173707,"data":"[  2207.0s] ciciiot2025_native XGBvec-d8-lr0.1@300_d30_ml20 exit_calB=0.625 exit_test=0.626 F1=0.7785 us=5.76 leaves=827\n"}
+,{"stream_name":"stdout","time":2216.910533598,"data":"[  2207.0s] done\n"}
+,{"stream_name":"stderr","time":2223.340345118,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2223.340372152,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2223.599439508,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2223.599465995,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2224.433917343,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2224.942384368,"data":"[NbConvertApp] Writing 318882 bytes to __results__.html\n"}
+]

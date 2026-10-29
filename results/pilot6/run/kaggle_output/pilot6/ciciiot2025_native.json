@@ -1,0 +1,1239 @@
+{
+  "splits": {
+    "train": {
+      "n": 69368,
+      "classes_present": 36
+    },
+    "val": {
+      "n": 4891,
+      "classes_present": 36
+    },
+    "cal_a": {
+      "n": 9596,
+      "classes_present": 36
+    },
+    "cal_b": {
+      "n": 25510,
+      "classes_present": 36
+    },
+    "test": {
+      "n": 25660,
+      "classes_present": 36
+    }
+  },
+  "experts": {
+    "XGBvec-d8-lr0.1": {
+      "train_seconds": 49.85537147521973,
+      "train_device": "cuda",
+      "best_rounds": 312,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.7183553732537885,
+          "f1_test": 0.7448989065905924,
+          "us_per_flow": 2.1309584960937498
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7278426367677676,
+          "f1_test": 0.7566986543312566,
+          "us_per_flow": 2.9520830078125
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7428756508752993,
+          "f1_test": 0.7715423835738289,
+          "us_per_flow": 5.39499755859375
+        },
+        {
+          "rounds": 150,
+          "f1_cal_a": 0.7507499994698666,
+          "f1_test": 0.7753866900858947,
+          "us_per_flow": 7.02628173828125
+        },
+        {
+          "rounds": 200,
+          "f1_cal_a": 0.7572216086618876,
+          "f1_test": 0.7776041843787168,
+          "us_per_flow": 9.29293505859375
+        },
+        {
+          "rounds": 250,
+          "f1_cal_a": 0.7558111835459232,
+          "f1_test": 0.7779197161679036,
+          "us_per_flow": 11.145779296875
+        },
+        {
+          "rounds": 300,
+          "f1_cal_a": 0.7578683245485108,
+          "f1_test": 0.7804852663545069,
+          "us_per_flow": 13.22054296875
+        },
+        {
+          "rounds": 312,
+          "f1_cal_a": 0.7573803137994531,
+          "f1_test": 0.7811677714293681,
+          "us_per_flow": 13.80619970703125
+        }
+      ]
+    },
+    "XGBvec-d8-lr0.2": {
+      "train_seconds": 25.964964866638184,
+      "train_device": "cuda",
+      "best_rounds": 147,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.7237631061253462,
+          "f1_test": 0.7494676172455161,
+          "us_per_flow": 1.80464794921875
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7397756348727403,
+          "f1_test": 0.7629568207552131,
+          "us_per_flow": 2.9107841796875
+        },
+        {
+          "rounds": 100,
+          "f1_cal_a": 0.7538505055861839,
+          "f1_test": 0.768928525586681,
+          "us_per_flow": 5.0894638671875
+        },
+        {
+          "rounds": 147,
+          "f1_cal_a": 0.7544912149264984,
+          "f1_test": 0.7721578401723527,
+          "us_per_flow": 7.28816845703125
+        }
+      ]
+    },
+    "XGBvec-d8-lr0.3": {
+      "train_seconds": 19.05246877670288,
+      "train_device": "cuda",
+      "best_rounds": 95,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.7293219260934656,
+          "f1_test": 0.7481428814626422,
+          "us_per_flow": 1.9657021484375
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7415312461139055,
+          "f1_test": 0.7620599966410109,
+          "us_per_flow": 2.94891455078125
+        },
+        {
+          "rounds": 95,
+          "f1_cal_a": 0.7492225774437045,
+          "f1_test": 0.7687852614806157,
+          "us_per_flow": 4.74808544921875
+        }
+      ]
+    },
+    "XGBvec-d10-lr0.2": {
+      "train_seconds": 28.33461833000183,
+      "train_device": "cuda",
+      "best_rounds": 76,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.7353089720052597,
+          "f1_test": 0.7556772334515717,
+          "us_per_flow": 2.1385048828124997
+        },
+        {
+          "rounds": 50,
+          "f1_cal_a": 0.7483991746319956,
+          "f1_test": 0.7663583902508357,
+          "us_per_flow": 3.305427734375
+        },
+        {
+          "rounds": 76,
+          "f1_cal_a": 0.7503029130011839,
+          "f1_test": 0.7694983026883346,
+          "us_per_flow": 4.8784658203125
+        }
+      ]
+    },
+    "XGBvec-d10-lr0.3": {
+      "train_seconds": 19.830708026885986,
+      "train_device": "cuda",
+      "best_rounds": 41,
+      "curve": [
+        {
+          "rounds": 25,
+          "f1_cal_a": 0.7294806322184714,
+          "f1_test": 0.7564344865028818,
+          "us_per_flow": 2.08296435546875
+        },
+        {
+          "rounds": 41,
+          "f1_cal_a": 0.7416051750334592,
+          "f1_test": 0.7621472411546338,
+          "us_per_flow": 2.9740830078125002
+        }
+      ]
+    }
+  },
+  "refs": {
+    "DecisionTree": {
+      "train_seconds": 3.007284641265869,
+      "f1_cal_a": 0.7275267774703282,
+      "f1_test": 0.753065523546783,
+      "us_per_flow": 0.41267333984375
+    },
+    "MLP": {
+      "train_seconds": 10.137845993041992,
+      "f1_cal_a": 0.7131339325652255,
+      "f1_test": 0.7649983478653548,
+      "us_per_flow": 6.161263671875
+    },
+    "EarlyExit-DNN": {
+      "train_seconds": 6.862344026565552,
+      "f1_cal_a": 0.6696628746419437,
+      "f1_test": 0.6837659333883861,
+      "us_per_flow": 5.40473486328125
+    }
+  },
+  "cascades": {
+    "XGBvec-d8-lr0.1@300_d20_ml5": {
+      "j_hat": 25,
+      "n_candidate_leaves": 163,
+      "tree_leaves": 1503,
+      "tree_depth": 20,
+      "exit_rate": 0.5271239282930631,
+      "exit_rate_natural": 0.526667963431239,
+      "per_class_exit_rate": {
+        "benign": 0.641343669250646,
+        "ack-frag-flood": 0.9693251533742331,
+        "arp-spoofing": 0.15262321144674085,
+        "backdoor-upload": 0.0,
+        "command-injection": 0.0,
+        "connect-flood": 0.06451612903225806,
+        "dictionary-ssh": 0.0,
+        "dictionary-telnet": 0.0,
+        "host-disc-arp-ping": 0.0,
+        "host-disc-tcp-ack-ping": 0.0,
+        "host-disc-tcp-syn-ping": 0.0,
+        "host-disc-tcp-syn-stealth": 0.0,
+        "host-disc-udp-ping": 0.0,
+        "http-flood": 0.6883116883116883,
+        "icmp-flood": 0.7513321492007105,
+        "icmp-frag-flood": 0.9903660886319846,
+        "impersonation": 0.0,
+        "ip-spoofing": 0.8620689655172413,
+        "mirai-syn-flood": 0.005172413793103448,
+        "mirai-udp-flood": 0.0,
+        "mqtt-publish-flood": 0.05263157894736842,
+        "os-scan": 0.001697792869269949,
+        "ping-sweep": 0.0,
+        "port-scan": 0.0,
+        "push-ack-flood": 0.9887850467289719,
+        "rst-fin-flood": 0.9942196531791907,
+        "slowloris": 0.0,
+        "sql-injection": 0.0,
+        "sql-injection-blind": 0.0,
+        "syn-flood": 0.9886363636363636,
+        "synonymousip-flood": 0.9017681728880157,
+        "tcp-flood": 0.9936,
+        "udp-flood": 0.9982363315696648,
+        "udp-frag-flood": 0.9927927927927928,
+        "vuln-scan": 0.0,
+        "xss": 0.0
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.01449198149682962,
+        "recall_2": 0.012539158830226382,
+        "recall_3": 0.37024458331098953,
+        "recall_4": 0.05084375156058374,
+        "recall_5": 0.6215853443485049,
+        "recall_6": 0.0711691486814765,
+        "recall_7": 0.06344959800733374,
+        "recall_8": 0.01433971537909251,
+        "recall_9": 0.015596022412211141,
+        "recall_10": 0.014364870475418456,
+        "recall_11": 0.014239969870658786,
+        "recall_12": 0.01553684036876124,
+        "recall_13": 0.018865756168241044,
+        "recall_14": 0.015219203595304931,
+        "recall_15": 0.015162841642223812,
+        "recall_16": 0.0737321267076898,
+        "recall_17": 0.015304536564506588,
+        "recall_18": 0.012597027287730489,
+        "recall_19": 0.011884041163534143,
+        "recall_20": 0.32614022924690933,
+        "recall_21": 0.014215249934668384,
+        "recall_22": 0.035750142800673235,
+        "recall_23": 0.014996232982056545,
+        "recall_24": 0.01565565704300953,
+        "recall_25": 0.015361958820115262,
+        "recall_26": 0.0843656582314547,
+        "recall_27": 0.5403486601916387,
+        "recall_28": 0.0465120546750748,
+        "recall_29": 0.013831087722937507,
+        "recall_30": 0.014726541916044278,
+        "recall_31": 0.014166066646828401,
+        "recall_32": 0.014941507428487988,
+        "recall_33": 0.01565565704300953,
+        "recall_34": 0.014569333649880223,
+        "recall_35": 0.22079629520450372
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.00019485580670303975
+      },
+      "recall_loss": {
+        "benign": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "ack-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01449198149682962
+        },
+        "arp-spoofing": {
+          "loss": 0.0,
+          "budget": 0.012539158830226382
+        },
+        "backdoor-upload": {
+          "loss": 0.0,
+          "budget": 0.37024458331098953
+        },
+        "command-injection": {
+          "loss": 0.0,
+          "budget": 0.05084375156058374
+        },
+        "connect-flood": {
+          "loss": 0.06451612903225806,
+          "budget": 0.6215853443485049
+        },
+        "dictionary-ssh": {
+          "loss": 0.0,
+          "budget": 0.0711691486814765
+        },
+        "dictionary-telnet": {
+          "loss": 0.0,
+          "budget": 0.06344959800733374
+        },
+        "host-disc-arp-ping": {
+          "loss": 0.0,
+          "budget": 0.01433971537909251
+        },
+        "host-disc-tcp-ack-ping": {
+          "loss": 0.0,
+          "budget": 0.015596022412211141
+        },
+        "host-disc-tcp-syn-ping": {
+          "loss": 0.0,
+          "budget": 0.014364870475418456
+        },
+        "host-disc-tcp-syn-stealth": {
+          "loss": 0.0,
+          "budget": 0.014239969870658786
+        },
+        "host-disc-udp-ping": {
+          "loss": 0.0,
+          "budget": 0.01553684036876124
+        },
+        "http-flood": {
+          "loss": 0.0,
+          "budget": 0.018865756168241044
+        },
+        "icmp-flood": {
+          "loss": 0.0,
+          "budget": 0.015219203595304931
+        },
+        "icmp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.015162841642223812
+        },
+        "impersonation": {
+          "loss": 0.0,
+          "budget": 0.0737321267076898
+        },
+        "ip-spoofing": {
+          "loss": 0.0,
+          "budget": 0.015304536564506588
+        },
+        "mirai-syn-flood": {
+          "loss": 0.0,
+          "budget": 0.012597027287730489
+        },
+        "mirai-udp-flood": {
+          "loss": 0.0,
+          "budget": 0.011884041163534143
+        },
+        "mqtt-publish-flood": {
+          "loss": 0.05263157894736842,
+          "budget": 0.32614022924690933
+        },
+        "os-scan": {
+          "loss": 0.0,
+          "budget": 0.014215249934668384
+        },
+        "ping-sweep": {
+          "loss": 0.0,
+          "budget": 0.035750142800673235
+        },
+        "port-scan": {
+          "loss": 0.0,
+          "budget": 0.014996232982056545
+        },
+        "push-ack-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "rst-fin-flood": {
+          "loss": 0.0,
+          "budget": 0.015361958820115262
+        },
+        "slowloris": {
+          "loss": 0.0,
+          "budget": 0.0843656582314547
+        },
+        "sql-injection": {
+          "loss": 0.0,
+          "budget": 0.5403486601916387
+        },
+        "sql-injection-blind": {
+          "loss": 0.0,
+          "budget": 0.0465120546750748
+        },
+        "syn-flood": {
+          "loss": 0.0016233766233766235,
+          "budget": 0.013831087722937507
+        },
+        "synonymousip-flood": {
+          "loss": 0.0,
+          "budget": 0.014726541916044278
+        },
+        "tcp-flood": {
+          "loss": 0.0,
+          "budget": 0.014166066646828401
+        },
+        "udp-flood": {
+          "loss": 0.0,
+          "budget": 0.014941507428487988
+        },
+        "udp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "vuln-scan": {
+          "loss": 0.0,
+          "budget": 0.014569333649880223
+        },
+        "xss": {
+          "loss": 0.0,
+          "budget": 0.22079629520450372
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7787101208178876,
+        "accuracy": 0.8510132501948559,
+        "mcc": 0.8083054309547772,
+        "benign_fpr": 0.0003445305770887166
+      },
+      "report_natural": {
+        "macro_f1": 0.7787135885716842,
+        "accuracy": 0.8512351682552033,
+        "mcc": 0.8083993752447011,
+        "benign_fpr": 0.00034325924654595385
+      },
+      "exit_rate_cal_b": 0.5260290082320659,
+      "us_per_flow": 7.05174560546875,
+      "screener_us": 0.46124560546875,
+      "seconds": 3.217590093612671
+    },
+    "XGBvec-d8-lr0.1@300_d20_ml20": {
+      "j_hat": 25,
+      "n_candidate_leaves": 258,
+      "tree_leaves": 681,
+      "tree_depth": 20,
+      "exit_rate": 0.5462197973499611,
+      "exit_rate_natural": 0.5457304026453997,
+      "per_class_exit_rate": {
+        "benign": 0.6315245478036176,
+        "ack-frag-flood": 0.9734151329243353,
+        "arp-spoofing": 0.4626391096979332,
+        "backdoor-upload": 0.0,
+        "command-injection": 0.0,
+        "connect-flood": 0.06451612903225806,
+        "dictionary-ssh": 0.0,
+        "dictionary-telnet": 0.0,
+        "host-disc-arp-ping": 0.003472222222222222,
+        "host-disc-tcp-ack-ping": 0.0,
+        "host-disc-tcp-syn-ping": 0.0,
+        "host-disc-tcp-syn-stealth": 0.0,
+        "host-disc-udp-ping": 0.0017006802721088435,
+        "http-flood": 0.6779220779220779,
+        "icmp-flood": 0.7460035523978685,
+        "icmp-frag-flood": 0.9903660886319846,
+        "impersonation": 0.0,
+        "ip-spoofing": 0.8697318007662835,
+        "mirai-syn-flood": 0.0,
+        "mirai-udp-flood": 0.6081871345029239,
+        "mqtt-publish-flood": 0.05263157894736842,
+        "os-scan": 0.001697792869269949,
+        "ping-sweep": 0.0,
+        "port-scan": 0.0,
+        "push-ack-flood": 0.9887850467289719,
+        "rst-fin-flood": 0.9942196531791907,
+        "slowloris": 0.012345679012345678,
+        "sql-injection": 0.0,
+        "sql-injection-blind": 0.0,
+        "syn-flood": 0.9886363636363636,
+        "synonymousip-flood": 0.8958742632612967,
+        "tcp-flood": 0.9936,
+        "udp-flood": 0.9982363315696648,
+        "udp-frag-flood": 0.9855855855855856,
+        "vuln-scan": 0.0,
+        "xss": 0.0
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.01449198149682962,
+        "recall_2": 0.012539158830226382,
+        "recall_3": 0.37024458331098953,
+        "recall_4": 0.05084375156058374,
+        "recall_5": 0.6215853443485049,
+        "recall_6": 0.0711691486814765,
+        "recall_7": 0.06344959800733374,
+        "recall_8": 0.01433971537909251,
+        "recall_9": 0.015596022412211141,
+        "recall_10": 0.014364870475418456,
+        "recall_11": 0.014239969870658786,
+        "recall_12": 0.01553684036876124,
+        "recall_13": 0.018865756168241044,
+        "recall_14": 0.015219203595304931,
+        "recall_15": 0.015162841642223812,
+        "recall_16": 0.0737321267076898,
+        "recall_17": 0.015304536564506588,
+        "recall_18": 0.012597027287730489,
+        "recall_19": 0.011884041163534143,
+        "recall_20": 0.32614022924690933,
+        "recall_21": 0.014215249934668384,
+        "recall_22": 0.035750142800673235,
+        "recall_23": 0.014996232982056545,
+        "recall_24": 0.01565565704300953,
+        "recall_25": 0.015361958820115262,
+        "recall_26": 0.0843656582314547,
+        "recall_27": 0.5403486601916387,
+        "recall_28": 0.0465120546750748,
+        "recall_29": 0.013831087722937507,
+        "recall_30": 0.014726541916044278,
+        "recall_31": 0.014166066646828401,
+        "recall_32": 0.014941507428487988,
+        "recall_33": 0.01565565704300953,
+        "recall_34": 0.014569333649880223,
+        "recall_35": 0.22079629520450372
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.0003897116134060795
+      },
+      "recall_loss": {
+        "benign": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "ack-frag-flood": {
+          "loss": 0.00408997955010225,
+          "budget": 0.01449198149682962
+        },
+        "arp-spoofing": {
+          "loss": 0.0,
+          "budget": 0.012539158830226382
+        },
+        "backdoor-upload": {
+          "loss": 0.0,
+          "budget": 0.37024458331098953
+        },
+        "command-injection": {
+          "loss": 0.0,
+          "budget": 0.05084375156058374
+        },
+        "connect-flood": {
+          "loss": 0.06451612903225806,
+          "budget": 0.6215853443485049
+        },
+        "dictionary-ssh": {
+          "loss": 0.0,
+          "budget": 0.0711691486814765
+        },
+        "dictionary-telnet": {
+          "loss": 0.0,
+          "budget": 0.06344959800733374
+        },
+        "host-disc-arp-ping": {
+          "loss": 0.003472222222222222,
+          "budget": 0.01433971537909251
+        },
+        "host-disc-tcp-ack-ping": {
+          "loss": 0.0,
+          "budget": 0.015596022412211141
+        },
+        "host-disc-tcp-syn-ping": {
+          "loss": 0.0,
+          "budget": 0.014364870475418456
+        },
+        "host-disc-tcp-syn-stealth": {
+          "loss": 0.0,
+          "budget": 0.014239969870658786
+        },
+        "host-disc-udp-ping": {
+          "loss": 0.0,
+          "budget": 0.01553684036876124
+        },
+        "http-flood": {
+          "loss": 0.0,
+          "budget": 0.018865756168241044
+        },
+        "icmp-flood": {
+          "loss": 0.0,
+          "budget": 0.015219203595304931
+        },
+        "icmp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.015162841642223812
+        },
+        "impersonation": {
+          "loss": 0.0,
+          "budget": 0.0737321267076898
+        },
+        "ip-spoofing": {
+          "loss": 0.0,
+          "budget": 0.015304536564506588
+        },
+        "mirai-syn-flood": {
+          "loss": 0.0,
+          "budget": 0.012597027287730489
+        },
+        "mirai-udp-flood": {
+          "loss": 0.0,
+          "budget": 0.011884041163534143
+        },
+        "mqtt-publish-flood": {
+          "loss": 0.05263157894736842,
+          "budget": 0.32614022924690933
+        },
+        "os-scan": {
+          "loss": 0.0,
+          "budget": 0.014215249934668384
+        },
+        "ping-sweep": {
+          "loss": 0.0,
+          "budget": 0.035750142800673235
+        },
+        "port-scan": {
+          "loss": 0.0,
+          "budget": 0.014996232982056545
+        },
+        "push-ack-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "rst-fin-flood": {
+          "loss": 0.0,
+          "budget": 0.015361958820115262
+        },
+        "slowloris": {
+          "loss": 0.0,
+          "budget": 0.0843656582314547
+        },
+        "sql-injection": {
+          "loss": 0.0,
+          "budget": 0.5403486601916387
+        },
+        "sql-injection-blind": {
+          "loss": 0.0,
+          "budget": 0.0465120546750748
+        },
+        "syn-flood": {
+          "loss": 0.0016233766233766235,
+          "budget": 0.013831087722937507
+        },
+        "synonymousip-flood": {
+          "loss": 0.0019646365422396855,
+          "budget": 0.014726541916044278
+        },
+        "tcp-flood": {
+          "loss": 0.0,
+          "budget": 0.014166066646828401
+        },
+        "udp-flood": {
+          "loss": 0.0,
+          "budget": 0.014941507428487988
+        },
+        "udp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "vuln-scan": {
+          "loss": 0.0,
+          "budget": 0.014569333649880223
+        },
+        "xss": {
+          "loss": 0.0,
+          "budget": 0.22079629520450372
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7783374408093594,
+        "accuracy": 0.8507794232268121,
+        "mcc": 0.8080040980630967,
+        "benign_fpr": 0.0003445305770887166
+      },
+      "report_natural": {
+        "macro_f1": 0.778340908563156,
+        "accuracy": 0.8510017506321728,
+        "mcc": 0.8080982671488451,
+        "benign_fpr": 0.00034325924654595385
+      },
+      "exit_rate_cal_b": 0.5446883575068601,
+      "us_per_flow": 6.55826953125,
+      "screener_us": 0.3737041015625,
+      "seconds": 3.0921499729156494
+    },
+    "XGBvec-d8-lr0.1@300_d30_ml5": {
+      "j_hat": 25,
+      "n_candidate_leaves": 123,
+      "tree_leaves": 2382,
+      "tree_depth": 30,
+      "exit_rate": 0.5271628994544038,
+      "exit_rate_natural": 0.5267068663684108,
+      "per_class_exit_rate": {
+        "benign": 0.641343669250646,
+        "ack-frag-flood": 0.9693251533742331,
+        "arp-spoofing": 0.15262321144674085,
+        "backdoor-upload": 0.0,
+        "command-injection": 0.0,
+        "connect-flood": 0.06451612903225806,
+        "dictionary-ssh": 0.0,
+        "dictionary-telnet": 0.0,
+        "host-disc-arp-ping": 0.0,
+        "host-disc-tcp-ack-ping": 0.0,
+        "host-disc-tcp-syn-ping": 0.0,
+        "host-disc-tcp-syn-stealth": 0.0,
+        "host-disc-udp-ping": 0.0,
+        "http-flood": 0.6883116883116883,
+        "icmp-flood": 0.7513321492007105,
+        "icmp-frag-flood": 0.9903660886319846,
+        "impersonation": 0.0,
+        "ip-spoofing": 0.8639846743295019,
+        "mirai-syn-flood": 0.005172413793103448,
+        "mirai-udp-flood": 0.0,
+        "mqtt-publish-flood": 0.05263157894736842,
+        "os-scan": 0.001697792869269949,
+        "ping-sweep": 0.0,
+        "port-scan": 0.0,
+        "push-ack-flood": 0.9887850467289719,
+        "rst-fin-flood": 0.9942196531791907,
+        "slowloris": 0.0,
+        "sql-injection": 0.0,
+        "sql-injection-blind": 0.0,
+        "syn-flood": 0.9886363636363636,
+        "synonymousip-flood": 0.9017681728880157,
+        "tcp-flood": 0.9936,
+        "udp-flood": 0.9982363315696648,
+        "udp-frag-flood": 0.9927927927927928,
+        "vuln-scan": 0.0,
+        "xss": 0.0
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.01449198149682962,
+        "recall_2": 0.012539158830226382,
+        "recall_3": 0.37024458331098953,
+        "recall_4": 0.05084375156058374,
+        "recall_5": 0.6215853443485049,
+        "recall_6": 0.0711691486814765,
+        "recall_7": 0.06344959800733374,
+        "recall_8": 0.01433971537909251,
+        "recall_9": 0.015596022412211141,
+        "recall_10": 0.014364870475418456,
+        "recall_11": 0.014239969870658786,
+        "recall_12": 0.01553684036876124,
+        "recall_13": 0.018865756168241044,
+        "recall_14": 0.015219203595304931,
+        "recall_15": 0.015162841642223812,
+        "recall_16": 0.0737321267076898,
+        "recall_17": 0.015304536564506588,
+        "recall_18": 0.012597027287730489,
+        "recall_19": 0.011884041163534143,
+        "recall_20": 0.32614022924690933,
+        "recall_21": 0.014215249934668384,
+        "recall_22": 0.035750142800673235,
+        "recall_23": 0.014996232982056545,
+        "recall_24": 0.01565565704300953,
+        "recall_25": 0.015361958820115262,
+        "recall_26": 0.0843656582314547,
+        "recall_27": 0.5403486601916387,
+        "recall_28": 0.0465120546750748,
+        "recall_29": 0.013831087722937507,
+        "recall_30": 0.014726541916044278,
+        "recall_31": 0.014166066646828401,
+        "recall_32": 0.014941507428487988,
+        "recall_33": 0.01565565704300953,
+        "recall_34": 0.014569333649880223,
+        "recall_35": 0.22079629520450372
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.0001558846453624318
+      },
+      "recall_loss": {
+        "benign": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "ack-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01449198149682962
+        },
+        "arp-spoofing": {
+          "loss": 0.0,
+          "budget": 0.012539158830226382
+        },
+        "backdoor-upload": {
+          "loss": 0.0,
+          "budget": 0.37024458331098953
+        },
+        "command-injection": {
+          "loss": 0.0,
+          "budget": 0.05084375156058374
+        },
+        "connect-flood": {
+          "loss": 0.06451612903225806,
+          "budget": 0.6215853443485049
+        },
+        "dictionary-ssh": {
+          "loss": 0.0,
+          "budget": 0.0711691486814765
+        },
+        "dictionary-telnet": {
+          "loss": 0.0,
+          "budget": 0.06344959800733374
+        },
+        "host-disc-arp-ping": {
+          "loss": 0.0,
+          "budget": 0.01433971537909251
+        },
+        "host-disc-tcp-ack-ping": {
+          "loss": 0.0,
+          "budget": 0.015596022412211141
+        },
+        "host-disc-tcp-syn-ping": {
+          "loss": 0.0,
+          "budget": 0.014364870475418456
+        },
+        "host-disc-tcp-syn-stealth": {
+          "loss": 0.0,
+          "budget": 0.014239969870658786
+        },
+        "host-disc-udp-ping": {
+          "loss": 0.0,
+          "budget": 0.01553684036876124
+        },
+        "http-flood": {
+          "loss": 0.0,
+          "budget": 0.018865756168241044
+        },
+        "icmp-flood": {
+          "loss": 0.0,
+          "budget": 0.015219203595304931
+        },
+        "icmp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.015162841642223812
+        },
+        "impersonation": {
+          "loss": 0.0,
+          "budget": 0.0737321267076898
+        },
+        "ip-spoofing": {
+          "loss": 0.0,
+          "budget": 0.015304536564506588
+        },
+        "mirai-syn-flood": {
+          "loss": 0.0,
+          "budget": 0.012597027287730489
+        },
+        "mirai-udp-flood": {
+          "loss": 0.0,
+          "budget": 0.011884041163534143
+        },
+        "mqtt-publish-flood": {
+          "loss": 0.05263157894736842,
+          "budget": 0.32614022924690933
+        },
+        "os-scan": {
+          "loss": 0.0,
+          "budget": 0.014215249934668384
+        },
+        "ping-sweep": {
+          "loss": 0.0,
+          "budget": 0.035750142800673235
+        },
+        "port-scan": {
+          "loss": 0.0,
+          "budget": 0.014996232982056545
+        },
+        "push-ack-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "rst-fin-flood": {
+          "loss": 0.0,
+          "budget": 0.015361958820115262
+        },
+        "slowloris": {
+          "loss": 0.0,
+          "budget": 0.0843656582314547
+        },
+        "sql-injection": {
+          "loss": 0.0,
+          "budget": 0.5403486601916387
+        },
+        "sql-injection-blind": {
+          "loss": 0.0,
+          "budget": 0.0465120546750748
+        },
+        "syn-flood": {
+          "loss": 0.0016233766233766235,
+          "budget": 0.013831087722937507
+        },
+        "synonymousip-flood": {
+          "loss": 0.0,
+          "budget": 0.014726541916044278
+        },
+        "tcp-flood": {
+          "loss": 0.0,
+          "budget": 0.014166066646828401
+        },
+        "udp-flood": {
+          "loss": 0.0,
+          "budget": 0.014941507428487988
+        },
+        "udp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "vuln-scan": {
+          "loss": 0.0,
+          "budget": 0.014569333649880223
+        },
+        "xss": {
+          "loss": 0.0,
+          "budget": 0.22079629520450372
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7786582422575374,
+        "accuracy": 0.8509742790335152,
+        "mcc": 0.808255225534174,
+        "benign_fpr": 0.0003445305770887166
+      },
+      "report_natural": {
+        "macro_f1": 0.7786617100113341,
+        "accuracy": 0.8511962653180315,
+        "mcc": 0.8083492072403287,
+        "benign_fpr": 0.00034325924654595385
+      },
+      "exit_rate_cal_b": 0.5261466091728734,
+      "us_per_flow": 6.84998583984375,
+      "screener_us": 0.5142880859375,
+      "seconds": 3.4171602725982666
+    },
+    "XGBvec-d8-lr0.1@300_d30_ml20": {
+      "j_hat": 26,
+      "n_candidate_leaves": 279,
+      "tree_leaves": 827,
+      "tree_depth": 30,
+      "exit_rate": 0.6256819953234607,
+      "exit_rate_natural": 0.6258315502820463,
+      "per_class_exit_rate": {
+        "benign": 0.7919896640826873,
+        "ack-frag-flood": 0.9734151329243353,
+        "arp-spoofing": 0.4626391096979332,
+        "backdoor-upload": 0.0,
+        "command-injection": 0.0,
+        "connect-flood": 0.06451612903225806,
+        "dictionary-ssh": 0.0,
+        "dictionary-telnet": 0.0,
+        "host-disc-arp-ping": 0.026041666666666668,
+        "host-disc-tcp-ack-ping": 0.060784313725490195,
+        "host-disc-tcp-syn-ping": 0.03859649122807018,
+        "host-disc-tcp-syn-stealth": 0.033807829181494664,
+        "host-disc-udp-ping": 0.023809523809523808,
+        "http-flood": 0.6935064935064935,
+        "icmp-flood": 0.7424511545293073,
+        "icmp-frag-flood": 0.9903660886319846,
+        "impersonation": 0.0,
+        "ip-spoofing": 0.8697318007662835,
+        "mirai-syn-flood": 0.0,
+        "mirai-udp-flood": 0.6081871345029239,
+        "mqtt-publish-flood": 0.05263157894736842,
+        "os-scan": 0.025466893039049237,
+        "ping-sweep": 0.09401709401709402,
+        "port-scan": 0.03494176372712146,
+        "push-ack-flood": 0.9887850467289719,
+        "rst-fin-flood": 0.9942196531791907,
+        "slowloris": 0.08641975308641975,
+        "sql-injection": 0.0,
+        "sql-injection-blind": 0.0,
+        "syn-flood": 0.9886363636363636,
+        "synonymousip-flood": 0.8939096267190569,
+        "tcp-flood": 0.9936,
+        "udp-flood": 0.9982363315696648,
+        "udp-frag-flood": 0.9873873873873874,
+        "vuln-scan": 0.01864406779661017,
+        "xss": 0.0
+      },
+      "budgets": {
+        "miss": 0.001,
+        "cons": 0.01,
+        "recall_0": 0.01,
+        "recall_1": 0.01449198149682962,
+        "recall_2": 0.012539158830226382,
+        "recall_3": 0.37024458331098953,
+        "recall_4": 0.05084375156058374,
+        "recall_5": 0.6215853443485049,
+        "recall_6": 0.0711691486814765,
+        "recall_7": 0.06344959800733374,
+        "recall_8": 0.01433971537909251,
+        "recall_9": 0.015596022412211141,
+        "recall_10": 0.014364870475418456,
+        "recall_11": 0.014239969870658786,
+        "recall_12": 0.01553684036876124,
+        "recall_13": 0.018865756168241044,
+        "recall_14": 0.015219203595304931,
+        "recall_15": 0.015162841642223812,
+        "recall_16": 0.0737321267076898,
+        "recall_17": 0.015304536564506588,
+        "recall_18": 0.012597027287730489,
+        "recall_19": 0.011884041163534143,
+        "recall_20": 0.32614022924690933,
+        "recall_21": 0.014215249934668384,
+        "recall_22": 0.035750142800673235,
+        "recall_23": 0.014996232982056545,
+        "recall_24": 0.01565565704300953,
+        "recall_25": 0.015361958820115262,
+        "recall_26": 0.0843656582314547,
+        "recall_27": 0.5403486601916387,
+        "recall_28": 0.0465120546750748,
+        "recall_29": 0.013831087722937507,
+        "recall_30": 0.014726541916044278,
+        "recall_31": 0.014166066646828401,
+        "recall_32": 0.014941507428487988,
+        "recall_33": 0.01565565704300953,
+        "recall_34": 0.014569333649880223,
+        "recall_35": 0.22079629520450372
+      },
+      "realised": {
+        "miss": 0.0,
+        "cons": 0.0002338269680436477
+      },
+      "recall_loss": {
+        "benign": {
+          "loss": 0.0,
+          "budget": 0.01
+        },
+        "ack-frag-flood": {
+          "loss": 0.00408997955010225,
+          "budget": 0.01449198149682962
+        },
+        "arp-spoofing": {
+          "loss": 0.0,
+          "budget": 0.012539158830226382
+        },
+        "backdoor-upload": {
+          "loss": 0.0,
+          "budget": 0.37024458331098953
+        },
+        "command-injection": {
+          "loss": 0.0,
+          "budget": 0.05084375156058374
+        },
+        "connect-flood": {
+          "loss": 0.06451612903225806,
+          "budget": 0.6215853443485049
+        },
+        "dictionary-ssh": {
+          "loss": 0.0,
+          "budget": 0.0711691486814765
+        },
+        "dictionary-telnet": {
+          "loss": 0.0,
+          "budget": 0.06344959800733374
+        },
+        "host-disc-arp-ping": {
+          "loss": 0.0,
+          "budget": 0.01433971537909251
+        },
+        "host-disc-tcp-ack-ping": {
+          "loss": 0.0,
+          "budget": 0.015596022412211141
+        },
+        "host-disc-tcp-syn-ping": {
+          "loss": 0.0,
+          "budget": 0.014364870475418456
+        },
+        "host-disc-tcp-syn-stealth": {
+          "loss": 0.0,
+          "budget": 0.014239969870658786
+        },
+        "host-disc-udp-ping": {
+          "loss": 0.0,
+          "budget": 0.01553684036876124
+        },
+        "http-flood": {
+          "loss": 0.0,
+          "budget": 0.018865756168241044
+        },
+        "icmp-flood": {
+          "loss": 0.0,
+          "budget": 0.015219203595304931
+        },
+        "icmp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.015162841642223812
+        },
+        "impersonation": {
+          "loss": 0.0,
+          "budget": 0.0737321267076898
+        },
+        "ip-spoofing": {
+          "loss": 0.0,
+          "budget": 0.015304536564506588
+        },
+        "mirai-syn-flood": {
+          "loss": 0.0,
+          "budget": 0.012597027287730489
+        },
+        "mirai-udp-flood": {
+          "loss": 0.0,
+          "budget": 0.011884041163534143
+        },
+        "mqtt-publish-flood": {
+          "loss": 0.05263157894736842,
+          "budget": 0.32614022924690933
+        },
+        "os-scan": {
+          "loss": 0.0,
+          "budget": 0.014215249934668384
+        },
+        "ping-sweep": {
+          "loss": 0.0,
+          "budget": 0.035750142800673235
+        },
+        "port-scan": {
+          "loss": 0.0,
+          "budget": 0.014996232982056545
+        },
+        "push-ack-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "rst-fin-flood": {
+          "loss": 0.0,
+          "budget": 0.015361958820115262
+        },
+        "slowloris": {
+          "loss": 0.0,
+          "budget": 0.0843656582314547
+        },
+        "sql-injection": {
+          "loss": 0.0,
+          "budget": 0.5403486601916387
+        },
+        "sql-injection-blind": {
+          "loss": 0.0,
+          "budget": 0.0465120546750748
+        },
+        "syn-flood": {
+          "loss": 0.0016233766233766235,
+          "budget": 0.013831087722937507
+        },
+        "synonymousip-flood": {
+          "loss": 0.0,
+          "budget": 0.014726541916044278
+        },
+        "tcp-flood": {
+          "loss": 0.0,
+          "budget": 0.014166066646828401
+        },
+        "udp-flood": {
+          "loss": 0.0,
+          "budget": 0.014941507428487988
+        },
+        "udp-frag-flood": {
+          "loss": 0.0,
+          "budget": 0.01565565704300953
+        },
+        "vuln-scan": {
+          "loss": 0.0,
+          "budget": 0.014569333649880223
+        },
+        "xss": {
+          "loss": 0.0,
+          "budget": 0.22079629520450372
+        }
+      },
+      "violations": {
+        "miss": false,
+        "cons": false,
+        "recall": false
+      },
+      "report": {
+        "macro_f1": 0.7785469300540975,
+        "accuracy": 0.850896336710834,
+        "mcc": 0.8081547743634523,
+        "benign_fpr": 0.0003445305770887166
+      },
+      "report_natural": {
+        "macro_f1": 0.778550397807894,
+        "accuracy": 0.851118459443688,
+        "mcc": 0.808248831040533,
+        "benign_fpr": 0.00034325924654595385
+      },
+      "exit_rate_cal_b": 0.6254018032144257,
+      "us_per_flow": 5.7563017578125,
+      "screener_us": 0.42442431640625,
+      "seconds": 3.148693323135376
+    }
+  },
+  "picks": [
+    {
+      "expert": "XGBvec-d8-lr0.1",
+      "rounds": 300,
+      "f1_cal_a": 0.7578683245485108,
+      "us_per_flow": 13.22054296875
+    }
+  ]
+}
