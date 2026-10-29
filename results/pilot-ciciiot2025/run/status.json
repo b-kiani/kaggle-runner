@@ -2,9 +2,36 @@
   "experiment": "pilot-ciciiot2025",
   "kernel": "bkiani86/kr-pilot-ciciiot2025",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot-ciciiot2025",
-  "status": "running",
-  "status_output": "bkiani86/kr-pilot-ciciiot2025 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-22T22:40:06+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-pilot-ciciiot2025 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-29T15:42:03+00:00",
+  "files": [
+    {
+      "file": "ciciiot2025/baselines.json",
+      "bytes": 194744
+    },
+    {
+      "file": "ciciiot2025/cascade.json",
+      "bytes": 1321371
+    },
+    {
+      "file": "ciciiot2025/environment.json",
+      "bytes": 624
+    },
+    {
+      "file": "ciciiot2025/splits.json",
+      "bytes": 3417
+    },
+    {
+      "file": "exp/pilot_config.json",
+      "bytes": 880
+    },
+    {
+      "file": "kr-pilot-ciciiot2025.log",
+      "bytes": 738871
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading baselines.json to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025\n\nOutput file downloaded to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025/baselines.json\nDownloading cascade.json to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025\n\nOutput file downloaded to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025/cascade.json\nDownloading environment.json to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025\n\nOutput file downloaded to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025/environment.json\nDownloading splits.json to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025\n\nOutput file downloaded to fetched/pilot-ciciiot2025/kaggle_output/ciciiot2025/splits.json\nDownloading pilot_config.json to fetched/pilot-ciciiot2025/kaggle_output/exp\n\nOutput file downloaded to fetched/pilot-ciciiot2025/kaggle_output/exp/pilot_config.json\nKernel log downloaded to fetched/pilot-ciciiot2025/kaggle_output/kr-pilot-ciciiot2025.log \n\n  0%|          | 0.00/190k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 190k/190k [00:00<00:00, 8.66MB/s]\n\n  0%|          | 0.00/1.26M [00:00<?, ?B/s]\n 79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 1.00M/1.26M [00:00<00:00, 3.48MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.26M/1.26M [00:00<00:00, 3.93MB/s]\n\n  0%|          | 0.00/624 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 624/624 [00:00<00:00, 4.05MB/s]\n\n  0%|          | 0.00/3.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.34k/3.34k [00:00<00:00, 17.9MB/s]\n\n  0%|          | 0.00/880 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 880/880 [00:00<00:00, 4.87MB/s]"
 }
