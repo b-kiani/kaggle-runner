@@ -2,9 +2,44 @@
   "experiment": "t-ciciiot2025",
   "kernel": "bkiani86/kr-t-ciciiot2025",
   "url": "https://www.kaggle.com/code/bkiani86/kr-t-ciciiot2025",
-  "status": "running",
-  "status_output": "bkiani86/kr-t-ciciiot2025 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-29T16:21:01+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-t-ciciiot2025 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-29T16:27:00+00:00",
+  "files": [
+    {
+      "file": "ciciiot2025/seed0/t_results.json",
+      "bytes": 6065
+    },
+    {
+      "file": "ciciiot2025/seed0/t_run_info.json",
+      "bytes": 772
+    },
+    {
+      "file": "ciciiot2025/seed1/t_results.json",
+      "bytes": 5895
+    },
+    {
+      "file": "ciciiot2025/seed1/t_run_info.json",
+      "bytes": 772
+    },
+    {
+      "file": "ciciiot2025/seed2/t_results.json",
+      "bytes": 5862
+    },
+    {
+      "file": "ciciiot2025/seed2/t_run_info.json",
+      "bytes": 772
+    },
+    {
+      "file": "exp/tabpfn_config.json",
+      "bytes": 224
+    },
+    {
+      "file": "kr-t-ciciiot2025.log",
+      "bytes": 1799
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading t_results.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed0\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed0/t_results.json\nDownloading t_run_info.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed0\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed0/t_run_info.json\nDownloading t_results.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed1\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed1/t_results.json\nDownloading t_run_info.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed1\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed1/t_run_info.json\nDownloading t_results.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed2\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed2/t_results.json\nDownloading t_run_info.json to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed2\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/ciciiot2025/seed2/t_run_info.json\nDownloading tabpfn_config.json to fetched/t-ciciiot2025/kaggle_output/exp\n\nOutput file downloaded to fetched/t-ciciiot2025/kaggle_output/exp/tabpfn_config.json\nKernel log downloaded to fetched/t-ciciiot2025/kaggle_output/kr-t-ciciiot2025.log \n\n  0%|          | 0.00/5.92k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 5.92k/5.92k [00:00<00:00, 25.7MB/s]\n\n  0%|          | 0.00/772 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 772/772 [00:00<00:00, 3.70MB/s]\n\n  0%|          | 0.00/5.76k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 5.76k/5.76k [00:00<00:00, 25.5MB/s]\n\n  0%|          | 0.00/772 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 772/772 [00:00<00:00, 3.81MB/s]\n\n  0%|          | 0.00/5.72k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 5.72k/5.72k [00:00<00:00, 25.3MB/s]\n\n  0%|          | 0.00/772 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 772/772 [00:00<00:00, 3.86MB/s]\n\n  0%|          | 0.00/224 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 224/224 [00:00<00:00, 1.35MB/s]"
 }

@@ -1,0 +1,241 @@
+{
+  "fit_seconds": 0.061017751693725586,
+  "predict_seconds": 714.096293926239,
+  "n_sub": 3201,
+  "predict_mode": "single_call",
+  "us_per_flow_gpu": 223085.37767142736,
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "context": 10000,
+  "n_estimators": 4,
+  "version": "/root/.cache/tabpfn/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "report_sub": {
+    "n": 3201,
+    "accuracy": 0.7497656982193065,
+    "macro_f1": 0.7507094379604845,
+    "weighted_f1": 0.7344695938566246,
+    "balanced_accuracy": 0.7608594708031503,
+    "mcc": 0.7452613438874218,
+    "per_class": {
+      "benign": {
+        "precision": 0.4669811320754717,
+        "recall": 0.99,
+        "f1": 0.6346153846153846,
+        "support": 100
+      },
+      "ack-frag-flood": {
+        "precision": 0.99,
+        "recall": 0.99,
+        "f1": 0.99,
+        "support": 100
+      },
+      "arp-spoofing": {
+        "precision": 0.8468468468468469,
+        "recall": 0.94,
+        "f1": 0.8909952606635071,
+        "support": 100
+      },
+      "backdoor-upload": {
+        "precision": 0.8823529411764706,
+        "recall": 0.8823529411764706,
+        "f1": 0.8823529411764706,
+        "support": 17
+      },
+      "command-injection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "connect-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 25
+      },
+      "dictionary-ssh": {
+        "precision": 0.7322834645669292,
+        "recall": 0.93,
+        "f1": 0.8193832599118943,
+        "support": 100
+      },
+      "dictionary-telnet": {
+        "precision": 0.9733333333333334,
+        "recall": 0.73,
+        "f1": 0.8342857142857143,
+        "support": 100
+      },
+      "host-disc-arp-ping": {
+        "precision": 0.23529411764705882,
+        "recall": 0.04,
+        "f1": 0.06837606837606838,
+        "support": 100
+      },
+      "host-disc-tcp-ack-ping": {
+        "precision": 0.29411764705882354,
+        "recall": 0.05,
+        "f1": 0.08547008547008547,
+        "support": 100
+      },
+      "host-disc-tcp-syn-ping": {
+        "precision": 0.2,
+        "recall": 0.04,
+        "f1": 0.06666666666666667,
+        "support": 100
+      },
+      "host-disc-tcp-syn-stealth": {
+        "precision": 0.16666666666666666,
+        "recall": 0.29,
+        "f1": 0.2116788321167883,
+        "support": 100
+      },
+      "host-disc-udp-ping": {
+        "precision": 0.10638297872340426,
+        "recall": 0.05,
+        "f1": 0.06802721088435375,
+        "support": 100
+      },
+      "http-flood": {
+        "precision": 0.9223300970873787,
+        "recall": 0.95,
+        "f1": 0.9359605911330049,
+        "support": 100
+      },
+      "icmp-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "icmp-frag-flood": {
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98,
+        "support": 100
+      },
+      "impersonation": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "support": 100
+      },
+      "ip-spoofing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "mirai-syn-flood": {
+        "precision": 0.9213483146067416,
+        "recall": 0.82,
+        "f1": 0.8677248677248677,
+        "support": 100
+      },
+      "mirai-udp-flood": {
+        "precision": 0.8504672897196262,
+        "recall": 0.91,
+        "f1": 0.8792270531400966,
+        "support": 100
+      },
+      "mqtt-publish-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "os-scan": {
+        "precision": 0.6444444444444445,
+        "recall": 0.29,
+        "f1": 0.4,
+        "support": 100
+      },
+      "ping-sweep": {
+        "precision": 0.5211267605633803,
+        "recall": 0.74,
+        "f1": 0.6115702479338843,
+        "support": 100
+      },
+      "port-scan": {
+        "precision": 0.18518518518518517,
+        "recall": 0.55,
+        "f1": 0.2770780856423174,
+        "support": 100
+      },
+      "push-ack-flood": {
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1": 0.9950248756218906,
+        "support": 100
+      },
+      "rst-fin-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "slowloris": {
+        "precision": 0.9324324324324325,
+        "recall": 0.7340425531914894,
+        "f1": 0.8214285714285714,
+        "support": 94
+      },
+      "sql-injection": {
+        "precision": 0.8333333333333334,
+        "recall": 0.45454545454545453,
+        "f1": 0.5882352941176471,
+        "support": 11
+      },
+      "sql-injection-blind": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "syn-flood": {
+        "precision": 1.0,
+        "recall": 0.97,
+        "f1": 0.9847715736040609,
+        "support": 100
+      },
+      "synonymousip-flood": {
+        "precision": 0.99,
+        "recall": 0.99,
+        "f1": 0.99,
+        "support": 100
+      },
+      "tcp-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "udp-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "udp-frag-flood": {
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.9949748743718593,
+        "support": 100
+      },
+      "vuln-scan": {
+        "precision": 0.26,
+        "recall": 0.13,
+        "f1": 0.17333333333333334,
+        "support": 100
+      },
+      "xss": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 34
+      }
+    },
+    "benign_fpr": 0.01,
+    "attack_detection_rate": 0.963560141889713,
+    "attack_miss_rate": 0.03643985811028705
+  }
+}

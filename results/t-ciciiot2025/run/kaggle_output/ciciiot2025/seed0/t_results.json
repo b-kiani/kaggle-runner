@@ -1,0 +1,241 @@
+{
+  "fit_seconds": 0.6038718223571777,
+  "predict_seconds": 723.9836754798889,
+  "n_sub": 3207,
+  "predict_mode": "single_call",
+  "us_per_flow_gpu": 225751.06812593978,
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "context": 10000,
+  "n_estimators": 4,
+  "version": "/root/.cache/tabpfn/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "report_sub": {
+    "n": 3207,
+    "accuracy": 0.7486747739320238,
+    "macro_f1": 0.7507442654655317,
+    "weighted_f1": 0.7319880583073295,
+    "balanced_accuracy": 0.763098037568937,
+    "mcc": 0.7441809084798259,
+    "per_class": {
+      "benign": {
+        "precision": 0.47783251231527096,
+        "recall": 0.97,
+        "f1": 0.6402640264026402,
+        "support": 100
+      },
+      "ack-frag-flood": {
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1": 0.9950248756218906,
+        "support": 100
+      },
+      "arp-spoofing": {
+        "precision": 0.8846153846153846,
+        "recall": 0.92,
+        "f1": 0.9019607843137255,
+        "support": 100
+      },
+      "backdoor-upload": {
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "f1": 0.9259259259259259,
+        "support": 27
+      },
+      "command-injection": {
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.9949748743718593,
+        "support": 100
+      },
+      "connect-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 31
+      },
+      "dictionary-ssh": {
+        "precision": 0.7404580152671756,
+        "recall": 0.97,
+        "f1": 0.8398268398268398,
+        "support": 100
+      },
+      "dictionary-telnet": {
+        "precision": 0.9873417721518988,
+        "recall": 0.78,
+        "f1": 0.8715083798882681,
+        "support": 100
+      },
+      "host-disc-arp-ping": {
+        "precision": 0.19047619047619047,
+        "recall": 0.04,
+        "f1": 0.06611570247933884,
+        "support": 100
+      },
+      "host-disc-tcp-ack-ping": {
+        "precision": 0.3488372093023256,
+        "recall": 0.15,
+        "f1": 0.2097902097902098,
+        "support": 100
+      },
+      "host-disc-tcp-syn-ping": {
+        "precision": 0.1532258064516129,
+        "recall": 0.19,
+        "f1": 0.16964285714285715,
+        "support": 100
+      },
+      "host-disc-tcp-syn-stealth": {
+        "precision": 0.16507936507936508,
+        "recall": 0.52,
+        "f1": 0.25060240963855424,
+        "support": 100
+      },
+      "host-disc-udp-ping": {
+        "precision": 0.14285714285714285,
+        "recall": 0.02,
+        "f1": 0.03508771929824561,
+        "support": 100
+      },
+      "http-flood": {
+        "precision": 0.9896907216494846,
+        "recall": 0.96,
+        "f1": 0.9746192893401016,
+        "support": 100
+      },
+      "icmp-flood": {
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.9949748743718593,
+        "support": 100
+      },
+      "icmp-frag-flood": {
+        "precision": 0.9803921568627451,
+        "recall": 1.0,
+        "f1": 0.9900990099009901,
+        "support": 100
+      },
+      "impersonation": {
+        "precision": 0.9894736842105263,
+        "recall": 0.9591836734693877,
+        "f1": 0.9740932642487047,
+        "support": 98
+      },
+      "ip-spoofing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "mirai-syn-flood": {
+        "precision": 0.8303571428571429,
+        "recall": 0.93,
+        "f1": 0.8773584905660378,
+        "support": 100
+      },
+      "mirai-udp-flood": {
+        "precision": 0.9111111111111111,
+        "recall": 0.82,
+        "f1": 0.8631578947368421,
+        "support": 100
+      },
+      "mqtt-publish-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 19
+      },
+      "os-scan": {
+        "precision": 0.2535211267605634,
+        "recall": 0.18,
+        "f1": 0.21052631578947367,
+        "support": 100
+      },
+      "ping-sweep": {
+        "precision": 0.4788732394366197,
+        "recall": 0.68,
+        "f1": 0.5619834710743802,
+        "support": 100
+      },
+      "port-scan": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 100
+      },
+      "push-ack-flood": {
+        "precision": 0.9801980198019802,
+        "recall": 0.99,
+        "f1": 0.9850746268656716,
+        "support": 100
+      },
+      "rst-fin-flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "slowloris": {
+        "precision": 0.953125,
+        "recall": 0.7530864197530864,
+        "f1": 0.8413793103448276,
+        "support": 81
+      },
+      "sql-injection": {
+        "precision": 0.7777777777777778,
+        "recall": 0.5833333333333334,
+        "f1": 0.6666666666666666,
+        "support": 12
+      },
+      "sql-injection-blind": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "syn-flood": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "support": 100
+      },
+      "synonymousip-flood": {
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1": 0.9950248756218906,
+        "support": 100
+      },
+      "tcp-flood": {
+        "precision": 0.99,
+        "recall": 0.99,
+        "f1": 0.99,
+        "support": 100
+      },
+      "udp-flood": {
+        "precision": 0.9803921568627451,
+        "recall": 1.0,
+        "f1": 0.9900990099009901,
+        "support": 100
+      },
+      "udp-frag-flood": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "support": 100
+      },
+      "vuln-scan": {
+        "precision": 0.273972602739726,
+        "recall": 0.2,
+        "f1": 0.23121387283236994,
+        "support": 100
+      },
+      "xss": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 39
+      }
+    },
+    "benign_fpr": 0.03,
+    "attack_detection_rate": 0.9658834888960411,
+    "attack_miss_rate": 0.03411651110395886
+  }
+}
