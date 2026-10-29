@@ -2,9 +2,56 @@
   "experiment": "sim1",
   "kernel": "bkiani86/kr-sim1",
   "url": "https://www.kaggle.com/code/bkiani86/kr-sim1",
-  "status": "running",
-  "status_output": "bkiani86/kr-sim1 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-10-29T16:50:25+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-sim1 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-29T16:55:55+00:00",
+  "files": [
+    {
+      "file": "exp/sim1_config.json",
+      "bytes": 822
+    },
+    {
+      "file": "kr-sim1.log",
+      "bytes": 18487
+    },
+    {
+      "file": "sim1/ciciomt2024/d8lr0.1.npz",
+      "bytes": 8980227
+    },
+    {
+      "file": "sim1/ciciomt2024/d8lr0.3.npz",
+      "bytes": 4507939
+    },
+    {
+      "file": "sim1/ciciomt2024/info.json",
+      "bytes": 8762
+    },
+    {
+      "file": "sim1/ciciomt2024/labels.npz",
+      "bytes": 411775
+    },
+    {
+      "file": "sim1/ciciot2023/d8lr0.1.npz",
+      "bytes": 19969194
+    },
+    {
+      "file": "sim1/ciciot2023/d8lr0.3.npz",
+      "bytes": 16158981
+    },
+    {
+      "file": "sim1/ciciot2023/info.json",
+      "bytes": 11452
+    },
+    {
+      "file": "sim1/ciciot2023/labels.npz",
+      "bytes": 914912
+    },
+    {
+      "file": "sim1/environment.json",
+      "bytes": 450
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|log|txt|npz)$",
+  "download_output": "Downloading sim1_config.json to fetched/sim1/kaggle_output/exp\n\nOutput file downloaded to fetched/sim1/kaggle_output/exp/sim1_config.json\nDownloading d8lr0.1.npz to fetched/sim1/kaggle_output/sim1/ciciomt2024\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciomt2024/d8lr0.1.npz\nDownloading d8lr0.3.npz to fetched/sim1/kaggle_output/sim1/ciciomt2024\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciomt2024/d8lr0.3.npz\nDownloading info.json to fetched/sim1/kaggle_output/sim1/ciciomt2024\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciomt2024/info.json\nDownloading labels.npz to fetched/sim1/kaggle_output/sim1/ciciomt2024\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciomt2024/labels.npz\nDownloading d8lr0.1.npz to fetched/sim1/kaggle_output/sim1/ciciot2023\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciot2023/d8lr0.1.npz\nDownloading d8lr0.3.npz to fetched/sim1/kaggle_output/sim1/ciciot2023\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciot2023/d8lr0.3.npz\nDownloading info.json to fetched/sim1/kaggle_output/sim1/ciciot2023\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciot2023/info.json\nDownloading labels.npz to fetched/sim1/kaggle_output/sim1/ciciot2023\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/ciciot2023/labels.npz\nDownloading environment.json to fetched/sim1/kaggle_output/sim1\n\nOutput file downloaded to fetched/sim1/kaggle_output/sim1/environment.json\nKernel log downloaded to fetched/sim1/kaggle_output/kr-sim1.log \n\n  0%|          | 0.00/822 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 822/822 [00:00<00:00, 2.92MB/s]\n\n  0%|          | 0.00/8.56M [00:00<?, ?B/s]\n 12%|\u2588\u258f        | 1.00M/8.56M [00:00<00:01, 5.54MB/s]\n 23%|\u2588\u2588\u258e       | 2.00M/8.56M [00:00<00:00, 7.65MB/s]\n 58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 5.00M/8.56M [00:00<00:00, 15.9MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8.56M/8.56M [00:00<00:00, 23.1MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8.56M/8.56M [00:00<00:00, 17.8MB/s]\n\n  0%|          | 0.00/4.30M [00:00<?, ?B/s]\n 23%|\u2588\u2588\u258e       | 1.00M/4.30M [00:00<00:01, 3.00MB/s]\n 70%|\u2588\u2588\u2588\u2588\u2588\u2588\u2589   | 3.00M/4.30M [00:00<00:00, 7.52MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.30M/4.30M [00:00<00:00, 8.42MB/s]\n\n  0%|          | 0.00/8.56k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8.56k/8.56k [00:00<00:00, 28.6MB/s]\n\n  0%|          | 0.00/402k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 402k/402k [00:00<00:00, 5.57MB/s]\n\n  0%|          | 0.00/19.0M [00:00<?, ?B/s]\n 26%|\u2588\u2588\u258b       | 5.00M/19.0M [00:00<00:00, 48.0MB/s]\n 53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 10.0M/19.0M [00:00<00:00, 41.7MB/s]\n 79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 15.0M/19.0M [00:00<00:00, 36.5MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 19.0M/19.0M [00:00<00:00, 35.8MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19.0M/19.0M [00:00<00:00, 37.4MB/s]\n\n  0%|          | 0.00/15.4M [00:00<?, ?B/s]\n  6%|\u258b         | 1.00M/15.4M [00:00<00:04, 3.06MB/s]\n 19%|\u2588\u2589        | 3.00M/15.4M [00:00<00:01, 7.63MB/s]\n 45%|\u2588\u2588\u2588\u2588\u258c     | 7.00M/15.4M [00:00<00:00, 16.5MB/s]\n 71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 11.0M/15.4M [00:00<00:00, 23.0MB/s]\n 97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 15.0M/15.4M [00:00<00:00, 27.5MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 15.4M/15.4M [00:00<00:00, 19.9MB/s]\n\n  0%|          | 0.00/11.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11.2k/11.2k [00:00<00:00, 4.67MB/s]\n\n  0%|          | 0.00/893k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 893k/893k [00:00<00:00, 9.35MB/s]\n\n  0%|          | 0.00/450 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 450/450 [00:00<00:00, 2.44MB/s]"
 }
