@@ -1,0 +1,9 @@
+[{"stream_name":"stdout","time":6.418307706,"data":"[     5.2s] saved /kaggle/working/export/ciciiot2025_seed0.npz 10.689813 MB\n"}
+,{"stream_name":"stdout","time":6.418356692,"data":"[     5.2s] done\n"}
+,{"stream_name":"stderr","time":9.130813397,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9.130849615,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9.517299638,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9.517325391,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11.363299946,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12.597065221,"data":"[NbConvertApp] Writing 315542 bytes to __results__.html\n"}
+]

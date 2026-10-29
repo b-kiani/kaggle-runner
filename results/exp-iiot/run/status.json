@@ -1,0 +1,25 @@
+{
+  "experiment": "exp-iiot",
+  "kernel": "bkiani86/kr-exp-iiot",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-exp-iiot",
+  "status": "complete",
+  "status_output": "bkiani86/kr-exp-iiot has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-10-29T16:08:11+00:00",
+  "files": [
+    {
+      "file": "export/ciciiot2025_seed0.json",
+      "bytes": 3459
+    },
+    {
+      "file": "export/ciciiot2025_seed0.npz",
+      "bytes": 10689813
+    },
+    {
+      "file": "kr-exp-iiot.log",
+      "bytes": 1005
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|log|txt|npz)$",
+  "download_output": "Downloading ciciiot2025_seed0.json to fetched/exp-iiot/kaggle_output/export\n\nOutput file downloaded to fetched/exp-iiot/kaggle_output/export/ciciiot2025_seed0.json\nDownloading ciciiot2025_seed0.npz to fetched/exp-iiot/kaggle_output/export\n\nOutput file downloaded to fetched/exp-iiot/kaggle_output/export/ciciiot2025_seed0.npz\nKernel log downloaded to fetched/exp-iiot/kaggle_output/kr-exp-iiot.log \n\n  0%|          | 0.00/3.38k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.38k/3.38k [00:00<00:00, 17.3MB/s]\n\n  0%|          | 0.00/10.2M [00:00<?, ?B/s]\n 10%|\u2589         | 1.00M/10.2M [00:00<00:01, 5.49MB/s]\n 88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 9.00M/10.2M [00:00<00:00, 39.0MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10.2M/10.2M [00:00<00:00, 35.2MB/s]"
+}
