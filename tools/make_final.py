@@ -37,7 +37,7 @@ def main():
                 "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
         g = {**base, "models": S["g_models"], "model_kwargs": S["model_kwargs"]}
         mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
-        t = {**base, "kwargs": S["tabpfn"]}
+        t = {**base, "seeds": S.get("tabpfn_seeds", S["seeds"]), "kwargs": S["tabpfn"]}
         mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         # stage C: one CPU kernel per seed (each reads the dataset's stage-G output)
         for seed in S["seeds"]:

@@ -1,0 +1,11 @@
+{
+  "accelerator": "NvidiaTeslaT4",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "kernels": [
+    "bkiani86/kr-prep-ciciiot2025"
+  ]
+}
