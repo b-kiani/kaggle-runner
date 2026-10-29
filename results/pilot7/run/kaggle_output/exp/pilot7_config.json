@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {"dataset": "ciciiot2025", "pool_mode": "native"},
+    {"dataset": "ciciomt2024", "pool_mode": "merge"},
+    {"dataset": "ciciot2023", "pool_mode": "native"}
+  ],
+  "reference": {"n_estimators": 4000, "lr": 0.1, "max_depth": 8, "early": 50, "multi_strategy": "multi_output_tree"},
+  "specialists": {
+    "S-d8-lr0.1": {"n_estimators": 3000, "lr": 0.1, "max_depth": 8, "early": 50, "multi_strategy": "multi_output_tree"},
+    "S-d8-lr0.2": {"n_estimators": 3000, "lr": 0.2, "max_depth": 8, "early": 50, "multi_strategy": "multi_output_tree"}
+  },
+  "stages": [25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 800],
+  "screener": {"depth": 30, "min_leaf": 5},
+  "budgets": {"delta": 0.05, "eps_miss": 0.001, "eps_cons": 0.01, "eps_recall": 0.01},
+  "min_class_flows": 2
+}
