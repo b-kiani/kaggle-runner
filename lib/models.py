@@ -139,7 +139,8 @@ class XGB(Base):
         it = (0, int(self.m.best_iteration) + 1) if getattr(self.m, "best_iteration", None) is not None else (0, 0)
 
         def f(X):
-            return np.argmax(b.inplace_predict(X, iteration_range=it), axis=1)
+            # argmax of the raw margins = argmax of the probabilities (softmax is monotone); skips the softmax
+            return np.argmax(b.inplace_predict(X, iteration_range=it, predict_type="margin"), axis=1)
         return f
 
     def complexity(self):
@@ -248,7 +249,8 @@ class LGBM(Base):
         m = self.m
 
         def f(X):
-            return np.argmax(m.predict_proba(X, num_threads=1), axis=1)
+            # raw scores: same argmax as the probabilities, without the softmax (as for XGBoost and CatBoost)
+            return np.argmax(m.predict(X, num_threads=1, raw_score=True), axis=1)
         return f
 
     def complexity(self):

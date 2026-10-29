@@ -19,6 +19,20 @@ POOL = {"ciciot2023": "native", "ciciomt2024": "merge", "ciciiot2025": "native"}
 SHARED = json.loads((ROOT / "tools" / "final_shared.json").read_text())
 
 
+def kwargs_for(ds):
+    """Shared model kwargs with per-dataset overrides (e.g. the expert's rounds chosen by rule D2)."""
+    mk_ = {k: dict(v) for k, v in SHARED["model_kwargs"].items()}
+    for name, kw in SHARED.get("dataset_overrides", {}).get(ds, {}).get("model_kwargs", {}).items():
+        mk_[name] = {**mk_.get(name, {}), **kw}
+    return mk_
+
+
+def ours_for(ds):
+    o = dict(SHARED["ours"])
+    o.update(SHARED.get("dataset_overrides", {}).get(ds, {}).get("ours", {}))
+    return o
+
+
 def mk(template, name, cfg, exp):
     subprocess.run([sys.executable, str(ROOT / "tools" / "mkexp.py"), template, name, json.dumps(cfg),
                     "--experiment-json", json.dumps(exp)], check=True)
@@ -35,15 +49,15 @@ def main():
     for ds in a.datasets:
         base = {"dataset": ds, "seeds": S["seeds"], "pool_mode": POOL[ds], "weighting": S["weighting"],
                 "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
-        g = {**base, "models": S["g_models"], "model_kwargs": S["model_kwargs"]}
+        g = {**base, "models": S["g_models"], "model_kwargs": kwargs_for(ds)}
         mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         t = {**base, "seeds": S.get("tabpfn_seeds", S["seeds"]), "kwargs": S["tabpfn"]}
         mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         # stage C: one CPU kernel per seed (each reads the dataset's stage-G output)
         for seed in S["seeds"]:
             c = {**base, "seeds": [seed], "cpu_models": S["c_models"], "loaded_models": S["loaded_models"],
-                 "realmlp_twin": S["model_kwargs"].get("RealMLP", {}), "model_kwargs": S["model_kwargs"],
-                 "bench": S["bench"], "ours": S["ours"]}
+                 "realmlp_twin": S["model_kwargs"].get("RealMLP", {}), "model_kwargs": kwargs_for(ds),
+                 "bench": S["bench"], "ours": ours_for(ds)}
             c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
             mk("cstage", f"c-{ds}{sfx}-s{seed}", c, {"accelerator": "cpu",
                                                      "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
@@ -57,13 +71,13 @@ def make_capture_split(sfx=""):
     that train on CPU, CatBoost (CPU) as expert, source- vs target-pool calibration, label-free recal."""
     S = SHARED
     ds = "ciciomt2024"
-    o = dict(S["ours"])
+    o = ours_for(ds)
     o.update({"extra_experts": [], "ablations": False, "depth_sweep": [], "sweep_eps_cons": [], "sweep_delta": [],
               "cal_sizes": [], "validation": {"R": 100, "n_cal": ["default"]}, "evasion": None})
     c = {"dataset": ds, "seeds": S["seeds"][:3], "pool_mode": "native", "weighting": S["weighting"],
          "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps"),
          "cpu_models": ["DecisionTree", "LightGBM", "RandomForest", "CatBoost"], "loaded_models": [],
-         "realmlp_twin": None, "model_kwargs": S["model_kwargs"], "bench": {"rounds": 1, "n_single": 60, "n_batches": 6},
+         "realmlp_twin": None, "model_kwargs": kwargs_for(ds), "bench": {"rounds": 1, "n_single": 60, "n_batches": 6},
          "ours": o}
     mk("cstage", f"c-{ds}-capture{sfx}", c, {"accelerator": "cpu", "kernels": [PREP[ds]],
                                              "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
