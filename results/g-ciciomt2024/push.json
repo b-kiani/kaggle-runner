@@ -3,8 +3,8 @@
   "kernel": "bkiani86/kr-g-ciciomt2024",
   "url": "https://www.kaggle.com/code/bkiani86/kr-g-ciciomt2024",
   "accelerator": "NvidiaTeslaT4",
-  "ok": false,
-  "cli_output": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-g-ciciomt2024",
   "metadata": {
     "id": "bkiani86/kr-g-ciciomt2024",
     "title": "kr-g-ciciomt2024",
