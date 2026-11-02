@@ -129,8 +129,9 @@ def criterion(avg_perf, avg_eff, ours=OURS):
     return {"perf_order": perf_order, "eff_order": eff_order, "ours_perf_rank": perf_order.index(ours) + 1,
             "ours_eff_rank": eff_order.index(ours) + 1 if ours in eff_order else None, "best_performer": best,
             "best_performer_eff_rank": eff_order.index(best) + 1 if best in eff_order else None,
+            # the best performer must not also be among the two most efficient methods - unless it is ours
             "met": (perf_order.index(ours) < 2 and ours in eff_order and eff_order.index(ours) < 2
-                    and (best not in eff_order[:2]))}
+                    and (best == ours or best not in eff_order[:2]))}
 
 
 def main():

@@ -1,0 +1,15 @@
+{
+ "lightgbm": "Ke, G.; Meng, Q.; Finley, T.; Wang, T.; Chen, W.; Ma, W.; Ye, Q.; Liu, T.-Y. LightGBM: A Highly Efficient Gradient Boosting Decision Tree. In *Advances in Neural Information Processing Systems 30*; Curran Associates: Red Hook, NY, USA, 2017; pp. 3146–3154.",
+ "catboost": "Prokhorenkova, L.; Gusev, G.; Vorobev, A.; Dorogush, A.V.; Gulin, A. CatBoost: Unbiased boosting with categorical features. In *Advances in Neural Information Processing Systems 31*; Curran Associates: Red Hook, NY, USA, 2018; pp. 6638–6648.",
+ "pytorch": "Paszke, A.; Gross, S.; Massa, F.; Lerer, A.; Bradbury, J.; Chanan, G.; Killeen, T.; Lin, Z.; Gimelshein, N.; Antiga, L.; et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library. In *Advances in Neural Information Processing Systems 32*; Curran Associates: Red Hook, NY, USA, 2019; pp. 8024–8035.",
+ "sklearn": "Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.; Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.; Dubourg, V.; et al. Scikit-learn: Machine Learning in Python. *J. Mach. Learn. Res.* **2011**, *12*, 2825–2830.",
+ "demsar": "Demšar, J. Statistical Comparisons of Classifiers over Multiple Data Sets. *J. Mach. Learn. Res.* **2006**, *7*, 1–30.",
+ "holm": "Holm, S. A Simple Sequentially Rejective Multiple Test Procedure. *Scand. J. Stat.* **1979**, *6*, 65–70.",
+ "arp_usenix": "Arp, D.; Quiring, E.; Pendlebury, F.; Warnecke, A.; Pierazzi, F.; Wressnegger, C.; Cavallaro, L.; Rieck, K. Dos and Don'ts of Machine Learning in Computer Security. In *Proceedings of the 31st USENIX Security Symposium*, Boston, MA, USA, 10–12 August 2022; pp. 3971–3988.",
+ "tabm": "Gorishniy, Y.; Kotelnikov, A.; Babenko, A. TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling. In *Proceedings of the Thirteenth International Conference on Learning Representations (ICLR)*, Singapore, 24–28 April 2025.",
+ "crc": "Angelopoulos, A.N.; Bates, S.; Fisch, A.; Lei, L.; Schuster, T. Conformal Risk Control. In *Proceedings of the Twelfth International Conference on Learning Representations (ICLR)*, Vienna, Austria, 7–11 May 2024.",
+ "hinton": "Hinton, G.; Vinyals, O.; Dean, J. Distilling the Knowledge in a Neural Network. *arXiv* **2015**, arXiv:1503.02531.",
+ "geifman": "Geifman, Y.; El-Yaniv, R. Selective Classification for Deep Neural Networks. In *Advances in Neural Information Processing Systems 30*; Curran Associates: Red Hook, NY, USA, 2017; pp. 4878–4887.",
+ "craven": "Craven, M.W.; Shavlik, J.W. Extracting Tree-Structured Representations of Trained Networks. In *Advances in Neural Information Processing Systems 8*; MIT Press: Cambridge, MA, USA, 1996; pp. 24–30.",
+ "safekd": "Khazem, S. SAFE-KD: Risk-Controlled Early-Exit Distillation for Vision Backbones. *arXiv* **2026**, arXiv:2602.03043."
+}

@@ -34,7 +34,7 @@
 
   <!-- ===================== lane A: offline ===================== -->
   <rect x="8" y="8" width="1684" height="388" rx="14" fill="#F4F6F8" stroke="#C9CFD6" stroke-width="1.5"/>
-  <text x="28" y="42" class="lane-title">(a) Offline: train, distil and certify (repeated label-free after drift)</text>
+  <text x="28" y="42" class="lane-title">(a) Offline: train, distil, certify, specialise (certification repeated label-free after drift)</text>
 
   <!-- data cylinders -->
   <g id="cyl-train" transform="translate(34,92)">
@@ -61,46 +61,46 @@
 
   <!-- step 1: expert -->
   <rect x="200" y="66" width="270" height="116" rx="10" fill="#E3F0FA" stroke="#0072B2" stroke-width="2"/>
-  <text x="214" y="96" class="box-title">&#9312; Train expert <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">E</tspan></text>
-  <text x="214" y="126" class="box-text">strong GBDT with vector leaves</text>
-  <text x="214" y="148" class="box-text">(one tree per round for all</text>
-  <text x="214" y="170" class="box-text">classes: cheap inference)</text>
+  <text x="214" y="96" class="box-title">&#9312; Reference expert <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">R</tspan></text>
+  <text x="214" y="126" class="box-text">vector-leaf gradient boosting</text>
+  <text x="214" y="148" class="box-text">within the cost budget; defines</text>
+  <text x="214" y="170" class="box-text">what the fast path must match</text>
 
   <!-- step 2: screener -->
   <rect x="510" y="66" width="270" height="116" rx="10" fill="#FCE9DC" stroke="#D55E00" stroke-width="2"/>
   <text x="526" y="96" class="box-title">&#9313; Distil screener <tspan class="math">T</tspan></text>
   <text x="526" y="126" class="box-text">decision tree, depth &#8804; <tspan class="math">D</tspan>, fitted</text>
-  <text x="526" y="148" class="box-text">to the expert's labels; each</text>
+  <text x="526" y="148" class="box-text">to the reference's labels; each</text>
   <text x="526" y="170" class="box-text">leaf <tspan class="math">&#8467;</tspan> predicts one class <tspan class="math">c</tspan>(<tspan class="math">&#8467;</tspan>)</text>
 
   <!-- step 3: order -->
   <rect x="200" y="208" width="580" height="82" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
-  <text x="214" y="238" class="box-title">&#9314; Order candidate exit leaves (3 orders, fixed on Calib. A)</text>
-  <text x="214" y="268" class="box-text">budget per traffic share &#183; clean-first &#183; attack-first (benign leaves last)</text>
+  <text x="214" y="238" class="box-title">&#9314; Order exit leaves (5 orders: on A or on half of B)</text>
+  <text x="214" y="268" class="box-text">budget / agreement / attack-first base order + feasibility pass</text>
 
   <!-- step 4: certify -->
   <rect x="200" y="306" width="580" height="76" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
-  <text x="214" y="335" class="box-title">&#9315; Learn-then-Test on Calib. B</text>
-  <text x="214" y="363" class="box-text">exact binomial p-value per risk, max over risks; fixed-sequence test at <tspan class="math">&#948;</tspan>/3</text>
+  <text x="214" y="335" class="box-title">&#9315; Learn-then-Test on held-out calibration data</text>
+  <text x="214" y="363" class="box-text">exact binomial p-values, max over risks; fixed-sequence test at <tspan class="math">&#948;</tspan>/5 per order</text>
 
   <!-- step 5: exit set -->
-  <rect x="830" y="236" width="230" height="118" rx="10" fill="#E8F5EF" stroke="#009E73" stroke-width="2.4"/>
+  <rect x="830" y="236" width="252" height="118" rx="10" fill="#E8F5EF" stroke="#009E73" stroke-width="2.4"/>
   <text x="846" y="266" class="box-title">&#9316; Exit set <tspan class="math">S</tspan></text>
-  <text x="846" y="294" class="box-text">longest certified prefix;</text>
-  <text x="846" y="316" class="box-text">order with the largest</text>
-  <text x="846" y="338" class="box-text">exit share is kept</text>
+  <text x="846" y="294" class="box-text">largest certified exit</text>
+  <text x="846" y="316" class="box-text">share; then &#9317; train the</text>
+  <text x="846" y="338" class="box-text">specialist <tspan class="math">f</tspan><tspan class="math" font-size="12" dy="4">D</tspan><tspan dy="-4"> on deferred</tspan></text>
 
   <!-- guarantee panel -->
   <rect x="1100" y="66" width="572" height="316" rx="10" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="1.6"/>
   <text x="1120" y="98" class="box-title">Certificate (finite sample, distribution-free)</text>
   <text x="1120" y="130" class="box-text">With probability at least 1 &#8722; <tspan class="math">&#948;</tspan> over Calib. B, simultaneously:</text>
-  <text x="1134" y="166" class="box-text"><tspan font-weight="700">miss</tspan>  P(fast path says benign, expert flags attack) &#8804; <tspan class="math">&#949;</tspan><tspan font-size="12" dy="5">miss</tspan></text>
-  <text x="1134" y="200" class="box-text"><tspan font-weight="700">cons</tspan>  P(fast path disagrees with the expert) &#8804; <tspan class="math">&#949;</tspan><tspan font-size="12" dy="5">cons</tspan></text>
+  <text x="1134" y="166" class="box-text"><tspan font-weight="700">miss</tspan>  P(fast path says benign, <tspan class="math">f</tspan><tspan class="math" font-size="12" dy="5">R</tspan><tspan dy="-5"> flags attack) &#8804; </tspan><tspan class="math">&#949;</tspan><tspan font-size="12" dy="5">miss</tspan></text>
+  <text x="1134" y="200" class="box-text"><tspan font-weight="700">cons</tspan>  P(fast path disagrees with <tspan class="math">f</tspan><tspan class="math" font-size="12" dy="5">R</tspan><tspan dy="-5">) &#8804; </tspan><tspan class="math">&#949;</tspan><tspan font-size="12" dy="5">cons</tspan></text>
   <text x="1134" y="234" class="box-text"><tspan font-weight="700">recall</tspan>  for every class <tspan class="math">k</tspan>, incl. benign and the rarest:</text>
-  <text x="1160" y="260" class="box-text">Recall<tspan font-size="12" dy="5">cascade</tspan><tspan dy="-5">(</tspan><tspan class="math">k</tspan>) &#8805; Recall<tspan font-size="12" dy="5">expert</tspan><tspan dy="-5">(</tspan><tspan class="math">k</tspan>) &#8722; <tspan class="math">&#949;</tspan><tspan font-size="12" dy="5" class="math">k</tspan></text>
+  <text x="1160" y="260" class="box-text">fast path loses &#8804; <tspan class="math">&#949;</tspan><tspan font-size="12" dy="5" class="math">k</tspan><tspan dy="-5"> of the class-</tspan><tspan class="math">k</tspan> flows <tspan class="math">f</tspan><tspan class="math" font-size="12" dy="5">R</tspan><tspan dy="-5"> detects</tspan></text>
   <line x1="1120" y1="284" x2="1652" y2="284" stroke="#C9CFD6" stroke-width="1.2"/>
   <text x="1120" y="312" class="box-text"><tspan font-weight="700">Label-free re-certification:</tspan> miss and cons need</text>
-  <text x="1120" y="336" class="box-text">only the expert's outputs on recent traffic.</text>
+  <text x="1120" y="336" class="box-text">only the reference's outputs on recent traffic.</text>
   <text x="1120" y="366" class="box-text"><tspan font-weight="700">Secure mode:</tspan> benign leaves are never in <tspan class="math">S</tspan>.</text>
 
   <!-- arrows lane A -->
@@ -143,7 +143,7 @@
 
   <!-- expert -->
   <rect x="880" y="602" width="330" height="112" rx="10" fill="#E3F0FA" stroke="#0072B2" stroke-width="2.2"/>
-  <text x="898" y="636" class="box-title">Deferred: expert <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">E</tspan><tspan dy="-5">(</tspan><tspan class="math">x</tspan>)</text>
+  <text x="898" y="636" class="box-title">Deferred: specialist <tspan class="math">f</tspan><tspan class="math" font-size="13" dy="5">D</tspan><tspan dy="-5">(</tspan><tspan class="math">x</tspan>)</text>
   <text x="898" y="664" class="box-text">hard flows only (rare attacks,</text>
   <text x="898" y="688" class="box-text">look-alike floods, reconnaissance)</text>
 
@@ -156,10 +156,10 @@
   <!-- cost note -->
   <rect x="1512" y="500" width="160" height="170" rx="10" fill="#F4F6F8" stroke="#C9CFD6" stroke-width="1.4"/>
   <text x="1526" y="530" class="box-title">Cost / flow</text>
-  <text x="1526" y="560" class="box-text"><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">T</tspan><tspan dy="-5"> + (1 &#8722; </tspan><tspan class="math">e</tspan><tspan>)&#183;</tspan><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">E</tspan></text>
+  <text x="1526" y="560" class="box-text"><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">T</tspan><tspan dy="-5"> + (1 &#8722; </tspan><tspan class="math">e</tspan><tspan>)&#183;</tspan><tspan class="math">c</tspan><tspan font-size="12" dy="5" class="math">D</tspan></text>
   <text x="1526" y="592" class="small"><tspan class="math">e</tspan> = share of flows</text>
   <text x="1526" y="614" class="small">in exit leaves</text>
-  <text x="1526" y="644" class="small"><tspan class="math">c</tspan><tspan font-size="11" dy="4" class="math">T</tspan><tspan dy="-4"> &#8810; </tspan><tspan class="math">c</tspan><tspan font-size="11" dy="4" class="math">E</tspan></text>
+  <text x="1526" y="644" class="small"><tspan class="math">c</tspan><tspan font-size="11" dy="4" class="math">T</tspan><tspan dy="-4"> &#8810; </tspan><tspan class="math">c</tspan><tspan font-size="11" dy="4" class="math">D</tspan></text>
 
   <!-- arrows lane B -->
   <line x1="234" y1="572" x2="286" y2="572" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
@@ -173,7 +173,7 @@
 
   <!-- link offline -> online -->
   <path d="M945,354 C945,400 700,420 700,508" fill="none" stroke="#009E73" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrG)"/>
-  <text x="590" y="462" class="small" fill="#009E73">deploy exit set <tspan class="math" fill="#009E73">S</tspan></text>
+  <text x="560" y="462" class="small" fill="#009E73">deploy <tspan class="math" fill="#009E73">T</tspan>, <tspan class="math" fill="#009E73">S</tspan>, <tspan class="math" fill="#009E73">f</tspan><tspan class="math" font-size="11" dy="4" fill="#009E73">D</tspan></text>
 </svg>
 </body>
 </html>
