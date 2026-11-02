@@ -166,26 +166,43 @@
     2
   ],
   "specialist": {
-    "n_estimators": "TBD",
-    "lr": 0.1,
+    "kind": "scratch",
+    "n_estimators": 350,
+    "lr": 0.2,
     "max_depth": 8,
     "early": 50,
-    "min_class_flows": 2
+    "min_class_flows": 2,
+    "prefix_rounds": 100
   },
   "dataset_overrides": {
     "ciciot2023": {
+      "model_kwargs": {
+        "XGBvec": {
+          "n_estimators": 300,
+          "lr": 0.2
+        }
+      },
       "specialist": {
-        "n_estimators": "TBD"
+        "kind": "scratch",
+        "n_estimators": 300
       }
     },
     "ciciomt2024": {
+      "model_kwargs": {
+        "XGBvec": {
+          "lr": 0.2
+        }
+      },
       "specialist": {
-        "n_estimators": "TBD"
+        "kind": "scratch",
+        "n_estimators": 370
       }
     },
     "ciciiot2025": {
       "specialist": {
-        "n_estimators": "TBD"
+        "kind": "warm",
+        "prefix_rounds": 100,
+        "n_estimators": 350
       }
     }
   }

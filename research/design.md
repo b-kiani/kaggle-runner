@@ -181,3 +181,24 @@ Changes (procedure only; the guarantee and the budgets are unchanged):
   Ablations keep the Amendment-1 procedure (three orders on A, no feasibility pass) for comparison.
 Local evidence (IIoT seed 0, d8 lr0.1 expert, depth-30/min-leaf-5 screener): exit 0.678 -> 0.775 (macro-F1
 0.7782 vs expert 0.7812); re-split validation (R = 100): 0 violations; uncertified plug-in rule: 20%.
+  C2 (revised before the final runs): five starts — A:feasible_budget, A:attack_first, A:feasible_agreement,
+     B1:feasible_budget, B1:feasible_agreement — each at delta/5 (best of the Amendment-1 and Amendment-3
+     orders on all three datasets, sim1 + local analysis, calibration data only).
+
+---
+## Amendment 4 (2026-11-02, BEFORE the final runs of the proposed detector; pilots 7–9, seed 0, decisions on cal-A)
+Design: the deployed detector = screener T + certified exit set S + a SPECIALIST f_D for deferred flows
+(Viola–Jones cascade principle: a later stage is trained on what the earlier stage passes on).
+  R  Reference expert f_R (defines the guarantee, is the distillation target, and is the fallback slow path
+     whenever S is re-certified, e.g. label-free after drift) is chosen by rule D2 (15 µs/flow budget):
+     CICIoT2023 vector-leaf XGBoost d8 lr 0.2 truncated at 300 rounds; CICIoMT2024 d8 lr 0.2 early-stopped
+     (~275); CIC IIoT 2025 d8 lr 0.1 early-stopped (~312).
+  S  Screener depth 30, min_leaf 5 (highest cal-B exit share in pilot 6 on CICIoT2023/IoMT; IIoT local).
+  F  Specialist: vector-leaf XGBoost d8 lr 0.2 trained on the training flows the certified policy defers,
+     early-stopped on deferred validation flows; variant per dataset = cal-A-best cascade macro-F1 among
+     {scratch, warm-started from the first 100 rounds of f_R} within the 15 µs/flow budget:
+     CICIoT2023 scratch (cap 300 rounds), CICIoMT2024 scratch (cap 370, early-stopped ~200),
+     CIC IIoT 2025 warm (cap 350, early-stopped ~190). One specialist per deployed policy (main, secure).
+  Pilot 9 (D2 reference) vs pilot 8 (early-stopped lr 0.1 reference): same cal-A macro-F1 (CICIoT2023 0.7382
+  vs 0.7391; IoMT 0.8064 vs 0.8063) at ~25–30% lower cascade cost, and a deployable fallback.
+Every other variant (ablations, sweeps, drift) uses f_R as its slow path; the guarantee is stated against f_R.

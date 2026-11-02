@@ -48,7 +48,7 @@
     },
     "XGBvec": {
       "n_estimators": 4000,
-      "lr": 0.1,
+      "lr": 0.2,
       "max_depth": 8,
       "early": 50
     }

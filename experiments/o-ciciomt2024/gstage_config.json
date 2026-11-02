@@ -38,7 +38,7 @@
     },
     "XGBvec": {
       "n_estimators": 4000,
-      "lr": 0.1,
+      "lr": 0.2,
       "max_depth": 8,
       "early": 50
     }
@@ -54,11 +54,13 @@
       "eps_recall": 0.01
     },
     "specialist": {
-      "n_estimators": "TBD",
-      "lr": 0.1,
+      "kind": "scratch",
+      "n_estimators": 370,
+      "lr": 0.2,
       "max_depth": 8,
       "early": 50,
-      "min_class_flows": 2
+      "min_class_flows": 2,
+      "prefix_rounds": 100
     },
     "starts": [
       [
