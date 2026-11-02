@@ -356,8 +356,9 @@ M.algorithm(f"{NAME} offline training and certification", [
     (1, "$\\varepsilon_k$ ← $\\max(\\varepsilon_{\\mathrm{rec}}, 2\\varepsilon_{\\min}(n_k))$ with $n_k$ from the test data"),
     (1, "**for** $j = 1, 2, \\dots$ **do**   // fixed-sequence test at level $\\delta/5$"),
     (2, "$p_j$ ← $\\max_r \\Pr[\\mathrm{Bin}(n_r,\\varepsilon_r)\\le m_r(S_j^{(s)})]$ on the test data"),
-    (2, "**if** $p_j > \\delta/5$ **then** $j^{*}_{s}$ ← $j-1$; **break**"),
-    (0, "$s^{*}$ ← the start whose certified prefix has the largest exit share on B; $S$ ← $S^{(s^{*})}_{j^{*}}$   // $S=\\emptyset$ if nothing is certified"),
+    (2, "**if** $p_j > \\delta/5$ **then** *ĵ*_{s} ← $j-1$; **break**"),
+    (0, "*ŝ* ← the start whose certified prefix has the largest exit share on B"),
+    (0, "$S$ ← first *ĵ*_{ŝ} leaves of $\\pi$^{(ŝ)}   // $S=\\emptyset$ if nothing is certified"),
     (0, "Train $f_D$ on the training flows with $\\ell(x)\\notin S$ (early stopping on deferred validation flows)"),
     (0, "**return** $T, S, f_D$"),
 ])
