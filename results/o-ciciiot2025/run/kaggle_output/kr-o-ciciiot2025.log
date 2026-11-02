@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":14.21188216,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":52.712637812,"data":"[     1.2s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":104.734770516,"data":"[    53.2s] 0 XGBvec F1=0.7812 sub=0.7742 train=46s\n"}
+,{"stream_name":"stdout","time":119.952525934,"data":"[    68.4s] 0 ours certified exit=0.816 F1=0.7868 (reference slow path 0.7833, reference 0.7812) specialist rounds=193 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":133.281213299,"data":"[    81.7s] 0 ours certified_secure exit=0.351 F1=0.7868 (reference slow path 0.7831, reference 0.7812) specialist rounds=197 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":133.548230258,"data":"[    82.0s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":193.614900562,"data":"[   142.1s] 1 XGBvec F1=0.7804 sub=0.7682 train=54s\n"}
+,{"stream_name":"stdout","time":208.757045417,"data":"[   157.2s] 1 ours certified exit=0.784 F1=0.7829 (reference slow path 0.7768, reference 0.7804) specialist rounds=184 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":221.457150821,"data":"[   169.9s] 1 ours certified_secure exit=0.350 F1=0.7801 (reference slow path 0.7795, reference 0.7804) specialist rounds=185 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":221.637195001,"data":"[   170.1s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":287.056516471,"data":"[   235.5s] 2 XGBvec F1=0.7841 sub=0.7826 train=59s\n"}
+,{"stream_name":"stdout","time":303.917801077,"data":"[   252.4s] 2 ours certified exit=0.794 F1=0.7871 (reference slow path 0.7837, reference 0.7841) specialist rounds=206 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":319.285463236,"data":"[   267.7s] 2 ours certified_secure exit=0.334 F1=0.7871 (reference slow path 0.7838, reference 0.7841) specialist rounds=208 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":319.487127548,"data":"[   267.9s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":381.395395455,"data":"[   329.8s] 3 XGBvec F1=0.7856 sub=0.7726 train=56s\n"}
+,{"stream_name":"stdout","time":399.526628473,"data":"[   348.0s] 3 ours certified exit=0.768 F1=0.7911 (reference slow path 0.7872, reference 0.7856) specialist rounds=219 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":416.012472422,"data":"[   364.5s] 3 ours certified_secure exit=0.328 F1=0.7913 (reference slow path 0.7872, reference 0.7856) specialist rounds=223 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":416.184149484,"data":"[   364.6s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":473.319246283,"data":"[   421.8s] 4 XGBvec F1=0.7873 sub=0.7702 train=51s\n"}
+,{"stream_name":"stdout","time":492.941812574,"data":"[   441.4s] 4 ours certified exit=0.809 F1=0.7907 (reference slow path 0.7873, reference 0.7873) specialist rounds=245 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":508.305774877,"data":"[   456.8s] 4 ours certified_secure exit=0.348 F1=0.7904 (reference slow path 0.7866, reference 0.7873) specialist rounds=213 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":508.322633875,"data":"[   456.8s] done\n"}
+,{"stream_name":"stderr","time":515.16087725,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":515.160927905,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":515.399612132,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":515.39964345,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":516.177345605,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":516.671024536,"data":"[NbConvertApp] Writing 328074 bytes to __results__.html\n"}
+]
