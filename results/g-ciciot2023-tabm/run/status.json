@@ -2,9 +2,9 @@
   "experiment": "g-ciciot2023-tabm",
   "kernel": "bkiani86/kr-g-ciciot2023-tabm",
   "url": "https://www.kaggle.com/code/bkiani86/kr-g-ciciot2023-tabm",
-  "status": "unknown",
-  "status_output": "Authentication required to call the Kaggle API.\n\nFirst, you will need a Kaggle account. You can sign up at\n  https://www.kaggle.com/account/login\n\nRecommended: log in with OAuth via a web-based authorization flow.\nNo token to manage; credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI\n\n  Option B: API token file\n    Save the token to ~/.kaggle/access_token\nAuthentication required to call the Kaggle API.\n\nFirst, you will need a Kaggle account. You can sign up at\n  https://www.kaggle.com/account/login\n\nRecommended: log in with OAuth via a web-based authorization flow.\nNo token to manage; credentials are cached locally for you.\n    kaggle auth login\n\nIf you'd rather not use OAuth, generate an API token at\n  https://www.kaggle.com/settings/api  (click \"Generate New Token\" under \"API\")\nand supply it to the CLI in one of these ways:\n\n  Option A: Environment variable\n    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI\n\n  Option B: API token file\n    Save the token to ~/.kaggle/access_token",
-  "checked_at": "2026-11-02T11:56:26+00:00",
+  "status": "running",
+  "status_output": "bkiani86/kr-g-ciciot2023-tabm has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-11-02T12:06:54+00:00",
   "files": [],
   "dropped_large_files": []
 }
