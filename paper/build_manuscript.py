@@ -111,6 +111,9 @@ PLUG = {ds: ours(ds)["validation_plugin"] for ds in DS}
 W = ST["macro_f1"]["wilcoxon_vs_ours"]
 WC = ST["us_per_flow"]["wilcoxon_vs_ours"]
 max_p_f1 = max(v["p_holm"] for v in W.values())
+_ns = [m for m in W if W[m]["p_holm"] >= 0.05]
+WIL_ABS = ("; Holm-corrected Wilcoxon p ≤ " + f"{max_p_f1:.3f} against each baseline") if not _ns else \
+    ("; significantly better than every baseline except " + " and ".join(m for m in _ns))
 f1_rank, c_rank = rank_of(R_F1, O), rank_of(R_C, O)
 c_order = sorted(R_C, key=R_C.get)
 ee_rank_f1 = rank_of(R_F1, "EarlyExit-DNN")
@@ -135,8 +138,7 @@ ABSTRACT = (
     "at most a stated share of each class's recall, rare classes included. Deferred flows go to a specialist "
     "trained on them. On leakage-free versions of CICIoT2023, CICIoMT2024 and CIC IIoT 2025 (five seeds, "
     f"eleven baselines), {NAME} answered {100 * min(EXIT.values()):.0f}–{pct(max(EXIT.values()), 0)} of flows "
-    f"on the fast path and had the best average macro-F1 rank ({R_F1[O]:.2f}; Holm-corrected Wilcoxon "
-    f"p ≤ {max_p_f1:.3f} against each baseline) at {min(COST.values()):.1f}–{max(COST.values()):.1f} µs per "
+    f"on the fast path and had the best average macro-F1 rank ({R_F1[O]:.2f}{WIL_ABS}) at {min(COST.values()):.1f}–{max(COST.values()):.1f} µs per "
     f"flow on one CPU thread, {min(SPEED_XGB.values()):.0f}–{max(SPEED_XGB.values()):.0f}× less than XGBoost"
     + ("; only a decision tree and an early-exit network were cheaper on average" if c_rank == 3 else
        ("; only a decision tree was cheaper on average" if c_rank == 2 else ""))
@@ -545,18 +547,29 @@ M.table("Macro-F1 (mean ± s.d. over five seeds) and single-thread CPU cost (µs
                "Costs are medians of the per-seed medians; Appendix Table A1 lists MCC, benign FPR, attack "
                "miss rate, batch-1 latency, natural-mix cost and model size.")
 # fix merged header rows: the merge dict above refers to cell indices of the first header row
+pos = {ds: 1 + sum((mean(ds, m, "macro_f1") or 0) > F1[ds] for m in COMP if m != O) for ds in DS}
+first = [ds for ds in DS if pos[ds] == 1]
+others = [ds for ds in DS if pos[ds] > 1]
+sig = [m for m in W if W[m]["p_holm"] < 0.05]
+nsig = [m for m in W if W[m]["p_holm"] >= 0.05]
+cd = ST["macro_f1"]["cd_0.05"]
+within_cd = [m for m in R_F1 if m != O and m in COMP and R_F1[m] - R_F1[O] < cd]
 M.p(f"Table {{ref:tab_main}} and Figure {{ref:fig_pareto}} summarise the comparison. {NAME} had the best "
     f"average macro-F1 rank ({R_F1[O]:.2f}), ahead of "
     + ", ".join(f"{LAB_PLAIN[m]} ({R_F1[m]:.2f})" for m in sorted(R_F1, key=R_F1.get)[1:4])
-    + f". It had the highest mean macro-F1 on CICIoMT2024 ({F1['ciciomt2024']:.4f}) and CIC IIoT 2025 "
-    f"({F1['ciciiot2025']:.4f}), and was second on CICIoT2023 ({F1['ciciot2023']:.4f}, behind "
-    f"{LAB_PLAIN[best_other_f1['ciciot2023'][1]]} at {best_other_f1['ciciot2023'][0]:.4f}). The Friedman test "
-    f"rejected equal performance (p = {ST['macro_f1']['friedman_p']:.1e}), and the Holm-corrected Wilcoxon "
-    f"tests found {NAME} better than every baseline (p ≤ {max_p_f1:.3f}; wins/losses over 15 blocks: "
+    + ". It had the highest mean macro-F1 on " + " and ".join(f"{DSN[ds]} ({F1[ds]:.4f})" for ds in first)
+    + "".join(f", and was {ORD[pos[ds]]} on {DSN[ds]} ({F1[ds]:.4f}; best: "
+              f"{LAB_PLAIN[best_other_f1[ds][1]]}, {best_other_f1[ds][0]:.4f})" for ds in others)
+    + f". The Friedman test rejected equal performance (p = {ST['macro_f1']['friedman_p']:.1e}). The "
+    "Holm-corrected Wilcoxon tests found " + NAME + " better than "
+    + ("every baseline" if not nsig else "every baseline except " + " and ".join(LAB_PLAIN[m] for m in nsig))
+    + f" (p ≤ {max(W[m]['p_holm'] for m in sig):.3f}"
+    + "".join(f"; {LAB_PLAIN[m]}: p = {W[m]['p_holm']:.3f}" for m in nsig)
+    + f"; wins/losses over {ST['macro_f1']['n_blocks']} blocks: "
     + ", ".join(f"{LAB_PLAIN[m]} {W[m]['wins']}/{W[m]['losses']}" for m in ("XGBoost", "CatBoost", "TabM"))
-    + "). With the Nemenyi critical difference of "
-    f"{ST['macro_f1']['cd_0.05']:.2f} ranks (Figure {{ref:fig_cd}}), the differences to XGBoost, CatBoost "
-    "and TabM are not significant under that more conservative all-pairs test.")
+    + f"). Under the more conservative all-pairs Nemenyi test (critical difference {cd:.2f} ranks; "
+    "Figure {ref:fig_cd}), the differences to " + ", ".join(LAB_PLAIN[m] for m in sorted(within_cd, key=R_F1.get))
+    + " are not significant.")
 M.p(f"On cost, {NAME} needed {COST['ciciot2023']:.2f}, {COST['ciciomt2024']:.2f} and "
     f"{COST['ciciiot2025']:.2f} µs per flow, {SPEED_REF['ciciot2023']:.1f}×, {SPEED_REF['ciciomt2024']:.1f}× "
     f"and {SPEED_REF['ciciiot2025']:.1f}× less than its own reference expert, "
