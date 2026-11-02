@@ -1,0 +1,34 @@
+{
+  "TabM": {
+    "loaded_from": "/kaggle/input/notebooks/bkiani86/kr-g-ciciot2023-tabm/ciciot2023/seed1/models/TabM.pkl",
+    "agreement_with_stage_g": 1.0,
+    "timing": {
+      "latency_us_b1_median": 2601.0,
+      "latency_us_b1_p95": 4003.0839,
+      "us_per_flow_b1024_median": 1262.2382216796875,
+      "us_per_flow_b1024_mean": 1265.063890531994,
+      "us_per_flow_b1024_iqr": [
+        1255.7140771484376,
+        1269.03274609375
+      ],
+      "throughput_flows_per_s_b1024": 792.2434789443141,
+      "n_single": 300,
+      "n_batches": 21,
+      "rounds": 3
+    },
+    "timing_natural": {
+      "latency_us_b1_median": 2638.2735000000002,
+      "latency_us_b1_p95": 4088.96045,
+      "us_per_flow_b1024_median": 1255.508875,
+      "us_per_flow_b1024_mean": 1257.6292645554317,
+      "us_per_flow_b1024_iqr": [
+        1252.9716025390626,
+        1257.526421875
+      ],
+      "throughput_flows_per_s_b1024": 796.4897898471646,
+      "n_single": 300,
+      "n_batches": 21,
+      "rounds": 3
+    }
+  }
+}
