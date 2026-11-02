@@ -13,12 +13,12 @@ import pandas as pd
 from aggregate import DATASETS, OURS
 
 ORDER = ["XGBoost", "LightGBM", "CatBoost", "XGBvec", "RandomForest", "DecisionTree", "MLP", "TabPFN-v2", "TabM", "RealMLP",
-         "EarlyExit-DNN", "TwoStage-DT-Ens", OURS, OURS + "-secure"]
+         "EarlyExit-DNN", "TwoStage-DT-Ens", OURS, OURS + "-secure", OURS + "-refslow"]
 LABEL = {"XGBoost": "XGBoost", "LightGBM": "LightGBM", "CatBoost": "CatBoost",
-         "XGBvec": "Expert alone (vector-leaf XGBoost)",
+         "XGBvec": "Reference expert alone (vector-leaf XGBoost)",
          "RandomForest": "Random forest", "DecisionTree": "Decision tree", "MLP": "MLP", "TabPFN-v2": "TabPFN-v2 †",
          "TabM": "TabM", "RealMLP": "RealMLP", "EarlyExit-DNN": "Early-exit DNN", "TwoStage-DT-Ens": "Two-stage DT→ens.",
-         OURS: "Ours", OURS + "-secure": "Ours (secure mode)"}
+         OURS: "Ours", OURS + "-secure": "Ours (secure policy)", OURS + "-refslow": "Ours, reference slow path"}
 
 
 def pm(mean, sd, nd=3):
@@ -72,7 +72,7 @@ def main_table(df, ds, ours_name="Ours", cost_col="us_per_flow", use_sub_for=("T
             "b1": gm["latency_b1_us"].median() if "latency_b1_us" in gm and gm["latency_b1_us"].notna().any() else np.nan,
             "size": gm["size_bytes"].median() / 1e6 if "size_bytes" in gm and gm["size_bytes"].notna().any() else np.nan,
         }
-    comparable = [m for m in methods if m not in use_sub_for and m != OURS + "-secure"]
+    comparable = [m for m in methods if m not in use_sub_for and m not in (OURS + "-secure", OURS + "-refslow", "XGBvec")]
     f1_marks = rank_marks({m: stats[m]["f1"][0] for m in comparable}, True)
     cost_marks = rank_marks({m: stats[m]["cost"] for m in comparable}, False)
     header = [["Method", "Macro-F1 ↑", "MCC ↑", "Benign FPR ↓", "Attack miss ↓",
@@ -105,13 +105,16 @@ def load_ours(root, ds, suffix=""):
     return out
 
 
-ABL = [("certified", "Full method (multi-start, class-conditional, exact binomial)"),
-       ("abl_budget_order_only", "Single leaf order (budget) instead of multi-start"),
-       ("abl_agreement_order", "Single leaf order (agreement lower bound)"),
-       ("abl_hb_pvalues", "Hoeffding–Bentkus p-values instead of exact binomial"),
-       ("abl_no_class_conditional", "Without per-class recall risks (label-free)"),
-       ("abl_label_trained_screener", "Screener trained on labels instead of the expert"),
-       ("certified_secure", "Secure mode (benign leaves never exit)")]
+ABL = [("certified", "Full method (deployed: certified fast path + specialist slow path)"),
+       ("certified_refslow", "Same exit set, reference expert as slow path (no specialist)"),
+       ("abl_legacy_procedure", "Exit set: three leaf orders on split A, no feasibility pass (Amendment 1)"),
+       ("abl_A_starts_only", "Exit set: orders learned on split A only"),
+       ("abl_B1_starts_only", "Exit set: orders learned on half of split B only"),
+       ("abl_no_feasibility", "Exit set: no feasibility pass"),
+       ("abl_hb_pvalues", "Hoeffding-Bentkus p-values instead of exact binomial"),
+       ("abl_no_class_conditional", "Without per-class recall risks (label-free certification)"),
+       ("abl_label_trained_screener", "Screener trained on labels instead of distilled from the reference"),
+       ("certified_secure", "Secure policy (benign leaves never exit; its own specialist)")]
 
 
 def ablation_table(root, datasets, suffix=""):
@@ -139,7 +142,7 @@ def ablation_table(root, datasets, suffix=""):
         for d in datasets:
             ex, df1 = [], []
             for r in runs[d]:
-                v = r["variants"]["certified"] if r["depth"] == D else r["variants"].get(f"abl_depth_{D}")
+                v = r["variants"]["certified_refslow"] if r["depth"] == D else r["variants"].get(f"abl_depth_{D}")
                 if v:
                     ex.append(100 * v["exit_rate"])
                     df1.append(v["report"]["macro_f1"] - r["expert_report"]["macro_f1"])
@@ -175,23 +178,21 @@ def validation_table(root, datasets, suffix=""):
 
 def drift_table(root, ds, suffix=""):
     runs = load_ours(root, ds, suffix)
-    keys = [("drift_source_calibrated", "Calibrated on the earlier period (labels)"),
-            ("drift_source_labelfree", "Calibrated on the earlier period (label-free)"),
+    keys = [("drift_source_calibrated", "Certified on the earlier period (labels)"),
+            ("drift_source_labelfree", "Certified on the earlier period (label-free)"),
             ("drift_target_labelfree", "Re-certified on recent traffic (label-free)"),
-            ("certified", "Re-certified on recent traffic (labels)")]
-    header = [["Policy", "Fast path %", "Miss (×10⁻³)", "Disagreement (%)", "Largest per-class recall loss",
+            ("certified_refslow", "Re-certified on recent traffic (labels)")]
+    header = [["Policy", "Fast path %", "Miss (x10^-3)", "Disagreement (%)", "Largest per-class recall loss",
                "Macro-F1"]]
     rows = []
     for k, lab in keys:
-        pairs = [(r, r["variants"][k]) for r in runs if k in r["variants"]]
-        if not pairs:
+        vs = [r["variants"][k] for r in runs if k in r["variants"]]
+        if not vs:
             continue
-        vs = [v for _, v in pairs]
-        worst = [worst_recall_loss(r["expert_report"], v["report"]) for r, v in pairs]
         rows.append([lab, pm(100 * np.mean([v["exit_rate"] for v in vs]), 100 * np.std([v["exit_rate"] for v in vs]), 1),
                      f"{1000 * np.mean([v['realised']['miss'] for v in vs]):.2f}",
                      f"{100 * np.mean([v['realised']['cons'] for v in vs]):.2f}",
-                     f"{np.mean(worst):.4f}",
+                     f"{np.mean([max(v['per_class_recall_loss'].values()) for v in vs]):.4f}",
                      pm(np.mean([v["report"]["macro_f1"] for v in vs]), np.std([v["report"]["macro_f1"] for v in vs]))])
     return header, rows
 

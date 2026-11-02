@@ -125,7 +125,7 @@ def run_ours_g(seed, d, sub, ref, oc, tag):
         cert_s = time.time() - t0
         dtr, dva = O.deferred(r, leaves["train"]), O.deferred(r, leaves["val"])
         t0 = time.time()
-        spec = O.Specialist(**oc["specialist"]).fit(Xtr[dtr], ytr[dtr], Xva[dva], yva[dva], K, seed=seed)
+        spec = O.Specialist(**oc["specialist"]).fit(Xtr, ytr, Xva, yva, K, dtr, dva, seed=seed, reference=ref)
         spec_s = time.time() - t0
         dte = O.deferred(r, leaves["test"])
         slow = yref["test"].copy()

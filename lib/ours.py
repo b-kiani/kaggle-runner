@@ -39,47 +39,91 @@ def certify(tree, leaves, yref, y, benign, budgets, starts=DEFAULT_STARTS, secur
 
 
 class Specialist:
-    """Vector-leaf XGBoost trained on deferred traffic only, over the classes present in it."""
+    """Slow-path model for the deferred traffic (vector-leaf XGBoost, native API).
 
-    def __init__(self, n_estimators=2000, lr=0.1, max_depth=8, early=50, min_class_flows=2):
-        self.kw = dict(n_estimators=n_estimators, lr=lr, max_depth=max_depth, early=early,
-                       multi_strategy="multi_output_tree")
-        self.min_class_flows = min_class_flows
+    kind="scratch":  trained only on the deferred training flows, over the classes present in them;
+    kind="warm":     the first `prefix_rounds` rounds of the reference expert, boosting then continued on the
+                     deferred training flows (keeps what the reference learnt from all the data);
+    kind="weighted": trained on all training flows with the flows the fast path answers down-weighted.
+    Early stopping on the deferred validation flows; n_estimators caps the total number of rounds."""
 
-    def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
+    def __init__(self, kind="scratch", n_estimators=2000, lr=0.1, max_depth=8, early=50, min_class_flows=2,
+                 prefix_rounds=100, w_exit=0.2):
+        self.kind, self.n_estimators, self.lr, self.max_depth, self.early = kind, int(n_estimators), lr, max_depth, early
+        self.min_class_flows, self.prefix_rounds, self.w_exit = min_class_flows, int(prefix_rounds), w_exit
+
+    def _params(self, K, seed, dev):
+        return {"objective": "multi:softprob", "num_class": K, "tree_method": "hist", "device": dev,
+                "multi_strategy": "multi_output_tree", "max_depth": self.max_depth, "eta": self.lr,
+                "eval_metric": "mlogloss", "seed": seed, "max_bin": 256}
+
+    def fit(self, Xtr, ytr, Xva, yva, n_classes, defer_tr, defer_va, seed=0, reference=None):
+        import xgboost as xgb
         import models as M
-        cls, cnt = np.unique(ytr, return_counts=True)
-        self.keep_ = cls[cnt >= self.min_class_flows].astype(np.int64)
-        remap = np.full(n_classes, -1, dtype=np.int64)
-        remap[self.keep_] = np.arange(len(self.keep_))
-        mtr = remap[ytr] >= 0
-        mva = remap[yva] >= 0
-        self.n_train_, self.n_val_ = int(mtr.sum()), int(mva.sum())
-        self.m = M.XGB(**self.kw).fit(Xtr[mtr], remap[ytr[mtr]], Xva[mva], remap[yva[mva]], len(self.keep_), seed=seed)
-        self.rounds_ = int(self.m.m.best_iteration) + 1
+        dev = "cuda" if M._device() == "cuda" else "cpu"
+        self.base_rounds_ = 0
+        self.keep_ = np.arange(n_classes, dtype=np.int64)
+        if self.kind == "scratch":
+            cls, cnt = np.unique(ytr[defer_tr], return_counts=True)
+            self.keep_ = cls[cnt >= self.min_class_flows].astype(np.int64)
+            remap = np.full(n_classes, -1, dtype=np.int64)
+            remap[self.keep_] = np.arange(len(self.keep_))
+            mtr, mva = defer_tr & (remap[ytr] >= 0), defer_va & (remap[yva] >= 0)
+            dtr = xgb.DMatrix(Xtr[mtr], label=remap[ytr[mtr]])
+            dva = xgb.DMatrix(Xva[mva], label=remap[yva[mva]])
+            K, prefix = len(self.keep_), None
+        elif self.kind == "warm":
+            rb = reference.m.get_booster()
+            self.base_rounds_ = min(self.prefix_rounds, int(reference.m.best_iteration) + 1)
+            prefix = rb[0:self.base_rounds_]
+            dtr = xgb.DMatrix(Xtr[defer_tr], label=ytr[defer_tr])
+            dva = xgb.DMatrix(Xva[defer_va], label=yva[defer_va])
+            K = n_classes
+        else:
+            dtr = xgb.DMatrix(Xtr, label=ytr, weight=np.where(defer_tr, 1.0, self.w_exit))
+            dva = xgb.DMatrix(Xva, label=yva, weight=np.where(defer_va, 1.0, self.w_exit))
+            K, prefix = n_classes, None
+        self.n_train_, self.n_val_ = int(dtr.num_row()), int(dva.num_row())
+        n_new = max(1, self.n_estimators - self.base_rounds_)
+        try:
+            self.b = xgb.train(self._params(K, seed, dev), dtr, num_boost_round=n_new, evals=[(dva, "val")],
+                               early_stopping_rounds=self.early, verbose_eval=False, xgb_model=prefix)
+        except Exception:
+            if dev != "cuda":
+                raise
+            self.b = xgb.train(self._params(K, seed, "cpu"), dtr, num_boost_round=n_new, evals=[(dva, "val")],
+                               early_stopping_rounds=self.early, verbose_eval=False, xgb_model=prefix)
+        self.rounds_ = int(self.b.best_iteration) + 1
+        self.b.set_param({"device": "cpu"})
         return self
 
+    def _margin(self, b, X):
+        return b.inplace_predict(np.asarray(X, np.float32), iteration_range=(0, self.rounds_), predict_type="margin")
+
     def predict(self, X):
-        return self.keep_[np.argmax(self.m.predict_proba(X), axis=1)]
+        self.b.set_param({"device": "cpu", "nthread": os.cpu_count() or 1})
+        return self.keep_[np.argmax(self._margin(self.b, X), axis=1)]
 
     def cpu_predict_fn(self):
-        f = self.m.cpu_predict_fn()
-        keep = self.keep_
+        b = self.b.copy()
+        b.set_param({"nthread": 1, "device": "cpu"})
+        keep, T = self.keep_, self.rounds_
 
         def g(X):
-            return keep[f(X)]
+            return keep[np.argmax(b.inplace_predict(X, iteration_range=(0, T), predict_type="margin"), axis=1)]
         return g
 
     def to_cpu(self):
-        self.m.to_cpu()
+        self.b.set_param({"device": "cpu"})
         return self
 
     def size_bytes(self):
-        return self.m.size_bytes()
+        return len(self.b.save_raw())
 
     def complexity(self):
-        return {**self.m.complexity(), "classes": int(len(self.keep_)), "train_flows": self.n_train_,
-                "val_flows": self.n_val_}
+        return {"kind": self.kind, "rounds": self.rounds_, "base_rounds": self.base_rounds_,
+                "classes": int(len(self.keep_)), "train_flows": self.n_train_, "val_flows": self.n_val_,
+                "lr": self.lr, "max_depth": self.max_depth}
 
 
 def deferred(router, leaf):
