@@ -2,9 +2,32 @@
   "experiment": "c-ciciot2023-tabm-s4",
   "kernel": "bkiani86/kr-c-ciciot2023-tabm-s4",
   "url": "https://www.kaggle.com/code/bkiani86/kr-c-ciciot2023-tabm-s4",
-  "status": "running",
-  "status_output": "bkiani86/kr-c-ciciot2023-tabm-s4 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-11-02T13:30:04+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-c-ciciot2023-tabm-s4 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-11-02T13:35:49+00:00",
+  "files": [
+    {
+      "file": "ciciot2023/seed4/c_preds.npz",
+      "bytes": 381570
+    },
+    {
+      "file": "ciciot2023/seed4/c_results.json",
+      "bytes": 1035
+    },
+    {
+      "file": "ciciot2023/seed4/c_run_info.json",
+      "bytes": 1969
+    },
+    {
+      "file": "exp/cstage_config.json",
+      "bytes": 825
+    },
+    {
+      "file": "kr-c-ciciot2023-tabm-s4.log",
+      "bytes": 2062
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$",
+  "download_output": "Downloading c_preds.npz to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4\n\nOutput file downloaded to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4/c_preds.npz\nDownloading c_results.json to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4\n\nOutput file downloaded to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4/c_results.json\nDownloading c_run_info.json to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4\n\nOutput file downloaded to fetched/c-ciciot2023-tabm-s4/kaggle_output/ciciot2023/seed4/c_run_info.json\nDownloading cstage_config.json to fetched/c-ciciot2023-tabm-s4/kaggle_output/exp\n\nOutput file downloaded to fetched/c-ciciot2023-tabm-s4/kaggle_output/exp/cstage_config.json\nKernel log downloaded to fetched/c-ciciot2023-tabm-s4/kaggle_output/kr-c-ciciot2023-tabm-s4.log \n\n  0%|          | 0.00/373k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 373k/373k [00:00<00:00, 34.7MB/s]\n\n  0%|          | 0.00/1.01k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.01k/1.01k [00:00<00:00, 6.62MB/s]\n\n  0%|          | 0.00/1.92k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.92k/1.92k [00:00<00:00, 11.3MB/s]\n\n  0%|          | 0.00/825 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 825/825 [00:00<00:00, 4.21MB/s]"
 }
