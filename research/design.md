@@ -202,3 +202,16 @@ Design: the deployed detector = screener T + certified exit set S + a SPECIALIST
   Pilot 9 (D2 reference) vs pilot 8 (early-stopped lr 0.1 reference): same cal-A macro-F1 (CICIoT2023 0.7382
   vs 0.7391; IoMT 0.8064 vs 0.8063) at ~25–30% lower cascade cost, and a deployable fallback.
 Every other variant (ablations, sweeps, drift) uses f_R as its slow path; the guarantee is stated against f_R.
+
+---
+## Amendment 5 (2026-11-02, after the final runs)
+- Final runs complete (g-/o-/c- per dataset, 5 seeds; IoMT capture split, 3 seeds). No configuration of the
+  proposed method was changed after seeing test results. Efficiency outcome reported as measured: ours 2nd
+  cheapest on CICIoMT2024 and CIC IIoT 2025, 4th on CICIoT2023 (the specialist dominates the cost there),
+  3rd by average rank overall (behind the decision tree and the early-exit DNN); best macro-F1 rank.
+- Baseline fix: TabM failed on CICIoT2023 seeds 0, 1, 4 (rtdl compute_bins: a feature constant after the
+  quantile transform). Fix = drop post-transform constant columns (no-op otherwise); those three fits re-run
+  (g-ciciot2023-tabm) and timed in separate CPU sessions (c-ciciot2023-tabm-s*). TabM is the slowest method,
+  so no other method's cost rank can change.
+- Per-class recall budgets: the realised test loss of the fast path never exceeded the certified eps_k
+  (0/445 class-seed pairs); in CIC IIoT 2025 only benign is certified at 0.01 (small calibration counts).
