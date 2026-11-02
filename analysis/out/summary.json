@@ -1883,49 +1883,49 @@
       },
       "TabM": {
         "macro_f1": {
-          "mean": 0.7324461449765711,
-          "sd": 0.013371657328375346,
-          "n": 2
+          "mean": 0.737723128923266,
+          "sd": 0.008449730721912801,
+          "n": 5
         },
         "mcc": {
-          "mean": 0.8595078022216716,
-          "sd": 0.005488240767286702,
-          "n": 2
+          "mean": 0.862451513775549,
+          "sd": 0.003946138967554932,
+          "n": 5
         },
         "balanced_accuracy": {
-          "mean": 0.7231555145806909,
-          "sd": 0.015431974916977528,
-          "n": 2
+          "mean": 0.7287943271819644,
+          "sd": 0.009494501677323677,
+          "n": 5
         },
         "benign_fpr": {
-          "mean": 0.226025,
-          "sd": 0.002934493141924163,
-          "n": 2
+          "mean": 0.20665999999999998,
+          "sd": 0.018894688407062977,
+          "n": 5
         },
         "attack_miss_rate": {
-          "mean": 0.011109121643956554,
-          "sd": 0.0013819081632663397,
-          "n": 2
+          "mean": 0.01158215748725977,
+          "sd": 0.0010327856922904242,
+          "n": 5
         },
         "sub_macro_f1": {
-          "mean": 0.7119891194937822,
-          "sd": 0.01705120984595671,
-          "n": 2
+          "mean": 0.7187453496212967,
+          "sd": 0.0106448942199121,
+          "n": 5
         },
         "us_per_flow": {
-          "mean": 1609.4822231445312,
-          "sd": 154.0262299796635,
-          "n": 2
+          "mean": 1384.2659105468751,
+          "sd": 220.26071328609547,
+          "n": 5
         },
         "latency_b1_us": {
-          "mean": 2531.4092499999997,
-          "sd": 41.38448502911443,
-          "n": 2
+          "mean": 2427.6953,
+          "sd": 188.84572388314746,
+          "n": 5
         },
         "size_bytes": {
-          "mean": 6820823.0,
-          "sd": 65710.0189621035,
-          "n": 2
+          "mean": 6836515.8,
+          "sd": 49867.81682809064,
+          "n": 5
         }
       },
       "TabPFN-v2": {
@@ -2079,17 +2079,17 @@
     }
   },
   "avg_rank_macro_f1": {
-    "Ours": 1.5333333333333334,
-    "XGBoost": 2.6666666666666665,
-    "CatBoost": 3.0,
-    "TabM": 3.25,
-    "RandomForest": 5.066666666666666,
-    "RealMLP": 6.4,
-    "MLP": 6.933333333333334,
-    "EarlyExit-DNN": 8.2,
-    "LightGBM": 8.733333333333333,
-    "DecisionTree": 9.333333333333334,
-    "TwoStage-DT-Ens": 9.333333333333334
+    "Ours": 1.7333333333333334,
+    "TabM": 2.8,
+    "XGBoost": 2.8666666666666667,
+    "CatBoost": 3.2,
+    "RandomForest": 5.266666666666667,
+    "RealMLP": 6.6,
+    "MLP": 7.133333333333334,
+    "EarlyExit-DNN": 8.4,
+    "LightGBM": 8.933333333333334,
+    "DecisionTree": 9.533333333333333,
+    "TwoStage-DT-Ens": 9.533333333333333
   },
   "avg_rank_us_per_flow": {
     "DecisionTree": 1.0,
@@ -2105,25 +2105,25 @@
     "TabM": 11.0
   },
   "avg_rank_sub_macro_f1": {
-    "CatBoost": 2.6,
-    "Ours": 2.933333333333333,
-    "XGBoost": 3.2,
-    "TabM": 3.3333333333333335,
-    "TabPFN-v2": 3.888888888888889,
-    "RandomForest": 5.266666666666667,
-    "RealMLP": 7.8,
-    "LightGBM": 7.8,
-    "MLP": 8.333333333333334,
-    "DecisionTree": 8.466666666666667,
-    "EarlyExit-DNN": 9.466666666666667,
-    "TwoStage-DT-Ens": 10.0
+    "CatBoost": 2.8,
+    "TabM": 2.8666666666666667,
+    "Ours": 3.1333333333333333,
+    "XGBoost": 3.4,
+    "TabPFN-v2": 4.111111111111111,
+    "RandomForest": 5.466666666666667,
+    "RealMLP": 8.0,
+    "LightGBM": 8.0,
+    "MLP": 8.533333333333333,
+    "DecisionTree": 8.666666666666666,
+    "EarlyExit-DNN": 9.666666666666666,
+    "TwoStage-DT-Ens": 10.2
   },
   "criterion_full_test": {
     "perf_order": [
       "Ours",
+      "TabM",
       "XGBoost",
       "CatBoost",
-      "TabM",
       "RandomForest",
       "RealMLP",
       "MLP",
@@ -2220,9 +2220,9 @@
     },
     "ciciot2023": {
       "perf_order": [
+        "TabM",
         "XGBoost",
         "Ours",
-        "TabM",
         "CatBoost",
         "MLP",
         "RandomForest",
@@ -2245,10 +2245,10 @@
         "XGBoost",
         "TabM"
       ],
-      "ours_perf_rank": 2,
+      "ours_perf_rank": 3,
       "ours_eff_rank": 4,
-      "best_performer": "XGBoost",
-      "best_performer_eff_rank": 10,
+      "best_performer": "TabM",
+      "best_performer_eff_rank": 11,
       "met": false
     }
   }

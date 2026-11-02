@@ -117,6 +117,10 @@ WIL_ABS = ("; Holm-corrected Wilcoxon p ≤ " + f"{max_p_f1:.3f} against each ba
 f1_rank, c_rank = rank_of(R_F1, O), rank_of(R_C, O)
 c_order = sorted(R_C, key=R_C.get)
 ee_rank_f1 = rank_of(R_F1, "EarlyExit-DNN")
+_comp_r = {m: R_F1[m] for m in COMP}
+DT_F1POS = ("joint last" if abs(_comp_r["DecisionTree"] - max(_comp_r.values())) < 1e-9 and
+            sum(abs(v - _comp_r["DecisionTree"]) < 1e-9 for v in _comp_r.values()) > 1 else
+            ("last" if _comp_r["DecisionTree"] == max(_comp_r.values()) else ORD2(rank_of(_comp_r, "DecisionTree"))))
 
 
 # ----------------------------------------------------------------------------------------- document
@@ -568,7 +572,8 @@ M.p(f"Table {{ref:tab_main}} and Figure {{ref:fig_pareto}} summarise the compari
     + f"; wins/losses over {ST['macro_f1']['n_blocks']} blocks: "
     + ", ".join(f"{LAB_PLAIN[m]} {W[m]['wins']}/{W[m]['losses']}" for m in ("XGBoost", "CatBoost", "TabM"))
     + f"). Under the more conservative all-pairs Nemenyi test (critical difference {cd:.2f} ranks; "
-    "Figure {ref:fig_cd}), the differences to " + ", ".join(LAB_PLAIN[m] for m in sorted(within_cd, key=R_F1.get))
+    "Figure {ref:fig_cd}), the differences to " + ", ".join(LAB_PLAIN[m] for m in sorted(within_cd, key=R_F1.get)[:-1])
+    + " and " + LAB_PLAIN[sorted(within_cd, key=R_F1.get)[-1]]
     + " are not significant.")
 M.p(f"On cost, {NAME} needed {COST['ciciot2023']:.2f}, {COST['ciciomt2024']:.2f} and "
     f"{COST['ciciiot2025']:.2f} µs per flow, {SPEED_REF['ciciot2023']:.1f}×, {SPEED_REF['ciciomt2024']:.1f}× "
@@ -578,18 +583,20 @@ M.p(f"On cost, {NAME} needed {COST['ciciot2023']:.2f}, {COST['ciciomt2024']:.2f}
     f"cost rank was {R_C[O]:.2f}, {ORD[c_rank]} among the eleven methods after the decision tree "
     f"({R_C['DecisionTree']:.2f})"
     + (f" and the early-exit DNN ({R_C['EarlyExit-DNN']:.2f})" if R_C['EarlyExit-DNN'] < R_C[O] else "")
+    + ". On the natural traffic mix, where frequent flow types weigh more and exit more often, its average "
+    f"cost rank was {N['avg_rank_natural_cost'][O]:.2f}, second after the decision tree"
     + f". {NAME} was the second-cheapest method on CICIoMT2024 and CIC IIoT 2025; on CICIoT2023, the "
     f"early-exit DNN ({mean('ciciot2023', 'EarlyExit-DNN', 'us_per_flow'):.2f} µs) and the MLP "
     f"({mean('ciciot2023', 'MLP', 'us_per_flow'):.2f} µs) were cheaper, at macro-F1 "
     f"{mean('ciciot2023', 'EarlyExit-DNN', 'macro_f1'):.3f} and {mean('ciciot2023', 'MLP', 'macro_f1'):.3f}. "
     f"The methods cheaper than {NAME} on average ranked "
-    f"{ORD2(rank_of(R_F1, 'DecisionTree'))} and {ORD2(ee_rank_f1)} of eleven on macro-F1. Figure {{ref:fig_pareto}} shows the "
+    f"{DT_F1POS} and {ORD2(ee_rank_f1)} of eleven on macro-F1. Figure {{ref:fig_pareto}} shows the "
     f"consequence: on every dataset {NAME} lies on the cost–accuracy Pareto front, and no method on the front "
     "to its left comes within "
     f"{min(F1[ds] - max(mean(ds, m, 'macro_f1') for m in COMP if m != O and mean(ds, m, 'us_per_flow') < COST[ds]) for ds in DS):.3f} "
     "macro-F1 of it.")
-M.p(f"The accuracy gain over the reference expert came from the specialist. With the reference expert as "
-    "the slow path, macro-F1 changed by "
+M.p(f"Where {NAME} was more accurate than its reference expert (CICIoT2023 and CIC IIoT 2025), the gain "
+    "came from the specialist. With the reference expert as the slow path, macro-F1 changed by "
     + ", ".join(f"{om(ds, 'certified_refslow', 'f1') - om(ds, 'expert_f1'):+.4f}" for ds in DS)
     + " relative to the expert alone (the certified fast path is almost lossless), whereas the specialist "
     "added " + ", ".join(f"{om(ds, 'certified', 'f1') - om(ds, 'certified_refslow', 'f1'):+.4f}" for ds in DS)
@@ -597,7 +604,12 @@ M.p(f"The accuracy gain over the reference expert came from the specialist. With
     + ", ".join(f"{100 * om(ds, 'deferred_acc', 'specialist'):.1f}%" for ds in DS)
     + " versus the expert's "
     + ", ".join(f"{100 * om(ds, 'deferred_acc', 'reference'):.1f}%" for ds in DS)
-    + ". It is also cheaper than the expert, since it handles fewer classes and needs fewer rounds.")
+    + ". On CICIoMT2024 and CIC IIoT 2025 the specialist also stopped earlier than the expert (about 200 "
+    "boosting rounds), which lowered the detector's cost from "
+    + " and ".join(f"{mean(ds, O + '-refslow', 'us_per_flow'):.2f} to {COST[ds]:.2f}" for ds in ("ciciomt2024", "ciciiot2025"))
+    + " µs per flow; on CICIoT2023 it used its full budget of 300 rounds and cost about the same as the "
+    "expert. On CICIoT2023, every method falsely flagged about a fifth of the benign test flows (Appendix "
+    "Table A1), so this is a property of the de-duplicated benchmark rather than of any one method.")
 M.labels["fig_pareto"] = str(M.fig_n + 1)
 M.figure(f"{FIG}/fig_pareto_us_per_flow.png",
          "Macro-F1 against single-thread CPU cost (µs per flow, batch 1024, log scale) on the three test splits. "
@@ -654,7 +666,7 @@ M.p(f"Table {{ref:tab_val}} and Figure {{ref:fig_val}} answer this question empi
     "within budget, answered a similar share of flows but violated the budgets in "
     + ", ".join(pct(PLUG[ds]['viol_any']['mean'], 0) for ds in DS)
     + " of re-splits, mostly through the recall of small classes. A threshold that looks safe on calibration "
-    "data is unsafe about half the time.")
+    "data is unsafe in a quarter to half of the cases.")
 M.labels["fig_val"] = str(M.fig_n + 1)
 M.figure(f"{FIG}/fig_validation.png",
          "Realised disagreement with the reference expert across 1,000 re-splits per dataset (all calibration "
@@ -826,7 +838,8 @@ M.p(f"**Why it works.** Under a leakage-free protocol, most IoT traffic is easy:
     f"in a minority of flows. {NAME} turns this into speed without trusting a threshold: distillation makes "
     "the tree's leaves pure with respect to the expert, the certificate admits exactly the leaves whose "
     "disagreement can be bounded, and the specialist concentrates model capacity on what remains. The "
-    f"specialist is also why {NAME} is more accurate than its own expert: on the deferred flows it is "
+    f"specialist is also why {NAME} is more accurate than its own expert on two of the three datasets: on "
+    "the deferred flows it is "
     "trained for the hard decision boundaries, such as DoS versus DDoS variants of the same flood, instead of "
     "spending rounds on traffic the tree already handles.")
 M.p("**What the guarantee buys an operator.** The certificate turns three questions an operator cannot "
@@ -839,7 +852,7 @@ M.p("**What the guarantee buys an operator.** The certificate turns three questi
 M.p(f"**Efficiency in context.** {NAME} is not the cheapest detector: an unpruned decision tree is "
     f"{min(COST[ds] / mean(ds, 'DecisionTree', 'us_per_flow') for ds in DS):.0f}–"
     f"{max(COST[ds] / mean(ds, 'DecisionTree', 'us_per_flow') for ds in DS):.0f}× cheaper but ranks "
-    f"{ORD2(rank_of(R_F1, 'DecisionTree'))} of eleven on macro-F1, and on CICIoT2023 the early-exit DNN and the "
+    f"{DT_F1POS} of eleven on macro-F1, and on CICIoT2023 the early-exit DNN and the "
     f"MLP were cheaper. {NAME} was the second-cheapest method on two of three datasets and "
     f"{ORD[c_rank]} on average"
     + (f", {R_C[O] - R_C['EarlyExit-DNN']:.2f} average ranks behind the early-exit DNN" if R_C['EarlyExit-DNN'] < R_C[O] else "")
@@ -876,7 +889,7 @@ M.p(f"{NAME} makes the shortcut in a cascaded IoT intrusion detector auditable. 
     "from a gradient-boosted expert answers most flows, and Learn-then-Test certifies which tree leaves may "
     "do so: with probability at least 95%, the shortcut disagrees with the expert, clears attack traffic and "
     "costs each class recall only within budgets the operator sets. Deferred flows go to a specialist "
-    "trained on them. On three leakage-free IoT benchmarks with eleven methods, five seeds and same-machine "
+    "trained on them. On three leakage-free IoT benchmarks with eleven baselines, five seeds and same-machine "
     f"timing, {NAME} had the best macro-F1 rank, answered {pct(min(EXIT.values()), 0)}–"
     f"{pct(max(EXIT.values()), 0)} of flows on the fast path at a few microseconds per flow, and its budgets "
     "held in thousands of re-splits where an uncertified rule failed in a quarter to half of them. Future "

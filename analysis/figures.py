@@ -84,7 +84,7 @@ def pareto(df, out, ours_name, cost="us_per_flow"):
         ax.set_xlim(agg.c.min() / 2.5, agg.c.max() * 6)
         try:
             from adjustText import adjust_text
-            adjust_text(texts, x=list(agg.c), y=list(agg.f1), ax=ax, expand=(1.15, 1.4),
+            adjust_text(texts, x=list(agg.c), y=list(agg.f1), ax=ax, expand=(1.4, 2.0), force_text=(0.6, 1.0), force_static=(0.8, 1.2),
                         arrowprops=dict(arrowstyle="-", color="#999999", lw=0.4))
         except ImportError:
             pass
