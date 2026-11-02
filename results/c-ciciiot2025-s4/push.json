@@ -1,0 +1,26 @@
+{
+  "experiment": "c-ciciiot2025-s4",
+  "kernel": "bkiani86/kr-c-ciciiot2025-s4",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-c-ciciiot2025-s4",
+  "accelerator": "cpu",
+  "ok": false,
+  "cli_output": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "metadata": {
+    "id": "bkiani86/kr-c-ciciiot2025-s4",
+    "title": "kr-c-ciciiot2025-s4",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-ciciiot2025",
+      "bkiani86/kr-g-ciciiot2025",
+      "bkiani86/kr-o-ciciiot2025"
+    ],
+    "model_sources": []
+  }
+}
