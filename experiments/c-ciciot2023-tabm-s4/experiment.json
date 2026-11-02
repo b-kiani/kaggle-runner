@@ -1,0 +1,13 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "kernels": [
+    "bkiani86/kr-prep-data",
+    "bkiani86/kr-g-ciciot2023-tabm"
+  ],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$"
+}

@@ -54,9 +54,14 @@ def main():
     ap.add_argument("--suffix", default="")
     ap.add_argument("--datasets", nargs="*", default=list(PREP))
     ap.add_argument("--capture", action="store_true", help="also create the CICIoMT2024 capture-split run")
+    ap.add_argument("--rerun", nargs="*", default=None,
+                    help="DS MODEL SEED [SEED...]: re-run one baseline for some seeds (stage G + stage C timing)")
     a = ap.parse_args()
     sfx = f"-{a.suffix}" if a.suffix else ""
     S = SHARED
+    if a.rerun:
+        make_rerun(a.rerun[0], a.rerun[1], [int(x) for x in a.rerun[2:]], sfx)
+        return
     for ds in a.datasets:
         base = {"dataset": ds, "seeds": S["seeds"], "pool_mode": POOL[ds], "weighting": S["weighting"],
                 "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
@@ -81,6 +86,22 @@ def main():
                                                      "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
     if a.capture:
         make_capture_split(sfx)
+
+
+def make_rerun(ds, model, seeds, sfx=""):
+    """Re-run one baseline for the given seeds after a fix (stage G fit + stage C single-thread timing)."""
+    S = SHARED
+    tag = model.lower()
+    base = {"dataset": ds, "seeds": seeds, "pool_mode": POOL[ds], "weighting": S["weighting"],
+            "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
+    gname = f"g-{ds}-{tag}{sfx}"
+    mk("gstage", gname, {**base, "models": [model], "model_kwargs": kwargs_for(ds)},
+       {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
+    for seed in seeds:
+        c = {**base, "seeds": [seed], "cpu_models": [], "loaded_models": [model], "realmlp_twin": None,
+             "model_kwargs": kwargs_for(ds), "bench": S["bench"], "ours": None}
+        mk("cstage", f"c-{ds}-{tag}{sfx}-s{seed}", c, {"accelerator": "cpu", "kernels": [PREP[ds], f"bkiani86/kr-{gname}"],
+                                                       "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
 
 
 def make_capture_split(sfx=""):

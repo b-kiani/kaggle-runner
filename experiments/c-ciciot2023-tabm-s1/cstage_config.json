@@ -1,0 +1,50 @@
+{
+  "dataset": "ciciot2023",
+  "seeds": [
+    1
+  ],
+  "pool_mode": "native",
+  "weighting": "none",
+  "test_sub_per_class": 100,
+  "caps": null,
+  "cpu_models": [],
+  "loaded_models": [
+    "TabM"
+  ],
+  "realmlp_twin": null,
+  "model_kwargs": {
+    "XGBoost": {
+      "n_estimators": 3000,
+      "lr": 0.1,
+      "max_depth": 8,
+      "early": 100
+    },
+    "CatBoost": {
+      "iterations": 6000,
+      "lr": 0.1,
+      "depth": 8,
+      "early": 200
+    },
+    "LightGBM": {
+      "n_estimators": 3000,
+      "lr": 0.1,
+      "early": 100
+    },
+    "RealMLP": {
+      "n_epochs": 20,
+      "batch_size": 1024
+    },
+    "XGBvec": {
+      "n_estimators": 300,
+      "lr": 0.2,
+      "max_depth": 8,
+      "early": 50
+    }
+  },
+  "bench": {
+    "rounds": 3,
+    "n_single": 300,
+    "n_batches": 21
+  },
+  "ours": null
+}

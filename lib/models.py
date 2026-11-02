@@ -503,6 +503,14 @@ class TabM(Base):
     def fit(self, Xtr, ytr, Xva, yva, n_classes, seed=0):
         self.prep = _Prep().fit(Xtr, seed)
         Xt, Xv = self.prep(Xtr), self.prep(Xva)
+        # a feature that is non-constant in the raw training data can still be constant after the quantile
+        # transform (all of its rare values fall outside the fitted quantile subsample); PLE bins reject such
+        # columns and they carry no information to the network, so they are dropped (no-op otherwise)
+        cols = np.flatnonzero(Xt.max(0) > Xt.min(0))
+        if len(cols) < Xt.shape[1]:
+            self.prep.keep = self.prep.keep[cols]
+            self.prep.q = [self.prep.q[j] for j in cols]
+            Xt, Xv = Xt[:, cols], Xv[:, cols]
         self.K, self.d = n_classes, Xt.shape[1]
         torch.manual_seed(seed)
         # bins from the whole training split: every kept feature is non-constant there (a random subsample can
