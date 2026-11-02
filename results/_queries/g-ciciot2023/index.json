@@ -1,0 +1,17 @@
+[
+  {
+    "i": 0,
+    "query": "g-ciciomt2024",
+    "error": "not an allowed read-only command"
+  },
+  {
+    "i": 1,
+    "query": "g-ciciiot2025",
+    "error": "not an allowed read-only command"
+  },
+  {
+    "i": 2,
+    "query": "o-ciciot2023",
+    "error": "not an allowed read-only command"
+  }
+]
