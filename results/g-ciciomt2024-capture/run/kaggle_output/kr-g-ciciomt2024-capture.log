@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":15.590200331,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":59.098729922,"data":"[     3.9s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":95.949149254,"data":"[    40.8s] 0 XGBvec F1=0.4028 sub=0.4710 train=31s\n"}
+,{"stream_name":"stdout","time":127.459187281,"data":"[    72.3s] 0 ours certified exit=0.465 F1=0.3934 (reference slow path 0.4033, reference 0.4028) specialist rounds=263 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":145.728346797,"data":"[    90.5s] 0 ours certified_secure exit=0.465 F1=0.3934 (reference slow path 0.4033, reference 0.4028) specialist rounds=263 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":147.118376453,"data":"[    91.9s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":182.999787119,"data":"[   127.8s] 1 XGBvec F1=0.3829 sub=0.4591 train=31s\n"}
+,{"stream_name":"stdout","time":213.243266655,"data":"[   158.1s] 1 ours certified exit=0.476 F1=0.3999 (reference slow path 0.3831, reference 0.3829) specialist rounds=230 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":231.006834082,"data":"[   175.8s] 1 ours certified_secure exit=0.476 F1=0.3999 (reference slow path 0.3831, reference 0.3829) specialist rounds=230 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":232.277529299,"data":"[   177.1s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":264.133034612,"data":"[   209.0s] 2 XGBvec F1=0.3847 sub=0.4445 train=27s\n"}
+,{"stream_name":"stdout","time":295.309050141,"data":"[   240.1s] 2 ours certified exit=0.470 F1=0.3847 (reference slow path 0.3854, reference 0.3847) specialist rounds=245 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":315.122153128,"data":"[   259.9s] 2 ours certified_secure exit=0.470 F1=0.3847 (reference slow path 0.3854, reference 0.3847) specialist rounds=245 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":315.133016451,"data":"[   260.0s] done\n"}
+,{"stream_name":"stderr","time":322.094277296,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":322.094321103,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":322.324283391,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":322.324313605,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":323.067158935,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":323.548361304,"data":"[NbConvertApp] Writing 328070 bytes to __results__.html\n"}
+]
