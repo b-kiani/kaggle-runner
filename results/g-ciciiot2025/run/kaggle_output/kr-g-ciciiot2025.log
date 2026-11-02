@@ -1,0 +1,153 @@
+[{"stream_name":"stdout","time":11.032955636,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":45.974690394,"data":"[     2.1s] 0 fit XGBoost\n"}
+,{"stream_name":"stdout","time":74.351440378,"data":"[    30.4s] 0 XGBoost F1=0.7728 sub=0.7612 train=23s\n"}
+,{"stream_name":"stdout","time":74.360428161,"data":"[    30.4s] 0 fit CatBoost\n"}
+,{"stream_name":"stdout","time":161.323516299,"data":"[   117.4s] 0 CatBoost F1=0.7766 sub=0.7651 train=86s\n"}
+,{"stream_name":"stdout","time":161.340880709,"data":"[   117.4s] 0 fit MLP\n"}
+,{"stream_name":"stdout","time":173.057432792,"data":"[   129.1s] 0 MLP F1=0.7650 sub=0.7536 train=12s\n"}
+,{"stream_name":"stdout","time":173.088054156,"data":"[   129.2s] 0 fit EarlyExit-DNN\n"}
+,{"stream_name":"stdout","time":180.663712547,"data":"[   136.7s] 0 EarlyExit-DNN F1=0.6838 sub=0.6766 train=7s\n"}
+,{"stream_name":"stdout","time":180.708168847,"data":"[   136.8s] 0 fit TabM\n"}
+,{"stream_name":"stderr","time":181.580632781,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 5-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.580666285,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.581146464,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 12-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.581172442,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.581539861,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 16-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.581550106,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.58216791,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 28-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.582183797,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.582431239,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 29-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.582440853,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.582668337,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 30-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.58267811,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.582866334,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 31-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.58289644,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":181.583902669,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 54-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":181.583917718,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":485.105279752,"data":"[   441.2s] 0 TabM F1=0.7826 sub=0.7729 train=303s\n"}
+,{"stream_name":"stdout","time":485.187722331,"data":"[   441.3s] 0 fit RealMLP\n"}
+,{"stream_name":"stderr","time":486.001178753,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":496.780296783,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":496.880091088,"data":"[   453.0s] 0 RealMLP F1=0.7441 sub=0.7288 train=12s\n"}
+,{"stream_name":"stdout","time":497.114191077,"data":"[   453.2s] 1 fit XGBoost\n"}
+,{"stream_name":"stdout","time":528.227325711,"data":"[   484.3s] 1 XGBoost F1=0.7734 sub=0.7629 train=25s\n"}
+,{"stream_name":"stdout","time":528.236443791,"data":"[   484.3s] 1 fit CatBoost\n"}
+,{"stream_name":"stdout","time":605.851115189,"data":"[   561.9s] 1 CatBoost F1=0.7748 sub=0.7632 train=77s\n"}
+,{"stream_name":"stdout","time":605.867838068,"data":"[   561.9s] 1 fit MLP\n"}
+,{"stream_name":"stdout","time":609.912291499,"data":"[   566.0s] 1 MLP F1=0.7201 sub=0.7082 train=4s\n"}
+,{"stream_name":"stdout","time":609.940646977,"data":"[   566.0s] 1 fit EarlyExit-DNN\n"}
+,{"stream_name":"stdout","time":620.263674889,"data":"[   576.3s] 1 EarlyExit-DNN F1=0.7155 sub=0.7142 train=10s\n"}
+,{"stream_name":"stdout","time":620.299789177,"data":"[   576.4s] 1 fit TabM\n"}
+,{"stream_name":"stderr","time":621.128406051,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 5-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.128452526,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.128931855,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 12-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.128951273,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.129342586,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 16-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.129353259,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.129945759,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 28-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.129970119,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.130142652,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 29-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.130148869,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.130347986,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 30-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.130357809,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.130536172,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 31-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.130542156,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":621.131561675,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 54-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":621.131569774,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":955.997981489,"data":"[   912.1s] 1 TabM F1=0.7760 sub=0.7613 train=335s\n"}
+,{"stream_name":"stdout","time":956.075620369,"data":"[   912.2s] 1 fit RealMLP\n"}
+,{"stream_name":"stderr","time":956.557534396,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":967.190311019,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":967.288372461,"data":"[   923.4s] 1 RealMLP F1=0.7412 sub=0.7293 train=11s\n"}
+,{"stream_name":"stdout","time":967.493411634,"data":"[   923.6s] 2 fit XGBoost\n"}
+,{"stream_name":"stdout","time":996.598564036,"data":"[   952.7s] 2 XGBoost F1=0.7828 sub=0.7824 train=24s\n"}
+,{"stream_name":"stdout","time":996.607602311,"data":"[   952.7s] 2 fit CatBoost\n"}
+,{"stream_name":"stdout","time":1071.391622513,"data":"[  1027.5s] 2 CatBoost F1=0.7789 sub=0.7761 train=74s\n"}
+,{"stream_name":"stdout","time":1071.409120006,"data":"[  1027.5s] 2 fit MLP\n"}
+,{"stream_name":"stdout","time":1074.903339036,"data":"[  1031.0s] 2 MLP F1=0.7062 sub=0.7030 train=3s\n"}
+,{"stream_name":"stdout","time":1074.932291099,"data":"[  1031.0s] 2 fit EarlyExit-DNN\n"}
+,{"stream_name":"stdout","time":1087.131921728,"data":"[  1043.2s] 2 EarlyExit-DNN F1=0.7338 sub=0.7305 train=12s\n"}
+,{"stream_name":"stdout","time":1087.1698515,"data":"[  1043.2s] 2 fit TabM\n"}
+,{"stream_name":"stderr","time":1087.966891076,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 5-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.966922594,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.967413587,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 12-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.967424842,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.967782871,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 16-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.967790498,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.968547679,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 28-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.968557915,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.968734892,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 29-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.968740638,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.968991659,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 30-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.968997678,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.969173552,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 31-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.969178966,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1087.970283328,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 54-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1087.970293496,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1254.406527894,"data":"[  1210.5s] 2 TabM F1=0.7723 sub=0.7666 train=166s\n"}
+,{"stream_name":"stdout","time":1254.48599413,"data":"[  1210.6s] 2 fit RealMLP\n"}
+,{"stream_name":"stderr","time":1254.968698529,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":1265.698120749,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":1265.791947803,"data":"[  1221.9s] 2 RealMLP F1=0.7391 sub=0.7302 train=11s\n"}
+,{"stream_name":"stdout","time":1266.000216315,"data":"[  1222.1s] 3 fit XGBoost\n"}
+,{"stream_name":"stdout","time":1298.211923755,"data":"[  1254.3s] 3 XGBoost F1=0.7855 sub=0.7753 train=26s\n"}
+,{"stream_name":"stdout","time":1298.221095535,"data":"[  1254.3s] 3 fit CatBoost\n"}
+,{"stream_name":"stdout","time":1413.965295236,"data":"[  1370.0s] 3 CatBoost F1=0.7805 sub=0.7700 train=114s\n"}
+,{"stream_name":"stdout","time":1413.982422906,"data":"[  1370.1s] 3 fit MLP\n"}
+,{"stream_name":"stdout","time":1422.345177316,"data":"[  1378.4s] 3 MLP F1=0.7530 sub=0.7450 train=8s\n"}
+,{"stream_name":"stdout","time":1422.373647367,"data":"[  1378.5s] 3 fit EarlyExit-DNN\n"}
+,{"stream_name":"stdout","time":1432.451402053,"data":"[  1388.5s] 3 EarlyExit-DNN F1=0.7180 sub=0.7042 train=10s\n"}
+,{"stream_name":"stdout","time":1432.487652552,"data":"[  1388.6s] 3 fit TabM\n"}
+,{"stream_name":"stderr","time":1433.29040433,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 5-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1433.290439826,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1433.290800229,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 12-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1433.290809459,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1433.291179258,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 16-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1433.291188619,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1433.291925806,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 31-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1433.291935638,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1433.292924174,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 54-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1433.292932947,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1782.257091935,"data":"[  1738.3s] 3 TabM F1=0.7860 sub=0.7816 train=349s\n"}
+,{"stream_name":"stdout","time":1782.340570588,"data":"[  1738.4s] 3 fit RealMLP\n"}
+,{"stream_name":"stderr","time":1782.824058294,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":1793.419184092,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":1793.515171881,"data":"[  1749.6s] 3 RealMLP F1=0.7432 sub=0.7283 train=11s\n"}
+,{"stream_name":"stdout","time":1793.727640815,"data":"[  1749.8s] 4 fit XGBoost\n"}
+,{"stream_name":"stdout","time":1826.214354312,"data":"[  1782.3s] 4 XGBoost F1=0.7822 sub=0.7710 train=27s\n"}
+,{"stream_name":"stdout","time":1826.223882195,"data":"[  1782.3s] 4 fit CatBoost\n"}
+,{"stream_name":"stdout","time":1910.981302383,"data":"[  1867.1s] 4 CatBoost F1=0.7810 sub=0.7631 train=84s\n"}
+,{"stream_name":"stdout","time":1911.005896072,"data":"[  1867.1s] 4 fit MLP\n"}
+,{"stream_name":"stdout","time":1918.59993257,"data":"[  1874.7s] 4 MLP F1=0.7486 sub=0.7334 train=7s\n"}
+,{"stream_name":"stdout","time":1918.628377984,"data":"[  1874.7s] 4 fit EarlyExit-DNN\n"}
+,{"stream_name":"stdout","time":1933.508346792,"data":"[  1889.6s] 4 EarlyExit-DNN F1=0.7380 sub=0.7283 train=15s\n"}
+,{"stream_name":"stdout","time":1933.542197154,"data":"[  1889.6s] 4 fit TabM\n"}
+,{"stream_name":"stderr","time":1934.337197172,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 5-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.337248793,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.337669662,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 12-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.337702376,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.338015407,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 16-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.338032579,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.338671452,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 28-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.338688213,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.338887244,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 29-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.338900602,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.339120361,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 30-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.339149994,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.339385095,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 31-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.33939981,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1934.340368865,"data":"/usr/local/lib/python3.13/dist-packages/rtdl_num_embeddings.py:340: UserWarning: The 54-th feature has just two bin edges, which means only one bin. Strictly speaking, using a single bin for the piecewise-linear encoding should not break anything, but it is the same as using sklearn.preprocessing.MinMaxScaler\n"}
+,{"stream_name":"stderr","time":1934.340383266,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":2244.65684473,"data":"[  2200.7s] 4 TabM F1=0.7897 sub=0.7807 train=310s\n"}
+,{"stream_name":"stdout","time":2244.735588602,"data":"[  2200.8s] 4 fit RealMLP\n"}
+,{"stream_name":"stderr","time":2245.197005615,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":2255.837113542,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":2255.941001671,"data":"[  2212.0s] 4 RealMLP F1=0.7379 sub=0.7258 train=11s\n"}
+,{"stream_name":"stdout","time":2255.994586492,"data":"[  2212.1s] done\n"}
+,{"stream_name":"stderr","time":2261.704764026,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2261.704793925,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2261.907991027,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2261.908016633,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2262.633309642,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2263.123084398,"data":"[NbConvertApp] Writing 327862 bytes to __results__.html\n"}
+]
