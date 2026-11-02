@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":13.326967369,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":72.215306434,"data":"[    14.6s] 0 loaded TabM {'agreement_with_stage_g': 1.0}\n"}
+,{"stream_name":"stdout","time":72.379326393,"data":"[    14.8s] 0 benchmark ['TabM']\n"}
+,{"stream_name":"stdout","time":82.972441202,"data":"[    25.3s] bench round 1 of 3\n"}
+,{"stream_name":"stdout","time":93.569443298,"data":"[    35.9s] bench round 2 of 3\n"}
+,{"stream_name":"stdout","time":104.138778939,"data":"[    46.5s] bench round 3 of 3\n"}
+,{"stream_name":"stdout","time":104.139592668,"data":"[    46.5s] 0 TabM 1213.96 us/flow  b1 2145.4 us\n"}
+,{"stream_name":"stdout","time":114.747851992,"data":"[    57.1s] bench round 1 of 3\n"}
+,{"stream_name":"stdout","time":125.312022221,"data":"[    67.7s] bench round 2 of 3\n"}
+,{"stream_name":"stdout","time":135.932813876,"data":"[    78.3s] bench round 3 of 3\n"}
+,{"stream_name":"stdout","time":135.933569948,"data":"[    78.3s] 0 TabM natural mix 1215.73 us/flow\n"}
+,{"stream_name":"stdout","time":135.934061438,"data":"[    78.3s] 0 done\n"}
+,{"stream_name":"stdout","time":135.936415344,"data":"[    78.3s] done\n"}
+,{"stream_name":"stderr","time":140.347774663,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":140.347808213,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":140.635076861,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":140.635127445,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":141.577591185,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":142.168710799,"data":"[NbConvertApp] Writing 333678 bytes to __results__.html\n"}
+]
