@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {"dataset": "ciciot2023", "pool_mode": "native"},
+    {"dataset": "ciciomt2024", "pool_mode": "merge"}
+  ],
+  "references": {
+    "ciciot2023": {"n_estimators": 300, "lr": 0.2, "max_depth": 8, "early": 50},
+    "ciciomt2024": {"n_estimators": 4000, "lr": 0.2, "max_depth": 8, "early": 50}
+  },
+  "lr": 0.2,
+  "max_depth": 8,
+  "variants": {
+    "scratch": {"kind": "scratch"},
+    "warm100": {"kind": "warm", "prefix": 100}
+  },
+  "stages": [25, 50, 75, 100, 150, 200, 250, 300, 400, 500],
+  "screener": {"depth": 30, "min_leaf": 5},
+  "budgets": {"delta": 0.05, "eps_miss": 0.001, "eps_cons": 0.01, "eps_recall": 0.01}
+}

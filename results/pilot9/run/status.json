@@ -2,9 +2,32 @@
   "experiment": "pilot9",
   "kernel": "bkiani86/kr-pilot9",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot9",
-  "status": "running",
-  "status_output": "bkiani86/kr-pilot9 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-11-02T05:17:34+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-pilot9 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-11-02T05:21:54+00:00",
+  "files": [
+    {
+      "file": "exp/pilot9_config.json",
+      "bytes": 640
+    },
+    {
+      "file": "kr-pilot9.log",
+      "bytes": 18564
+    },
+    {
+      "file": "pilot9/ciciomt2024_merge.json",
+      "bytes": 9346
+    },
+    {
+      "file": "pilot9/ciciot2023_native.json",
+      "bytes": 15967
+    },
+    {
+      "file": "pilot9/environment.json",
+      "bytes": 450
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading pilot9_config.json to fetched/pilot9/kaggle_output/exp\n\nOutput file downloaded to fetched/pilot9/kaggle_output/exp/pilot9_config.json\nDownloading ciciomt2024_merge.json to fetched/pilot9/kaggle_output/pilot9\n\nOutput file downloaded to fetched/pilot9/kaggle_output/pilot9/ciciomt2024_merge.json\nDownloading ciciot2023_native.json to fetched/pilot9/kaggle_output/pilot9\n\nOutput file downloaded to fetched/pilot9/kaggle_output/pilot9/ciciot2023_native.json\nDownloading environment.json to fetched/pilot9/kaggle_output/pilot9\n\nOutput file downloaded to fetched/pilot9/kaggle_output/pilot9/environment.json\nKernel log downloaded to fetched/pilot9/kaggle_output/kr-pilot9.log \n\n  0%|          | 0.00/640 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 640/640 [00:00<00:00, 3.79MB/s]\n\n  0%|          | 0.00/9.13k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9.13k/9.13k [00:00<00:00, 42.7MB/s]\n\n  0%|          | 0.00/15.6k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 15.6k/15.6k [00:00<00:00, 1.63MB/s]\n\n  0%|          | 0.00/450 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 450/450 [00:00<00:00, 3.66MB/s]"
 }
