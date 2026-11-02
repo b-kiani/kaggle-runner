@@ -1,0 +1,26 @@
+{
+  "experiment": "c-ciciot2023-s2",
+  "kernel": "bkiani86/kr-c-ciciot2023-s2",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-c-ciciot2023-s2",
+  "accelerator": "cpu",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-c-ciciot2023-s2",
+  "metadata": {
+    "id": "bkiani86/kr-c-ciciot2023-s2",
+    "title": "kr-c-ciciot2023-s2",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-data",
+      "bkiani86/kr-g-ciciot2023",
+      "bkiani86/kr-o-ciciot2023"
+    ],
+    "model_sources": []
+  }
+}
