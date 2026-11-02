@@ -2,9 +2,60 @@
   "experiment": "o-ciciot2023",
   "kernel": "bkiani86/kr-o-ciciot2023",
   "url": "https://www.kaggle.com/code/bkiani86/kr-o-ciciot2023",
-  "status": "running",
-  "status_output": "bkiani86/kr-o-ciciot2023 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-11-02T07:47:11+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-o-ciciot2023 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-11-02T07:58:05+00:00",
+  "files": [
+    {
+      "file": "ciciot2023/seed0/g_results.json",
+      "bytes": 100134
+    },
+    {
+      "file": "ciciot2023/seed0/g_run_info.json",
+      "bytes": 2658
+    },
+    {
+      "file": "ciciot2023/seed1/g_results.json",
+      "bytes": 99628
+    },
+    {
+      "file": "ciciot2023/seed1/g_run_info.json",
+      "bytes": 2658
+    },
+    {
+      "file": "ciciot2023/seed2/g_results.json",
+      "bytes": 99786
+    },
+    {
+      "file": "ciciot2023/seed2/g_run_info.json",
+      "bytes": 2658
+    },
+    {
+      "file": "ciciot2023/seed3/g_results.json",
+      "bytes": 99817
+    },
+    {
+      "file": "ciciot2023/seed3/g_run_info.json",
+      "bytes": 2658
+    },
+    {
+      "file": "ciciot2023/seed4/g_results.json",
+      "bytes": 99883
+    },
+    {
+      "file": "ciciot2023/seed4/g_run_info.json",
+      "bytes": 2658
+    },
+    {
+      "file": "exp/gstage_config.json",
+      "bytes": 1411
+    },
+    {
+      "file": "kr-o-ciciot2023.log",
+      "bytes": 4046
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading g_results.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed0\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed0/g_results.json\nDownloading g_run_info.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed0\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed0/g_run_info.json\nDownloading g_results.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed1\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed1/g_results.json\nDownloading g_run_info.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed1\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed1/g_run_info.json\nDownloading g_results.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed2\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed2/g_results.json\nDownloading g_run_info.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed2\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed2/g_run_info.json\nDownloading g_results.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed3\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed3/g_results.json\nDownloading g_run_info.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed3\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed3/g_run_info.json\nDownloading g_results.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed4\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed4/g_results.json\nDownloading g_run_info.json to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed4\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/ciciot2023/seed4/g_run_info.json\nDownloading gstage_config.json to fetched/o-ciciot2023/kaggle_output/exp\n\nOutput file downloaded to fetched/o-ciciot2023/kaggle_output/exp/gstage_config.json\nKernel log downloaded to fetched/o-ciciot2023/kaggle_output/kr-o-ciciot2023.log \n\n  0%|          | 0.00/97.8k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.8k/97.8k [00:00<00:00, 48.7MB/s]\n\n  0%|          | 0.00/2.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60k/2.60k [00:00<00:00, 16.3MB/s]\n\n  0%|          | 0.00/97.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.3k/97.3k [00:00<00:00, 1.56MB/s]\n\n  0%|          | 0.00/2.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60k/2.60k [00:00<00:00, 15.5MB/s]\n\n  0%|          | 0.00/97.4k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.4k/97.4k [00:00<00:00, 1.59MB/s]\n\n  0%|          | 0.00/2.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60k/2.60k [00:00<00:00, 15.8MB/s]\n\n  0%|          | 0.00/97.5k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.5k/97.5k [00:00<00:00, 985kB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.5k/97.5k [00:00<00:00, 983kB/s]\n\n  0%|          | 0.00/2.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60k/2.60k [00:00<00:00, 17.3MB/s]\n\n  0%|          | 0.00/97.5k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 97.5k/97.5k [00:00<00:00, 1.43MB/s]\n\n  0%|          | 0.00/2.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60k/2.60k [00:00<00:00, 17.7MB/s]\n\n  0%|          | 0.00/1.38k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.38k/1.38k [00:00<00:00, 9.70MB/s]"
 }

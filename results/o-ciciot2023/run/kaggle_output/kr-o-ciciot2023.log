@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":15.350105704,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":60.944555404,"data":"[     6.7s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":162.447794465,"data":"[   108.2s] 0 XGBvec F1=0.7289 sub=0.7018 train=90s\n"}
+,{"stream_name":"stdout","time":252.700433357,"data":"[   198.4s] 0 ours certified exit=0.783 F1=0.7344 (reference slow path 0.7280, reference 0.7289) specialist rounds=300 start=A:attack_first\n"}
+,{"stream_name":"stdout","time":293.059206207,"data":"[   238.8s] 0 ours certified_secure exit=0.783 F1=0.7344 (reference slow path 0.7280, reference 0.7289) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":297.510372074,"data":"[   243.3s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":403.64002104,"data":"[   349.4s] 1 XGBvec F1=0.7300 sub=0.7133 train=94s\n"}
+,{"stream_name":"stdout","time":495.682443515,"data":"[   441.4s] 1 ours certified exit=0.772 F1=0.7358 (reference slow path 0.7294, reference 0.7300) specialist rounds=300 start=A:attack_first\n"}
+,{"stream_name":"stdout","time":537.487291189,"data":"[   483.2s] 1 ours certified_secure exit=0.772 F1=0.7358 (reference slow path 0.7294, reference 0.7300) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":541.830142828,"data":"[   487.6s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":647.782320485,"data":"[   593.5s] 2 XGBvec F1=0.7309 sub=0.7099 train=94s\n"}
+,{"stream_name":"stdout","time":737.687102281,"data":"[   683.4s] 2 ours certified exit=0.775 F1=0.7359 (reference slow path 0.7300, reference 0.7309) specialist rounds=300 start=A:attack_first\n"}
+,{"stream_name":"stdout","time":778.780832557,"data":"[   724.5s] 2 ours certified_secure exit=0.775 F1=0.7359 (reference slow path 0.7300, reference 0.7309) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":783.071160933,"data":"[   728.8s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":889.854934794,"data":"[   835.6s] 3 XGBvec F1=0.7288 sub=0.7031 train=95s\n"}
+,{"stream_name":"stdout","time":980.975863096,"data":"[   926.7s] 3 ours certified exit=0.771 F1=0.7323 (reference slow path 0.7282, reference 0.7288) specialist rounds=300 start=A:attack_first\n"}
+,{"stream_name":"stdout","time":1022.592790142,"data":"[   968.3s] 3 ours certified_secure exit=0.771 F1=0.7323 (reference slow path 0.7282, reference 0.7288) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":1026.852385359,"data":"[   972.6s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":1132.048820202,"data":"[  1077.8s] 4 XGBvec F1=0.7315 sub=0.7091 train=93s\n"}
+,{"stream_name":"stdout","time":1221.755482444,"data":"[  1167.5s] 4 ours certified exit=0.787 F1=0.7352 (reference slow path 0.7305, reference 0.7315) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":1261.921394652,"data":"[  1207.7s] 4 ours certified_secure exit=0.785 F1=0.7361 (reference slow path 0.7303, reference 0.7315) specialist rounds=300 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":1261.948250725,"data":"[  1207.7s] done\n"}
+,{"stream_name":"stderr","time":1269.030505904,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1269.030536501,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1269.271215817,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1269.271243522,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1270.021427455,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1270.507236197,"data":"[NbConvertApp] Writing 328070 bytes to __results__.html\n"}
+]
