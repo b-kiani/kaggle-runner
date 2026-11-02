@@ -2,9 +2,36 @@
   "experiment": "pilot8",
   "kernel": "bkiani86/kr-pilot8",
   "url": "https://www.kaggle.com/code/bkiani86/kr-pilot8",
-  "status": "unknown",
-  "status_output": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'",
-  "checked_at": "2026-11-02T05:04:57+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-pilot8 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-11-02T05:05:45+00:00",
+  "files": [
+    {
+      "file": "exp/pilot8_config.json",
+      "bytes": 697
+    },
+    {
+      "file": "kr-pilot8.log",
+      "bytes": 44856
+    },
+    {
+      "file": "pilot8/ciciiot2025_native.json",
+      "bytes": 11945
+    },
+    {
+      "file": "pilot8/ciciomt2024_merge.json",
+      "bytes": 19871
+    },
+    {
+      "file": "pilot8/ciciot2023_native.json",
+      "bytes": 33716
+    },
+    {
+      "file": "pilot8/environment.json",
+      "bytes": 450
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading pilot8_config.json to fetched/pilot8/kaggle_output/exp\n\nOutput file downloaded to fetched/pilot8/kaggle_output/exp/pilot8_config.json\nDownloading ciciiot2025_native.json to fetched/pilot8/kaggle_output/pilot8\n\nOutput file downloaded to fetched/pilot8/kaggle_output/pilot8/ciciiot2025_native.json\nDownloading ciciomt2024_merge.json to fetched/pilot8/kaggle_output/pilot8\n\nOutput file downloaded to fetched/pilot8/kaggle_output/pilot8/ciciomt2024_merge.json\nDownloading ciciot2023_native.json to fetched/pilot8/kaggle_output/pilot8\n\nOutput file downloaded to fetched/pilot8/kaggle_output/pilot8/ciciot2023_native.json\nDownloading environment.json to fetched/pilot8/kaggle_output/pilot8\n\nOutput file downloaded to fetched/pilot8/kaggle_output/pilot8/environment.json\nKernel log downloaded to fetched/pilot8/kaggle_output/kr-pilot8.log \n\n  0%|          | 0.00/697 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 697/697 [00:00<00:00, 4.22MB/s]\n\n  0%|          | 0.00/11.7k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11.7k/11.7k [00:00<00:00, 44.7MB/s]\n\n  0%|          | 0.00/19.4k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19.4k/19.4k [00:00<00:00, 63.5MB/s]\n\n  0%|          | 0.00/32.9k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32.9k/32.9k [00:00<00:00, 39.3MB/s]\n\n  0%|          | 0.00/450 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 450/450 [00:00<00:00, 2.89MB/s]"
 }
