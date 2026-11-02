@@ -1,0 +1,10 @@
+{
+  "experiment": "t-ciciomt2024",
+  "kernel": "bkiani86/kr-t-ciciomt2024",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-t-ciciomt2024",
+  "status": "unknown",
+  "status_output": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'",
+  "checked_at": "2026-11-02T05:04:25+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
