@@ -1,0 +1,151 @@
+{
+  "dataset": "ciciiot2025",
+  "seeds": [
+    0
+  ],
+  "pool_mode": "native",
+  "weighting": "none",
+  "test_sub_per_class": 100,
+  "caps": null,
+  "cpu_models": [
+    "DecisionTree",
+    "LightGBM",
+    "RandomForest",
+    "TwoStage-DT-Ens"
+  ],
+  "loaded_models": [
+    "XGBvec",
+    "XGBoost",
+    "CatBoost",
+    "MLP",
+    "EarlyExit-DNN",
+    "TabM"
+  ],
+  "realmlp_twin": {
+    "batch_size": 1024
+  },
+  "model_kwargs": {
+    "XGBoost": {
+      "n_estimators": 3000,
+      "lr": 0.1,
+      "max_depth": 8,
+      "early": 100
+    },
+    "CatBoost": {
+      "iterations": 6000,
+      "lr": 0.1,
+      "depth": 8,
+      "early": 200
+    },
+    "LightGBM": {
+      "n_estimators": 3000,
+      "lr": 0.1,
+      "early": 100
+    },
+    "RealMLP": {
+      "n_epochs": 20,
+      "batch_size": 1024
+    },
+    "XGBvec": {
+      "n_estimators": 4000,
+      "lr": 0.1,
+      "max_depth": 8,
+      "early": 50
+    }
+  },
+  "bench": {
+    "rounds": 3,
+    "n_single": 300,
+    "n_batches": 21
+  },
+  "ours": {
+    "expert": "XGBvec",
+    "depth": 30,
+    "min_leaf": 5,
+    "budgets": {
+      "delta": 0.05,
+      "eps_miss": 0.001,
+      "eps_cons": 0.01,
+      "eps_recall": 0.01
+    },
+    "order": "multi",
+    "ablations": true,
+    "depth_sweep": [
+      20,
+      40
+    ],
+    "validation": {
+      "R": 200,
+      "n_cal": [
+        20000,
+        "default"
+      ]
+    },
+    "sweep_eps_cons": [
+      0.0025,
+      0.005,
+      0.02,
+      0.05
+    ],
+    "sweep_delta": [
+      0.01,
+      0.1,
+      0.2
+    ],
+    "cal_sizes": [
+      1000,
+      2000,
+      5000,
+      10000,
+      20000,
+      50000,
+      100000,
+      200000
+    ],
+    "recal_n": [
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      20000
+    ],
+    "rules_top": 25,
+    "evasion": {
+      "n": 2000,
+      "taus": [
+        0,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "k_nearest": 10
+    },
+    "starts": [
+      [
+        "A",
+        "feasible_budget"
+      ],
+      [
+        "A",
+        "attack_first"
+      ],
+      [
+        "A",
+        "feasible_agreement"
+      ],
+      [
+        "B1",
+        "feasible_budget"
+      ],
+      [
+        "B1",
+        "feasible_agreement"
+      ]
+    ]
+  }
+}
