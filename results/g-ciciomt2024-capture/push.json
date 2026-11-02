@@ -1,0 +1,25 @@
+{
+  "experiment": "g-ciciomt2024-capture",
+  "kernel": "bkiani86/kr-g-ciciomt2024-capture",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-g-ciciomt2024-capture",
+  "accelerator": "NvidiaTeslaT4",
+  "ok": false,
+  "cli_output": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "metadata": {
+    "id": "bkiani86/kr-g-ciciomt2024-capture",
+    "title": "kr-g-ciciomt2024-capture",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-data"
+    ],
+    "model_sources": [],
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}
