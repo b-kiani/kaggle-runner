@@ -60,8 +60,13 @@ def main():
     for ds in a.datasets:
         base = {"dataset": ds, "seeds": S["seeds"], "pool_mode": POOL[ds], "weighting": S["weighting"],
                 "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps")}
-        g = {**base, "models": S["g_models"], "model_kwargs": kwargs_for(ds), "ours_g": ours_g_for(ds)}
+        # stage G (GPU baselines) and stage O (GPU part of ours: reference, screener, certification,
+        # specialists) are separate kernels so the baselines can start while ours is still being finalised
+        ref = ours_for(ds)["expert"]
+        g = {**base, "models": [m for m in S["g_models"] if m != ref], "model_kwargs": kwargs_for(ds)}
         mk("gstage", f"g-{ds}{sfx}", g, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
+        o = {**base, "models": [ref], "model_kwargs": kwargs_for(ds), "ours_g": ours_g_for(ds)}
+        mk("gstage", f"o-{ds}{sfx}", o, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         t = {**base, "seeds": S.get("tabpfn_seeds", S["seeds"]), "kwargs": S["tabpfn"]}
         mk("tabpfn", f"t-{ds}{sfx}", t, {"accelerator": "NvidiaTeslaT4", "kernels": [PREP[ds]]})
         # stage C: one CPU kernel per seed (each reads the dataset's stage-G output)
@@ -71,7 +76,8 @@ def main():
                  "bench": S["bench"], "ours": ours_for(ds)}
             c["realmlp_twin"] = {k: v for k, v in c["realmlp_twin"].items() if k != "n_epochs"}
             mk("cstage", f"c-{ds}{sfx}-s{seed}", c, {"accelerator": "cpu",
-                                                     "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}"],
+                                                     "kernels": [PREP[ds], f"bkiani86/kr-g-{ds}{sfx}",
+                                                                 f"bkiani86/kr-o-{ds}{sfx}"],
                                                      "fetch_pattern": r".*\.(json|csv|txt|log|md|npz)$"})
     if a.capture:
         make_capture_split(sfx)

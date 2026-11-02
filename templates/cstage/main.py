@@ -52,9 +52,13 @@ def g_model_path(seed, name):
 
 
 def g_preds(seed):
+    """Test predictions saved by every attached GPU stage (baselines and the reference expert), merged."""
     hits = glob.glob(f"/kaggle/input/**/{DS}/seed{seed}/g_preds.npz", recursive=True) + \
         glob.glob(f"g_out/{DS}/seed{seed}/g_preds.npz")
-    return dict(np.load(hits[0])) if hits else {}
+    out = {}
+    for h in hits:
+        out.update(dict(np.load(h)))
+    return out
 
 
 def ours_artifacts(seed):

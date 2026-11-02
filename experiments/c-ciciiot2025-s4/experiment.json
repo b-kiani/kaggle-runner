@@ -7,7 +7,8 @@
   "timeout_seconds": 43200,
   "kernels": [
     "bkiani86/kr-prep-ciciiot2025",
-    "bkiani86/kr-g-ciciiot2025"
+    "bkiani86/kr-g-ciciiot2025",
+    "bkiani86/kr-o-ciciiot2025"
   ],
   "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$"
 }
