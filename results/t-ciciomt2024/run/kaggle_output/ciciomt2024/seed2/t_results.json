@@ -1,0 +1,139 @@
+{
+  "fit_seconds": 0.06630563735961914,
+  "predict_seconds": 373.95923352241516,
+  "n_sub": 1900,
+  "predict_mode": "single_call",
+  "us_per_flow_gpu": 196820.64922232376,
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "context": 10000,
+  "n_estimators": 4,
+  "version": "/root/.cache/tabpfn/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "report_sub": {
+    "n": 1900,
+    "accuracy": 0.7763157894736842,
+    "macro_f1": 0.7730994775204575,
+    "weighted_f1": 0.7730994775204576,
+    "balanced_accuracy": 0.7763157894736842,
+    "mcc": 0.7649309784426123,
+    "per_class": {
+      "Benign": {
+        "precision": 0.5652173913043478,
+        "recall": 0.91,
+        "f1": 0.6973180076628352,
+        "support": 100
+      },
+      "ARP_Spoofing": {
+        "precision": 0.7222222222222222,
+        "recall": 0.65,
+        "f1": 0.6842105263157895,
+        "support": 100
+      },
+      "MQTT-DDoS-Connect_Flood": {
+        "precision": 0.8712871287128713,
+        "recall": 0.88,
+        "f1": 0.8756218905472637,
+        "support": 100
+      },
+      "MQTT-DDoS-Publish_Flood": {
+        "precision": 0.7476635514018691,
+        "recall": 0.8,
+        "f1": 0.7729468599033816,
+        "support": 100
+      },
+      "MQTT-DoS-Connect_Flood": {
+        "precision": 0.875,
+        "recall": 0.84,
+        "f1": 0.8571428571428571,
+        "support": 100
+      },
+      "MQTT-DoS-Publish_Flood": {
+        "precision": 0.8260869565217391,
+        "recall": 0.76,
+        "f1": 0.7916666666666666,
+        "support": 100
+      },
+      "MQTT-Malformed_Data": {
+        "precision": 0.7981651376146789,
+        "recall": 0.87,
+        "f1": 0.8325358851674641,
+        "support": 100
+      },
+      "Recon-OS_Scan": {
+        "precision": 0.5362318840579711,
+        "recall": 0.37,
+        "f1": 0.4378698224852071,
+        "support": 100
+      },
+      "Recon-Ping_Sweep": {
+        "precision": 0.9318181818181818,
+        "recall": 0.82,
+        "f1": 0.8723404255319149,
+        "support": 100
+      },
+      "Recon-Port_Scan": {
+        "precision": 0.5683453237410072,
+        "recall": 0.79,
+        "f1": 0.6610878661087866,
+        "support": 100
+      },
+      "Recon-VulScan": {
+        "precision": 0.7592592592592593,
+        "recall": 0.41,
+        "f1": 0.5324675324675324,
+        "support": 100
+      },
+      "TCP_IP-DDoS-ICMP": {
+        "precision": 0.8064516129032258,
+        "recall": 0.75,
+        "f1": 0.7772020725388601,
+        "support": 100
+      },
+      "TCP_IP-DDoS-SYN": {
+        "precision": 0.8210526315789474,
+        "recall": 0.78,
+        "f1": 0.8,
+        "support": 100
+      },
+      "TCP_IP-DDoS-TCP": {
+        "precision": 0.9411764705882353,
+        "recall": 0.8,
+        "f1": 0.8648648648648649,
+        "support": 100
+      },
+      "TCP_IP-DDoS-UDP": {
+        "precision": 0.8888888888888888,
+        "recall": 0.88,
+        "f1": 0.8844221105527639,
+        "support": 100
+      },
+      "TCP_IP-DoS-ICMP": {
+        "precision": 0.7596153846153846,
+        "recall": 0.79,
+        "f1": 0.7745098039215687,
+        "support": 100
+      },
+      "TCP_IP-DoS-SYN": {
+        "precision": 0.7904761904761904,
+        "recall": 0.83,
+        "f1": 0.8097560975609757,
+        "support": 100
+      },
+      "TCP_IP-DoS-TCP": {
+        "precision": 0.8245614035087719,
+        "recall": 0.94,
+        "f1": 0.8785046728971962,
+        "support": 100
+      },
+      "TCP_IP-DoS-UDP": {
+        "precision": 0.8888888888888888,
+        "recall": 0.88,
+        "f1": 0.8844221105527639,
+        "support": 100
+      }
+    },
+    "benign_fpr": 0.09,
+    "attack_detection_rate": 0.9611111111111111,
+    "attack_miss_rate": 0.03888888888888886
+  }
+}

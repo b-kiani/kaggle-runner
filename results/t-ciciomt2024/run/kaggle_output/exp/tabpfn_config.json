@@ -1,0 +1,16 @@
+{
+  "dataset": "ciciomt2024",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pool_mode": "merge",
+  "weighting": "none",
+  "test_sub_per_class": 100,
+  "caps": null,
+  "kwargs": {
+    "context": 10000,
+    "n_estimators": 4
+  }
+}

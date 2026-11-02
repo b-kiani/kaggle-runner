@@ -2,9 +2,44 @@
   "experiment": "t-ciciomt2024",
   "kernel": "bkiani86/kr-t-ciciomt2024",
   "url": "https://www.kaggle.com/code/bkiani86/kr-t-ciciomt2024",
-  "status": "unknown",
-  "status_output": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'",
-  "checked_at": "2026-11-02T05:04:25+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-t-ciciomt2024 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-11-02T05:06:44+00:00",
+  "files": [
+    {
+      "file": "ciciomt2024/seed0/t_results.json",
+      "bytes": 3684
+    },
+    {
+      "file": "ciciomt2024/seed0/t_run_info.json",
+      "bytes": 771
+    },
+    {
+      "file": "ciciomt2024/seed1/t_results.json",
+      "bytes": 3652
+    },
+    {
+      "file": "ciciomt2024/seed1/t_run_info.json",
+      "bytes": 771
+    },
+    {
+      "file": "ciciomt2024/seed2/t_results.json",
+      "bytes": 3690
+    },
+    {
+      "file": "ciciomt2024/seed2/t_run_info.json",
+      "bytes": 771
+    },
+    {
+      "file": "exp/tabpfn_config.json",
+      "bytes": 223
+    },
+    {
+      "file": "kr-t-ciciomt2024.log",
+      "bytes": 1800
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading t_results.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed0\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed0/t_results.json\nDownloading t_run_info.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed0\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed0/t_run_info.json\nDownloading t_results.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed1\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed1/t_results.json\nDownloading t_run_info.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed1\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed1/t_run_info.json\nDownloading t_results.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed2\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed2/t_results.json\nDownloading t_run_info.json to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed2\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/ciciomt2024/seed2/t_run_info.json\nDownloading tabpfn_config.json to fetched/t-ciciomt2024/kaggle_output/exp\n\nOutput file downloaded to fetched/t-ciciomt2024/kaggle_output/exp/tabpfn_config.json\nKernel log downloaded to fetched/t-ciciomt2024/kaggle_output/kr-t-ciciomt2024.log \n\n  0%|          | 0.00/3.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.60k/3.60k [00:00<00:00, 16.7MB/s]\n\n  0%|          | 0.00/771 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 771/771 [00:00<00:00, 4.73MB/s]\n\n  0%|          | 0.00/3.57k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.57k/3.57k [00:00<00:00, 19.7MB/s]\n\n  0%|          | 0.00/771 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 771/771 [00:00<00:00, 4.52MB/s]\n\n  0%|          | 0.00/3.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.60k/3.60k [00:00<00:00, 19.8MB/s]\n\n  0%|          | 0.00/771 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 771/771 [00:00<00:00, 3.99MB/s]\n\n  0%|          | 0.00/223 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 223/223 [00:00<00:00, 1.55MB/s]"
 }

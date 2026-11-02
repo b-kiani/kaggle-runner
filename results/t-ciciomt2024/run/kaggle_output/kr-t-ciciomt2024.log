@@ -1,0 +1,14 @@
+[{"stream_name":"stdout","time":0.787703817,"data":"pip install ['tabpfn', 'tabpfn-extensions']\n"}
+,{"stream_name":"stderr","time":27.176974383,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":27.177018188,"data":"WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":407.285276307,"data":"[   386.3s] 0 TabPFN-v2 sub F1=0.7939 198076 us/flow (376s for 1900)\n"}
+,{"stream_name":"stdout","time":787.522419945,"data":"[   766.5s] 1 TabPFN-v2 sub F1=0.8083 199243 us/flow (379s for 1900)\n"}
+,{"stream_name":"stdout","time":1163.105353702,"data":"[  1142.1s] 2 TabPFN-v2 sub F1=0.7731 196821 us/flow (374s for 1900)\n"}
+,{"stream_name":"stdout","time":1163.107771415,"data":"[  1142.1s] done\n"}
+,{"stream_name":"stderr","time":1168.810616148,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1168.810672808,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1169.029058801,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1169.029085863,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1169.808978518,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1170.341376142,"data":"[NbConvertApp] Writing 324714 bytes to __results__.html\n"}
+]
