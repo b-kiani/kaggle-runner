@@ -46,6 +46,19 @@ def _find(root, stage, ds, seed, fname):
     return None
 
 
+RERUNS = ["tabm"]   # baselines re-run after a fix: g-<ds>-<tag> (fit) and c-<ds>-<tag>-s<seed> (timing)
+
+
+def _load_rerun(root, stage, ds, seed, fname):
+    """Results of re-run baselines; a re-run entry replaces the failed one of the main run."""
+    out = {}
+    for tag in RERUNS:
+        nm = f"{stage}-{ds}-{tag}{SUFFIX}" + (f"-s{seed}" if stage == "c" else "")
+        d = _load(os.path.join(root, nm, "run", "kaggle_output", ds, f"seed{seed}", fname))
+        out.update({k: v for k, v in (d or {}).items() if isinstance(v, dict) and "error" not in v})
+    return out
+
+
 def _metrics(rep, prefix=""):
     if not rep:
         return {}
@@ -63,6 +76,11 @@ def collect(root):
             if go:
                 g = {**(g or {}), **{k: v for k, v in go.items() if k != "Ours"}}
             c = _load(_find(root, "c", ds, seed, "c_results.json") or "")
+            g_re, c_re = _load_rerun(root, "g", ds, seed, "g_results.json"), _load_rerun(root, "c", ds, seed, "c_results.json")
+            if g_re:
+                g = {**(g or {}), **g_re}
+            if c_re:
+                c = {**(c or {}), **c_re}
             o = _load(_find(root, "c", ds, seed, "ours.json") or "")
             t = _load(_find(root, "t", ds, seed, "t_results.json") or "")
             if not (g or c or o or t):

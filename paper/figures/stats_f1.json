@@ -1,0 +1,114 @@
+{
+  "n_blocks": 12,
+  "k": 11,
+  "avg_rank": {
+    "Ours": 1.5,
+    "XGBoost": 3.0,
+    "CatBoost": 3.0,
+    "TabM": 3.25,
+    "RandomForest": 5.0,
+    "RealMLP": 6.666666666666667,
+    "MLP": 7.583333333333333,
+    "EarlyExit-DNN": 8.5,
+    "LightGBM": 8.916666666666666,
+    "DecisionTree": 9.166666666666666,
+    "TwoStage-DT-Ens": 9.416666666666666
+  },
+  "friedman_chi2": 94.06060606060612,
+  "friedman_p": 8.356204608057069e-16,
+  "iman_davenport_F": 39.88785046728984,
+  "iman_davenport_p": 0.0,
+  "cd_0.05": 4.358546604087192,
+  "wilcoxon_vs_ours": {
+    "XGBoost": {
+      "median_diff": 0.0022313704530042555,
+      "mean_diff": 0.003703563462158462,
+      "wins": 10,
+      "losses": 2,
+      "ties": 0,
+      "p": 0.02099609375,
+      "p_holm": 0.0419921875
+    },
+    "CatBoost": {
+      "median_diff": 0.0015323899507198036,
+      "mean_diff": 0.003975983603144245,
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "p": 0.0341796875,
+      "p_holm": 0.0419921875
+    },
+    "MLP": {
+      "median_diff": 0.03974912593352836,
+      "mean_diff": 0.04152001428428965,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "EarlyExit-DNN": {
+      "median_diff": 0.0463703432585143,
+      "mean_diff": 0.05162835990854872,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "RealMLP": {
+      "median_diff": 0.032447899520235246,
+      "mean_diff": 0.03566185155363139,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "DecisionTree": {
+      "median_diff": 0.05868465283407981,
+      "mean_diff": 0.05308948240271951,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "LightGBM": {
+      "median_diff": 0.042969099549378775,
+      "mean_diff": 0.06401951167251878,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "RandomForest": {
+      "median_diff": 0.028513373300188383,
+      "mean_diff": 0.020205024805658573,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "TwoStage-DT-Ens": {
+      "median_diff": 0.057776864526889626,
+      "mean_diff": 0.05422802287674663,
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.00048828125,
+      "p_holm": 0.0048828125
+    },
+    "TabM": {
+      "median_diff": 0.008883790981285555,
+      "mean_diff": 0.007816421651277689,
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "p": 0.00341796875,
+      "p_holm": 0.01025390625
+    }
+  }
+}
