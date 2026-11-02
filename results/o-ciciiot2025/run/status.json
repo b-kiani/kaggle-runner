@@ -4,7 +4,7 @@
   "url": "https://www.kaggle.com/code/bkiani86/kr-o-ciciiot2025",
   "status": "unknown",
   "status_output": "Cannot access kernel 'bkiani86/kr-o-ciciiot2025' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
-  "checked_at": "2026-11-02T05:46:01+00:00",
+  "checked_at": "2026-11-02T05:57:03+00:00",
   "files": [],
   "dropped_large_files": []
 }
