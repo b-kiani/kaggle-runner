@@ -1,0 +1,25 @@
+{
+  "experiment": "g-ciciot2023",
+  "kernel": "bkiani86/kr-g-ciciot2023",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-g-ciciot2023",
+  "accelerator": "NvidiaTeslaT4",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-g-ciciot2023",
+  "metadata": {
+    "id": "bkiani86/kr-g-ciciot2023",
+    "title": "kr-g-ciciot2023",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-data"
+    ],
+    "model_sources": [],
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}
