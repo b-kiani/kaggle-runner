@@ -3,8 +3,8 @@
   "kernel": "bkiani86/kr-c-ciciiot2025-s2",
   "url": "https://www.kaggle.com/code/bkiani86/kr-c-ciciiot2025-s2",
   "accelerator": "cpu",
-  "ok": false,
-  "cli_output": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-c-ciciiot2025-s2",
   "metadata": {
     "id": "bkiani86/kr-c-ciciiot2025-s2",
     "title": "kr-c-ciciiot2025-s2",
