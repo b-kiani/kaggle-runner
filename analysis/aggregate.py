@@ -59,6 +59,9 @@ def collect(root):
     for ds in DATASETS:
         for seed in range(10):
             g = _load(_find(root, "g", ds, seed, "g_results.json") or "")
+            go = _load(_find(root, "o", ds, seed, "g_results.json") or "")   # reference expert (stage O)
+            if go:
+                g = {**(g or {}), **{k: v for k, v in go.items() if k != "Ours"}}
             c = _load(_find(root, "c", ds, seed, "c_results.json") or "")
             o = _load(_find(root, "c", ds, seed, "ours.json") or "")
             t = _load(_find(root, "t", ds, seed, "t_results.json") or "")
@@ -177,6 +180,8 @@ def main():
         summary["criterion_per_dataset"] = {}
         for ds in ranks["dataset"].unique():
             r = ranks[ranks["dataset"] == ds]
+            if OURS not in set(r.dropna(subset=["rank_macro_f1"])["method"]):
+                continue
             summary["criterion_per_dataset"][ds] = criterion(r.groupby("method")["rank_macro_f1"].mean().dropna(),
                                                              r.groupby("method")["rank_us_per_flow"].mean().dropna())
     with open(os.path.join(a.out, "summary.json"), "w") as f:
