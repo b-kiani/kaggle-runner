@@ -156,11 +156,13 @@ KEYWORDS = ["Internet of Things", "intrusion detection", "risk control", "Learn-
 SUP = lambda t: f'<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t xml:space="preserve">{t}</w:t></w:r>'  # noqa: E731
 TXT = lambda t, b=False: f'<w:r>{"<w:rPr><w:b/></w:rPr>" if b else ""}<w:t xml:space="preserve">{t}</w:t></w:r>'  # noqa: E731
 TAB = '<w:r><w:tab/></w:r>'
-AUTHORS = (TXT("Behnam Kiani Kalejahi ") + SUP("1") + TXT(", Haythem Nakkas ") + SUP("2,") + TXT("*")
-           + TXT(" and Sajid Khan ") + SUP("1"))
+AUTHORS = (TXT("Behnam Kiani Kalejahi ") + SUP("1,2") + TXT(", Haythem Nakkas ") + SUP("3,") + TXT("*")
+           + TXT(", Sajid Khan ") + SUP("1") + TXT(" and Mohammad Javad Rajabi ") + SUP("2"))
 AFFIL = [SUP("1") + TAB + TXT("School of Engineering, Central Asian University, Tashkent, Uzbekistan; "
                               "[e-mail of B.K.K.]; [e-mail of S.K.]"),
-         SUP("2") + TAB + TXT("Department of Management Information Systems, College of Business Administration, "
+         SUP("2") + TAB + TXT("Faculty of Data Science and Information Technology, INTI International University, "
+                              "Nilai, Malaysia; [e-mail of M.J.R.]"),
+         SUP("3") + TAB + TXT("Department of Management Information Systems, College of Business Administration, "
                               "Prince Mohammad Bin Fahd University, P.O. Box 1664, Al Khobar 31952, Saudi Arabia"),
          TXT("*", True) + TAB + TXT("Correspondence: [e-mail of H.N.]")]
 M.front("Article", TITLE, AUTHORS, AFFIL, ABSTRACT, KEYWORDS)
@@ -907,7 +909,7 @@ M.p(f"{NAME} makes the shortcut in a cascaded IoT intrusion detector auditable. 
     "on gateway hardware.")
 
 # =========================================================================================== back matter
-M.back("Author Contributions:", "[Authors: assign the CRediT roles to B.K.K., H.N. and S.K.] "
+M.back("Author Contributions:", "[Authors: assign the CRediT roles to B.K.K., H.N., S.K. and M.J.R.] "
        "Conceptualization, X.X.; methodology, X.X.; software, X.X.; validation, X.X.; formal analysis, X.X.; "
        "investigation, X.X.; data curation, X.X.; writing—original draft preparation, X.X.; writing—review and "
        "editing, X.X.; visualization, X.X.; supervision, X.X. All authors have read and agreed to the published "
