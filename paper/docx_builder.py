@@ -295,7 +295,8 @@ class Manuscript:
             start = x.rfind("<w:p ", 0, first)
             last = x.index("Correspondence:")
             end = x.index("</w:p>", last) + len("</w:p>")
-            paras = "".join(f'<w:p><w:pPr><w:pStyle w:val="MDPI16affiliation"/></w:pPr>{self.runs(a_)}</w:p>' for a_ in affiliations)
+            paras = "".join(f'<w:p><w:pPr><w:pStyle w:val="MDPI16affiliation"/></w:pPr>'
+                            f'{a_ if a_.startswith("<w:r") else self.runs(a_)}</w:p>' for a_ in affiliations)
             x = x[:start] + paras + x[end:]
         # abstract
         i = x.index("A single paragraph of about 200 words maximum")

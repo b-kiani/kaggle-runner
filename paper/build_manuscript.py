@@ -153,7 +153,17 @@ ABSTRACT = (
 KEYWORDS = ["Internet of Things", "intrusion detection", "risk control", "Learn-then-Test", "cascade inference",
             "decision tree distillation", "lightweight detection", "trustworthy machine learning",
             "edge computing", "IoT security"]
-M.front("Article", TITLE, None, None, ABSTRACT, KEYWORDS)
+SUP = lambda t: f'<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t xml:space="preserve">{t}</w:t></w:r>'  # noqa: E731
+TXT = lambda t, b=False: f'<w:r>{"<w:rPr><w:b/></w:rPr>" if b else ""}<w:t xml:space="preserve">{t}</w:t></w:r>'  # noqa: E731
+TAB = '<w:r><w:tab/></w:r>'
+AUTHORS = (TXT("Behnam Kiani Kalejahi ") + SUP("1") + TXT(", Haythem Nakkas ") + SUP("2,") + TXT("*")
+           + TXT(" and Sajid Khan ") + SUP("1"))
+AFFIL = [SUP("1") + TAB + TXT("School of Engineering, Central Asian University, Tashkent, Uzbekistan; "
+                              "[e-mail of B.K.K.]; [e-mail of S.K.]"),
+         SUP("2") + TAB + TXT("Department of Management Information Systems, College of Business Administration, "
+                              "Prince Mohammad Bin Fahd University, P.O. Box 1664, Al Khobar 31952, Saudi Arabia"),
+         TXT("*", True) + TAB + TXT("Correspondence: [e-mail of H.N.]")]
+M.front("Article", TITLE, AUTHORS, AFFIL, ABSTRACT, KEYWORDS)
 
 # =========================================================================================== 1 Introduction
 M.h1("1. Introduction")
@@ -897,10 +907,11 @@ M.p(f"{NAME} makes the shortcut in a cascaded IoT intrusion detector auditable. 
     "on gateway hardware.")
 
 # =========================================================================================== back matter
-M.back("Author Contributions:", "[Authors: CRediT statement, e.g., Conceptualization, X.X.; methodology, X.X.; "
-       "software, X.X.; validation, X.X.; formal analysis, X.X.; investigation, X.X.; data curation, X.X.; "
-       "writing—original draft preparation, X.X.; writing—review and editing, X.X.; visualization, X.X.; "
-       "supervision, X.X. All authors have read and agreed to the published version of the manuscript.]", first=True)
+M.back("Author Contributions:", "[Authors: assign the CRediT roles to B.K.K., H.N. and S.K.] "
+       "Conceptualization, X.X.; methodology, X.X.; software, X.X.; validation, X.X.; formal analysis, X.X.; "
+       "investigation, X.X.; data curation, X.X.; writing—original draft preparation, X.X.; writing—review and "
+       "editing, X.X.; visualization, X.X.; supervision, X.X. All authors have read and agreed to the published "
+       "version of the manuscript.", first=True)
 M.back("Funding:", "[Authors: funding statement, or “This research received no external funding.”]")
 M.back("Data Availability Statement:", "The datasets analysed in this study are publicly available: "
        "CICIoT2023, CICIoMT2024 and CIC IIoT 2025 (DataSense) from the Canadian Institute for Cybersecurity, "
