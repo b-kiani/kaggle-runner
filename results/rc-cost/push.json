@@ -1,0 +1,29 @@
+{
+  "experiment": "rc-cost",
+  "kernel": "bkiani86/kr-rc-cost",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-rc-cost",
+  "accelerator": "NvidiaTeslaT4",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-rc-cost",
+  "metadata": {
+    "id": "bkiani86/kr-rc-cost",
+    "title": "kr-rc-cost",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+      "bkiani86/kr-prep-ciciiot2025",
+      "bkiani86/kr-prep-data",
+      "bkiani86/kr-o-ciciot2023",
+      "bkiani86/kr-o-ciciomt2024",
+      "bkiani86/kr-o-ciciiot2025"
+    ],
+    "model_sources": [],
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}
