@@ -1,0 +1,20 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "kernels": [
+    "bkiani86/kr-prep-data",
+    "bkiani86/kr-g-ciciot2023",
+    "bkiani86/kr-o-ciciot2023",
+    "bkiani86/kr-c-ciciot2023-s0",
+    "bkiani86/kr-c-ciciot2023-s1",
+    "bkiani86/kr-c-ciciot2023-s2",
+    "bkiani86/kr-c-ciciot2023-s3",
+    "bkiani86/kr-c-ciciot2023-s4",
+    "bkiani86/kr-g-ciciot2023-tabm"
+  ],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$"
+}
