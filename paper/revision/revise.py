@@ -28,16 +28,16 @@ d.replace('IoT gateways must inspect every flow',
     'IoT gateways must inspect every flow within a tight CPU budget, but cascaded and early-exit detectors choose their shortcuts heuristically, '
     'so an operator cannot bound what the shortcut costs in detection. We propose CERTA, whose fast path is a decision tree distilled from a '
     'gradient-boosted reference expert; Learn-then-Test with exact binomial tests certifies which tree leaves may answer alone. The guarantee is '
-    'relative to the expert, not to ground truth: with probability at least 95% over the calibration data, the fast path disagrees with the expert '
-    'on at most 1% of traffic, clears as benign at most 0.1% of all traffic that the expert flags, and loses at most a budgeted share of each '
-    "class's expert-correct recall. That budget is 1% for classes with enough calibration flows and a larger, reported, data-determined value for "
-    'small classes. Deferred flows go to a specialist that is evaluated empirically and not certified. On de-duplicated, vector-disjoint versions of '
-    'CICIoT2023, CICIoMT2024 and CIC IIoT 2025, CERTA answered 78–87% of flows on the fast path and matched the most accurate of ten ranked '
-    'baselines in macro-F1 (within 0.003 on every dataset) at 2.7–6.4 µs per flow on one CPU thread (batch 1024; 142–154 µs at batch 1), '
-    '2.8–5.3 times less than its own expert and 2–4 times less than cost-matched tuned boosting. On ToN-IoT, from outside the CIC ecosystem, '
-    'it answered 94% of flows within 0.003 macro-F1 of the best baseline. Across 1,000 re-splits per dataset, budgets were violated in at '
-    'most 2.2% of cases (nominal 5%). The certificate offers no protection against adaptive attackers: benign exits are easily evaded in feature '
-    'space, and a secure policy without benign exits limits evasion at a lower fast-path share on benign-heavy traffic.')
+    'relative to the expert, not to ground truth: with probability at least 95%, the fast path disagrees with the expert on at most 1% of '
+    "traffic, clears as benign at most 0.1% of traffic that the expert flags, and loses at most a budgeted share of each class's expert-correct "
+    'recall. Deferred flows go to a specialist that is evaluated empirically and not certified. The recall budget is 1% for classes with enough '
+    'calibration flows and larger for small ones; it exceeded 10% for 11 of the 36 classes of CIC IIoT 2025. On de-duplicated, vector-disjoint '
+    'versions of CICIoT2023, CICIoMT2024 and CIC IIoT 2025, CERTA answered 78–87% of flows on the fast path and matched, but did not exceed, the '
+    'most accurate of ten baselines in macro-F1 (within 0.003) at 2.7–6.4 µs per flow on one CPU thread (142–154 µs at batch 1), 2–4 times less '
+    'than cost-matched tuned boosting; results were similar on ToN-IoT. Budgets were violated in at most 2.2% of 1,000 re-splits per dataset '
+    '(nominal 5%). The certificate offers no protection against adaptive attackers: benign exits are easily evaded, and a secure policy without '
+    'benign exits limits evasion at the same macro-F1 but answers only 34–85% of flows on the fast path, and far fewer on benign-dominated '
+    'traffic. No method, CERTA included, generalised to new capture sessions.')
 
 d.replace('Keywords:', '**Keywords:** Internet of Things; intrusion detection; risk control; Learn-then-Test; cascade inference; decision tree '
           'distillation; lightweight detection; distribution-free guarantees; edge computing; IoT security', new=False)
@@ -707,7 +707,9 @@ d.replace('Limitations. (i)',
     'this distribution is a de-duplicated benchmark pool, in which each unique vector counts once, resampled within one capture; it is not natural '
     'traffic and not new sessions or networks. The guarantee does not survive arbitrary drift; the remedy is re-certification, which we evaluated '
     'on one temporal protocol and one capture-level split; drift adaptation of the models themselves [65] and cross-network generalisation [66] are '
-    'complementary. (ii) The guarantee is relative to the reference expert. It bounds what the shortcut adds to the expert\'s errors, not the '
+    'complementary. Re-certification needs recent calibration data from the deployment: the per-class recall risks also need recent labels, '
+    'whereas the label-free variant certifies only the miss and disagreement risks, and on CIC IIoT 2025 it exceeded its budget in the last third '
+    'of the chronological data for two of five seeds (Appendix Table A5). (ii) The guarantee is relative to the reference expert. It bounds what the shortcut adds to the expert\'s errors, not the '
     'expert\'s own errors, and the capture split of CICIoMT2024 shows that the expert itself can fail to generalise. (iii) The specialist slow path '
     'is evaluated empirically and is not covered by the certificate; with the reference expert as the slow path, the per-class recall statement '
     'applies to the whole detector, at the cost shown in Table 3\'s reference row. (iv) Per-class budgets are only as tight as the class counts in '
