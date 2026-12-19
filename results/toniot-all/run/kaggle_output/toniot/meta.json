@@ -1,0 +1,249 @@
+{
+  "dataset": "toniot",
+  "features": [
+    "proto",
+    "service",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "conn_state",
+    "missed_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "dns_qclass",
+    "dns_qtype",
+    "dns_rcode",
+    "dns_AA",
+    "dns_RD",
+    "dns_RA",
+    "dns_rejected",
+    "ssl_version",
+    "ssl_cipher",
+    "ssl_resumed",
+    "ssl_established",
+    "http_trans_depth",
+    "http_method",
+    "http_version",
+    "http_request_body_len",
+    "http_response_body_len",
+    "http_status_code",
+    "weird_notice"
+  ],
+  "classes": [
+    "normal",
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "benign_index": 0,
+  "source_files": [
+    "/root/.cache/huggingface/hub/datasets--codymlewis--TON_IoT_network/snapshots/b953d9388d2db3bc392ea7150476e4f219a2a1cb/train_test_network.csv"
+  ],
+  "dropped_features": [
+    "ts",
+    "src_ip",
+    "src_port",
+    "dst_ip",
+    "dst_port",
+    "label",
+    "dns_query",
+    "ssl_subject",
+    "ssl_issuer",
+    "http_uri",
+    "http_user_agent",
+    "http_orig_mime_types",
+    "http_resp_mime_types",
+    "weird_name",
+    "weird_addl"
+  ],
+  "categorical_codes": {
+    "proto": {
+      "n": 3,
+      "values": [
+        "icmp",
+        "tcp",
+        "udp"
+      ]
+    },
+    "service": {
+      "n": 9,
+      "values": [
+        "-",
+        "dce_rpc",
+        "dns",
+        "ftp",
+        "gssapi",
+        "http",
+        "smb",
+        "smb;gssapi",
+        "ssl"
+      ]
+    },
+    "conn_state": {
+      "n": 13,
+      "values": [
+        "OTH",
+        "REJ",
+        "RSTO",
+        "RSTOS0",
+        "RSTR",
+        "RSTRH",
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "SF",
+        "SH",
+        "SHR"
+      ]
+    },
+    "dns_AA": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "dns_RD": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "dns_RA": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "dns_rejected": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "ssl_version": {
+      "n": 4,
+      "values": [
+        "-",
+        "TLSv10",
+        "TLSv12",
+        "TLSv13"
+      ]
+    },
+    "ssl_cipher": {
+      "n": 6,
+      "values": [
+        "-",
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+      ]
+    },
+    "ssl_resumed": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "ssl_established": {
+      "n": 3,
+      "values": [
+        "-",
+        "F",
+        "T"
+      ]
+    },
+    "http_method": {
+      "n": 4,
+      "values": [
+        "-",
+        "GET",
+        "HEAD",
+        "POST"
+      ]
+    },
+    "weird_notice": {
+      "n": 2,
+      "values": [
+        "-",
+        "F"
+      ]
+    }
+  },
+  "rows_dropped_nonfinite": 0,
+  "pools": {
+    "all": {
+      "dedup": {
+        "rows": 211043,
+        "unique_vectors": 93444,
+        "duplicate_row_rate": 0.5572276739811318,
+        "conflicted_vectors": 169,
+        "rows_in_conflicted_vectors": 22905,
+        "unique_vectors_kept": 93275
+      },
+      "classes_before_cap": {
+        "normal": {
+          "unique_vectors": 23652,
+          "rows": 49858
+        },
+        "backdoor": {
+          "unique_vectors": 1966,
+          "rows": 20000
+        },
+        "ddos": {
+          "unique_vectors": 11852,
+          "rows": 18929
+        },
+        "dos": {
+          "unique_vectors": 6431,
+          "rows": 19977
+        },
+        "injection": {
+          "unique_vectors": 19722,
+          "rows": 19752
+        },
+        "mitm": {
+          "unique_vectors": 1033,
+          "rows": 1036
+        },
+        "password": {
+          "unique_vectors": 15245,
+          "rows": 19788
+        },
+        "ransomware": {
+          "unique_vectors": 248,
+          "rows": 10035
+        },
+        "scanning": {
+          "unique_vectors": 4476,
+          "rows": 19980
+        },
+        "xss": {
+          "unique_vectors": 8650,
+          "rows": 8783
+        }
+      },
+      "written_unique_vectors": 93275
+    }
+  }
+}
