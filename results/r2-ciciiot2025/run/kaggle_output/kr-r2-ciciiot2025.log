@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":166.980957393,"data":"[   149.4s] 0 evasion free {'certa_efficient': {'0.5': 1.0, '2.0': 1.0}, 'certa_secure': {'0.5': 0.346, '2.0': 0.3465}, 'decision_tree': {'0.5': 1.0, '2.0': 1.0}, 'xgboost_transfer': {'0.5': 0.653, '2.0': 0.687}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.3, '2.0': 0.3005}, 'expert_query': {'0.5': 0.984, '2.0': 1.0}}\n"}
+,{"stream_name":"stdout","time":377.992945325,"data":"[   360.5s] 0 evasion realisable {'certa_efficient': {'0.5': 0.116, '2.0': 0.2065}, 'certa_secure': {'0.5': 0.0375, '2.0': 0.047}, 'decision_tree': {'0.5': 0.407, '2.0': 0.4405}, 'xgboost_transfer': {'0.5': 0.0415, '2.0': 0.0545}, 'xgboost_query': {'0.5': 0.348, '2.0': 0.604}, 'expert_transfer': {'0.5': 0.033, '2.0': 0.041}, 'expert_query': {'0.5': 0.28, '2.0': 0.416}}\n"}
+,{"stream_name":"stdout","time":378.010903031,"data":"[   360.5s] 0 evasion done in 347s\n"}
+,{"stream_name":"stdout","time":378.065489466,"data":"[   360.5s] 0 certproc rep 0 0s\n"}
+,{"stream_name":"stdout","time":378.736291689,"data":"[   361.2s] 0 certproc rep 20 1s\n"}
+,{"stream_name":"stdout","time":379.42156259,"data":"[   361.9s] 0 certproc rep 40 1s\n"}
+,{"stream_name":"stdout","time":380.092550303,"data":"[   362.6s] 0 certproc rep 60 2s\n"}
+,{"stream_name":"stdout","time":380.75914242,"data":"[   363.2s] 0 certproc rep 80 3s\n"}
+,{"stream_name":"stdout","time":381.429574442,"data":"[   363.9s] 0 certproc done in 3s\n"}
+,{"stream_name":"stdout","time":517.613661725,"data":"[   500.1s] 1 evasion free {'certa_efficient': {'0.5': 0.9995, '2.0': 1.0}, 'certa_secure': {'0.5': 0.3475, '2.0': 0.354}, 'decision_tree': {'0.5': 1.0, '2.0': 1.0}, 'xgboost_transfer': {'0.5': 0.5605, '2.0': 0.568}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.3135, '2.0': 0.3195}, 'expert_query': {'0.5': 0.992, '2.0': 1.0}}\n"}
+,{"stream_name":"stdout","time":743.998297429,"data":"[   726.5s] 1 evasion realisable {'certa_efficient': {'0.5': 0.0375, '2.0': 0.041}, 'certa_secure': {'0.5': 0.029, '2.0': 0.037}, 'decision_tree': {'0.5': 0.343, '2.0': 0.4765}, 'xgboost_transfer': {'0.5': 0.0235, '2.0': 0.029}, 'xgboost_query': {'0.5': 0.364, '2.0': 0.604}, 'expert_transfer': {'0.5': 0.0275, '2.0': 0.0345}, 'expert_query': {'0.5': 0.24, '2.0': 0.444}}\n"}
+,{"stream_name":"stdout","time":744.023178542,"data":"[   726.5s] 1 evasion done in 361s\n"}
+,{"stream_name":"stdout","time":744.072521467,"data":"[   726.5s] 1 certproc rep 0 0s\n"}
+,{"stream_name":"stdout","time":744.747213158,"data":"[   727.2s] 1 certproc rep 20 1s\n"}
+,{"stream_name":"stdout","time":745.434547923,"data":"[   727.9s] 1 certproc rep 40 1s\n"}
+,{"stream_name":"stdout","time":746.114048029,"data":"[   728.6s] 1 certproc rep 60 2s\n"}
+,{"stream_name":"stdout","time":746.78312855,"data":"[   729.2s] 1 certproc rep 80 3s\n"}
+,{"stream_name":"stdout","time":747.426730821,"data":"[   729.9s] 1 certproc done in 3s\n"}
+,{"stream_name":"stdout","time":868.843137869,"data":"[   851.3s] 2 evasion free {'certa_efficient': {'0.5': 1.0, '2.0': 1.0}, 'certa_secure': {'0.5': 0.2915, '2.0': 0.3035}, 'decision_tree': {'0.5': 1.0, '2.0': 1.0}, 'xgboost_transfer': {'0.5': 0.6535, '2.0': 0.6605}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.241, '2.0': 0.2425}, 'expert_query': {'0.5': 0.992, '2.0': 1.0}}\n"}
+,{"stream_name":"stdout","time":1075.208403334,"data":"[  1057.7s] 2 evasion realisable {'certa_efficient': {'0.5': 0.062, '2.0': 0.1755}, 'certa_secure': {'0.5': 0.034, '2.0': 0.0375}, 'decision_tree': {'0.5': 0.251, '2.0': 0.2815}, 'xgboost_transfer': {'0.5': 0.0195, '2.0': 0.023}, 'xgboost_query': {'0.5': 0.424, '2.0': 0.732}, 'expert_transfer': {'0.5': 0.033, '2.0': 0.039}, 'expert_query': {'0.5': 0.288, '2.0': 0.344}}\n"}
+,{"stream_name":"stdout","time":1075.234922651,"data":"[  1057.7s] 2 evasion done in 326s\n"}
+,{"stream_name":"stdout","time":1075.28319653,"data":"[  1057.7s] 2 certproc rep 0 0s\n"}
+,{"stream_name":"stdout","time":1075.97884417,"data":"[  1058.4s] 2 certproc rep 20 1s\n"}
+,{"stream_name":"stdout","time":1076.658570898,"data":"[  1059.1s] 2 certproc rep 40 1s\n"}
+,{"stream_name":"stdout","time":1077.345089621,"data":"[  1059.8s] 2 certproc rep 60 2s\n"}
+,{"stream_name":"stdout","time":1078.021766426,"data":"[  1060.5s] 2 certproc rep 80 3s\n"}
+,{"stream_name":"stdout","time":1078.665755226,"data":"[  1061.1s] 2 certproc done in 3s\n"}
+,{"stream_name":"stdout","time":1225.477626722,"data":"[  1207.9s] 3 evasion free {'certa_efficient': {'0.5': 1.0, '2.0': 1.0}, 'certa_secure': {'0.5': 0.227, '2.0': 0.227}, 'decision_tree': {'0.5': 1.0, '2.0': 1.0}, 'xgboost_transfer': {'0.5': 0.555, '2.0': 0.558}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.2235, '2.0': 0.2235}, 'expert_query': {'0.5': 1.0, '2.0': 1.0}}\n"}
+,{"stream_name":"stdout","time":1459.680371275,"data":"[  1442.1s] 3 evasion realisable {'certa_efficient': {'0.5': 0.067, '2.0': 0.157}, 'certa_secure': {'0.5': 0.0345, '2.0': 0.039}, 'decision_tree': {'0.5': 0.2625, '2.0': 0.4445}, 'xgboost_transfer': {'0.5': 0.027, '2.0': 0.0585}, 'xgboost_query': {'0.5': 0.404, '2.0': 0.656}, 'expert_transfer': {'0.5': 0.033, '2.0': 0.0365}, 'expert_query': {'0.5': 0.212, '2.0': 0.364}}\n"}
+,{"stream_name":"stdout","time":1459.699760505,"data":"[  1442.2s] 3 evasion done in 380s\n"}
+,{"stream_name":"stdout","time":1459.74723256,"data":"[  1442.2s] 3 certproc rep 0 0s\n"}
+,{"stream_name":"stdout","time":1460.414774301,"data":"[  1442.9s] 3 certproc rep 20 1s\n"}
+,{"stream_name":"stdout","time":1461.084573682,"data":"[  1443.5s] 3 certproc rep 40 1s\n"}
+,{"stream_name":"stdout","time":1461.788657511,"data":"[  1444.2s] 3 certproc rep 60 2s\n"}
+,{"stream_name":"stdout","time":1462.461062421,"data":"[  1444.9s] 3 certproc rep 80 3s\n"}
+,{"stream_name":"stdout","time":1463.092006419,"data":"[  1445.6s] 3 certproc done in 3s\n"}
+,{"stream_name":"stdout","time":1598.75143613,"data":"[  1581.2s] 4 evasion free {'certa_efficient': {'0.5': 0.9995, '2.0': 1.0}, 'certa_secure': {'0.5': 0.304, '2.0': 0.309}, 'decision_tree': {'0.5': 1.0, '2.0': 1.0}, 'xgboost_transfer': {'0.5': 0.5455, '2.0': 0.5525}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.3055, '2.0': 0.3105}, 'expert_query': {'0.5': 0.992, '2.0': 1.0}}\n"}
+,{"stream_name":"stdout","time":1809.233418782,"data":"[  1791.7s] 4 evasion realisable {'certa_efficient': {'0.5': 0.1585, '2.0': 0.273}, 'certa_secure': {'0.5': 0.036, '2.0': 0.058}, 'decision_tree': {'0.5': 0.2465, '2.0': 0.477}, 'xgboost_transfer': {'0.5': 0.019, '2.0': 0.026}, 'xgboost_query': {'0.5': 0.424, '2.0': 0.76}, 'expert_transfer': {'0.5': 0.034, '2.0': 0.0555}, 'expert_query': {'0.5': 0.268, '2.0': 0.344}}\n"}
+,{"stream_name":"stdout","time":1809.262304197,"data":"[  1791.7s] 4 evasion done in 345s\n"}
+,{"stream_name":"stdout","time":1809.308832629,"data":"[  1791.8s] 4 certproc rep 0 0s\n"}
+,{"stream_name":"stdout","time":1809.971983935,"data":"[  1792.4s] 4 certproc rep 20 1s\n"}
+,{"stream_name":"stdout","time":1810.625943341,"data":"[  1793.1s] 4 certproc rep 40 1s\n"}
+,{"stream_name":"stdout","time":1811.349364573,"data":"[  1793.8s] 4 certproc rep 60 2s\n"}
+,{"stream_name":"stdout","time":1812.013776635,"data":"[  1794.5s] 4 certproc rep 80 3s\n"}
+,{"stream_name":"stdout","time":1812.641529635,"data":"[  1795.1s] 4 certproc done in 3s\n"}
+,{"stream_name":"stdout","time":1812.64631868,"data":"[  1795.1s] done\n"}
+,{"stream_name":"stderr","time":1817.067345489,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1817.067389168,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1817.394797527,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1817.394826626,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1818.398192437,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1819.06638906,"data":"[NbConvertApp] Writing 339090 bytes to __results__.html\n"}
+]

@@ -1,0 +1,140 @@
+{
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpus": 4,
+  "ram_gb": 33.7,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "torch": "2.11.0+cpu",
+  "cuda": false,
+  "sklearn": "1.6.1",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.6.0",
+  "catboost": "1.2.10",
+  "pandas": "2.3.3",
+  "numpy": "2.1.3",
+  "packages": {
+    "threadpoolctl": "3.7.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10"
+  },
+  "config": {
+    "dataset": "ciciiot2025",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "pool_mode": "native",
+    "weighting": "none",
+    "caps": null,
+    "budgets": {
+      "delta": 0.05,
+      "eps_miss": 0.001,
+      "eps_cons": 0.01,
+      "eps_recall": 0.01
+    },
+    "starts": [
+      [
+        "A",
+        "feasible_budget"
+      ],
+      [
+        "A",
+        "attack_first"
+      ],
+      [
+        "A",
+        "feasible_agreement"
+      ],
+      [
+        "B1",
+        "feasible_budget"
+      ],
+      [
+        "B1",
+        "feasible_agreement"
+      ]
+    ],
+    "expert": "XGBvec",
+    "model_kwargs": {
+      "XGBoost": {
+        "n_estimators": 3000,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 100
+      },
+      "CatBoost": {
+        "iterations": 6000,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 200
+      },
+      "LightGBM": {
+        "n_estimators": 3000,
+        "lr": 0.1,
+        "early": 100
+      },
+      "RealMLP": {
+        "n_epochs": 20,
+        "batch_size": 1024
+      },
+      "XGBvec": {
+        "n_estimators": 4000,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      }
+    },
+    "tasks": [
+      "evasion",
+      "certproc"
+    ],
+    "certproc_R": 100,
+    "factor_R": 100,
+    "factors": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "attack_shares": [
+      0.1,
+      0.01,
+      0.001
+    ],
+    "cond_miss_eps": [
+      0.01
+    ],
+    "evasion": {
+      "n": 2000,
+      "taus": [
+        0.5,
+        2.0
+      ],
+      "n_query": 250
+    },
+    "bootstrap_B": 1000,
+    "bootstrap_methods": [
+      "XGBoost",
+      "CatBoost",
+      "TabM",
+      "RandomForest",
+      "LightGBM",
+      "MLP"
+    ],
+    "iiot_drop": [
+      "device_name",
+      "device_mac",
+      "timestamp",
+      "timestamp_start",
+      "timestamp_end"
+    ],
+    "procedures": [
+      "union_prefix_own"
+    ]
+  }
+}
