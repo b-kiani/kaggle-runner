@@ -460,8 +460,8 @@ new += [h('4.9. Conservative Certification Baselines and Budget-Rule Sensitivity
           'for any calibration set smaller than about 1.5 million flows; a union bound over thousands of prefixes, or over leaves and risks, '
           'raises the zero-loss threshold of small classes above their data-determined budgets; and per-leaf admission would need tens of '
           'thousands of flows in each leaf to bound its miss rate at 0.1%. At budgets that its own test level can reach, the union bound certified '
-          '85.7% and 77.3% of the flows of CICIoMT2024 and CIC IIoT 2025 without a violation, with median per-class budgets of 1.0% and 4.0% (CERTA: 86.9% '
-          'and 79.4% at 1.0% and 3.4%; Table 11). The marginal procedures certified more '
+          '74.8%, 85.7% and 77.3% of the flows without a violation, with median per-class budgets of 1.0%, 1.0% and 4.0% (CERTA: 77.8%, 86.9% '
+          'and 79.4% at 1.0%, 1.0% and 3.4%; Table 11), so most of CERTA\'s advantage over it lies in the tighter budgets of small classes. The marginal procedures certified more '
           'flows than CERTA (82–93%) but exceeded a per-class budget in 75–100% of the re-splits, which is why CERTA tests the class-conditional '
           'risks. Fixed-sequence testing on a learned order, the multi-start Bonferroni split and the feasibility pass are what let CERTA certify '
           '78–87% of flows at per-class budgets that hold.'),
@@ -475,7 +475,7 @@ new += [h('4.9. Conservative Certification Baselines and Budget-Rule Sensitivity
             ['Plug-in, CERTA\'s budgets', 'C23_pd_s', 'C23_pd_v', '91.0', '48.0', '79.7', '46.5'],
             ['Plug-in with Hoeffding margin', 'C23_ho_s', 'C23_ho_v', '0.0', '0.0', '0.0', '0.0'],
             ['Union bound over prefixes, one order', 'C23_un_s', 'C23_un_v', '0.0', '0.0', '0.0', '0.0'],
-            ['Union bound, budgets at its own level', '[[run in progress]]', '', '85.7', '0.0', '77.3', '0.0'],
+            ['Union bound, budgets at its own level', '74.8', '0.0', '85.7', '0.0', '77.3', '0.0'],
             ['Per-leaf Clopper–Pearson admission', 'C23_pl_s', 'C23_pl_v', '0.0', '0.0', '0.0', '0.0'],
             ['Marginal LTT, one order (after [24])', 'C23_m1_s', 'C23_m1_v', '93.2', '99.5', '82.2', '82.1'],
             ['Marginal LTT, several orders (after [25])', 'C23_mm_s', 'C23_mm_v', '92.9', '99.9', '82.2', '75.1'],
@@ -601,7 +601,7 @@ new += [h('4.12. Evasion Comparison and Realisable Perturbations'),
           'expert on CICIoT2023 in 25% at $τ$ = 0.5 and 96% at $τ$ = 2), against 17–100% for CERTA\'s efficient policy and 8–30% for its secure '
           'policy under the projection attack. Realisability constraints reduced evasion substantially but did not remove it: at $τ$ = 2, the '
           'standalone tree was still evaded in 42–75% of flows, XGBoost and the expert in 38–79% under the query attack on CICIoMT2024 and CIC IIoT '
-          '2025 but only 6–9% on CICIoT2023, CERTA\'s efficient policy in 17–28% (CICIoMT2024, CIC IIoT 2025) and its secure policy in 4–9%. We did not run the query attack against CERTA itself; '
+          '2025 but only 6–9% on CICIoT2023, CERTA\'s efficient policy in 4–28% and its secure policy in 4–9%. We did not run the query attack against CERTA itself; '
           'because its slow path is a boosted model like the expert, we expect it to be similarly susceptible, so the secure policy\'s low '
           'numbers reflect the projection attack and should not be read as robustness.'),
         d.caption('**Table 16.** Share of attack flows (%) labelled benign under white-box evasion at $τ$ = 0.5 / 2 (five seeds), in unconstrained '
@@ -618,7 +618,7 @@ new += [h('4.12. Evasion Comparison and Realisable Perturbations'),
             ['CERTA, efficient (proj.)', '17 / 25', 'C23_ce_r', '47 / 95', '17 / 28', '100 / 100', '9 / 17'],
             ['CERTA, secure (proj.)', 'C23_cs_f', 'C23_cs_r', '10 / 11', '5 / 9', '30 / 31', '3 / 4']], header_rows=2, center=True),
         d.footer('CERTA, efficient, unconstrained: Table 8 (exact nearest benign exit leaf). Realisable values for the efficient policy come from '
-                 'the follow-up run with the same exact search; on CICIoT2023 this run had not finished at the time of writing.')]
+                 'the follow-up run with the same exact search.')]
 
 # 4.13 non-CIC
 new += [h('4.13. Generalisation Beyond the CIC Ecosystem'),
