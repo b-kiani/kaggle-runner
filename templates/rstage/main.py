@@ -236,6 +236,14 @@ def run_procedure(name, tree, la, ea, ya, lb, eb, yb, split_seed):
         r = proc_plugin_margin(tree, st_a, lb, eb, yb, class_eps, lambda n: np.sqrt(np.log(1 / B["delta"]) / (2 * n)))
     elif name == "union_prefix":
         r = proc_union_prefix(tree, st_a, lb, eb, yb, class_eps)
+    elif name == "union_prefix_own":
+        # same procedure with budgets that its own test level can certify: eps_k = max(eps_rec, 2 eps_min(n_k)) at
+        # level delta / L (L = number of leaves), judged against those budgets
+        L = int((tree.tree_.children_left == -1).sum())
+        own = data_budgets(tree, yb, B["delta"] / L)
+        r = proc_union_prefix(tree, st_a, lb, eb, yb, own)
+        r.class_eps_ = own
+        return r
     elif name == "per_leaf_cp":
         r = proc_per_leaf(tree, lb, eb, yb, class_eps)
     elif name == "marginal_one":       # after Jazbec et al. 2024: one confidence order, one marginal risk
@@ -298,7 +306,9 @@ def task_certproc(d, art, seed):
         for p in procs:
             r = run_procedure(p, tree, la, yhat["cal_a"], d["cal_a"]["y"], lpool[cal], epool[cal], ypool[cal], seed * 1000 + rep)
             res = realised_router(r, lpool[ev], epool[ev], ypool[ev], BENIGN)
-            rows[p].append({"exit_rate": res["exit_rate"], "miss": res["miss"], "cons": res["cons"],
+            ce = np.array(list((r.class_eps_ or {}).values())) if r.class_eps_ else np.array([np.nan])
+            rows[p].append({"median_eps": float(np.median(ce)), "classes_at_eps_rec": float(np.sum(ce <= B["eps_recall"] + 1e-12)),
+                            "exit_rate": res["exit_rate"], "miss": res["miss"], "cons": res["cons"],
                             "viol_miss": res["miss"] > B["eps_miss"], "viol_cons": res["cons"] > B["eps_cons"],
                             "viol_recall": res["recall_worst_excess"] > 0})
         if rep % 20 == 0:
@@ -416,6 +426,14 @@ def tree_evasion(tree, benign_leaves, X, scale, taus, final_predict, ctrl=None, 
         chunk = int(max(1, min(64, 6e6 // max(1, len(benign_leaves) * X.shape[1]))))
     best = np.full(len(X), np.inf)
     direct = set(direct_leaves.tolist()) if direct_leaves is not None else set()
+    if direct_leaves is not None and len(direct_leaves):
+        # exact distance to the nearest leaf that answers benign on its own (e.g. a benign exit leaf), over ALL such
+        # leaves, as in lib/evasion.evasion_curve; the k-nearest search below adds leaves that need the slow path
+        lo_all, hi_all = leaf_boxes(tree)
+        lo_d, hi_d = lo_all[direct_leaves], hi_all[direct_leaves]
+        ch = int(max(1, min(64, 6e6 // max(1, len(direct_leaves) * X.shape[1]))))
+        for a in range(0, len(X), ch):
+            best[a:a + ch] = box_distance(X[a:a + ch].astype(np.float64), lo_d, hi_d, scale, ctrl, inc).min(1)
     for a in range(0, len(X), chunk):
         Xa = X[a:a + chunk].astype(np.float64)
         dist = box_distance(Xa, lo, hi, scale, ctrl, inc)
@@ -425,6 +443,8 @@ def tree_evasion(tree, benign_leaves, X, scale, taus, final_predict, ctrl=None, 
             cand = [(dist[i, j], benign_leaves[j], j) for j in near[i] if np.isfinite(dist[i, j])]
             cand.sort()
             for dd, leaf, jj in cand:
+                if dd >= best[a + i]:
+                    break
                 if leaf in direct:
                     best[a + i] = min(best[a + i], dd)
                     break
