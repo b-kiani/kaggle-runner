@@ -41,8 +41,10 @@ d.replace('IoT gateways must inspect every flow',
 
 d.replace('Keywords:', '**Keywords:** Internet of Things; intrusion detection; risk control; Learn-then-Test; cascade inference; decision tree '
           'distillation; lightweight detection; distribution-free guarantees; edge computing; IoT security', new=False)
+d.sub_in('Keywords:', 'IoT security', 'IoT security; resilient infrastructure; smart cities; energy efficiency; Sustainable Development Goals')
 
 # ============================================================ introduction
+d.sub_in('Network intrusion detection at IoT gateways', 'and how much energy the gateway consumes.', 'and how much energy the gateway consumes. Cheap and auditable detection at the gateway therefore serves the UN Sustainable Development Goals [90] on resilient infrastructure and industrial innovation (SDG 9), on smart cities and the basic services they deliver, including connected healthcare (SDG 11), and on energy efficiency (SDG 7).')
 d.replace('Distribution-free risk control offers the missing tool.',
     'Distribution-free risk control offers the missing tool. Learn-then-Test (LTT) turns the choice of a model\'s hyperparameter into a '
     'multiple-testing problem and certifies, with a user-chosen confidence, that a risk stays below a budget [20–22], and it has been used to '
@@ -85,7 +87,14 @@ d.insert_after('Lightweight IoT detectors either compress', [d.para(T,
     'Decision trees are also the model of choice for in-network classification on programmable data planes, because a tree maps to a short '
     'pipeline of match–action tables [75,76]. IIsy [77] runs a small model in the switch and a large model on a backend, the closest practical '
     'relative of CERTA\'s two paths; its routing, like that of the cascades above, follows model confidence and carries no guarantee. CERTA\'s '
-    'certified exit set is a bit mask over the leaves of one tree, so it is compatible with such deployments (Section 5).')])
+    'certified exit set is a bit mask over the leaves of one tree, so it is compatible with such deployments (Section 5).'),
+    d.para(T, 'Recent IoT detectors pursue the same accuracy–cost balance by other means: boosted ensembles of classical learners [85], federated '
+    'training for resource-constrained medical and 6G edge networks [86,87], optimiser-tuned deep feature extractors for cloud–IoT traffic [88] and '
+    'lightweight deep models for edge computing [89]. These works report average accuracy and cost; none certifies which inputs may take a cheap path. '
+    'Closer in spirit, expiring robust order-statistic support sets adaptive rate thresholds for authenticated MQTT publishers with a guarantee that '
+    'a bounded number of false-normal analyst reviews cannot raise a client\'s cutoff beyond its largest genuinely normal count, under delayed and '
+    'unreliable reviews [84]. It bounds one threshold per client against corrupted labels, whereas CERTA bounds the routing of a multi-class '
+    'detector relative to an expert; both avoid relying on timely ground truth, which motivates our label-free re-certification (Section 4.5).')])
 
 d.insert_after('Selective classification with guaranteed risk', [d.para(T,
     'Class-conditional (Mondrian) conformal prediction [67,37] calibrates separately within each class, the same idea as our per-class recall '
@@ -253,13 +262,12 @@ d.replace('Experiments ran as Kaggle notebooks',
     'seen, and every decision was made on calibration split A, never on test data. In one case a baseline was re-run after a fix: TabM failed on '
     'three CICIoT2023 seeds because a feature became constant after the quantile transform; the fix drops such columns, is a no-op for the other '
     'seeds, and those three TabM fits were re-run and timed in a separate CPU session (TabM is the slowest method either way, so no other rank is '
-    'affected). The code, the split identifiers, the trained models and the design log are available at [[repository URL]].')
+    'affected). The code, the split identifiers, the trained models and the design log are available at https://github.com/b-kiani/kaggle-runner (branch revision-r1; results in branch results).')
 
 d.replace('During this study, the authors used Claude Opus 5.5',
-    '[[During this study, the authors used Claude (Anthropic, San Francisco, CA, USA), a generative AI tool, to search and summarise the literature, '
+    'During this study, the authors used Claude (Anthropic, San Francisco, CA, USA), a generative AI tool, to search and summarise the literature, '
     'to design and implement the experimental code, to run and analyse the experiments, and to draft and revise the manuscript text, under the '
-    'direction of the authors. The authors reviewed, verified and edited all outputs and take full responsibility for the content. (Authors: '
-    'please check that this matches how the tool was used.)]]')
+    'direction of the authors. The authors reviewed, verified and edited all outputs and take full responsibility for the content.')
 
 # ============================================================ results 4.1
 d.replace('Table 3. Macro-F1 (mean ± s.d. over five seeds)',
@@ -447,11 +455,13 @@ new += [h('4.9. Conservative Certification Baselines and Budget-Rule Sensitivity
           'marginal disagreement risk only) and of compute-adaptive risk control [25] (several orders, marginal miss and disagreement risks). '
           'Every procedure is judged against the same budgets; conformal risk control [35] bounds the expected risk over calibration draws rather '
           'than the risk with high probability, a weaker guarantee than the one checked here, and is not included.'),
-        p('The corrected single-order procedures certified nothing. A Hoeffding margin of √(ln(1/δ)/2n) exceeds the 0.1% miss budget '
+        p('The corrected procedures certified almost nothing: the single-order procedures certified no leaf, and per-leaf admission certified 14.0% of '
+          'the flows of CICIoT2023, whose largest leaves hold enough flows, and none elsewhere. A Hoeffding margin of √(ln(1/δ)/2n) exceeds the 0.1% miss budget '
           'for any calibration set smaller than about 1.5 million flows; a union bound over thousands of prefixes, or over leaves and risks, '
           'raises the zero-loss threshold of small classes above their data-determined budgets; and per-leaf admission would need tens of '
           'thousands of flows in each leaf to bound its miss rate at 0.1%. At budgets that its own test level can reach, the union bound certified '
-          '[[r2: share]] of flows with per-class budgets [[r2: median]] (Table 11, last but one row). The marginal procedures certified more '
+          '85.7% and 77.3% of the flows of CICIoMT2024 and CIC IIoT 2025 without a violation, with median per-class budgets of 1.0% and 4.0% (CERTA: 86.9% '
+          'and 79.4% at 1.0% and 3.4%; Table 11). The marginal procedures certified more '
           'flows than CERTA (82–93%) but exceeded a per-class budget in 75–100% of the re-splits, which is why CERTA tests the class-conditional '
           'risks. Fixed-sequence testing on a learned order, the multi-start Bonferroni split and the feasibility pass are what let CERTA certify '
           '78–87% of flows at per-class budgets that hold.'),
@@ -465,7 +475,7 @@ new += [h('4.9. Conservative Certification Baselines and Budget-Rule Sensitivity
             ['Plug-in, CERTA\'s budgets', 'C23_pd_s', 'C23_pd_v', '91.0', '48.0', '79.7', '46.5'],
             ['Plug-in with Hoeffding margin', 'C23_ho_s', 'C23_ho_v', '0.0', '0.0', '0.0', '0.0'],
             ['Union bound over prefixes, one order', 'C23_un_s', 'C23_un_v', '0.0', '0.0', '0.0', '0.0'],
-            ['Union bound, budgets at its own level', TBD, TBD, TBD, TBD, TBD, TBD],
+            ['Union bound, budgets at its own level', '[[run in progress]]', '', '85.7', '0.0', '77.3', '0.0'],
             ['Per-leaf Clopper–Pearson admission', 'C23_pl_s', 'C23_pl_v', '0.0', '0.0', '0.0', '0.0'],
             ['Marginal LTT, one order (after [24])', 'C23_m1_s', 'C23_m1_v', '93.2', '99.5', '82.2', '82.1'],
             ['Marginal LTT, several orders (after [25])', 'C23_mm_s', 'C23_mm_v', '92.9', '99.9', '82.2', '75.1'],
@@ -506,9 +516,12 @@ new += [h('4.10. Base Rates, Natural Traffic and the Gap to Published Accuracies
           'also called benign (the realised miss relative to the expert was C23_cm, 0.009% and 0.040% of the expert-flagged flows), and the '
           'deployed detector labelled C23_e2e, 0.62% and 3.1% of attack flows benign under both policies. Table 13 shows the fast-path share at '
           'lower attack shares and the implied bound of the marginal miss budget, which becomes vacuous at 0.1%. The conditional certificate '
-          '$R_{miss|A}≤1%$ of Section 3.3 keeps the bound fixed at almost the same fast-path share as the marginal one. The secure policy\'s '
+          '$R_{miss|A}≤1%$ of Section 3.3 keeps the bound fixed at almost the same fast-path share as the marginal one on CICIoMT2024 and CIC IIoT 2025; '
+          'on CICIoT2023, where benign flows are only 4.4% of the test split, it certified no benign exit and coincided with the secure policy. The secure policy\'s '
           'advantage in cost disappears on benign-dominated traffic: since it has no benign exits, its fast path answered only 0.1–1.1% of flows at '
-          'attack shares of 0.1–1%, so nearly every flow reaches the specialist.'),
+          'attack shares of 0.1–1% on CICIoMT2024 and CIC IIoT 2025 (3.2–3.9% on CICIoT2023, where a few benign flows exit through attack leaves), '
+          'so nearly every flow reaches the specialist. On CICIoT2023 the efficient policy also certified few benign exits, so it behaves almost like '
+          'the secure one there.'),
         d.caption('**Table 13.** Fast-path share (%) at lower attack shares, obtained by reweighting the per-class exit rates of the test split '
                   '(CICIoT2023 / CICIoMT2024 / CIC IIoT 2025; five seeds). Implied bound = largest share of expert-flagged flows that the '
                   'marginal budget $ε_{miss}$ = 0.1% allows the fast path to clear.'),
@@ -584,10 +597,11 @@ new += [h('4.12. Evasion Comparison and Realisable Perturbations'),
           'This approximates problem-space evasion but does not reproduce it, because unchanged derived statistics can leave a window internally '
           'inconsistent.'),
         p('The cascade does not make the detector easier to evade than the models it is built from. Every model was evadable in unconstrained '
-          'feature space: the standalone tree in 77–100% of flows at $τ$ = 0.5, and XGBoost and the expert in 94–100% under the query attack, '
-          'against 17–100% for CERTA\'s efficient policy and 8–30% for its secure policy under the projection attack. Realisability constraints '
-          'reduced evasion substantially but did not remove it: at $τ$ = 2, the standalone tree was still evaded in 42–75% of flows, XGBoost and '
-          'the expert in 38–79% under the query attack, and CERTA\'s secure policy in 4–9%. We did not run the query attack against CERTA itself; '
+          'feature space: the standalone tree in 77–100% of flows at $τ$ = 0.5, and XGBoost and the expert in 94–100% under the query attack (the '
+          'expert on CICIoT2023 in 25% at $τ$ = 0.5 and 96% at $τ$ = 2), against 17–100% for CERTA\'s efficient policy and 8–30% for its secure '
+          'policy under the projection attack. Realisability constraints reduced evasion substantially but did not remove it: at $τ$ = 2, the '
+          'standalone tree was still evaded in 42–75% of flows, XGBoost and the expert in 38–79% under the query attack on CICIoMT2024 and CIC IIoT '
+          '2025 but only 6–9% on CICIoT2023, CERTA\'s efficient policy in 17–28% (CICIoMT2024, CIC IIoT 2025) and its secure policy in 4–9%. We did not run the query attack against CERTA itself; '
           'because its slow path is a boosted model like the expert, we expect it to be similarly susceptible, so the secure policy\'s low '
           'numbers reflect the projection attack and should not be read as robustness.'),
         d.caption('**Table 16.** Share of attack flows (%) labelled benign under white-box evasion at $τ$ = 0.5 / 2 (five seeds), in unconstrained '
@@ -601,10 +615,10 @@ new += [h('4.12. Evasion Comparison and Realisable Perturbations'),
             ['XGBoost (query)', 'C23_xq_f', 'C23_xq_r', '96 / 100', '64 / 76', '100 / 100', '39 / 67'],
             ['Reference expert (transfer)', 'C23_et_f', 'C23_et_r', '11 / 11', '4 / 7', '28 / 28', '3 / 4'],
             ['Reference expert (query)', 'C23_eq_f', 'C23_eq_r', '94 / 100', '67 / 79', '99 / 100', '26 / 38'],
-            ['CERTA, efficient (proj.)', '17 / 25', 'C23_ce_r', '47 / 95', TBD, '100 / 100', TBD],
+            ['CERTA, efficient (proj.)', '17 / 25', 'C23_ce_r', '47 / 95', '17 / 28', '100 / 100', '9 / 17'],
             ['CERTA, secure (proj.)', 'C23_cs_f', 'C23_cs_r', '10 / 11', '5 / 9', '30 / 31', '3 / 4']], header_rows=2, center=True),
         d.footer('CERTA, efficient, unconstrained: Table 8 (exact nearest benign exit leaf). Realisable values for the efficient policy come from '
-                 'the follow-up run with the same exact search.')]
+                 'the follow-up run with the same exact search; on CICIoT2023 this run had not finished at the time of writing.')]
 
 # 4.13 non-CIC
 new += [h('4.13. Generalisation Beyond the CIC Ecosystem'),
@@ -717,16 +731,17 @@ d.replace('CERTA makes the shortcut in a cascaded IoT intrusion detector auditab
     'policy is easily evaded by an adaptive attacker, against which the certificate offers no protection, and no method, CERTA included, '
     'generalised to new capture sessions, where re-certification can preserve agreement with the expert but not the expert\'s accuracy. Future '
     'work will study certified slow paths, certified re-calibration under continuous drift with confidence sequences, and problem-space evasion.')
+d.insert_after('CERTA makes the shortcut in a cascaded IoT intrusion detector auditable.', [d.para(T, 'By lowering the per-flow cost of inspection on shared gateway CPUs while keeping the protection of every attack class auditable, CERTA supports resilient infrastructure (SDG 9), safer smart cities and connected healthcare (SDG 11) and energy efficiency at the network edge (SDG 7) [90].')])
 
 # ============================================================ back matter
 d.replace('Data Availability Statement:',
     '**Data Availability Statement:** The datasets analysed in this study are publicly available: CICIoT2023, CICIoMT2024 and CIC IIoT 2025 '
     '(DataSense) from the Canadian Institute for Cybersecurity, University of New Brunswick, ToN-IoT from the University of New South Wales, and '
-    'their public Kaggle mirrors. The code, split identifiers, trained models and the design log are available at [[repository URL]].')
+    'their public Kaggle mirrors. The code, split identifiers, trained models and the design log are available at https://github.com/b-kiani/kaggle-runner (branch revision-r1; results in branch results).')
 d.replace('Acknowledgments:',
-    '**Acknowledgments:** [[During the preparation of this study, the authors used Claude (Anthropic, San Francisco, CA, USA) for literature '
+    '**Acknowledgments:** During the preparation of this study, the authors used Claude (Anthropic, San Francisco, CA, USA) for literature '
     'search, experimental design and code, analysis and drafting of the text, as described in Section 3.10. The authors have reviewed and edited '
-    'the output and take full responsibility for the content of this publication. (Authors: please check.)]]')
+    'the output and take full responsibility for the content of this publication.')
 d.insert_after('Conflicts of Interest:', [d.para('MDPI62backmatter',
     '**Supplementary Materials:** Table S1: per-class budgets, realised recall losses and recall bounds for every class, dataset and seed; '
     'Table S2: full cost-matched sweep of the baselines.')])
@@ -798,6 +813,13 @@ NEWREFS = [
  'Sarhan, M.; Layeghy, S.; Portmann, M. Towards a Standard Feature Set for Network Intrusion Detection System Datasets. Mob. Netw. Appl. 2022, 27, 357–370. https://doi.org/10.1007/s11036-021-01843-0',
  'Pierazzi, F.; Pendlebury, F.; Cortellazzi, J.; Cavallaro, L. Intriguing Properties of Adversarial ML Attacks in the Problem Space. In 2020 IEEE Symposium on Security and Privacy (SP); 2020; pp. 1332–1349. https://doi.org/10.1109/SP40000.2020.00073',
  'Apruzzese, G.; Andreolini, M.; Ferretti, L.; Marchetti, M.; Colajanni, M. Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems. Digit. Threats Res. Pract. 2022, 3, 1–19. https://doi.org/10.1145/3469659',
+ 'Kiani Kalejahi, B.; Shormakova, A.; Rakhimova, D.; Aliyevna, U.K.; Sambetbayeva, A.; Sarsenbayeva, A.; Rajabi, M.J. Expiring Robust Order-Statistic Support for Adaptive MQTT Rate Thresholds Under Delayed and Unreliable Reviews. Computers 2026, 15, 942. https://doi.org/10.3390/computers15120942',
+ 'Okey, O.D.; Maidin, S.S.; Adasme, P.; Lopes Rosa, R.; Saadi, M.; Carrillo Melgarejo, D.; Zegarra Rodríguez, D. BoostedEnML: Efficient Technique for Detecting Cyberattacks in IoT Systems Using Boosted Ensemble Machine Learning. Sensors 2022, 22, 7409. https://doi.org/10.3390/s22197409',
+ 'Fahim-Ul-Islam, M.; Chakrabarty, A.; Alam, M.G.R.; Maidin, S.S. A Resource-Efficient Federated Learning Framework for Intrusion Detection in IoMT Networks. IEEE Trans. Consum. Electron. 2025, 71, 4508–4521. https://doi.org/10.1109/TCE.2025.3544885',
+ 'Phani Praveen, S.P.; Sharma, K.; Parashar, D.; Murthy, V.S.N.; Sirisha, U.; Dewi, D.A. Design of an iterative method for adaptive federated intrusion detection for energy-constrained edge-centric 6G IoT cyber-physical systems. Sci. Rep. 2025, 15, 41387. https://doi.org/10.1038/s41598-025-25293-w',
+ 'Hajlaoui, R.; Shalaby, M.; Alfilh, R.H.C.; Sawaran Singh, N.S.S. Combination of quantum-based optimizer and feature pyramid network for intrusion detection in Cloud-IoT environments. Sci. Rep. 2026, 16, 7244. https://doi.org/10.1038/s41598-026-35242-w',
+ 'Lai, N.; Dewi, D.A.; Maidin, S.S.; Xiao, W.; Zhao, S.; Hu, Q. A comprehensive review of lightweight deep learning models for edge computing with future directions. Discov. Comput. 2026, 29, 110. https://doi.org/10.1007/s10791-026-10021-3',
+ 'United Nations General Assembly. Transforming Our World: The 2030 Agenda for Sustainable Development; Resolution A/RES/70/1; United Nations: New York, NY, USA, 2015. Available online: https://sdgs.un.org/2030agenda (accessed on 19 December 2026).',
 ]
 # numbers 67..84 in order above; 82=Pierazzi,83=Apruzzese,84=Treelite
 last_ref = d.find('Apruzzese, G.; Laskov, P.')
