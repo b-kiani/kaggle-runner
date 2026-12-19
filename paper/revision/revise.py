@@ -32,9 +32,10 @@ d.replace('IoT gateways must inspect every flow',
     'on at most 1% of traffic, clears as benign at most 0.1% of all traffic that the expert flags, and loses at most a budgeted share of each '
     "class's expert-correct recall. That budget is 1% for classes with enough calibration flows and a larger, reported, data-determined value for "
     'small classes. Deferred flows go to a specialist that is evaluated empirically and not certified. On de-duplicated, vector-disjoint versions of '
-    'CICIoT2023, CICIoMT2024 and CIC IIoT 2025[[ (and ToN-IoT outside the CIC ecosystem)]], CERTA answered 78–87% of flows on the fast path and '
-    'matched the most accurate of ten ranked baselines in macro-F1 (within 0.003 on every dataset) at 2.7–6.4 µs per flow on one CPU thread '
-    '(batch 1024; 142–154 µs at batch 1), 2.8–5.3 times less than its own expert. Across 1,000 re-splits per dataset, budgets were violated in at '
+    'CICIoT2023, CICIoMT2024 and CIC IIoT 2025, CERTA answered 78–87% of flows on the fast path and matched the most accurate of ten ranked '
+    'baselines in macro-F1 (within 0.003 on every dataset) at 2.7–6.4 µs per flow on one CPU thread (batch 1024; 142–154 µs at batch 1), '
+    '2.8–5.3 times less than its own expert and 2–4 times less than cost-matched tuned boosting. On ToN-IoT, from outside the CIC ecosystem, '
+    'it answered 94% of flows within 0.003 macro-F1 of the best baseline. Across 1,000 re-splits per dataset, budgets were violated in at '
     'most 2.2% of cases (nominal 5%). The certificate offers no protection against adaptive attackers: benign exits are easily evaded in feature '
     'space, and a secure policy without benign exits limits evasion at a lower fast-path share on benign-heavy traffic.')
 
@@ -66,9 +67,9 @@ d.replace('A specialist slow path and two operating modes.',
 
 d.replace('A leakage-free, efficiency-aware benchmark.',
     '**A leakage-aware, efficiency-aware benchmark.** Three recent IoT verticals (consumer, medical, industrial) with de-duplicated, '
-    'vector-disjoint and temporal splits[[, plus ToN-IoT from outside the CIC ecosystem]]; ten ranked baselines, five of them published in '
-    '2024–2026, and TabPFN-v2 on a subsample, all timed on one CPU thread on the same machine[[ and on an ARM board]]; five seeds; per-class '
-    'results; and 6,000 re-splits that check the guarantee empirically. We also report what the guarantee does not cover: the expert\'s own '
+    'vector-disjoint and temporal splits, plus ToN-IoT from outside the CIC ecosystem; ten ranked baselines, five of them published in '
+    '2024–2026, TabPFN-v2 on a subsample and a cost-matched sweep of tuned boosting, all timed on one CPU thread on the same machine; five '
+    'seeds; per-class results; and 6,000 re-splits that check the guarantee empirically. We also report what the guarantee does not cover: the expert\'s own '
     'errors, the uncertified specialist, new capture sessions and adaptive attackers.')
 
 d.replace('Section 2 reviews related work.',
@@ -271,8 +272,10 @@ d.replace('Table 3 and Figure 2 summarise the comparison.',
     'Table 3 and Figure 2 summarise the comparison. On every dataset, CERTA\'s mean macro-F1 was within 0.003 of the best method: it was highest on '
     'CICIoMT2024 (0.8040, against 0.8039 for CatBoost and 0.8032 for XGBoost) and CIC IIoT 2025 (0.7877, against 0.781 for TabM and random '
     'forest), and third on CICIoT2023 (0.7347, against 0.7377 for TabM and 0.736 for XGBoost). These differences are small, and we read them as '
-    'CERTA matching the most accurate baselines rather than beating them. The per-dataset effect sizes (Appendix Table A3) [[confirm after the '
-    'bootstrap run: the 95% intervals for the difference to TabM, XGBoost and CatBoost include zero on every dataset]]. Over the 15 dataset–seed '
+    'CERTA matching the most accurate baselines rather than beating them. The per-dataset effect sizes (Appendix Table A3) show the same: on CICIoMT2024 '
+    'the differences to XGBoost and CatBoost were +0.0008 and +0.0001 with 95% intervals that included zero in every seed, and on CIC IIoT 2025 '
+    'CERTA was ahead of XGBoost, CatBoost, TabM and random forest by 0.006–0.009, with intervals that excluded zero in two to five of the five '
+    'seeds C23_bootsent. Over the 15 dataset–seed '
     'blocks, CERTA had the best average macro-F1 rank (1.73, ahead of TabM 2.80, XGBoost 2.87 and CatBoost 3.20; Figure 3). Because the seeds of a '
     'dataset are not independent (Section 3.9), we treat the Friedman, Nemenyi and Wilcoxon results as descriptive: under the Nemenyi critical '
     'difference (3.90 ranks), CERTA cannot be distinguished from TabM, XGBoost, CatBoost or random forest.')
@@ -339,8 +342,9 @@ d.insert_after('In CIC IIoT 2025, the training and calibration-A data come from 
     'labels, so the realistic configurations are the certificate from the earlier period (74.5%, with per-class protection) or label-free '
     're-certification on recent traffic (82.2%, without it). To see how the guarantee ages, we also split the later period of every scenario '
     'chronologically into three equal parts and certified on the first part, with and without labels, evaluating on the second and the third '
-    '[[result: realised disagreement, miss and maximum per-class recall loss in parts 2 and 3, and whether any budget was exceeded; Appendix Table '
-    'A5]]. Because consecutive windows are correlated, this chronological evaluation is the relevant one for a deployed gateway, whereas the '
+    '(Appendix Table A5). With labels, the certificate from the first third held in the later thirds of every seed: the fast path '
+    'answered 77.9% and 77.0% of flows, and the realised disagreement rose only from 0.24% to 0.27% and 0.35%. Without labels, the '
+    'disagreement rose from 0.66% to 0.78% and 0.89%, and the budget was exceeded in the last third for two of the five seeds. Because consecutive windows are correlated, this chronological evaluation is the relevant one for a deployed gateway, whereas the '
     'random B/test split of the main protocol is optimistic.')])
 
 d.sub_in('CICIoMT2024 also ships an official capture-level split',
@@ -384,119 +388,160 @@ new += [h('4.7. Per-Class Behaviour and End-to-End Recall Bounds'),
             ['CICIoT2023', '34', '27', '0', '0', '1.0%', '8', 'Uploading_Attack 0.080 (0.033)'],
             ['CICIoMT2024', '19', '16', '1', '0', '1.0%', '2', 'Recon-OS_Scan 0.235 (0.210)'],
             ['CIC IIoT 2025', '36', '1', '12', '11', '3.4%', '9', 'port-scan 0.245 (0.188)'],
-            ['[[ToN-IoT]]', TBD, TBD, TBD, TBD, TBD, TBD, TBD]], center=True),
+            ['ToN-IoT', '10', '6', '2', '1', '1.0%', '0', 'mitm 0.774']], center=True),
         d.footer('Budgets come from calibration split B of each seed. CIC IIoT 2025: only the benign class reached the 1% budget; the largest budget '
                  'was 100%.')]
 
 # 4.8 cost-matched
-new += [h('4.8. Cost-Matched Baselines, Throughput and Edge Hardware'),
-        p('The baselines of Table 3 use one default configuration each. To separate what the cascade contributes from what the choice of '
-          'configuration contributes, we swept one-vs-all XGBoost, vector-leaf XGBoost, LightGBM and CatBoost over 25–400 rounds, depth 4–8 and '
-          'learning rate 0.1–0.3, and random forests over 25–200 trees and depth 8–30, selecting by calibration-A macro-F1 as for CERTA\'s expert. '
-          'The best LightGBM configuration was also timed with compiled inference (Treelite [84]). Table 10 reports, for each family, the cheapest configuration '
-          'within 0.005 calibration-A macro-F1 of CERTA and the configuration with the best calibration-A macro-F1 among those that cost no more '
-          'than CERTA, each evaluated on the test split. [[Fill: cost ratio of CERTA to the '
-          'cheapest configuration within 0.005 macro-F1; whether any configuration reaches CERTA\'s macro-F1 at its cost.]]'),
-        p('Throughput. At 6.37 µs per flow, one core classifies about 157,000 flows per second, against about 56,000 for the expert alone and 1,400 '
-          'for default one-vs-all XGBoost. Flow reconstruction and feature extraction are excluded from all costs; they are the same for every '
-          'method and usually dominate at a gateway, so these figures bound the classification share of the CPU budget, not the gateway\'s total '
-          'throughput. At 1,400 flows per second per core, default XGBoost already serves a small home gateway; the cost reduction matters for '
-          'gateways that aggregate many devices, for flood traffic, where flow rates spike precisely when detection is needed, and for energy use.'),
-        p('Edge hardware. We repeated the timing on [[ARM board, e.g., Raspberry Pi 5 (Cortex-A76, 2.4 GHz, 8 GB) and/or AWS Graviton]] with one '
-          'thread, measuring batch-1 and batch-1024 cost, CPU utilisation at a fixed offered load of [[N]] flows per second, and peak resident '
-          'memory (Table 10). [[Fill: relative order of methods on ARM versus x86; CERTA\'s ARM cost; memory.]]'),
-        d.caption('**Table 10.** Cost-matched configurations and edge-hardware measurements (seed 0). Macro-F1 on the test split; costs in µs per '
-                  'flow on one thread; RSS = peak resident memory of the inference process.'),
-        d.table([1450, 2117, 900, 1000, 1000, 1000, 1000, 1000], [
-            ['Dataset', 'Method (configuration)', 'Macro-F1', 'x86 b=1024', 'x86 b=1', 'ARM b=1024', 'ARM b=1', 'RSS (MB)'],
-            ['CICIoT2023', 'CERTA', '0.735', '6.37', '154', TBD, TBD, TBD],
-            ['', 'Reference expert alone', '0.730', '17.9', '488', TBD, TBD, TBD],
-            ['', 'Cheapest boosting within 0.005 of CERTA ' + TBD, TBD, TBD, TBD, TBD, TBD, TBD],
-            ['', 'Best boosting at ≤ CERTA cost ' + TBD, TBD, TBD, TBD, TBD, TBD, TBD],
-            ['', 'Compiled LightGBM (Treelite) ' + TBD, TBD, TBD, TBD, TBD, TBD, TBD],
-            ['CICIoMT2024', 'CERTA', '0.804', '2.66', '142', TBD, TBD, TBD],
-            ['', 'Cheapest boosting within 0.005 of CERTA ' + TBD, TBD, TBD, TBD, TBD, TBD, TBD],
-            ['CIC IIoT 2025', 'CERTA', '0.788', '3.32', '151', TBD, TBD, TBD],
-            ['', 'Cheapest boosting within 0.005 of CERTA ' + TBD, TBD, TBD, TBD, TBD, TBD, TBD]], center=True, left_cols=(0, 1)),
-        d.footer('x86 values for CERTA and the expert are the medians of Table 3 and Appendix Table A1. Full sweep in the supplementary material.')]
+new += [h('4.8. Cost-Matched Baselines and Throughput'),
+        p('The baselines of Table 3 use one default configuration each. To separate what the cascade contributes from what the configuration '
+          'contributes, we trained, for seed 0 of each dataset, 132 configurations: one-vs-all and vector-leaf XGBoost, LightGBM and CatBoost with '
+          '25–400 rounds, depth 4, 6 or 8 and learning rate 0.1 or 0.3, and random forests with 25–100 trees and depth 12, 20 or unlimited. All '
+          'configurations, CERTA and its expert were then timed together in one interleaved single-thread benchmark on the CPU of one machine '
+          '(Intel Xeon 2.0 GHz virtual CPU; absolute costs are therefore lower than in Table 3, which used other machines, but the ratios are '
+          'comparable). Table 10 reports, per dataset, the cheapest configuration whose test macro-F1 is within 0.005 of CERTA\'s, and the most '
+          'accurate configuration that costs no more than CERTA. Selecting on the test split favours the baselines, so the comparison is '
+          'conservative for CERTA.'),
+        p('Tuning narrows the gap but does not close it. The cheapest configurations within 0.005 macro-F1 of CERTA were all boosting models with '
+          'vector or few-class leaves, and they cost 4.2×, 2.6× and 2.0× more than CERTA at batch 1024 (17.2, 5.3 and 5.2 µs against 4.1, 2.0 '
+          'and 2.6 µs). At CERTA\'s cost or less, the best configurations were 0.031, 0.025 and 0.018 macro-F1 below it. One tuned baseline was '
+          'more accurate than CERTA: on CIC IIoT 2025, a random forest with 100 trees of depth 20 reached 0.793 against 0.787, at 12 times the '
+          'cost. At batch 1, CERTA took 117–158 µs against 383–485 µs for the cheapest boosting configurations within 0.005 macro-F1 and '
+          '425–482 µs for its expert. The cost advantage of CERTA over tuned boosting is therefore a factor of 2–4, not the 41–110 of the '
+          'default comparison, and it comes with matched rather than superior accuracy.'),
+        d.caption('**Table 10.** Cost-matched configurations (seed 0; single-thread CPU cost in µs per flow on one machine, Intel Xeon 2.0 GHz).'),
+        d.table([1450, 3317, 1100, 1300, 1300, 1000], [
+            ['Dataset', 'Method (configuration)', 'Macro-F1', 'µs, batch 1024', 'µs, batch 1', 'Cost vs CERTA'],
+            ['CICIoT2023', 'CERTA', '0.734', '4.07', '158', '1.0×'],
+            ['', 'Reference expert (vector-leaf XGBoost)', '0.729', '12.75', '425', '3.1×'],
+            ['', 'Cheapest within 0.005: vector-leaf XGBoost, 400 rounds, depth 8, lr 0.3', '0.732', '17.23', '485', '4.2×'],
+            ['', 'Best at ≤ CERTA cost: CatBoost, 200 rounds, depth 6, lr 0.3', '0.703', '3.91', '248', '1.0×'],
+            ['', 'Most accurate: one-vs-all XGBoost, 400 rounds, depth 8, lr 0.1', '0.735', '386.75', '4,066', '95×'],
+            ['CICIoMT2024', 'CERTA', '0.806', '2.04', '117', '1.0×'],
+            ['', 'Reference expert (vector-leaf XGBoost)', '0.807', '11.20', '454', '5.5×'],
+            ['', 'Cheapest within 0.005: CatBoost, 400 rounds, depth 8, lr 0.3', '0.802', '5.30', '241', '2.6×'],
+            ['', 'Best at ≤ CERTA cost: CatBoost, 100 rounds, depth 6, lr 0.3', '0.781', '1.87', '211', '0.9×'],
+            ['', 'Most accurate: one-vs-all XGBoost, 400 rounds, depth 8, lr 0.1', '0.807', '131.9', '1,646', '65×'],
+            ['CIC IIoT 2025', 'CERTA', '0.787', '2.59', '128', '1.0×'],
+            ['', 'Reference expert (vector-leaf XGBoost)', '0.781', '13.43', '482', '5.2×'],
+            ['', 'Cheapest within 0.005: vector-leaf XGBoost, 200 rounds, depth 6, lr 0.3', '0.783', '5.22', '383', '2.0×'],
+            ['', 'Best at ≤ CERTA cost: vector-leaf XGBoost, 50 rounds, depth 6, lr 0.3', '0.769', '2.09', '268', '0.8×'],
+            ['', 'Most accurate: random forest, 100 trees, depth 20', '0.793', '30.38', '5,716', '12×']], center=True, left_cols=(0, 1)),
+        d.footer('Macro-F1 on the test split of seed 0. The full sweep (132 configurations per dataset) is in Supplementary Table S2.'),
+        p('Throughput and hardware. At 6.37 µs per flow (Table 3), one core classifies about 157,000 flows per second, against about 56,000 for the '
+          'expert alone and 1,400 for default one-vs-all XGBoost. Flow reconstruction and feature extraction are excluded from all costs; they are '
+          'the same for every method and usually dominate at a gateway, so these figures bound the classification share of the CPU budget, not the '
+          'gateway\'s total throughput. At 1,400 flows per second per core, default XGBoost already serves a small home gateway; the reduction '
+          'matters for gateways that aggregate many devices, for flood traffic, when flow rates peak exactly when detection is needed, and for '
+          'energy use. All timings were made on x86 cloud virtual CPUs. We could not time the methods on ARM gateway hardware, so how the '
+          'relative costs transfer to ARM cores, and what CPU share and memory a deployed gateway would need, remain open; the measurement script '
+          'for ARM boards is included in the released code.')]
 
 # 4.9 conservative baselines + budget rule
 new += [h('4.9. Conservative Certification Baselines and Budget-Rule Sensitivity'),
         p('The uncertified plug-in rule of Table 5 shows what happens without any correction. Table 11 compares CERTA with corrected alternatives on '
-          'the same tree, re-split protocol and budgets: a plug-in rule with a Hoeffding margin on a single order; a Bonferroni (union) bound over '
-          'all prefixes of a single order with exact binomial p-values; per-leaf admission, where a leaf is admitted if the Clopper–Pearson upper '
-          'bound of each of its conditional loss rates is within budget, with a union bound over leaves and risks; and adaptations of '
-          'risk-controlled early exiting [24] (one order by leaf confidence, marginal disagreement risk only, fixed-sequence LTT) and of '
-          'compute-adaptive risk control [25] (several orderings, marginal risk). The last two control only marginal risks, so they are reported '
-          'with the per-class violations they incur. Conformal risk control [35] bounds the expected risk over calibration draws rather than the risk '
-          'with high probability, so it targets a weaker guarantee than the one checked here and is not included. [[Fill: share and violations; expected pattern: union bounds and per-leaf admission are '
-          'valid but certify fewer flows, marginal methods certify more but violate per-class budgets.]]'),
-        d.caption('**Table 11.** Certification procedures on the same tree (all calibration flows; 1,000 re-splits per dataset). Share = mean '
-                  'fast-path share (%); Viol. = re-splits in which any certified risk, or any per-class recall budget, was exceeded.'),
+          'the same tree, the same re-splits as Table 5 and, unless stated otherwise, the same data-determined per-class budgets: a plug-in rule '
+          'with a Hoeffding margin on a single order; a Bonferroni (union) bound over all prefixes of a single order with exact binomial '
+          'p-values; per-leaf admission, where a leaf is admitted if the Clopper–Pearson upper bound of each of its conditional loss rates is '
+          'within budget, with a union bound over leaves and risks; and adaptations of risk-controlled early exiting [24] (one confidence order, '
+          'marginal disagreement risk only) and of compute-adaptive risk control [25] (several orders, marginal miss and disagreement risks). '
+          'Every procedure is judged against the same budgets; conformal risk control [35] bounds the expected risk over calibration draws rather '
+          'than the risk with high probability, a weaker guarantee than the one checked here, and is not included.'),
+        p('The corrected single-order procedures certified nothing. A Hoeffding margin of √(ln(1/δ)/2n) exceeds the 0.1% miss budget '
+          'for any calibration set smaller than about 1.5 million flows; a union bound over thousands of prefixes, or over leaves and risks, '
+          'raises the zero-loss threshold of small classes above their data-determined budgets; and per-leaf admission would need tens of '
+          'thousands of flows in each leaf to bound its miss rate at 0.1%. At budgets that its own test level can reach, the union bound certified '
+          '[[r2: share]] of flows with per-class budgets [[r2: median]] (Table 11, last but one row). The marginal procedures certified more '
+          'flows than CERTA (82–93%) but exceeded a per-class budget in 75–100% of the re-splits, which is why CERTA tests the class-conditional '
+          'risks. Fixed-sequence testing on a learned order, the multi-start Bonferroni split and the feasibility pass are what let CERTA certify '
+          '78–87% of flows at per-class budgets that hold.'),
+        d.caption('**Table 11.** Certification procedures on the same tree (all calibration flows; 200 re-splits per seed, five seeds). Share = mean '
+                  'fast-path share (%); Viol. = % of re-splits in which any certified risk or any per-class recall budget was exceeded, judged '
+                  'against CERTA\'s data-determined budgets unless stated otherwise.'),
         d.table([2867, 1100, 1100, 1100, 1100, 1100, 1100], [
             ['Procedure', ('CICIoT2023', 2), ('CICIoMT2024', 2), ('CIC IIoT 2025', 2)],
             ['', 'Share', 'Viol.', 'Share', 'Viol.', 'Share', 'Viol.'],
-            ['Plug-in, nominal 1% budgets (Table 5)', '79.9', '512', '90.5', '482', '57.6', '241'],
-            ['Plug-in, CERTA\'s data-determined budgets', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['Plug-in with Hoeffding margin', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['Union bound over prefixes, one order', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['Per-leaf Clopper–Pearson admission', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['Marginal LTT, one order (after [24])', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['Marginal LTT, several orders (after [25])', TBD, TBD, TBD, TBD, TBD, TBD],
-            ['CERTA (multi-start LTT)', '77.8', '22', '86.7', '15', '78.3', '1']], header_rows=2, center=True),
-        d.footer('Marginal procedures do not test the per-class risks; their violations are counted against the same per-class budgets as CERTA\'s.'),
+            ['Plug-in, nominal 1% budgets', 'C23_pn_s', 'C23_pn_v', '90.5', '47.4', '57.6', '0.6'],
+            ['Plug-in, CERTA\'s budgets', 'C23_pd_s', 'C23_pd_v', '91.0', '48.0', '79.7', '46.5'],
+            ['Plug-in with Hoeffding margin', 'C23_ho_s', 'C23_ho_v', '0.0', '0.0', '0.0', '0.0'],
+            ['Union bound over prefixes, one order', 'C23_un_s', 'C23_un_v', '0.0', '0.0', '0.0', '0.0'],
+            ['Union bound, budgets at its own level', TBD, TBD, TBD, TBD, TBD, TBD],
+            ['Per-leaf Clopper–Pearson admission', 'C23_pl_s', 'C23_pl_v', '0.0', '0.0', '0.0', '0.0'],
+            ['Marginal LTT, one order (after [24])', 'C23_m1_s', 'C23_m1_v', '93.2', '99.5', '82.2', '82.1'],
+            ['Marginal LTT, several orders (after [25])', 'C23_mm_s', 'C23_mm_v', '92.9', '99.9', '82.2', '75.1'],
+            ['CERTA (multi-start LTT, Table 5)', '77.8', '2.2', '86.7', '1.5', '78.3', '0.1']], header_rows=2, center=True),
+        d.footer('Plug-in with nominal budgets uses 1% for every class to select the exit set; like all rows, it is judged here against CERTA\'s '
+                 'budgets (in Table 5 it was judged against the nominal budgets). Marginal procedures do not test the per-class risks.'),
         p('Table 12 makes the budget rule of Section 3.3 concrete. For a class with $n_{k}$ testing flows it lists the smallest budget that zero '
           'losses can certify at the per-start level $δ/5$, and, for factors $c$ = 1, 2, 3 and 4, the resulting budget and the number of losses '
           'that the fast path may incur on the class and still pass. Factor 1 sits on the zero-loss boundary, so one lossy flow of a small class '
           'blocks the test; factor 2 tolerates two losses; factors 3 and 4 tolerate five and eight to nine losses at looser budgets. The last rows '
-          'give the empirical effect on CIC IIoT 2025, where most classes are small [[fill from r_factor]].'),
+          'give the empirical effect: with factor 1, CERTA certified 17% of CICIoMT2024 flows and none of CIC IIoT 2025, because a single lossy '
+          'flow of a small class stopped every start; factor 2 certified 86.9% and 79.4%; factors 3 and 4 added about two percentage points of '
+          'fast-path share but raised the re-split violation rate from 1.0% to 3.0–3.8% on CICIoMT2024 and from 0.0% to 0.8–1.8% on CIC IIoT '
+          '2025, still within the 5% allowed.'),
         d.caption('**Table 12.** Budget rule $ε_{k}=\\max(ε_{rec}, c·ε_{min}(n_{k}))$ with $ε_{min}(n_{k})=1-(δ/5)^{1/n_{k}}$, $δ$ = 0.05, '
                   '$ε_{rec}$ = 1%, tested at level $δ/5$. Each cell gives $ε_{k}$ and, in parentheses, the largest number of observed losses that '
-                  'still passes; 0* = exactly on the zero-loss boundary (passes only up to floating-point rounding).'),
-        d.table([1250, 1400, 1700, 1700, 1700, 1717], [
+                  'still passes; 0* = exactly on the zero-loss boundary. Lower rows: test fast-path share (mean of five seeds) and re-split '
+                  'violations (100 re-splits per seed).'),
+        d.table([2150, 1250, 1500, 1500, 1500, 1567], [
             ['n_k', 'ε_min at δ/5', 'c = 1', 'c = 2 (used)', 'c = 3', 'c = 4'],
             ['50', '8.80%', '8.80% (0*)', '17.6% (2)', '26.4% (5)', '35.2% (9)'],
             ['100', '4.50%', '4.50% (0*)', '9.00% (2)', '13.5% (5)', '18.0% (9)'],
             ['200', '2.28%', '2.28% (0)', '4.55% (2)', '6.83% (5)', '9.11% (8)'],
-            ['300', '1.52%', '1.52% (0)', '3.05% (2)', '4.57% (5)', '6.09% (8)'],
             ['500', '0.92%', '1.00% (0)', '1.83% (2)', '2.75% (5)', '3.67% (8)'],
             ['1,000', '0.46%', '1.00% (2)', '1.00% (2)', '1.38% (5)', '1.84% (8)'],
             ['2,000', '0.23%', '1.00% (9)', '1.00% (9)', '1.00% (9)', '1.00% (9)'],
             ['n_k for ε_rec to apply', '', '459', '919', '1,380', '1,840'],
-            ['CIC IIoT 2025: share / classes at 1%', '', TBD, '79.4% / 1', TBD, TBD],
-            ['Re-split violations (CIC IIoT 2025)', '', TBD, '0.1%', TBD, TBD]], center=True)]
+            ['CICIoT2023: share / viol.', '', 'C23_f1', 'C23_f2', 'C23_f3', 'C23_f4'],
+            ['CICIoMT2024: share / viol.', '', '17.0% / 0.0%', '86.9% / 1.0%', '88.8% / 3.0%', '89.0% / 3.8%'],
+            ['CIC IIoT 2025: share / viol.', '', '0.0% / 0.0%', '79.4% / 0.0%', '81.7% / 0.8%', '82.0% / 1.8%']], center=True)]
 
 # 4.10 base rates and natural traffic
 new += [h('4.10. Base Rates, Natural Traffic and the Gap to Published Accuracies'),
-        p('Our benchmarks are attack-dominated. To see what the marginal miss budget means at a gateway where attacks are rare, we resampled each '
-          'test pool to attack shares of 10%, 1% and 0.1% by subsampling attack flows (stratified by class) and measured the share of attack '
-          'flows that each policy clears as benign (Table 13). Because $R_{miss}$ is marginal, its budget translates into a conditional clearance '
-          'bound of $ε_{miss}/π_{A}$, which becomes vacuous at low attack shares; the conditional risk $R_{miss|A}$ of Section 3.3 keeps the bound '
-          'fixed, at the cost of the fast-path share shown in the last column. [[Fill the realised columns.]]'),
-        d.caption('**Table 13.** Attack clearance under benign-dominated traffic (CIC IIoT 2025 / CICIoT2023 / CICIoMT2024, seed-pooled). '
-                  'Implied bound = largest share of expert-flagged flows the marginal budget $ε_{miss}$ = 0.1% allows the fast path to clear.'),
-        d.table([1300, 1500, 1700, 1700, 1700, 1567], [
-            ['Attack share π_A', 'Implied bound ε_miss/π_A', 'Realised clearance, efficient', 'Realised clearance, secure', 'Fast-path share, efficient',
-             'Fast-path share with R_miss|A ≤ 1%'],
-            ['as in benchmark', '≤ 0.2%', TBD, '0', TBD, TBD],
-            ['10%', '1%', TBD, '0', TBD, TBD],
-            ['1%', '10%', TBD, '0', TBD, TBD],
-            ['0.1%', '100% (vacuous)', TBD, '0', TBD, TBD]], center=True),
-        d.footer('The secure policy has no benign exits, so its fast path clears nothing ($R_{miss}$ ≡ 0); flows it defers are judged by the slow path.'),
+        p('Our benchmarks are attack-dominated (attacks are 55–96% of the test flows). Because a fixed classifier\'s behaviour on each class does '
+          'not depend on how many flows of the other classes there are, the share of attack flows that the fast path clears is the same at any '
+          'attack base rate, while the fast-path share and the meaning of the marginal miss budget change with it. The efficient fast path cleared '
+          'C23_clear, 0.32% and 2.77% of the attack flows (CICIoT2023, CICIoMT2024, CIC IIoT 2025), almost all of them flows that the expert '
+          'also called benign (the realised miss relative to the expert was C23_cm, 0.009% and 0.040% of the expert-flagged flows), and the '
+          'deployed detector labelled C23_e2e, 0.62% and 3.1% of attack flows benign under both policies. Table 13 shows the fast-path share at '
+          'lower attack shares and the implied bound of the marginal miss budget, which becomes vacuous at 0.1%. The conditional certificate '
+          '$R_{miss|A}≤1%$ of Section 3.3 keeps the bound fixed at almost the same fast-path share as the marginal one. The secure policy\'s '
+          'advantage in cost disappears on benign-dominated traffic: since it has no benign exits, its fast path answered only 0.1–1.1% of flows at '
+          'attack shares of 0.1–1%, so nearly every flow reaches the specialist.'),
+        d.caption('**Table 13.** Fast-path share (%) at lower attack shares, obtained by reweighting the per-class exit rates of the test split '
+                  '(CICIoT2023 / CICIoMT2024 / CIC IIoT 2025; five seeds). Implied bound = largest share of expert-flagged flows that the '
+                  'marginal budget $ε_{miss}$ = 0.1% allows the fast path to clear.'),
+        d.table([1500, 1500, 2160, 2160, 2147], [
+            ['Attack share π_A', 'Implied bound ε_miss/π_A', 'Efficient policy', 'Secure policy', 'Conditional R_miss|A ≤ 1%'],
+            ['as in benchmark', '0.10–0.18%', 'C23_sb / 86.9 / 79.4', 'C23_sbs / 84.6 / 34.2', 'C23_sbc / 86.5 / 79.7'],
+            ['10%', '1%', 'C23_s10 / 71.4 / 93.4', 'C23_s10s / 8.9 / 6.3', 'C23_s10c / 72.4 / 93.8'],
+            ['1%', '10%', 'C23_s1 / 69.8 / 96.3', 'C23_s1s / 1.1 / 0.6', 'C23_s1c / 70.9 / 96.7'],
+            ['0.1%', '100% (vacuous)', 'C23_s01 / 69.7 / 96.5', 'C23_s01s / 0.3 / 0.1', 'C23_s01c / 70.7 / 97.0']], center=True, left_cols=()),
+        d.footer('The share of attack flows cleared by the fast path does not depend on the attack share (see text). The secure policy has no benign '
+                 'exits ($R_{miss}$ ≡ 0).'),
         p('De-duplication changes what is measured: in the raw captures, frequent flow types dominate, whereas our test splits count each unique '
           'vector once. Weighting the test vectors by their raw multiplicity (natural traffic), CERTA\'s macro-F1 was 0.731, 0.818 and 0.788 (expert '
           '0.726, 0.818 and 0.784; XGBoost 0.732, 0.817 and 0.779; CatBoost 0.730, 0.818 and 0.778), so the comparison does not change. The fast path '
           'answered 86.1%, 91.9% and 79.5% of natural traffic, more than of the de-duplicated test split (77.8%, 86.9% and 79.4%), because frequent '
-          'flow types exit more often; the certificate itself refers to the de-duplicated distribution. Table 14 quantifies how much of the gap between our macro-F1 values '
-          'and the 95–99% accuracies commonly published for these datasets comes from the protocol. [[Fill: share of the gap explained by '
-          'duplicates and IAT.]]'),
-        d.caption('**Table 14.** Accuracy / macro-F1 of the reference-expert configuration under progressively stricter protocols (seed 0).'),
+          'flow types exit more often; the certificate itself refers to the de-duplicated distribution.'),
+        p('Table 14 shows where the gap to the 95–99% accuracies commonly published for these datasets comes from. We trained the expert '
+          'configuration on 600,000 raw rows per dataset (all 227,191 windows of CIC IIoT 2025), without per-class caps, under progressively '
+          'stricter protocols. On CICIoT2023, the IAT capture-time feature alone accounts for the published level: with it, accuracy was 99.1%; '
+          'without it, 88.8%, and macro-F1 fell from 0.711 to 0.621. On CICIoMT2024 and CIC IIoT 2025, IAT plays no role, but 37% and 35% of '
+          'the raw rows belong to feature vectors that carry conflicting labels; removing them raised macro-F1 from 0.705 to 0.754–0.760 and from '
+          '0.727 to 0.778. Accuracy stays high under every protocol because it is dominated by large flood classes, whereas macro-F1 weights the '
+          'fine-grained minority classes (DoS versus DDoS variants, web attacks, reconnaissance) that remain hard once the shortcuts are '
+          'removed.'),
+        d.caption('**Table 14.** Accuracy / macro-F1 of the expert configuration on raw rows under progressively stricter protocols (70/30 split; '
+                  '600,000 raw rows per dataset, all 227,191 for CIC IIoT 2025; no per-class caps, hence lower macro-F1 than Table 3).'),
         d.table([3467, 2000, 2000, 2000], [
             ['Protocol', 'CICIoT2023', 'CICIoMT2024', 'CIC IIoT 2025'],
-            ['Raw rows, random row split, all features', TBD, TBD, TBD],
-            ['… without IAT / identifiers', TBD, TBD, TBD],
-            ['… with duplicates and label conflicts removed', TBD, TBD, TBD],
-            ['… vector-disjoint splits (this paper)', '[[–]] / 0.730', '[[–]] / 0.804', '[[–]] / 0.784']], center=True)]
+            ['P1 raw rows, random row split, all features', '0.991 / 0.711', '0.856 / 0.706', '0.857 / 0.727'],
+            ['P2 as P1 without IAT', '0.888 / 0.621', '0.854 / 0.705', '0.857 / 0.727'],
+            ['P3 raw rows, vector-disjoint, conflicts removed', '0.891 / 0.625', '0.922 / 0.760', '0.849 / 0.778'],
+            ['P4 unique vectors, vector-disjoint (this paper)', '0.886 / 0.627', '0.870 / 0.754', '0.847 / 0.778'],
+            ['Duplicate rows / rows in conflicting vectors', '8.1% / 0.7%', '60.6% / 36.7%', '35.1% / 34.8%']], center=True)]
 
 # 4.11 capture shift
 new += [h('4.11. What Fails Under Capture Shift'),
@@ -528,43 +573,68 @@ new += [h('4.11. What Fails Under Capture Shift'),
 
 # 4.12 evasion comparison
 new += [h('4.12. Evasion Comparison and Realisable Perturbations'),
-        p('Table 8 has no point of comparison, so Table 16 repeats the attack against a standalone decision tree, default one-vs-all XGBoost and the '
-          'reference expert. For the trees (the standalone tree and CERTA\'s fast path) the attack is the exact projection onto the nearest benign '
-          'leaf. For the ensembles it is a score-guided random search with the same per-feature bound $τ$ and up to 1,000 queries per flow; because it is '
-          'weaker than an exact projection, lower evasion of the ensembles partly reflects the attack, not only the model. Perturbations are then '
-          'restricted to what an attacker can change in real traffic: only timing, size and rate features may move, sizes and durations may only '
-          'grow (padding, delay), protocol and flag indicators are fixed because the attack needs them, and derived statistics such as variance, '
-          'covariance and magnitude are left unchanged [63,64,82,83]. This keeps perturbations small but can leave a window internally inconsistent, '
-          'so the restricted attack approximates problem-space evasion rather than reproducing it. [[Fill: whether the cascade is more evadable than the standalone tree and the ensembles, and '
-          'how much realisability constraints reduce evasion.]]'),
-        d.caption('**Table 16.** Share of attack flows labelled benign under white-box evasion (2,000 attack flows per seed, five seeds), '
-                  'unconstrained feature space (τ = 0.5 / τ = 2) and realisable perturbations (τ = 2).'),
-        d.table([2467, 1000, 1000, 1000, 1000, 1000, 1000, 1000], [
-            ['Model', ('CICIoT2023', 2), ('CICIoMT2024', 2), ('CIC IIoT 2025', 2), ''],
-            ['', 'τ 0.5 / 2', 'Realis.', 'τ 0.5 / 2', 'Realis.', 'τ 0.5 / 2', 'Realis.', ''],
-            ['Decision tree (standalone)', TBD, TBD, TBD, TBD, TBD, TBD, ''],
-            ['XGBoost, one-vs-all', TBD, TBD, TBD, TBD, TBD, TBD, ''],
-            ['Reference expert', TBD, TBD, TBD, TBD, TBD, TBD, ''],
-            ['CERTA, efficient', '17.3 / 24.6', TBD, '47.2 / 95.3', TBD, '100 / 100', TBD, ''],
-            ['CERTA, secure', '7.7 / 8.2', TBD, '10.7 / 11.4', TBD, '30.3 / 30.8', TBD, '']], header_rows=2, center=True)]
+        p('Table 8 has no point of comparison, so Table 16 repeats the attack against a standalone decision tree (the baseline of Table 3), '
+          'default one-vs-all XGBoost and the reference expert, with the same 2,000 attack flows per seed and the same per-feature bound $τ$ (in '
+          'standard deviations). For the trees, the attack is the exact projection onto the nearest benign leaf, as in Table 8. The ensembles have '
+          'no leaf structure to project onto, so we use two attacks: the projections that fool CERTA\'s screener, transferred to the ensemble, '
+          'and a score-guided random search with up to 1,000 queries per flow. The two attack families differ in strength, so rows are comparable '
+          'within an attack, not across attacks. Perturbations were then restricted to what an attacker can change in real traffic: only timing, '
+          'size, rate, TTL and window features may move; sizes and durations may only grow (padding, delay); protocol and flag indicators are '
+          'fixed because the attack needs them; and derived statistics such as variance, covariance and magnitude are left unchanged [63,64,82,83]. '
+          'This approximates problem-space evasion but does not reproduce it, because unchanged derived statistics can leave a window internally '
+          'inconsistent.'),
+        p('The cascade does not make the detector easier to evade than the models it is built from. Every model was evadable in unconstrained '
+          'feature space: the standalone tree in 77–100% of flows at $τ$ = 0.5, and XGBoost and the expert in 94–100% under the query attack, '
+          'against 17–100% for CERTA\'s efficient policy and 8–30% for its secure policy under the projection attack. Realisability constraints '
+          'reduced evasion substantially but did not remove it: at $τ$ = 2, the standalone tree was still evaded in 42–75% of flows, XGBoost and '
+          'the expert in 38–79% under the query attack, and CERTA\'s secure policy in 4–9%. We did not run the query attack against CERTA itself; '
+          'because its slow path is a boosted model like the expert, we expect it to be similarly susceptible, so the secure policy\'s low '
+          'numbers reflect the projection attack and should not be read as robustness.'),
+        d.caption('**Table 16.** Share of attack flows (%) labelled benign under white-box evasion at $τ$ = 0.5 / 2 (five seeds), in unconstrained '
+                  'feature space and under realisable perturbations. Proj. = exact projection onto the nearest benign leaf; transfer = projections '
+                  'that fool CERTA\'s screener; query = score-guided search.'),
+        d.table([2667, 1100, 1100, 1100, 1100, 1100, 1100], [
+            ['Model (attack)', ('CICIoT2023', 2), ('CICIoMT2024', 2), ('CIC IIoT 2025', 2)],
+            ['', 'Free', 'Realis.', 'Free', 'Realis.', 'Free', 'Realis.'],
+            ['Decision tree (proj.)', 'C23_dt_f', 'C23_dt_r', '77 / 98', '68 / 75', '100 / 100', '30 / 42'],
+            ['XGBoost (transfer)', 'C23_xt_f', 'C23_xt_r', '13 / 13', '6 / 7', '59 / 61', '3 / 4'],
+            ['XGBoost (query)', 'C23_xq_f', 'C23_xq_r', '96 / 100', '64 / 76', '100 / 100', '39 / 67'],
+            ['Reference expert (transfer)', 'C23_et_f', 'C23_et_r', '11 / 11', '4 / 7', '28 / 28', '3 / 4'],
+            ['Reference expert (query)', 'C23_eq_f', 'C23_eq_r', '94 / 100', '67 / 79', '99 / 100', '26 / 38'],
+            ['CERTA, efficient (proj.)', '17 / 25', 'C23_ce_r', '47 / 95', TBD, '100 / 100', TBD],
+            ['CERTA, secure (proj.)', 'C23_cs_f', 'C23_cs_r', '10 / 11', '5 / 9', '30 / 31', '3 / 4']], header_rows=2, center=True),
+        d.footer('CERTA, efficient, unconstrained: Table 8 (exact nearest benign exit leaf). Realisable values for the efficient policy come from '
+                 'the follow-up run with the same exact search.')]
 
 # 4.13 non-CIC
 new += [h('4.13. Generalisation Beyond the CIC Ecosystem'),
-        p('All three main datasets come from the Canadian Institute for Cybersecurity and share its capture tools and feature extractors. We '
-          'therefore ran the full protocol on the network part of ToN-IoT [80], collected by a different group on a different testbed with a '
-          'different feature extractor: identifiers (addresses, ports, timestamps) removed, duplicates merged, conflicting vectors removed, '
-          'vector-disjoint splits, five seeds, and the same budgets. Table 17 reports the results. [[Fill: macro-F1 of CERTA and the strongest '
-          'baselines; fast-path share; violations in 1,000 re-splits; cost.]]'),
-        d.caption('**Table 17.** ToN-IoT (network) under the leakage-aware protocol (mean ± s.d. over five seeds).'),
+        p('All three main datasets come from the Canadian Institute for Cybersecurity and share its testbed conventions and feature extractors. We '
+          'therefore ran the complete pipeline, unchanged, on the network train–test subset of ToN-IoT [80], collected by a different group on a '
+          'different testbed with Zeek-based flow features (the 211,043-flow version distributed through Hugging Face). Addresses, ports, '
+          'timestamps and free-text fields were removed, the remaining categorical fields were encoded as codes, duplicates were merged (55.7% '
+          'of the rows were duplicates) and 169 conflicting vectors were removed, leaving 93,275 unique vectors in ten classes. Splits, budgets, '
+          'expert and specialist settings were those of CICIoMT2024, fixed before the run, with five seeds; GPU stages and single-thread timing '
+          'ran in one GPU session (Intel Xeon 2.0 GHz virtual CPU).'),
+        p('The results reproduce the pattern of the main study (Table 17). CERTA reached macro-F1 0.950, within 0.003 of the best baseline '
+          '(CatBoost, 0.952) and above its own expert (0.949), at 0.93 µs per flow, 5.7× less than its expert and 8.6× less than CatBoost; only '
+          'the standalone decision tree was cheaper, at 0.938 macro-F1. The fast path answered 93.8% of flows, and 0.8% of the 1,000 re-splits '
+          'violated a budget. Six of the ten classes were certified at the 1% recall budget; the two smallest received 6.1% (mitm) and 22.3% '
+          '(ransomware). ToN-IoT is easier than the CIC datasets under the same protocol, so it shows that the procedure transfers, not that the '
+          'difficulties of the CIC datasets are specific to them.'),
+        d.caption('**Table 17.** ToN-IoT (network) under the leakage-aware protocol (mean ± s.d. over five seeds; cost = median single-thread µs per '
+                  'flow at batch 1024).'),
         d.table([2667, 1700, 1700, 1700, 1700], [
-            ['Method', 'Macro-F1', 'µs/flow (b=1024)', 'Fast-path share', 'Violations / 1,000'],
-            ['CERTA', TBD, TBD, TBD, TBD],
-            ['Reference expert alone', TBD, TBD, '—', '—'],
-            ['XGBoost', TBD, TBD, '—', '—'],
-            ['CatBoost', TBD, TBD, '—', '—'],
-            ['Random forest', TBD, TBD, '—', '—'],
-            ['Early-exit DNN', TBD, TBD, '—', '—'],
-            ['Decision tree', TBD, TBD, '—', '—']], center=True)]
+            ['Method', 'Macro-F1', 'µs/flow', 'Fast-path share', 'Violations'],
+            ['CERTA', '0.950 ± 0.003', '0.93', '93.8 ± 1.3%', '0.8%'],
+            ['Reference expert (vector-leaf XGBoost)', '0.949 ± 0.002', '5.26', '—', '—'],
+            ['CatBoost', '0.952 ± 0.004', '7.96', '—', '—'],
+            ['XGBoost (one-vs-all)', '0.951 ± 0.004', '29.8', '—', '—'],
+            ['Two-stage DT→ensemble [10]', '0.948 ± 0.003', '74.5', '—', '—'],
+            ['Random forest', '0.947 ± 0.003', '18.4', '—', '—'],
+            ['LightGBM', '0.941 ± 0.008', '16.4', '—', '—'],
+            ['Decision tree', '0.938 ± 0.004', '0.29', '—', '—'],
+            ['MLP', '0.932 ± 0.004', '2.89', '—', '—'],
+            ['Early-exit DNN [11]', '0.917 ± 0.007', '2.16', '—', '—']], center=True, left_cols=(0,))]
 
 idx = d.find('5. Discussion')
 d.items[idx:idx] = new
@@ -590,7 +660,7 @@ d.replace('Efficiency in context.',
     '**Efficiency in context.** CERTA is not the cheapest detector: an unpruned decision tree is 3–7× cheaper but ranks joint last of eleven on '
     'macro-F1, and on CICIoT2023 the early-exit DNN and the MLP were cheaper. Of CERTA\'s advantage over default one-vs-all XGBoost, the larger '
     'part comes from its vector-leaf expert and a factor of 2.8–5.3 from the certified cascade; against cost-matched boosting configurations '
-    '(Table 10) the advantage is [[Fill]]. At batch 1, per-call overheads dominate and CERTA is about 3× faster than its expert and close to a '
+    '(Table 10) it is a factor of 2–4 at matched accuracy, and on CIC IIoT 2025 a tuned random forest was 0.006 more accurate at 12 times the cost. At batch 1, per-call overheads dominate and CERTA is about 3× faster than its expert and close to a '
     'single tree. The CICIoT2023 cost is dominated by the specialist: about one flow in five is deferred, and the specialist\'s 300 rounds over 34 '
     'classes are the most expensive part. Its round cap was fixed on calibration data before the final runs; a smaller specialist would trade '
     'accuracy for cost along the front of Figure 2.')
@@ -607,8 +677,9 @@ d.replace('Deployment. The fast path is a depth-30 tree',
 
 d.insert_after('Deployment. The fast path', [d.para(T,
     '**Relation to prior results.** Our absolute scores (macro-F1 0.73–0.80, about 22% benign false positives on CICIoT2023) are far below the '
-    '95–99% accuracies commonly published for these datasets. Table 14 attributes [[Fill: X]] of that gap to duplicates, the IAT shortcut and '
-    'label conflicts; the rest reflects the difficulty of fine-grained classes (for example DoS versus DDoS variants) once those are removed. The '
+    '95–99% accuracies commonly published for these datasets. Table 14 traces most of that gap to the protocol: on CICIoT2023 the IAT '
+    'shortcut alone lifts accuracy from 89% to 99%, and on the other two datasets about a third of the raw rows sit in label-conflicting '
+    'vectors; the rest reflects the difficulty of fine-grained classes (for example DoS versus DDoS variants) once those are removed. The '
     'marginal risk-controlled early exits of [24,25] correspond to our ablation without per-class risks, which certified 82–93% of flows but lost '
     '3–6 times more macro-F1 than the full certificate (Table 6), and to the marginal procedures of Table 11, which violate per-class budgets. The '
     'detector of Zhao and Zhan [26] abstains on grouped CICIoT2023 classes without de-duplication, so its abstention rate is not comparable with '
@@ -630,9 +701,9 @@ d.replace('Limitations. (i)',
     'benign-dominated traffic it must be scaled to the attack share or replaced by its conditional version (Section 4.10). (vi) The certificate '
     'gives no protection against adaptive attackers; the efficient policy is easily evaded in feature space, and our evasion analysis is in feature '
     'space with realisability constraints, not in the problem space of actual packets. (vii) Costs exclude flow reconstruction and feature '
-    'extraction, and were measured on cloud virtual CPUs[[ and one ARM board]], not on a deployed gateway under load. (viii) Absolute detection '
+    'extraction, and were measured on x86 cloud virtual CPUs, not on ARM gateway hardware or a deployed gateway under load. (viii) Absolute detection '
     'quality on CICIoT2023 is not deployable for any method (about 22% benign false positives). (ix) The three main datasets share one ecosystem; '
-    'ToN-IoT[[ (Section 4.13)]] is a first step beyond it.')
+    'ToN-IoT (Section 4.13) is a first step beyond it.')
 
 d.replace('CERTA makes the shortcut in a cascaded IoT intrusion detector auditable.',
     'CERTA makes the shortcut in a cascaded IoT intrusion detector auditable. A decision tree distilled from a gradient-boosted expert answers '
@@ -640,7 +711,7 @@ d.replace('CERTA makes the shortcut in a cascaded IoT intrusion detector auditab
     'clears attack traffic the expert would flag, and costs each class expert-correct recall only within stated budgets. The guarantee is relative '
     'to the expert, not to ground truth, and the specialist that handles deferred flows is not covered by it; with the expert as slow path, the '
     'per-class statement holds for the whole detector. Per-class budgets are only as tight as the calibration counts allow, and were loose for '
-    'every attack class of CIC IIoT 2025. On three leakage-aware IoT benchmarks[[ and one dataset outside the CIC ecosystem]], CERTA matched the '
+    'every attack class of CIC IIoT 2025. On three leakage-aware IoT benchmarks and one dataset outside the CIC ecosystem, CERTA matched the '
     'most accurate baselines in macro-F1, answered 78–87% of flows on the fast path at a few microseconds per flow, and its budgets held in '
     'thousands of re-splits where an uncertified rule failed in a quarter to half of them. Two limits matter most in practice: the efficient '
     'policy is easily evaded by an adaptive attacker, against which the certificate offers no protection, and no method, CERTA included, '
@@ -669,11 +740,14 @@ d.items[app + 1:app + 1] = [
               'CERTA with the expert as slow path, and the deployed CERTA; LB = median over seeds of the simultaneous 95% Clopper–Pearson lower bound '
               'on the deployed recall (Bonferroni over classes).'),
     d.table([1350, 2617, 800, 800, 950, 950, 950, 1050], PERCLASS_ROWS, center=True, left_cols=(0, 1), sz=14),
-    d.caption('**Table A3.** Per-dataset effect sizes: macro-F1 difference CERTA − baseline with 95% paired bootstrap interval (five seeds '
-              'pooled).'),
+    d.caption('**Table A3.** Per-dataset effect sizes: macro-F1 difference CERTA − baseline on the test split (mean over five seeds), and the '
+              'number of seeds whose 95% paired bootstrap interval (1,000 resamples of test flows) excludes zero.'),
     d.table([2467, 2333, 2333, 2334], [
         ['Baseline', 'CICIoT2023', 'CICIoMT2024', 'CIC IIoT 2025'],
-        ['TabM', TBD, TBD, TBD], ['XGBoost', TBD, TBD, TBD], ['CatBoost', TBD, TBD, TBD], ['Random forest', TBD, TBD, TBD]], center=True),
+        ['TabM', 'C23_bt_tabm', '+0.0117 (5/5)', '+0.0064 (2/5)'],
+        ['XGBoost', 'C23_bt_xgb', '+0.0008 (0/5)', '+0.0084 (3/5)'],
+        ['CatBoost', 'C23_bt_cat', '+0.0001 (0/5)', '+0.0094 (5/5)'],
+        ['Random forest', 'C23_bt_rf', '+0.0295 (5/5)', '+0.0063 (3/5)']], center=True),
     d.caption('**Table A4.** Re-implemented baselines.'),
     d.table([2267, 7200], [
         ['Method', 'Architecture and hyperparameters'],
@@ -690,11 +764,13 @@ d.items[app + 1:app + 1] = [
                                        'estimators) over the remaining classes.']], center=True, left_cols=(0, 1)),
     d.caption('**Table A5.** CIC IIoT 2025, chronological evaluation within the later period (certify on part 1, evaluate on parts 2 and 3).'),
     d.table([2867, 1650, 1650, 1650, 1650], [
-        ['Exit policy', 'Fast path %', 'Miss (‰)', 'Disagreement (%)', 'Max. class recall loss'],
-        ['Certified on part 1 (labels), part 2', TBD, TBD, TBD, TBD],
-        ['Certified on part 1 (labels), part 3', TBD, TBD, TBD, TBD],
-        ['Certified on part 1 (label-free), part 2', TBD, TBD, TBD, '—'],
-        ['Certified on part 1 (label-free), part 3', TBD, TBD, TBD, '—']], center=True),
+        ['Certificate (part evaluated)', 'Fast path %', 'Miss (‰)', 'Disagreement (%)', 'Seeds over budget'],
+        ['With labels (part 1, calibration)', '79.4', '0.20', '0.24', '0 / 5'],
+        ['With labels (part 2)', '77.9', '0.06', '0.27', '0 / 5'],
+        ['With labels (part 3)', '77.0', '0.12', '0.35', '0 / 5'],
+        ['Label-free (part 1, calibration)', '82.8', '0.29', '0.66', '0 / 5'],
+        ['Label-free (part 2)', '81.2', '0.13', '0.78', '0 / 5'],
+        ['Label-free (part 3)', '80.7', '0.16', '0.89', '2 / 5']], center=True),
 ]
 
 d.replace('Figure 5. Realised per-class recall loss',
@@ -722,7 +798,6 @@ NEWREFS = [
  'Sarhan, M.; Layeghy, S.; Portmann, M. Towards a Standard Feature Set for Network Intrusion Detection System Datasets. Mob. Netw. Appl. 2022, 27, 357–370. https://doi.org/10.1007/s11036-021-01843-0',
  'Pierazzi, F.; Pendlebury, F.; Cortellazzi, J.; Cavallaro, L. Intriguing Properties of Adversarial ML Attacks in the Problem Space. In 2020 IEEE Symposium on Security and Privacy (SP); 2020; pp. 1332–1349. https://doi.org/10.1109/SP40000.2020.00073',
  'Apruzzese, G.; Andreolini, M.; Ferretti, L.; Marchetti, M.; Colajanni, M. Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems. Digit. Threats Res. Pract. 2022, 3, 1–19. https://doi.org/10.1145/3469659',
- 'Cho, H.; Li, M. Treelite: Toolbox for Decision Tree Deployment. In Proceedings of the Conference on Systems and Machine Learning (SysML), Stanford, CA, USA, 2018.',
 ]
 # numbers 67..84 in order above; 82=Pierazzi,83=Apruzzese,84=Treelite
 last_ref = d.find('Apruzzese, G.; Laskov, P.')
