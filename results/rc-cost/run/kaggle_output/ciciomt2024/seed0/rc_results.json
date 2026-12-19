@@ -1,0 +1,4342 @@
+{
+  "environment": {
+    "python": "3.13.16",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpus": 4,
+    "ram_gb": 33.7,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3"
+  },
+  "packages": {
+    "threadpoolctl": "3.7.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10"
+  },
+  "configs": {
+    "CERTA": {
+      "family": "CERTA",
+      "macro_f1_test": 0.8060686825969652,
+      "timing": {
+        "latency_us_b1_median": 117.47800000000001,
+        "latency_us_b1_p95": 648.93335,
+        "us_per_flow_b1024_median": 2.0409609375,
+        "us_per_flow_b1024_mean": 2.0715950520833335,
+        "us_per_flow_b1024_iqr": [
+          1.980416015625,
+          2.170927734375
+        ],
+        "throughput_flows_per_s_b1024": 489965.2813663907,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "expert": {
+      "family": "expert",
+      "macro_f1_test": 0.8067726822930201,
+      "timing": {
+        "latency_us_b1_median": 453.6625,
+        "latency_us_b1_p95": 517.33845,
+        "us_per_flow_b1024_median": 11.1998408203125,
+        "us_per_flow_b1024_mean": 11.351976562499999,
+        "us_per_flow_b1024_iqr": [
+          11.00054296875,
+          11.7252041015625
+        ],
+        "throughput_flows_per_s_b1024": 89286.9832744728,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7350724812856043,
+      "macro_f1_test": 0.7376258647739383,
+      "train_seconds": 4.18537712097168,
+      "size_bytes": 764042,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 13261
+      },
+      "timing": {
+        "latency_us_b1_median": 396.1305,
+        "latency_us_b1_p95": 440.4633,
+        "us_per_flow_b1024_median": 6.4348759765625,
+        "us_per_flow_b1024_mean": 6.513910481770833,
+        "us_per_flow_b1024_iqr": [
+          6.3527978515625,
+          6.54795703125
+        ],
+        "throughput_flows_per_s_b1024": 155403.15052570731,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7630817218591882,
+      "macro_f1_test": 0.7707900586677597,
+      "train_seconds": 4.29510235786438,
+      "size_bytes": 745477,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 12715
+      },
+      "timing": {
+        "latency_us_b1_median": 384.8695,
+        "latency_us_b1_p95": 444.46715,
+        "us_per_flow_b1024_median": 6.5440966796875,
+        "us_per_flow_b1024_mean": 6.600560732886906,
+        "us_per_flow_b1024_iqr": [
+          6.3957138671875,
+          6.7641025390625
+        ],
+        "throughput_flows_per_s_b1024": 152809.47836604287,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7536070195724511,
+      "macro_f1_test": 0.7597978615408695,
+      "train_seconds": 7.5660810470581055,
+      "size_bytes": 1499731,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 25718
+      },
+      "timing": {
+        "latency_us_b1_median": 465.3695,
+        "latency_us_b1_p95": 524.0332500000001,
+        "us_per_flow_b1024_median": 12.43627734375,
+        "us_per_flow_b1024_mean": 12.681577706473215,
+        "us_per_flow_b1024_iqr": [
+          12.1786123046875,
+          13.28264453125
+        ],
+        "throughput_flows_per_s_b1024": 80409.91466811908,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7784756087655923,
+      "macro_f1_test": 0.7833314206776442,
+      "train_seconds": 7.536757469177246,
+      "size_bytes": 1442541,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 24036
+      },
+      "timing": {
+        "latency_us_b1_median": 437.346,
+        "latency_us_b1_p95": 496.8763,
+        "us_per_flow_b1024_median": 12.33474609375,
+        "us_per_flow_b1024_mean": 12.305782412574407,
+        "us_per_flow_b1024_iqr": [
+          12.101873046875,
+          12.45331640625
+        ],
+        "throughput_flows_per_s_b1024": 81071.79445766611,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.769598129434644,
+      "macro_f1_test": 0.7755745421486407,
+      "train_seconds": 14.107009410858154,
+      "size_bytes": 2907391,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 48758
+      },
+      "timing": {
+        "latency_us_b1_median": 594.798,
+        "latency_us_b1_p95": 681.7383500000001,
+        "us_per_flow_b1024_median": 25.4056416015625,
+        "us_per_flow_b1024_mean": 25.797570172991072,
+        "us_per_flow_b1024_iqr": [
+          25.0890986328125,
+          25.9980087890625
+        ],
+        "throughput_flows_per_s_b1024": 39361.33618205879,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7893176998671352,
+      "macro_f1_test": 0.7948038349956495,
+      "train_seconds": 13.97534465789795,
+      "size_bytes": 2853119,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 47162
+      },
+      "timing": {
+        "latency_us_b1_median": 570.9995,
+        "latency_us_b1_p95": 643.3846000000001,
+        "us_per_flow_b1024_median": 24.5732373046875,
+        "us_per_flow_b1024_mean": 24.781440104166666,
+        "us_per_flow_b1024_iqr": [
+          24.2336220703125,
+          25.15737109375
+        ],
+        "throughput_flows_per_s_b1024": 40694.67883294497,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7829902077575855,
+      "macro_f1_test": 0.7873243795484242,
+      "train_seconds": 26.642524242401123,
+      "size_bytes": 5662585,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 3800,
+        "nodes": 93070
+      },
+      "timing": {
+        "latency_us_b1_median": 877.5840000000001,
+        "latency_us_b1_p95": 967.4087500000002,
+        "us_per_flow_b1024_median": 50.3220966796875,
+        "us_per_flow_b1024_mean": 50.687900809151785,
+        "us_per_flow_b1024_iqr": [
+          50.013615234375,
+          50.986154296875
+        ],
+        "throughput_flows_per_s_b1024": 19871.985985902884,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7965292627998721,
+      "macro_f1_test": 0.8018063499516765,
+      "train_seconds": 26.29285717010498,
+      "size_bytes": 5683997,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 3800,
+        "nodes": 93700
+      },
+      "timing": {
+        "latency_us_b1_median": 830.943,
+        "latency_us_b1_p95": 943.5459,
+        "us_per_flow_b1024_median": 48.637787109375,
+        "us_per_flow_b1024_mean": 49.23583770461309,
+        "us_per_flow_b1024_iqr": [
+          48.3141005859375,
+          49.776716796875
+        ],
+        "throughput_flows_per_s_b1024": 20560.145915998073,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7960064082089763,
+      "macro_f1_test": 0.7978323258207074,
+      "train_seconds": 51.985050201416016,
+      "size_bytes": 11247275,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 7600,
+        "nodes": 183880
+      },
+      "timing": {
+        "latency_us_b1_median": 1351.722,
+        "latency_us_b1_p95": 1478.06665,
+        "us_per_flow_b1024_median": 97.7897998046875,
+        "us_per_flow_b1024_mean": 99.01350837053572,
+        "us_per_flow_b1024_iqr": [
+          97.026865234375,
+          99.649603515625
+        ],
+        "throughput_flows_per_s_b1024": 10226.015412622468,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8005745805861658,
+      "macro_f1_test": 0.8058693460903117,
+      "train_seconds": 50.90984606742859,
+      "size_bytes": 11397705,
+      "complexity": {
+        "best_iteration": 396,
+        "max_depth": 4,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 7600,
+        "nodes": 188304
+      },
+      "timing": {
+        "latency_us_b1_median": 1334.216,
+        "latency_us_b1_p95": 1505.77955,
+        "us_per_flow_b1024_median": 98.9359931640625,
+        "us_per_flow_b1024_mean": 100.4948853701637,
+        "us_per_flow_b1024_iqr": [
+          97.77615625,
+          101.448533203125
+        ],
+        "throughput_flows_per_s_b1024": 10107.544969420087,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7658168901270518,
+      "macro_f1_test": 0.7717650740999128,
+      "train_seconds": 5.31754207611084,
+      "size_bytes": 1759059,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 42521
+      },
+      "timing": {
+        "latency_us_b1_median": 433.78650000000005,
+        "latency_us_b1_p95": 508.09540000000004,
+        "us_per_flow_b1024_median": 9.5493828125,
+        "us_per_flow_b1024_mean": 9.702320638020833,
+        "us_per_flow_b1024_iqr": [
+          9.29546484375,
+          9.8681220703125
+        ],
+        "throughput_flows_per_s_b1024": 104718.80954348326,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7786224170233453,
+      "macro_f1_test": 0.7830455843650487,
+      "train_seconds": 5.35615611076355,
+      "size_bytes": 1518904,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 35461
+      },
+      "timing": {
+        "latency_us_b1_median": 430.1485,
+        "latency_us_b1_p95": 515.52525,
+        "us_per_flow_b1024_median": 9.3470576171875,
+        "us_per_flow_b1024_mean": 9.458194056919645,
+        "us_per_flow_b1024_iqr": [
+          9.292896484375,
+          9.629626953125
+        ],
+        "throughput_flows_per_s_b1024": 106985.539295402,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7768286236088189,
+      "macro_f1_test": 0.7842124118420104,
+      "train_seconds": 9.569273233413696,
+      "size_bytes": 3287620,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 78296
+      },
+      "timing": {
+        "latency_us_b1_median": 533.1435,
+        "latency_us_b1_p95": 610.7776500000001,
+        "us_per_flow_b1024_median": 18.372935546875,
+        "us_per_flow_b1024_mean": 18.55649669828869,
+        "us_per_flow_b1024_iqr": [
+          18.0238125,
+          18.9268515625
+        ],
+        "throughput_flows_per_s_b1024": 54427.88374501685,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7879708891630383,
+      "macro_f1_test": 0.7919049575573942,
+      "train_seconds": 9.492063760757446,
+      "size_bytes": 2623161,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 58758
+      },
+      "timing": {
+        "latency_us_b1_median": 538.7874999999999,
+        "latency_us_b1_p95": 886.6695500000001,
+        "us_per_flow_b1024_median": 18.6897041015625,
+        "us_per_flow_b1024_mean": 18.692908203124997,
+        "us_per_flow_b1024_iqr": [
+          18.17408984375,
+          19.14553125
+        ],
+        "throughput_flows_per_s_b1024": 53505.39497928155,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7862006850332781,
+      "macro_f1_test": 0.790167981821249,
+      "train_seconds": 17.919188976287842,
+      "size_bytes": 5711887,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 131236
+      },
+      "timing": {
+        "latency_us_b1_median": 695.265,
+        "latency_us_b1_p95": 793.4639,
+        "us_per_flow_b1024_median": 36.9481953125,
+        "us_per_flow_b1024_mean": 37.09250744047619,
+        "us_per_flow_b1024_iqr": [
+          35.8774267578125,
+          37.7144619140625
+        ],
+        "throughput_flows_per_s_b1024": 27064.921345744013,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.796337638244073,
+      "macro_f1_test": 0.797963419921604,
+      "train_seconds": 17.85336399078369,
+      "size_bytes": 5302887,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 119208
+      },
+      "timing": {
+        "latency_us_b1_median": 669.8905,
+        "latency_us_b1_p95": 744.73065,
+        "us_per_flow_b1024_median": 35.8974521484375,
+        "us_per_flow_b1024_mean": 35.85784444754465,
+        "us_per_flow_b1024_iqr": [
+          35.1776845703125,
+          36.6424375
+        ],
+        "throughput_flows_per_s_b1024": 27857.13024603967,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7971441769648899,
+      "macro_f1_test": 0.7990638717615862,
+      "train_seconds": 33.988521099090576,
+      "size_bytes": 10445690,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 3800,
+        "nodes": 233738
+      },
+      "timing": {
+        "latency_us_b1_median": 1041.72,
+        "latency_us_b1_p95": 1145.6820500000001,
+        "us_per_flow_b1024_median": 70.18832421875,
+        "us_per_flow_b1024_mean": 71.97777371651785,
+        "us_per_flow_b1024_iqr": [
+          69.3730517578125,
+          73.503943359375
+        ],
+        "throughput_flows_per_s_b1024": 14247.383893699824,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7999109146376987,
+      "macro_f1_test": 0.8032483528453419,
+      "train_seconds": 32.40670943260193,
+      "size_bytes": 10631862,
+      "complexity": {
+        "best_iteration": 170,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 3800,
+        "nodes": 239214
+      },
+      "timing": {
+        "latency_us_b1_median": 1004.067,
+        "latency_us_b1_p95": 1138.4466499999999,
+        "us_per_flow_b1024_median": 61.6199326171875,
+        "us_per_flow_b1024_mean": 61.743528134300604,
+        "us_per_flow_b1024_iqr": [
+          60.4481455078125,
+          63.0647646484375
+        ],
+        "throughput_flows_per_s_b1024": 16228.514987390174,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8040125765995232,
+      "macro_f1_test": 0.8053574283332544,
+      "train_seconds": 67.89260864257812,
+      "size_bytes": 21234263,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 7600,
+        "nodes": 477590
+      },
+      "timing": {
+        "latency_us_b1_median": 1700.201,
+        "latency_us_b1_p95": 1894.20735,
+        "us_per_flow_b1024_median": 139.0386416015625,
+        "us_per_flow_b1024_mean": 139.93792699032738,
+        "us_per_flow_b1024_iqr": [
+          138.214923828125,
+          141.72378515625
+        ],
+        "throughput_flows_per_s_b1024": 7192.245180772553,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7999109146376987,
+      "macro_f1_test": 0.8032483528453419,
+      "train_seconds": 34.24806022644043,
+      "size_bytes": 11705506,
+      "complexity": {
+        "best_iteration": 170,
+        "max_depth": 6,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 4199,
+        "nodes": 263079
+      },
+      "timing": {
+        "latency_us_b1_median": 1009.7660000000001,
+        "latency_us_b1_p95": 1138.6542000000002,
+        "us_per_flow_b1024_median": 62.013642578125,
+        "us_per_flow_b1024_mean": 62.83378445870535,
+        "us_per_flow_b1024_iqr": [
+          60.791408203125,
+          64.330861328125
+        ],
+        "throughput_flows_per_s_b1024": 16125.483981048146,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7795621262811219,
+      "macro_f1_test": 0.7846590098041789,
+      "train_seconds": 6.518712759017944,
+      "size_bytes": 3877715,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 104827
+      },
+      "timing": {
+        "latency_us_b1_median": 455.4175,
+        "latency_us_b1_p95": 530.2960000000002,
+        "us_per_flow_b1024_median": 11.984859375,
+        "us_per_flow_b1024_mean": 12.035455496651785,
+        "us_per_flow_b1024_iqr": [
+          11.870919921875,
+          12.2502451171875
+        ],
+        "throughput_flows_per_s_b1024": 83438.60939127624,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=25,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7868477866628875,
+      "macro_f1_test": 0.7914920933096786,
+      "train_seconds": 6.199953079223633,
+      "size_bytes": 2990654,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 475,
+        "nodes": 78739
+      },
+      "timing": {
+        "latency_us_b1_median": 424.3385,
+        "latency_us_b1_p95": 491.5607,
+        "us_per_flow_b1024_median": 11.1643203125,
+        "us_per_flow_b1024_mean": 11.175620303199405,
+        "us_per_flow_b1024_iqr": [
+          11.048103515625,
+          11.2626728515625
+        ],
+        "throughput_flows_per_s_b1024": 89571.05959064627,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7880229449520969,
+      "macro_f1_test": 0.7908345061943346,
+      "train_seconds": 11.542814254760742,
+      "size_bytes": 6858518,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 183306
+      },
+      "timing": {
+        "latency_us_b1_median": 561.4105,
+        "latency_us_b1_p95": 652.3530000000001,
+        "us_per_flow_b1024_median": 22.3005205078125,
+        "us_per_flow_b1024_mean": 23.109118350074404,
+        "us_per_flow_b1024_iqr": [
+          22.0221474609375,
+          23.118814453125
+        ],
+        "throughput_flows_per_s_b1024": 44842.002663106985,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=50,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7948938267268119,
+      "macro_f1_test": 0.7982339895618399,
+      "train_seconds": 10.938477039337158,
+      "size_bytes": 4652214,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 950,
+        "nodes": 118424
+      },
+      "timing": {
+        "latency_us_b1_median": 540.5605,
+        "latency_us_b1_p95": 622.3870000000001,
+        "us_per_flow_b1024_median": 22.160490234375,
+        "us_per_flow_b1024_mean": 22.270881882440477,
+        "us_per_flow_b1024_iqr": [
+          21.9811796875,
+          22.6732998046875
+        ],
+        "throughput_flows_per_s_b1024": 45125.35550539473,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7950254485366619,
+      "macro_f1_test": 0.7981534319785206,
+      "train_seconds": 20.706682682037354,
+      "size_bytes": 10782060,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 280330
+      },
+      "timing": {
+        "latency_us_b1_median": 705.3965000000001,
+        "latency_us_b1_p95": 852.0396000000001,
+        "us_per_flow_b1024_median": 41.5000791015625,
+        "us_per_flow_b1024_mean": 41.8060439453125,
+        "us_per_flow_b1024_iqr": [
+          41.065369140625,
+          42.678521484375
+        ],
+        "throughput_flows_per_s_b1024": 24096.3396130575,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=100,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8014059019520112,
+      "macro_f1_test": 0.8051914950309141,
+      "train_seconds": 21.324650526046753,
+      "size_bytes": 9503892,
+      "complexity": {
+        "best_iteration": 98,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 1900,
+        "nodes": 242742
+      },
+      "timing": {
+        "latency_us_b1_median": 721.046,
+        "latency_us_b1_p95": 826.0725000000001,
+        "us_per_flow_b1024_median": 46.065109375,
+        "us_per_flow_b1024_mean": 46.12176734561012,
+        "us_per_flow_b1024_iqr": [
+          45.5409453125,
+          46.64973046875
+        ],
+        "throughput_flows_per_s_b1024": 21708.403899779085,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8010085095510294,
+      "macro_f1_test": 0.8035443629296847,
+      "train_seconds": 40.27503752708435,
+      "size_bytes": 18061157,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 3800,
+        "nodes": 457678
+      },
+      "timing": {
+        "latency_us_b1_median": 1106.8919999999998,
+        "latency_us_b1_p95": 1281.2996,
+        "us_per_flow_b1024_median": 86.2619521484375,
+        "us_per_flow_b1024_mean": 86.03711807105654,
+        "us_per_flow_b1024_iqr": [
+          85.119048828125,
+          86.7956552734375
+        ],
+        "throughput_flows_per_s_b1024": 11592.596447147684,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=200,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8014059019520112,
+      "macro_f1_test": 0.8051914950309141,
+      "train_seconds": 27.573132514953613,
+      "size_bytes": 14348381,
+      "complexity": {
+        "best_iteration": 98,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 2831,
+        "nodes": 367215
+      },
+      "timing": {
+        "latency_us_b1_median": 760.0450000000001,
+        "latency_us_b1_p95": 876.01885,
+        "us_per_flow_b1024_median": 46.9263935546875,
+        "us_per_flow_b1024_mean": 47.184685453869044,
+        "us_per_flow_b1024_iqr": [
+          46.170689453125,
+          47.5793828125
+        ],
+        "throughput_flows_per_s_b1024": 21309.969171924775,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8043654425403896,
+      "macro_f1_test": 0.8068070602706537,
+      "train_seconds": 65.07497525215149,
+      "size_bytes": 31776867,
+      "complexity": {
+        "best_iteration": 286,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 6403,
+        "nodes": 810721
+      },
+      "timing": {
+        "latency_us_b1_median": 1646.2305,
+        "latency_us_b1_p95": 2271.1017000000006,
+        "us_per_flow_b1024_median": 131.9232705078125,
+        "us_per_flow_b1024_mean": 132.537238234747,
+        "us_per_flow_b1024_iqr": [
+          130.6128125,
+          133.4017177734375
+        ],
+        "throughput_flows_per_s_b1024": 7580.163803934651,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBoost|n_estimators=400,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBoost",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8014059019520112,
+      "macro_f1_test": 0.8051914950309141,
+      "train_seconds": 27.286388158798218,
+      "size_bytes": 14348381,
+      "complexity": {
+        "best_iteration": 98,
+        "max_depth": 8,
+        "multi_strategy": "one_output_per_tree",
+        "trees": 2831,
+        "nodes": 367215
+      },
+      "timing": {
+        "latency_us_b1_median": 767.679,
+        "latency_us_b1_p95": 889.3425500000002,
+        "us_per_flow_b1024_median": 46.3222265625,
+        "us_per_flow_b1024_mean": 46.151723353794644,
+        "us_per_flow_b1024_iqr": [
+          45.109892578125,
+          47.1220283203125
+        ],
+        "throughput_flows_per_s_b1024": 21587.908747235102,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.6829054750589644,
+      "macro_f1_test": 0.6852102917142683,
+      "train_seconds": 2.7804267406463623,
+      "size_bytes": 131024,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 7975
+      },
+      "timing": {
+        "latency_us_b1_median": 237.755,
+        "latency_us_b1_p95": 295.75200000000007,
+        "us_per_flow_b1024_median": 1.038994140625,
+        "us_per_flow_b1024_mean": 1.0505615699404762,
+        "us_per_flow_b1024_iqr": [
+          1.0119853515625,
+          1.0904326171875
+        ],
+        "throughput_flows_per_s_b1024": 962469.3353886063,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7210656978048864,
+      "macro_f1_test": 0.7255936324417847,
+      "train_seconds": 2.614191770553589,
+      "size_bytes": 130737,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 7955
+      },
+      "timing": {
+        "latency_us_b1_median": 248.975,
+        "latency_us_b1_p95": 313.4572000000001,
+        "us_per_flow_b1024_median": 1.0578369140625,
+        "us_per_flow_b1024_mean": 1.0795917503720238,
+        "us_per_flow_b1024_iqr": [
+          1.009357421875,
+          1.1388759765625
+        ],
+        "throughput_flows_per_s_b1024": 945325.3017609454,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7054476547455996,
+      "macro_f1_test": 0.7095187191358437,
+      "train_seconds": 4.299666881561279,
+      "size_bytes": 260900,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 15950
+      },
+      "timing": {
+        "latency_us_b1_median": 243.564,
+        "latency_us_b1_p95": 293.16465,
+        "us_per_flow_b1024_median": 1.51871875,
+        "us_per_flow_b1024_mean": 1.5275775204613093,
+        "us_per_flow_b1024_iqr": [
+          1.5091787109375,
+          1.52875
+        ],
+        "throughput_flows_per_s_b1024": 658449.762340789,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7497820054058167,
+      "macro_f1_test": 0.7576058721473921,
+      "train_seconds": 4.096784353256226,
+      "size_bytes": 260324,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 15910
+      },
+      "timing": {
+        "latency_us_b1_median": 260.96799999999996,
+        "latency_us_b1_p95": 333.27245000000016,
+        "us_per_flow_b1024_median": 1.5378515625,
+        "us_per_flow_b1024_mean": 1.5876236979166667,
+        "us_per_flow_b1024_iqr": [
+          1.526015625,
+          1.6492666015625
+        ],
+        "throughput_flows_per_s_b1024": 650257.8170641876,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7294441821404147,
+      "macro_f1_test": 0.7327537930696969,
+      "train_seconds": 7.593110084533691,
+      "size_bytes": 520075,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 31860
+      },
+      "timing": {
+        "latency_us_b1_median": 298.648,
+        "latency_us_b1_p95": 364.60965000000004,
+        "us_per_flow_b1024_median": 2.745052734375,
+        "us_per_flow_b1024_mean": 2.7734853980654766,
+        "us_per_flow_b1024_iqr": [
+          2.586681640625,
+          2.88394140625
+        ],
+        "throughput_flows_per_s_b1024": 364291.72652221646,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7677725156593765,
+      "macro_f1_test": 0.7745619229487645,
+      "train_seconds": 6.981081485748291,
+      "size_bytes": 514603,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 31480
+      },
+      "timing": {
+        "latency_us_b1_median": 291.355,
+        "latency_us_b1_p95": 362.496,
+        "us_per_flow_b1024_median": 2.6801103515625,
+        "us_per_flow_b1024_mean": 2.692090680803571,
+        "us_per_flow_b1024_iqr": [
+          2.6027197265625,
+          2.7289248046875
+        ],
+        "throughput_flows_per_s_b1024": 373118.96482807194,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7611622201078161,
+      "macro_f1_test": 0.7648996286418847,
+      "train_seconds": 13.192854404449463,
+      "size_bytes": 1035980,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 63500
+      },
+      "timing": {
+        "latency_us_b1_median": 374.32,
+        "latency_us_b1_p95": 464.5567500000001,
+        "us_per_flow_b1024_median": 4.8164794921875,
+        "us_per_flow_b1024_mean": 4.833334030877976,
+        "us_per_flow_b1024_iqr": [
+          4.6474306640625,
+          4.9829189453125
+        ],
+        "throughput_flows_per_s_b1024": 207620.52482981302,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7863236598177245,
+      "macro_f1_test": 0.7891973043187178,
+      "train_seconds": 12.147769927978516,
+      "size_bytes": 1009483,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 61660
+      },
+      "timing": {
+        "latency_us_b1_median": 368.8005,
+        "latency_us_b1_p95": 435.86485,
+        "us_per_flow_b1024_median": 4.721498046875,
+        "us_per_flow_b1024_mean": 4.804310732886905,
+        "us_per_flow_b1024_iqr": [
+          4.660853515625,
+          4.9180341796875
+        ],
+        "throughput_flows_per_s_b1024": 211797.18599309094,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.1,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7808667766332442,
+      "macro_f1_test": 0.785106307970375,
+      "train_seconds": 23.527347326278687,
+      "size_bytes": 2039955,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 400,
+        "nodes": 124840
+      },
+      "timing": {
+        "latency_us_b1_median": 438.37649999999996,
+        "latency_us_b1_p95": 505.70324999999997,
+        "us_per_flow_b1024_median": 9.348482421875,
+        "us_per_flow_b1024_mean": 9.386637555803572,
+        "us_per_flow_b1024_iqr": [
+          9.1625693359375,
+          9.543826171875
+        ],
+        "throughput_flows_per_s_b1024": 106969.23360095838,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.3,max_depth=4,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.796847937332668,
+      "macro_f1_test": 0.7988904274770277,
+      "train_seconds": 22.612505197525024,
+      "size_bytes": 2007411,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 4,
+        "multi_strategy": "multi_output_tree",
+        "trees": 400,
+        "nodes": 122580
+      },
+      "timing": {
+        "latency_us_b1_median": 431.2335,
+        "latency_us_b1_p95": 510.0375,
+        "us_per_flow_b1024_median": 9.2373779296875,
+        "us_per_flow_b1024_mean": 9.548752371651785,
+        "us_per_flow_b1024_iqr": [
+          9.117177734375,
+          9.616908203125
+        ],
+        "throughput_flows_per_s_b1024": 108255.82839759701,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7100162042584082,
+      "macro_f1_test": 0.7161664251891763,
+      "train_seconds": 3.401341199874878,
+      "size_bytes": 461672,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 30935
+      },
+      "timing": {
+        "latency_us_b1_median": 240.4865,
+        "latency_us_b1_p95": 296.98795,
+        "us_per_flow_b1024_median": 1.269634765625,
+        "us_per_flow_b1024_mean": 1.3478064081101186,
+        "us_per_flow_b1024_iqr": [
+          1.215662109375,
+          1.441
+        ],
+        "throughput_flows_per_s_b1024": 787628.0857099345,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526508170171282,
+      "macro_f1_test": 0.7589171968728883,
+      "train_seconds": 3.1738967895507812,
+      "size_bytes": 412134,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 27495
+      },
+      "timing": {
+        "latency_us_b1_median": 243.63299999999998,
+        "latency_us_b1_p95": 302.56980000000004,
+        "us_per_flow_b1024_median": 1.3168564453125,
+        "us_per_flow_b1024_mean": 1.318676990327381,
+        "us_per_flow_b1024_iqr": [
+          1.2204990234375,
+          1.3512255859375
+        ],
+        "throughput_flows_per_s_b1024": 759384.2165253574,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7452182314960605,
+      "macro_f1_test": 0.7506862675144227,
+      "train_seconds": 5.5471155643463135,
+      "size_bytes": 925078,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 62070
+      },
+      "timing": {
+        "latency_us_b1_median": 260.8965,
+        "latency_us_b1_p95": 328.1921,
+        "us_per_flow_b1024_median": 1.9734248046875,
+        "us_per_flow_b1024_mean": 2.0249889322916665,
+        "us_per_flow_b1024_iqr": [
+          1.934376953125,
+          2.1117041015625
+        ],
+        "throughput_flows_per_s_b1024": 506733.2677813149,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7711097831077431,
+      "macro_f1_test": 0.7787457823384712,
+      "train_seconds": 5.133314371109009,
+      "size_bytes": 789988,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 52690
+      },
+      "timing": {
+        "latency_us_b1_median": 263.395,
+        "latency_us_b1_p95": 329.56655000000006,
+        "us_per_flow_b1024_median": 2.1000537109375,
+        "us_per_flow_b1024_mean": 2.094408854166667,
+        "us_per_flow_b1024_iqr": [
+          1.97485546875,
+          2.1789208984375
+        ],
+        "throughput_flows_per_s_b1024": 476178.29715106805,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7681455646312452,
+      "macro_f1_test": 0.7738972887291604,
+      "train_seconds": 9.939200401306152,
+      "size_bytes": 1826540,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 122580
+      },
+      "timing": {
+        "latency_us_b1_median": 295.971,
+        "latency_us_b1_p95": 443.3058000000001,
+        "us_per_flow_b1024_median": 3.6620791015625,
+        "us_per_flow_b1024_mean": 4.1094393601190475,
+        "us_per_flow_b1024_iqr": [
+          3.3064169921875,
+          4.511416015625
+        ],
+        "throughput_flows_per_s_b1024": 273068.9240364387,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7886598346880135,
+      "macro_f1_test": 0.7919403459128953,
+      "train_seconds": 8.795315742492676,
+      "size_bytes": 1496736,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 99680
+      },
+      "timing": {
+        "latency_us_b1_median": 291.1625,
+        "latency_us_b1_p95": 403.52185000000003,
+        "us_per_flow_b1024_median": 3.33248046875,
+        "us_per_flow_b1024_mean": 3.373762276785714,
+        "us_per_flow_b1024_iqr": [
+          3.298470703125,
+          3.46273828125
+        ],
+        "throughput_flows_per_s_b1024": 300076.7774567321,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.784280106372447,
+      "macro_f1_test": 0.7908975705849928,
+      "train_seconds": 17.596072912216187,
+      "size_bytes": 3478682,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 233120
+      },
+      "timing": {
+        "latency_us_b1_median": 377.2725,
+        "latency_us_b1_p95": 435.7699500000001,
+        "us_per_flow_b1024_median": 6.5167548828125,
+        "us_per_flow_b1024_mean": 6.609437686011905,
+        "us_per_flow_b1024_iqr": [
+          6.456771484375,
+          6.6391748046875
+        ],
+        "throughput_flows_per_s_b1024": 153450.6081604254,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7973619226464514,
+      "macro_f1_test": 0.8005918887043351,
+      "train_seconds": 15.433945417404175,
+      "size_bytes": 2926507,
+      "complexity": {
+        "best_iteration": 197,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 194780
+      },
+      "timing": {
+        "latency_us_b1_median": 376.297,
+        "latency_us_b1_p95": 433.58990000000006,
+        "us_per_flow_b1024_median": 6.440392578125,
+        "us_per_flow_b1024_mean": 6.613287109374999,
+        "us_per_flow_b1024_iqr": [
+          6.3078544921875,
+          6.599853515625
+        ],
+        "throughput_flows_per_s_b1024": 155270.03794714814,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.1,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7953023184119207,
+      "macro_f1_test": 0.8015744371976276,
+      "train_seconds": 31.149149656295776,
+      "size_bytes": 6441446,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 400,
+        "nodes": 430480
+      },
+      "timing": {
+        "latency_us_b1_median": 462.682,
+        "latency_us_b1_p95": 563.94955,
+        "us_per_flow_b1024_median": 12.7660068359375,
+        "us_per_flow_b1024_mean": 12.833195731026787,
+        "us_per_flow_b1024_iqr": [
+          12.5599775390625,
+          12.952671875
+        ],
+        "throughput_flows_per_s_b1024": 78333.03027732264,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.3,max_depth=6,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8029178965599059,
+      "macro_f1_test": 0.806982775143636,
+      "train_seconds": 28.784024953842163,
+      "size_bytes": 5650204,
+      "complexity": {
+        "best_iteration": 390,
+        "max_depth": 6,
+        "multi_strategy": "multi_output_tree",
+        "trees": 400,
+        "nodes": 375540
+      },
+      "timing": {
+        "latency_us_b1_median": 476.4915,
+        "latency_us_b1_p95": 542.43025,
+        "us_per_flow_b1024_median": 12.98802734375,
+        "us_per_flow_b1024_mean": 12.965263625372023,
+        "us_per_flow_b1024_iqr": [
+          12.6691552734375,
+          13.201642578125
+        ],
+        "throughput_flows_per_s_b1024": 76993.98634860531,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7584786212842702,
+      "macro_f1_test": 0.765014484039774,
+      "train_seconds": 4.621474027633667,
+      "size_bytes": 1635274,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 112435
+      },
+      "timing": {
+        "latency_us_b1_median": 236.1935,
+        "latency_us_b1_p95": 277.10195,
+        "us_per_flow_b1024_median": 1.371478515625,
+        "us_per_flow_b1024_mean": 1.4235323660714287,
+        "us_per_flow_b1024_iqr": [
+          1.3546123046875,
+          1.4908173828125
+        ],
+        "throughput_flows_per_s_b1024": 729140.1131021637,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=25,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7682609232420292,
+      "macro_f1_test": 0.7774396387304625,
+      "train_seconds": 3.889249324798584,
+      "size_bytes": 1041994,
+      "complexity": {
+        "best_iteration": 24,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 25,
+        "nodes": 71235
+      },
+      "timing": {
+        "latency_us_b1_median": 248.0495,
+        "latency_us_b1_p95": 303.2005,
+        "us_per_flow_b1024_median": 1.4275732421875,
+        "us_per_flow_b1024_mean": 1.4411299293154762,
+        "us_per_flow_b1024_iqr": [
+          1.401025390625,
+          1.4667470703125
+        ],
+        "throughput_flows_per_s_b1024": 700489.4533240756,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7757980480633528,
+      "macro_f1_test": 0.7804072489454615,
+      "train_seconds": 7.800912618637085,
+      "size_bytes": 3130294,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 215210
+      },
+      "timing": {
+        "latency_us_b1_median": 267.30449999999996,
+        "latency_us_b1_p95": 344.05555000000004,
+        "us_per_flow_b1024_median": 2.344271484375,
+        "us_per_flow_b1024_mean": 2.4048638392857145,
+        "us_per_flow_b1024_iqr": [
+          2.270013671875,
+          2.5003955078125
+        ],
+        "throughput_flows_per_s_b1024": 426571.75445130124,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=50,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.786002574356946,
+      "macro_f1_test": 0.7914775107891503,
+      "train_seconds": 6.895251274108887,
+      "size_bytes": 2186807,
+      "complexity": {
+        "best_iteration": 49,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 50,
+        "nodes": 149690
+      },
+      "timing": {
+        "latency_us_b1_median": 269.9735,
+        "latency_us_b1_p95": 394.93140000000005,
+        "us_per_flow_b1024_median": 2.2266572265625,
+        "us_per_flow_b1024_mean": 2.4429874906994047,
+        "us_per_flow_b1024_iqr": [
+          2.1823603515625,
+          2.6401328125
+        ],
+        "throughput_flows_per_s_b1024": 449103.70041274553,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7881345304661134,
+      "macro_f1_test": 0.7916520252769778,
+      "train_seconds": 14.192005395889282,
+      "size_bytes": 5670480,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 389520
+      },
+      "timing": {
+        "latency_us_b1_median": 303.596,
+        "latency_us_b1_p95": 354.05685000000005,
+        "us_per_flow_b1024_median": 4.4038974609375,
+        "us_per_flow_b1024_mean": 4.464968517485119,
+        "us_per_flow_b1024_iqr": [
+          4.3094453125,
+          4.5387265625
+        ],
+        "throughput_flows_per_s_b1024": 227071.59030608318,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=100,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7982068717651655,
+      "macro_f1_test": 0.8005284179579281,
+      "train_seconds": 11.848435163497925,
+      "size_bytes": 4125072,
+      "complexity": {
+        "best_iteration": 99,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 100,
+        "nodes": 282200
+      },
+      "timing": {
+        "latency_us_b1_median": 314.7305,
+        "latency_us_b1_p95": 378.628,
+        "us_per_flow_b1024_median": 4.150365234375,
+        "us_per_flow_b1024_mean": 4.217998604910715,
+        "us_per_flow_b1024_iqr": [
+          4.086115234375,
+          4.31937890625
+        ],
+        "throughput_flows_per_s_b1024": 240942.65047268523,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7969678281963866,
+      "macro_f1_test": 0.7990481586665494,
+      "train_seconds": 25.20962691307068,
+      "size_bytes": 10014291,
+      "complexity": {
+        "best_iteration": 199,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 686980
+      },
+      "timing": {
+        "latency_us_b1_median": 411.399,
+        "latency_us_b1_p95": 475.99075,
+        "us_per_flow_b1024_median": 8.605806640625,
+        "us_per_flow_b1024_mean": 8.902537853422618,
+        "us_per_flow_b1024_iqr": [
+          8.46923046875,
+          8.8163623046875
+        ],
+        "throughput_flows_per_s_b1024": 116200.6121865846,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=200,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8036661758119662,
+      "macro_f1_test": 0.8059762932530637,
+      "train_seconds": 20.947110891342163,
+      "size_bytes": 7445041,
+      "complexity": {
+        "best_iteration": 198,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 200,
+        "nodes": 508560
+      },
+      "timing": {
+        "latency_us_b1_median": 392.575,
+        "latency_us_b1_p95": 440.98665,
+        "us_per_flow_b1024_median": 7.8514091796875,
+        "us_per_flow_b1024_mean": 7.905227074032739,
+        "us_per_flow_b1024_iqr": [
+          7.7067802734375,
+          8.02325390625
+        ],
+        "throughput_flows_per_s_b1024": 127365.67119532061,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.1,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8043937022292326,
+      "macro_f1_test": 0.806668737733939,
+      "train_seconds": 44.14768981933594,
+      "size_bytes": 16900866,
+      "complexity": {
+        "best_iteration": 399,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 400,
+        "nodes": 1156820
+      },
+      "timing": {
+        "latency_us_b1_median": 490.01300000000003,
+        "latency_us_b1_p95": 571.6444,
+        "us_per_flow_b1024_median": 15.88474609375,
+        "us_per_flow_b1024_mean": 16.192037760416667,
+        "us_per_flow_b1024_iqr": [
+          15.6305517578125,
+          16.7220361328125
+        ],
+        "throughput_flows_per_s_b1024": 62953.4771344856,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "XGBvec|n_estimators=400,lr=0.3,max_depth=8,early=50": {
+      "family": "XGBvec",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "max_depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.8040657703780404,
+      "macro_f1_test": 0.8068068515217297,
+      "train_seconds": 28.0747811794281,
+      "size_bytes": 10082540,
+      "complexity": {
+        "best_iteration": 231,
+        "max_depth": 8,
+        "multi_strategy": "multi_output_tree",
+        "trees": 282,
+        "nodes": 688278
+      },
+      "timing": {
+        "latency_us_b1_median": 428.494,
+        "latency_us_b1_p95": 481.2929,
+        "us_per_flow_b1024_median": 9.28483984375,
+        "us_per_flow_b1024_mean": 9.40329822358631,
+        "us_per_flow_b1024_iqr": [
+          9.1602216796875,
+          9.3940244140625
+        ],
+        "throughput_flows_per_s_b1024": 107702.45010452607,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.1,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7609658653717234,
+      "macro_f1_test": 0.7682922992170552,
+      "train_seconds": 11.451123476028442,
+      "size_bytes": 885984,
+      "complexity": {
+        "trees": 475,
+        "nodes": 14725,
+        "best_iteration": 25
+      },
+      "timing": {
+        "latency_us_b1_median": 871.4275,
+        "latency_us_b1_p95": 1012.44,
+        "us_per_flow_b1024_median": 16.4470751953125,
+        "us_per_flow_b1024_mean": 16.401806268601188,
+        "us_per_flow_b1024_iqr": [
+          16.234185546875,
+          16.5437919921875
+        ],
+        "throughput_flows_per_s_b1024": 60801.08396932514,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.1,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.1,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.605592650172583,
+      "macro_f1_test": 0.6056233925164979,
+      "train_seconds": 1.879255771636963,
+      "size_bytes": 74976,
+      "complexity": {
+        "trees": 25,
+        "depth": 4,
+        "leaf_values": 7600,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 195.308,
+        "latency_us_b1_p95": 224.68055,
+        "us_per_flow_b1024_median": 1.172275390625,
+        "us_per_flow_b1024_mean": 1.2059623325892856,
+        "us_per_flow_b1024_iqr": [
+          1.1497685546875,
+          1.2644423828125
+        ],
+        "throughput_flows_per_s_b1024": 853041.8773585691,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.3,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7431964938476078,
+      "macro_f1_test": 0.7474651684427807,
+      "train_seconds": 8.77733302116394,
+      "size_bytes": 246740,
+      "complexity": {
+        "trees": 133,
+        "nodes": 4123,
+        "best_iteration": 7
+      },
+      "timing": {
+        "latency_us_b1_median": 865.023,
+        "latency_us_b1_p95": 979.6789,
+        "us_per_flow_b1024_median": 4.6330224609375,
+        "us_per_flow_b1024_mean": 4.662764090401786,
+        "us_per_flow_b1024_iqr": [
+          4.512021484375,
+          4.7893466796875
+        ],
+        "throughput_flows_per_s_b1024": 215841.81998497117,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.3,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.3,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7060450004680421,
+      "macro_f1_test": 0.7117035640567535,
+      "train_seconds": 1.8583898544311523,
+      "size_bytes": 75072,
+      "complexity": {
+        "trees": 25,
+        "depth": 4,
+        "leaf_values": 7600,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 205.4185,
+        "latency_us_b1_p95": 284.39510000000007,
+        "us_per_flow_b1024_median": 1.2397880859375,
+        "us_per_flow_b1024_mean": 1.2427526041666668,
+        "us_per_flow_b1024_iqr": [
+          1.178126953125,
+          1.2925283203125
+        ],
+        "throughput_flows_per_s_b1024": 806589.4577812647,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.1,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7471440977525647,
+      "macro_f1_test": 0.7476929051237966,
+      "train_seconds": 21.125627756118774,
+      "size_bytes": 1133874,
+      "complexity": {
+        "trees": 608,
+        "nodes": 18848,
+        "best_iteration": 32
+      },
+      "timing": {
+        "latency_us_b1_median": 898.845,
+        "latency_us_b1_p95": 993.3081000000001,
+        "us_per_flow_b1024_median": 21.8495771484375,
+        "us_per_flow_b1024_mean": 21.950092819940476,
+        "us_per_flow_b1024_iqr": [
+          21.464234375,
+          22.38817578125
+        ],
+        "throughput_flows_per_s_b1024": 45767.47610291908,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.1,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.1,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.6771098529102034,
+      "macro_f1_test": 0.6861433635192287,
+      "train_seconds": 2.6292974948883057,
+      "size_bytes": 141992,
+      "complexity": {
+        "trees": 50,
+        "depth": 4,
+        "leaf_values": 15200,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 205.62599999999998,
+        "latency_us_b1_p95": 255.6073,
+        "us_per_flow_b1024_median": 1.38453515625,
+        "us_per_flow_b1024_mean": 1.384483165922619,
+        "us_per_flow_b1024_iqr": [
+          1.3496181640625,
+          1.42960546875
+        ],
+        "throughput_flows_per_s_b1024": 722264.072158695,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.3,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7431964938476078,
+      "macro_f1_test": 0.7474651684427807,
+      "train_seconds": 16.22141718864441,
+      "size_bytes": 246731,
+      "complexity": {
+        "trees": 133,
+        "nodes": 4123,
+        "best_iteration": 7
+      },
+      "timing": {
+        "latency_us_b1_median": 840.279,
+        "latency_us_b1_p95": 984.7219000000001,
+        "us_per_flow_b1024_median": 4.54585546875,
+        "us_per_flow_b1024_mean": 4.600360677083334,
+        "us_per_flow_b1024_iqr": [
+          4.5059931640625,
+          4.6433466796875
+        ],
+        "throughput_flows_per_s_b1024": 219980.59702390313,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.3,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.3,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7288311794709104,
+      "macro_f1_test": 0.7330818567609095,
+      "train_seconds": 2.5770299434661865,
+      "size_bytes": 142120,
+      "complexity": {
+        "trees": 50,
+        "depth": 4,
+        "leaf_values": 15200,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 204.4955,
+        "latency_us_b1_p95": 249.82520000000005,
+        "us_per_flow_b1024_median": 1.4510205078125,
+        "us_per_flow_b1024_mean": 1.453316359747024,
+        "us_per_flow_b1024_iqr": [
+          1.41144921875,
+          1.501357421875
+        ],
+        "throughput_flows_per_s_b1024": 689170.135512116,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.1,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7471440977525647,
+      "macro_f1_test": 0.7476929051237966,
+      "train_seconds": 30.82662272453308,
+      "size_bytes": 1133874,
+      "complexity": {
+        "trees": 608,
+        "nodes": 18848,
+        "best_iteration": 32
+      },
+      "timing": {
+        "latency_us_b1_median": 892.492,
+        "latency_us_b1_p95": 993.9316,
+        "us_per_flow_b1024_median": 21.9232861328125,
+        "us_per_flow_b1024_mean": 22.07693089657738,
+        "us_per_flow_b1024_iqr": [
+          21.677060546875,
+          22.1208115234375
+        ],
+        "throughput_flows_per_s_b1024": 45613.59980168775,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.1,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.1,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7169051721489478,
+      "macro_f1_test": 0.7228184345174739,
+      "train_seconds": 4.071606636047363,
+      "size_bytes": 275992,
+      "complexity": {
+        "trees": 100,
+        "depth": 4,
+        "leaf_values": 30400,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 208.8265,
+        "latency_us_b1_p95": 265.02785000000006,
+        "us_per_flow_b1024_median": 1.8174453125,
+        "us_per_flow_b1024_mean": 1.8501270461309522,
+        "us_per_flow_b1024_iqr": [
+          1.7904013671875,
+          1.9007802734375
+        ],
+        "throughput_flows_per_s_b1024": 550222.8832538805,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.3,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7431964938476078,
+      "macro_f1_test": 0.7474651684427807,
+      "train_seconds": 18.69670844078064,
+      "size_bytes": 246741,
+      "complexity": {
+        "trees": 133,
+        "nodes": 4123,
+        "best_iteration": 7
+      },
+      "timing": {
+        "latency_us_b1_median": 875.7515,
+        "latency_us_b1_p95": 1000.9835000000003,
+        "us_per_flow_b1024_median": 4.7016572265625,
+        "us_per_flow_b1024_mean": 4.706587983630952,
+        "us_per_flow_b1024_iqr": [
+          4.5931796875,
+          4.819365234375
+        ],
+        "throughput_flows_per_s_b1024": 212690.96231652028,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.3,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.3,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7587059671213963,
+      "macro_f1_test": 0.7638115609942748,
+      "train_seconds": 4.034536838531494,
+      "size_bytes": 276216,
+      "complexity": {
+        "trees": 100,
+        "depth": 4,
+        "leaf_values": 30400,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 214.99450000000002,
+        "latency_us_b1_p95": 496.16940000000005,
+        "us_per_flow_b1024_median": 1.8709697265625,
+        "us_per_flow_b1024_mean": 2.161159970238095,
+        "us_per_flow_b1024_iqr": [
+          1.7831962890625,
+          2.171443359375
+        ],
+        "throughput_flows_per_s_b1024": 534482.1916692808,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.1,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7471440977525647,
+      "macro_f1_test": 0.7476929051237966,
+      "train_seconds": 30.366822719573975,
+      "size_bytes": 1133874,
+      "complexity": {
+        "trees": 608,
+        "nodes": 18848,
+        "best_iteration": 32
+      },
+      "timing": {
+        "latency_us_b1_median": 905.6455000000001,
+        "latency_us_b1_p95": 1035.7286,
+        "us_per_flow_b1024_median": 22.1493466796875,
+        "us_per_flow_b1024_mean": 22.085459030877978,
+        "us_per_flow_b1024_iqr": [
+          21.83861328125,
+          22.315689453125
+        ],
+        "throughput_flows_per_s_b1024": 45148.05851664555,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.1,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.1,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.742816400620388,
+      "macro_f1_test": 0.7488245217433858,
+      "train_seconds": 6.965537786483765,
+      "size_bytes": 543816,
+      "complexity": {
+        "trees": 200,
+        "depth": 4,
+        "leaf_values": 60800,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 217.0235,
+        "latency_us_b1_p95": 283.69235,
+        "us_per_flow_b1024_median": 2.4888486328125,
+        "us_per_flow_b1024_mean": 2.4767941313244046,
+        "us_per_flow_b1024_iqr": [
+          2.4192978515625,
+          2.534279296875
+        ],
+        "throughput_flows_per_s_b1024": 401792.2130000969,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.3,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7431964938476078,
+      "macro_f1_test": 0.7474651684427807,
+      "train_seconds": 17.48477292060852,
+      "size_bytes": 246732,
+      "complexity": {
+        "trees": 133,
+        "nodes": 4123,
+        "best_iteration": 7
+      },
+      "timing": {
+        "latency_us_b1_median": 847.2185,
+        "latency_us_b1_p95": 1001.34905,
+        "us_per_flow_b1024_median": 4.792609375,
+        "us_per_flow_b1024_mean": 4.831815755208332,
+        "us_per_flow_b1024_iqr": [
+          4.67245703125,
+          4.908689453125
+        ],
+        "throughput_flows_per_s_b1024": 208654.60164902342,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.3,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.3,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7762480878435486,
+      "macro_f1_test": 0.781899264156897,
+      "train_seconds": 6.935702800750732,
+      "size_bytes": 544304,
+      "complexity": {
+        "trees": 200,
+        "depth": 4,
+        "leaf_values": 60800,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 217.55349999999999,
+        "latency_us_b1_p95": 252.45875,
+        "us_per_flow_b1024_median": 2.55625390625,
+        "us_per_flow_b1024_mean": 2.568132579985119,
+        "us_per_flow_b1024_iqr": [
+          2.500734375,
+          2.6346650390625
+        ],
+        "throughput_flows_per_s_b1024": 391197.4462141715,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.1,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7471440977525647,
+      "macro_f1_test": 0.7476929051237966,
+      "train_seconds": 31.214038848876953,
+      "size_bytes": 1133869,
+      "complexity": {
+        "trees": 608,
+        "nodes": 18848,
+        "best_iteration": 32
+      },
+      "timing": {
+        "latency_us_b1_median": 938.8595,
+        "latency_us_b1_p95": 1069.5361500000001,
+        "us_per_flow_b1024_median": 22.372095703125,
+        "us_per_flow_b1024_mean": 22.322600306919647,
+        "us_per_flow_b1024_iqr": [
+          21.7603046875,
+          22.8417470703125
+        ],
+        "throughput_flows_per_s_b1024": 44698.53934427417,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.1,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.1,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7653528496576997,
+      "macro_f1_test": 0.7727327365993001,
+      "train_seconds": 12.599009275436401,
+      "size_bytes": 1079344,
+      "complexity": {
+        "trees": 400,
+        "depth": 4,
+        "leaf_values": 121600,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 226.934,
+        "latency_us_b1_p95": 279.91565,
+        "us_per_flow_b1024_median": 4.063841796875,
+        "us_per_flow_b1024_mean": 4.1091724795386915,
+        "us_per_flow_b1024_iqr": [
+          4.01376953125,
+          4.2417666015625
+        ],
+        "throughput_flows_per_s_b1024": 246072.57122287014,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.3,num_leaves=16,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "num_leaves": 16,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7431964938476078,
+      "macro_f1_test": 0.7474651684427807,
+      "train_seconds": 17.37218999862671,
+      "size_bytes": 246736,
+      "complexity": {
+        "trees": 133,
+        "nodes": 4123,
+        "best_iteration": 7
+      },
+      "timing": {
+        "latency_us_b1_median": 846.665,
+        "latency_us_b1_p95": 918.48225,
+        "us_per_flow_b1024_median": 4.735416015625,
+        "us_per_flow_b1024_mean": 4.793995628720237,
+        "us_per_flow_b1024_iqr": [
+          4.691255859375,
+          4.8929931640625
+        ],
+        "throughput_flows_per_s_b1024": 211174.68807395073,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.3,depth=4,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.3,
+        "depth": 4,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7829292373537455,
+      "macro_f1_test": 0.7880782148966466,
+      "train_seconds": 12.422523736953735,
+      "size_bytes": 1080000,
+      "complexity": {
+        "trees": 400,
+        "depth": 4,
+        "leaf_values": 121600,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 226.00650000000002,
+        "latency_us_b1_p95": 282.04195000000004,
+        "us_per_flow_b1024_median": 4.0263935546875,
+        "us_per_flow_b1024_mean": 4.046293898809523,
+        "us_per_flow_b1024_iqr": [
+          3.916869140625,
+          4.153078125
+        ],
+        "throughput_flows_per_s_b1024": 248361.21616472557,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.1,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.765146088419499,
+      "macro_f1_test": 0.7689233304714748,
+      "train_seconds": 16.443796396255493,
+      "size_bytes": 3277705,
+      "complexity": {
+        "trees": 475,
+        "nodes": 60325,
+        "best_iteration": 25
+      },
+      "timing": {
+        "latency_us_b1_median": 922.4285,
+        "latency_us_b1_p95": 1020.7263,
+        "us_per_flow_b1024_median": 26.6202646484375,
+        "us_per_flow_b1024_mean": 26.869494094122018,
+        "us_per_flow_b1024_iqr": [
+          26.1280673828125,
+          27.673263671875
+        ],
+        "throughput_flows_per_s_b1024": 37565.366580932765,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.1,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.1,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.6517631670564437,
+      "macro_f1_test": 0.6540803166495008,
+      "train_seconds": 2.1334168910980225,
+      "size_bytes": 267480,
+      "complexity": {
+        "trees": 25,
+        "depth": 6,
+        "leaf_values": 30400,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 206.687,
+        "latency_us_b1_p95": 315.22255,
+        "us_per_flow_b1024_median": 1.2992294921875,
+        "us_per_flow_b1024_mean": 1.2833170572916668,
+        "us_per_flow_b1024_iqr": [
+          1.189275390625,
+          1.3485390625
+        ],
+        "throughput_flows_per_s_b1024": 769686.9613976432,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.3,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7280322974539695,
+      "macro_f1_test": 0.7300082760655847,
+      "train_seconds": 12.443414211273193,
+      "size_bytes": 518902,
+      "complexity": {
+        "trees": 76,
+        "nodes": 9652,
+        "best_iteration": 4
+      },
+      "timing": {
+        "latency_us_b1_median": 879.738,
+        "latency_us_b1_p95": 1009.4252,
+        "us_per_flow_b1024_median": 3.960998046875,
+        "us_per_flow_b1024_mean": 3.973507905505953,
+        "us_per_flow_b1024_iqr": [
+          3.8301572265625,
+          4.1440947265625
+        ],
+        "throughput_flows_per_s_b1024": 252461.62410732382,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.3,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.3,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7296682548258829,
+      "macro_f1_test": 0.735630623476514,
+      "train_seconds": 2.117995023727417,
+      "size_bytes": 267600,
+      "complexity": {
+        "trees": 25,
+        "depth": 6,
+        "leaf_values": 30400,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 199.719,
+        "latency_us_b1_p95": 234.4326,
+        "us_per_flow_b1024_median": 1.2661943359375,
+        "us_per_flow_b1024_mean": 1.2673040364583332,
+        "us_per_flow_b1024_iqr": [
+          1.2256298828125,
+          1.2787099609375
+        ],
+        "throughput_flows_per_s_b1024": 789768.1829855859,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.1,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7723884194921379,
+      "macro_f1_test": 0.7727903762688326,
+      "train_seconds": 31.133704900741577,
+      "size_bytes": 3277634,
+      "complexity": {
+        "trees": 475,
+        "nodes": 60325,
+        "best_iteration": 25
+      },
+      "timing": {
+        "latency_us_b1_median": 939.521,
+        "latency_us_b1_p95": 1030.2992,
+        "us_per_flow_b1024_median": 29.411251953125,
+        "us_per_flow_b1024_mean": 29.377008556547622,
+        "us_per_flow_b1024_iqr": [
+          28.8522421875,
+          29.880255859375
+        ],
+        "throughput_flows_per_s_b1024": 34000.592752521305,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.1,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.1,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7092309007298921,
+      "macro_f1_test": 0.7184370200969034,
+      "train_seconds": 3.0540874004364014,
+      "size_bytes": 526992,
+      "complexity": {
+        "trees": 50,
+        "depth": 6,
+        "leaf_values": 60800,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 207.946,
+        "latency_us_b1_p95": 255.2048,
+        "us_per_flow_b1024_median": 1.4382509765625,
+        "us_per_flow_b1024_mean": 1.4641106770833336,
+        "us_per_flow_b1024_iqr": [
+          1.4109599609375,
+          1.4646591796875
+        ],
+        "throughput_flows_per_s_b1024": 695288.9421219485,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.3,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7280322974539695,
+      "macro_f1_test": 0.7300082760655847,
+      "train_seconds": 24.197468280792236,
+      "size_bytes": 518906,
+      "complexity": {
+        "trees": 76,
+        "nodes": 9652,
+        "best_iteration": 4
+      },
+      "timing": {
+        "latency_us_b1_median": 866.602,
+        "latency_us_b1_p95": 984.26225,
+        "us_per_flow_b1024_median": 3.8135478515625,
+        "us_per_flow_b1024_mean": 3.8427349330357137,
+        "us_per_flow_b1024_iqr": [
+          3.702974609375,
+          3.9924736328125
+        ],
+        "throughput_flows_per_s_b1024": 262223.0109398723,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.3,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.3,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7554725616132898,
+      "macro_f1_test": 0.7614850629393356,
+      "train_seconds": 3.1203415393829346,
+      "size_bytes": 527192,
+      "complexity": {
+        "trees": 50,
+        "depth": 6,
+        "leaf_values": 60800,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 206.0205,
+        "latency_us_b1_p95": 243.02340000000007,
+        "us_per_flow_b1024_median": 1.43476171875,
+        "us_per_flow_b1024_mean": 1.4491367652529763,
+        "us_per_flow_b1024_iqr": [
+          1.4088369140625,
+          1.4637041015625
+        ],
+        "throughput_flows_per_s_b1024": 696979.8447586299,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.1,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7658948509990232,
+      "macro_f1_test": 0.7681316440849637,
+      "train_seconds": 49.35396766662598,
+      "size_bytes": 4592587,
+      "complexity": {
+        "trees": 665,
+        "nodes": 84455,
+        "best_iteration": 35
+      },
+      "timing": {
+        "latency_us_b1_median": 962.7935,
+        "latency_us_b1_p95": 1079.0141500000002,
+        "us_per_flow_b1024_median": 59.4977666015625,
+        "us_per_flow_b1024_mean": 59.51698246837798,
+        "us_per_flow_b1024_iqr": [
+          58.3265439453125,
+          60.6229658203125
+        ],
+        "throughput_flows_per_s_b1024": 16807.35357171774,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.1,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.1,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7378346232692973,
+      "macro_f1_test": 0.7434903615770047,
+      "train_seconds": 5.028217077255249,
+      "size_bytes": 1046048,
+      "complexity": {
+        "trees": 100,
+        "depth": 6,
+        "leaf_values": 121600,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 214.5565,
+        "latency_us_b1_p95": 271.60625000000005,
+        "us_per_flow_b1024_median": 1.8319462890625,
+        "us_per_flow_b1024_mean": 1.8923485398065474,
+        "us_per_flow_b1024_iqr": [
+          1.79066796875,
+          1.892953125
+        ],
+        "throughput_flows_per_s_b1024": 545867.5322363031,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.3,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7280322974539695,
+      "macro_f1_test": 0.7300082760655847,
+      "train_seconds": 24.459612369537354,
+      "size_bytes": 518903,
+      "complexity": {
+        "trees": 76,
+        "nodes": 9652,
+        "best_iteration": 4
+      },
+      "timing": {
+        "latency_us_b1_median": 845.372,
+        "latency_us_b1_p95": 971.4997000000001,
+        "us_per_flow_b1024_median": 3.9846416015625,
+        "us_per_flow_b1024_mean": 3.9635938430059525,
+        "us_per_flow_b1024_iqr": [
+          3.82345703125,
+          4.10681640625
+        ],
+        "throughput_flows_per_s_b1024": 250963.5997395272,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.3,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.3,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7736293245289544,
+      "macro_f1_test": 0.7808255798373319,
+      "train_seconds": 5.019865989685059,
+      "size_bytes": 1046296,
+      "complexity": {
+        "trees": 100,
+        "depth": 6,
+        "leaf_values": 121600,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 210.5605,
+        "latency_us_b1_p95": 261.7523,
+        "us_per_flow_b1024_median": 1.8688837890625,
+        "us_per_flow_b1024_mean": 1.8798963448660713,
+        "us_per_flow_b1024_iqr": [
+          1.8070966796875,
+          1.885033203125
+        ],
+        "throughput_flows_per_s_b1024": 535078.7490653105,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.1,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7658948509990232,
+      "macro_f1_test": 0.7681316440849637,
+      "train_seconds": 49.23206639289856,
+      "size_bytes": 4592598,
+      "complexity": {
+        "trees": 665,
+        "nodes": 84455,
+        "best_iteration": 35
+      },
+      "timing": {
+        "latency_us_b1_median": 973.2395,
+        "latency_us_b1_p95": 1089.5753,
+        "us_per_flow_b1024_median": 59.034376953125,
+        "us_per_flow_b1024_mean": 59.122399693080375,
+        "us_per_flow_b1024_iqr": [
+          58.4443583984375,
+          59.7311474609375
+        ],
+        "throughput_flows_per_s_b1024": 16939.28269614887,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.1,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.1,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7624452537027571,
+      "macro_f1_test": 0.77066255325858,
+      "train_seconds": 8.841845035552979,
+      "size_bytes": 2083896,
+      "complexity": {
+        "trees": 200,
+        "depth": 6,
+        "leaf_values": 243200,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 212.836,
+        "latency_us_b1_p95": 249.55020000000005,
+        "us_per_flow_b1024_median": 2.7506025390625,
+        "us_per_flow_b1024_mean": 2.7532498604910716,
+        "us_per_flow_b1024_iqr": [
+          2.6764189453125,
+          2.826896484375
+        ],
+        "throughput_flows_per_s_b1024": 363556.70650287205,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.3,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7280322974539695,
+      "macro_f1_test": 0.7300082760655847,
+      "train_seconds": 24.330671310424805,
+      "size_bytes": 518904,
+      "complexity": {
+        "trees": 76,
+        "nodes": 9652,
+        "best_iteration": 4
+      },
+      "timing": {
+        "latency_us_b1_median": 887.797,
+        "latency_us_b1_p95": 1033.7897,
+        "us_per_flow_b1024_median": 4.0730517578125,
+        "us_per_flow_b1024_mean": 4.094971075148811,
+        "us_per_flow_b1024_iqr": [
+          4.0162998046875,
+          4.148150390625
+        ],
+        "throughput_flows_per_s_b1024": 245516.15335648632,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.3,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.3,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7852113714070333,
+      "macro_f1_test": 0.7899093398811137,
+      "train_seconds": 8.718461751937866,
+      "size_bytes": 2084432,
+      "complexity": {
+        "trees": 200,
+        "depth": 6,
+        "leaf_values": 243200,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 218.02800000000002,
+        "latency_us_b1_p95": 271.57375,
+        "us_per_flow_b1024_median": 2.765654296875,
+        "us_per_flow_b1024_mean": 2.775346819196428,
+        "us_per_flow_b1024_iqr": [
+          2.7334111328125,
+          2.8363642578125
+        ],
+        "throughput_flows_per_s_b1024": 361578.090627571,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.1,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7658948509990232,
+      "macro_f1_test": 0.7681316440849637,
+      "train_seconds": 49.61577033996582,
+      "size_bytes": 4592582,
+      "complexity": {
+        "trees": 665,
+        "nodes": 84455,
+        "best_iteration": 35
+      },
+      "timing": {
+        "latency_us_b1_median": 981.977,
+        "latency_us_b1_p95": 1081.3766500000002,
+        "us_per_flow_b1024_median": 60.2787216796875,
+        "us_per_flow_b1024_mean": 60.98302729724703,
+        "us_per_flow_b1024_iqr": [
+          59.193599609375,
+          60.6807099609375
+        ],
+        "throughput_flows_per_s_b1024": 16589.60197122057,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.1,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.1,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7791372124600051,
+      "macro_f1_test": 0.7852450741386142,
+      "train_seconds": 16.526498079299927,
+      "size_bytes": 4159040,
+      "complexity": {
+        "trees": 400,
+        "depth": 6,
+        "leaf_values": 486400,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 240.83100000000002,
+        "latency_us_b1_p95": 280.34895,
+        "us_per_flow_b1024_median": 4.673916015625,
+        "us_per_flow_b1024_mean": 4.728685686383928,
+        "us_per_flow_b1024_iqr": [
+          4.5008349609375,
+          4.8546875
+        ],
+        "throughput_flows_per_s_b1024": 213953.3523189075,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.3,num_leaves=64,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "num_leaves": 64,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7280322974539695,
+      "macro_f1_test": 0.7300082760655847,
+      "train_seconds": 25.94912052154541,
+      "size_bytes": 518900,
+      "complexity": {
+        "trees": 76,
+        "nodes": 9652,
+        "best_iteration": 4
+      },
+      "timing": {
+        "latency_us_b1_median": 920.398,
+        "latency_us_b1_p95": 1016.2918000000001,
+        "us_per_flow_b1024_median": 4.0197177734375,
+        "us_per_flow_b1024_mean": 4.025799153645834,
+        "us_per_flow_b1024_iqr": [
+          3.9166591796875,
+          4.131337890625
+        ],
+        "throughput_flows_per_s_b1024": 248773.68421436226,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.3,depth=6,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.3,
+        "depth": 6,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7914894630227856,
+      "macro_f1_test": 0.7960793534395375,
+      "train_seconds": 15.946305513381958,
+      "size_bytes": 4159960,
+      "complexity": {
+        "trees": 400,
+        "depth": 6,
+        "leaf_values": 486400,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 232.54649999999998,
+        "latency_us_b1_p95": 276.8734,
+        "us_per_flow_b1024_median": 4.4020205078125,
+        "us_per_flow_b1024_mean": 4.471235444568452,
+        "us_per_flow_b1024_iqr": [
+          4.3315966796875,
+          4.588220703125
+        ],
+        "throughput_flows_per_s_b1024": 227168.41010287136,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.1,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.1,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7804360937690531,
+      "macro_f1_test": 0.7808663669625439,
+      "train_seconds": 26.713446378707886,
+      "size_bytes": 11811408,
+      "complexity": {
+        "trees": 437,
+        "nodes": 222363,
+        "best_iteration": 23
+      },
+      "timing": {
+        "latency_us_b1_median": 964.2115,
+        "latency_us_b1_p95": 1098.3549,
+        "us_per_flow_b1024_median": 47.77465234375,
+        "us_per_flow_b1024_mean": 47.81114215959821,
+        "us_per_flow_b1024_iqr": [
+          47.1372294921875,
+          48.2436025390625
+        ],
+        "throughput_flows_per_s_b1024": 20931.601821082066,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.1,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7029985567708773,
+      "macro_f1_test": 0.7122353248189778,
+      "train_seconds": 2.8004002571105957,
+      "size_bytes": 1036008,
+      "complexity": {
+        "trees": 25,
+        "depth": 8,
+        "leaf_values": 121600,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 202.348,
+        "latency_us_b1_p95": 247.21300000000002,
+        "us_per_flow_b1024_median": 1.2807978515625,
+        "us_per_flow_b1024_mean": 1.3032073567708333,
+        "us_per_flow_b1024_iqr": [
+          1.2230634765625,
+          1.3406611328125
+        ],
+        "throughput_flows_per_s_b1024": 780763.3334019551,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=25,lr=0.3,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 25,
+        "lr": 0.3,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526546077531222,
+      "macro_f1_test": 0.7564047376954179,
+      "train_seconds": 22.1291081905365,
+      "size_bytes": 505189,
+      "complexity": {
+        "trees": 19,
+        "nodes": 9601,
+        "best_iteration": 1
+      },
+      "timing": {
+        "latency_us_b1_median": 820.4685,
+        "latency_us_b1_p95": 921.56325,
+        "us_per_flow_b1024_median": 1.8285771484375,
+        "us_per_flow_b1024_mean": 1.883185639880952,
+        "us_per_flow_b1024_iqr": [
+          1.7887646484375,
+          1.974392578125
+        ],
+        "throughput_flows_per_s_b1024": 546873.289352046,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=25,lr=0.3,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 25,
+        "lr": 0.3,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7415228371906457,
+      "macro_f1_test": 0.746258655035541,
+      "train_seconds": 2.629729986190796,
+      "size_bytes": 1036192,
+      "complexity": {
+        "trees": 25,
+        "depth": 8,
+        "leaf_values": 121600,
+        "best_iteration": 24
+      },
+      "timing": {
+        "latency_us_b1_median": 213.19799999999998,
+        "latency_us_b1_p95": 404.9452,
+        "us_per_flow_b1024_median": 1.3758544921875,
+        "us_per_flow_b1024_mean": 1.5828842075892855,
+        "us_per_flow_b1024_iqr": [
+          1.31715625,
+          1.815537109375
+        ],
+        "throughput_flows_per_s_b1024": 726821.0451601455,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.1,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.1,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7618125476993146,
+      "macro_f1_test": 0.760928865531587,
+      "train_seconds": 47.66191291809082,
+      "size_bytes": 13880070,
+      "complexity": {
+        "trees": 513,
+        "nodes": 261047,
+        "best_iteration": 27
+      },
+      "timing": {
+        "latency_us_b1_median": 970.2760000000001,
+        "latency_us_b1_p95": 1084.0354500000003,
+        "us_per_flow_b1024_median": 66.423251953125,
+        "us_per_flow_b1024_mean": 66.18401850818452,
+        "us_per_flow_b1024_iqr": [
+          65.6475712890625,
+          66.7579287109375
+        ],
+        "throughput_flows_per_s_b1024": 15054.969014550832,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.1,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7267049433407096,
+      "macro_f1_test": 0.7338793775540199,
+      "train_seconds": 4.288392066955566,
+      "size_bytes": 2064064,
+      "complexity": {
+        "trees": 50,
+        "depth": 8,
+        "leaf_values": 243200,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 210.69299999999998,
+        "latency_us_b1_p95": 269.19805,
+        "us_per_flow_b1024_median": 1.5602646484375,
+        "us_per_flow_b1024_mean": 1.57064453125,
+        "us_per_flow_b1024_iqr": [
+          1.4934541015625,
+          1.60199609375
+        ],
+        "throughput_flows_per_s_b1024": 640916.9117568822,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=50,lr=0.3,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 50,
+        "lr": 0.3,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526546077531222,
+      "macro_f1_test": 0.7564047376954179,
+      "train_seconds": 29.787659883499146,
+      "size_bytes": 505189,
+      "complexity": {
+        "trees": 19,
+        "nodes": 9601,
+        "best_iteration": 1
+      },
+      "timing": {
+        "latency_us_b1_median": 840.5635,
+        "latency_us_b1_p95": 932.5899000000001,
+        "us_per_flow_b1024_median": 1.7941005859375,
+        "us_per_flow_b1024_mean": 1.8020555710565476,
+        "us_per_flow_b1024_iqr": [
+          1.75830078125,
+          1.85621484375
+        ],
+        "throughput_flows_per_s_b1024": 557382.3495952174,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=50,lr=0.3,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 50,
+        "lr": 0.3,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7645984380821909,
+      "macro_f1_test": 0.7703936943611288,
+      "train_seconds": 4.182089328765869,
+      "size_bytes": 2064296,
+      "complexity": {
+        "trees": 50,
+        "depth": 8,
+        "leaf_values": 243200,
+        "best_iteration": 49
+      },
+      "timing": {
+        "latency_us_b1_median": 205.86399999999998,
+        "latency_us_b1_p95": 239.61380000000005,
+        "us_per_flow_b1024_median": 1.5567431640625,
+        "us_per_flow_b1024_mean": 1.569587100074405,
+        "us_per_flow_b1024_iqr": [
+          1.5113974609375,
+          1.6147548828125
+        ],
+        "throughput_flows_per_s_b1024": 642366.719883571,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.1,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.1,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7618125476993146,
+      "macro_f1_test": 0.7609631852136931,
+      "train_seconds": 72.17700433731079,
+      "size_bytes": 13880061,
+      "complexity": {
+        "trees": 513,
+        "nodes": 261047,
+        "best_iteration": 27
+      },
+      "timing": {
+        "latency_us_b1_median": 956.0609999999999,
+        "latency_us_b1_p95": 1082.6118000000001,
+        "us_per_flow_b1024_median": 64.6671494140625,
+        "us_per_flow_b1024_mean": 65.14546637834822,
+        "us_per_flow_b1024_iqr": [
+          63.7954208984375,
+          66.130576171875
+        ],
+        "throughput_flows_per_s_b1024": 15463.80208592495,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.1,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7579047699991496,
+      "macro_f1_test": 0.7627142695766091,
+      "train_seconds": 7.269773721694946,
+      "size_bytes": 4120072,
+      "complexity": {
+        "trees": 100,
+        "depth": 8,
+        "leaf_values": 486400,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 219.301,
+        "latency_us_b1_p95": 268.1883,
+        "us_per_flow_b1024_median": 2.06038671875,
+        "us_per_flow_b1024_mean": 2.0554165736607137,
+        "us_per_flow_b1024_iqr": [
+          1.993189453125,
+          2.0980029296875
+        ],
+        "throughput_flows_per_s_b1024": 485345.78043032734,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=100,lr=0.3,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 100,
+        "lr": 0.3,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526546077531222,
+      "macro_f1_test": 0.7564047376954179,
+      "train_seconds": 29.7705397605896,
+      "size_bytes": 505190,
+      "complexity": {
+        "trees": 19,
+        "nodes": 9601,
+        "best_iteration": 1
+      },
+      "timing": {
+        "latency_us_b1_median": 848.2285,
+        "latency_us_b1_p95": 993.4492500000001,
+        "us_per_flow_b1024_median": 1.8326787109375,
+        "us_per_flow_b1024_mean": 1.885294177827381,
+        "us_per_flow_b1024_iqr": [
+          1.7923828125,
+          1.9578447265625
+        ],
+        "throughput_flows_per_s_b1024": 545649.3787110419,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=100,lr=0.3,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 100,
+        "lr": 0.3,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.78201052927601,
+      "macro_f1_test": 0.7871034810778926,
+      "train_seconds": 7.022970199584961,
+      "size_bytes": 4120488,
+      "complexity": {
+        "trees": 100,
+        "depth": 8,
+        "leaf_values": 486400,
+        "best_iteration": 99
+      },
+      "timing": {
+        "latency_us_b1_median": 216.9835,
+        "latency_us_b1_p95": 270.5191500000001,
+        "us_per_flow_b1024_median": 2.082169921875,
+        "us_per_flow_b1024_mean": 2.0765168340773807,
+        "us_per_flow_b1024_iqr": [
+          1.996669921875,
+          2.11825390625
+        ],
+        "throughput_flows_per_s_b1024": 480268.1997728107,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.1,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.1,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7618125476993146,
+      "macro_f1_test": 0.7609631852136931,
+      "train_seconds": 73.291752576828,
+      "size_bytes": 13880073,
+      "complexity": {
+        "trees": 513,
+        "nodes": 261047,
+        "best_iteration": 27
+      },
+      "timing": {
+        "latency_us_b1_median": 962.0095,
+        "latency_us_b1_p95": 1046.5109,
+        "us_per_flow_b1024_median": 65.0116591796875,
+        "us_per_flow_b1024_mean": 64.63856417410716,
+        "us_per_flow_b1024_iqr": [
+          63.7258095703125,
+          65.4536787109375
+        ],
+        "throughput_flows_per_s_b1024": 15381.856310359235,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.1,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7769173384273342,
+      "macro_f1_test": 0.7842041383667482,
+      "train_seconds": 13.080510377883911,
+      "size_bytes": 8231848,
+      "complexity": {
+        "trees": 200,
+        "depth": 8,
+        "leaf_values": 972800,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 224.542,
+        "latency_us_b1_p95": 263.8929,
+        "us_per_flow_b1024_median": 3.2280546875,
+        "us_per_flow_b1024_mean": 3.193212332589286,
+        "us_per_flow_b1024_iqr": [
+          3.0566455078125,
+          3.2871650390625
+        ],
+        "throughput_flows_per_s_b1024": 309784.0950069096,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=200,lr=0.3,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 200,
+        "lr": 0.3,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526546077531222,
+      "macro_f1_test": 0.7564047376954179,
+      "train_seconds": 30.435784339904785,
+      "size_bytes": 505190,
+      "complexity": {
+        "trees": 19,
+        "nodes": 9601,
+        "best_iteration": 1
+      },
+      "timing": {
+        "latency_us_b1_median": 856.017,
+        "latency_us_b1_p95": 962.6087,
+        "us_per_flow_b1024_median": 1.870369140625,
+        "us_per_flow_b1024_mean": 1.8999796781994047,
+        "us_per_flow_b1024_iqr": [
+          1.7999482421875,
+          1.986853515625
+        ],
+        "throughput_flows_per_s_b1024": 534653.8168748022,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=200,lr=0.3,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 200,
+        "lr": 0.3,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.790202622893936,
+      "macro_f1_test": 0.7943998692646697,
+      "train_seconds": 12.836053371429443,
+      "size_bytes": 8232528,
+      "complexity": {
+        "trees": 200,
+        "depth": 8,
+        "leaf_values": 972800,
+        "best_iteration": 199
+      },
+      "timing": {
+        "latency_us_b1_median": 228.894,
+        "latency_us_b1_p95": 264.5573,
+        "us_per_flow_b1024_median": 3.1820966796875,
+        "us_per_flow_b1024_mean": 3.1756948474702384,
+        "us_per_flow_b1024_iqr": [
+          3.0804541015625,
+          3.27608203125
+        ],
+        "throughput_flows_per_s_b1024": 314258.20792415575,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.1,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.1,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7618125476993146,
+      "macro_f1_test": 0.7609631852136931,
+      "train_seconds": 72.80763101577759,
+      "size_bytes": 13880072,
+      "complexity": {
+        "trees": 513,
+        "nodes": 261047,
+        "best_iteration": 27
+      },
+      "timing": {
+        "latency_us_b1_median": 952.3805,
+        "latency_us_b1_p95": 1136.2189999999998,
+        "us_per_flow_b1024_median": 64.804654296875,
+        "us_per_flow_b1024_mean": 65.01816782924108,
+        "us_per_flow_b1024_iqr": [
+          63.6109072265625,
+          66.12484765625
+        ],
+        "throughput_flows_per_s_b1024": 15430.99042576363,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.1,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.1,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.787607692665402,
+      "macro_f1_test": 0.7917016403254823,
+      "train_seconds": 24.66134023666382,
+      "size_bytes": 16454816,
+      "complexity": {
+        "trees": 400,
+        "depth": 8,
+        "leaf_values": 1945600,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 237.956,
+        "latency_us_b1_p95": 276.02125,
+        "us_per_flow_b1024_median": 5.3104541015625,
+        "us_per_flow_b1024_mean": 5.352283668154762,
+        "us_per_flow_b1024_iqr": [
+          5.2487421875,
+          5.497552734375
+        ],
+        "throughput_flows_per_s_b1024": 188307.8133950483,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "LightGBM|n_estimators=400,lr=0.3,num_leaves=255,early=50": {
+      "family": "LightGBM",
+      "config": {
+        "n_estimators": 400,
+        "lr": 0.3,
+        "num_leaves": 255,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7526546077531222,
+      "macro_f1_test": 0.7564047376954179,
+      "train_seconds": 29.51609992980957,
+      "size_bytes": 505190,
+      "complexity": {
+        "trees": 19,
+        "nodes": 9601,
+        "best_iteration": 1
+      },
+      "timing": {
+        "latency_us_b1_median": 857.2,
+        "latency_us_b1_p95": 977.1439,
+        "us_per_flow_b1024_median": 1.8143466796875,
+        "us_per_flow_b1024_mean": 1.8939803757440477,
+        "us_per_flow_b1024_iqr": [
+          1.7899150390625,
+          1.8884921875
+        ],
+        "throughput_flows_per_s_b1024": 551162.5816584503,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "CatBoost|iterations=400,lr=0.3,depth=8,early=50": {
+      "family": "CatBoost",
+      "config": {
+        "iterations": 400,
+        "lr": 0.3,
+        "depth": 8,
+        "early": 50
+      },
+      "macro_f1_cal_a": 0.7980695389382305,
+      "macro_f1_test": 0.8020043688560051,
+      "train_seconds": 24.23933744430542,
+      "size_bytes": 16455552,
+      "complexity": {
+        "trees": 400,
+        "depth": 8,
+        "leaf_values": 1945600,
+        "best_iteration": 399
+      },
+      "timing": {
+        "latency_us_b1_median": 241.0325,
+        "latency_us_b1_p95": 296.10985,
+        "us_per_flow_b1024_median": 5.3024794921875,
+        "us_per_flow_b1024_mean": 5.307174990699404,
+        "us_per_flow_b1024_iqr": [
+          5.2274033203125,
+          5.3970146484375
+        ],
+        "throughput_flows_per_s_b1024": 188591.0169899511,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=25,max_depth=12": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 25,
+        "max_depth": 12
+      },
+      "macro_f1_cal_a": 0.759125354273661,
+      "macro_f1_test": 0.7640014499641642,
+      "train_seconds": 7.5923051834106445,
+      "size_bytes": 18488176,
+      "complexity": {
+        "trees": 25,
+        "nodes": 85535,
+        "max_depth": 12
+      },
+      "timing": {
+        "latency_us_b1_median": 1650.1779999999999,
+        "latency_us_b1_p95": 1986.1216,
+        "us_per_flow_b1024_median": 5.8211044921875,
+        "us_per_flow_b1024_mean": 5.877458844866072,
+        "us_per_flow_b1024_iqr": [
+          5.6830615234375,
+          6.0089951171875
+        ],
+        "throughput_flows_per_s_b1024": 171788.70459070083,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=25,max_depth=20": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 25,
+        "max_depth": 20
+      },
+      "macro_f1_cal_a": 0.7944468209590467,
+      "macro_f1_test": 0.797241242101052,
+      "train_seconds": 11.371880292892456,
+      "size_bytes": 177987328,
+      "complexity": {
+        "trees": 25,
+        "nodes": 823957,
+        "max_depth": 20
+      },
+      "timing": {
+        "latency_us_b1_median": 1722.3694999999998,
+        "latency_us_b1_p95": 1947.74915,
+        "us_per_flow_b1024_median": 11.0801005859375,
+        "us_per_flow_b1024_mean": 11.202797061011907,
+        "us_per_flow_b1024_iqr": [
+          10.9557626953125,
+          11.4143125
+        ],
+        "throughput_flows_per_s_b1024": 90251.88826075886,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=25,max_depth=None": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 25,
+        "max_depth": null
+      },
+      "macro_f1_cal_a": 0.7740281892498087,
+      "macro_f1_test": 0.776415471237249,
+      "train_seconds": 15.002502202987671,
+      "size_bytes": 654168524,
+      "complexity": {
+        "trees": 25,
+        "nodes": 3028499,
+        "max_depth": 92
+      },
+      "timing": {
+        "latency_us_b1_median": 1656.4834999999998,
+        "latency_us_b1_p95": 2008.05545,
+        "us_per_flow_b1024_median": 17.258947265625,
+        "us_per_flow_b1024_mean": 17.479471028645833,
+        "us_per_flow_b1024_iqr": [
+          16.9675419921875,
+          18.3227236328125
+        ],
+        "throughput_flows_per_s_b1024": 57940.96155515352,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=50,max_depth=12": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 50,
+        "max_depth": 12
+      },
+      "macro_f1_cal_a": 0.757287097369062,
+      "macro_f1_test": 0.7639311444660639,
+      "train_seconds": 14.629154205322266,
+      "size_bytes": 37580732,
+      "complexity": {
+        "trees": 50,
+        "nodes": 173876,
+        "max_depth": 12
+      },
+      "timing": {
+        "latency_us_b1_median": 2995.0245,
+        "latency_us_b1_p95": 3480.3320500000004,
+        "us_per_flow_b1024_median": 11.2447373046875,
+        "us_per_flow_b1024_mean": 11.298377046130954,
+        "us_per_flow_b1024_iqr": [
+          10.8448564453125,
+          11.63876171875
+        ],
+        "throughput_flows_per_s_b1024": 88930.49013987533,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=50,max_depth=20": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 50,
+        "max_depth": 20
+      },
+      "macro_f1_cal_a": 0.7955584183288489,
+      "macro_f1_test": 0.7975495876312992,
+      "train_seconds": 21.919174909591675,
+      "size_bytes": 359247500,
+      "complexity": {
+        "trees": 50,
+        "nodes": 1663074,
+        "max_depth": 20
+      },
+      "timing": {
+        "latency_us_b1_median": 3048.587,
+        "latency_us_b1_p95": 4078.0210000000006,
+        "us_per_flow_b1024_median": 24.3624326171875,
+        "us_per_flow_b1024_mean": 24.413030412946434,
+        "us_per_flow_b1024_iqr": [
+          23.8703623046875,
+          25.06431640625
+        ],
+        "throughput_flows_per_s_b1024": 41046.80413952209,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=50,max_depth=None": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 50,
+        "max_depth": null
+      },
+      "macro_f1_cal_a": 0.7748879739504272,
+      "macro_f1_test": 0.7769033468413029,
+      "train_seconds": 29.61579155921936,
+      "size_bytes": 1308218693,
+      "complexity": {
+        "trees": 50,
+        "nodes": 6056458,
+        "max_depth": 92
+      },
+      "timing": {
+        "latency_us_b1_median": 3070.58,
+        "latency_us_b1_p95": 3471.667950000001,
+        "us_per_flow_b1024_median": 39.6550107421875,
+        "us_per_flow_b1024_mean": 39.888724609375004,
+        "us_per_flow_b1024_iqr": [
+          39.2418017578125,
+          40.467794921875
+        ],
+        "throughput_flows_per_s_b1024": 25217.494114460973,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=100,max_depth=12": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 100,
+        "max_depth": 12
+      },
+      "macro_f1_cal_a": 0.7609720332155776,
+      "macro_f1_test": 0.7670863667039116,
+      "train_seconds": 29.485231161117554,
+      "size_bytes": 76648852,
+      "complexity": {
+        "trees": 100,
+        "nodes": 354646,
+        "max_depth": 12
+      },
+      "timing": {
+        "latency_us_b1_median": 5555.2905,
+        "latency_us_b1_p95": 6211.488550000001,
+        "us_per_flow_b1024_median": 23.501091796875,
+        "us_per_flow_b1024_mean": 24.471743396577388,
+        "us_per_flow_b1024_iqr": [
+          22.6457724609375,
+          24.9988505859375
+        ],
+        "throughput_flows_per_s_b1024": 42551.21458369745,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=100,max_depth=20": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 100,
+        "max_depth": 20
+      },
+      "macro_f1_cal_a": 0.7955596183011854,
+      "macro_f1_test": 0.7978245602490163,
+      "train_seconds": 43.84210777282715,
+      "size_bytes": 720653284,
+      "complexity": {
+        "trees": 100,
+        "nodes": 3336148,
+        "max_depth": 20
+      },
+      "timing": {
+        "latency_us_b1_median": 5723.468000000001,
+        "latency_us_b1_p95": 6477.536800000001,
+        "us_per_flow_b1024_median": 51.8407158203125,
+        "us_per_flow_b1024_mean": 51.75580026971726,
+        "us_per_flow_b1024_iqr": [
+          50.8425107421875,
+          52.5794423828125
+        ],
+        "throughput_flows_per_s_b1024": 19289.857097385506,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "RandomForest|n_estimators=100,max_depth=None": {
+      "family": "RandomForest",
+      "config": {
+        "n_estimators": 100,
+        "max_depth": null
+      },
+      "macro_f1_cal_a": 0.7755616774182088,
+      "macro_f1_test": 0.7786295586321156,
+      "train_seconds": 58.35079789161682,
+      "size_bytes": 2618002535,
+      "complexity": {
+        "trees": 100,
+        "nodes": 12120170,
+        "max_depth": 92
+      },
+      "timing": {
+        "latency_us_b1_median": 5684.124,
+        "latency_us_b1_p95": 6262.0533,
+        "us_per_flow_b1024_median": 80.8274013671875,
+        "us_per_flow_b1024_mean": 80.71925888206847,
+        "us_per_flow_b1024_iqr": [
+          80.012744140625,
+          81.2142529296875
+        ],
+        "throughput_flows_per_s_b1024": 12372.041944750157,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    },
+    "screener_only": {
+      "timing": {
+        "latency_us_b1_median": 126.42349999999999,
+        "latency_us_b1_p95": 159.98965000000004,
+        "us_per_flow_b1024_median": 0.46415234375,
+        "us_per_flow_b1024_mean": 0.4784372209821428,
+        "us_per_flow_b1024_iqr": [
+          0.44665625,
+          0.4998720703125
+        ],
+        "throughput_flows_per_s_b1024": 2154465.0446462384,
+        "n_single": 300,
+        "n_batches": 21,
+        "rounds": 3
+      }
+    }
+  }
+}

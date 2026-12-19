@@ -2,9 +2,32 @@
   "experiment": "rc-cost",
   "kernel": "bkiani86/kr-rc-cost",
   "url": "https://www.kaggle.com/code/bkiani86/kr-rc-cost",
-  "status": "running",
-  "status_output": "bkiani86/kr-rc-cost has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-12-19T05:10:21+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-rc-cost has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-19T11:01:34+00:00",
+  "files": [
+    {
+      "file": "ciciiot2025/seed0/rc_results.json",
+      "bytes": 125922
+    },
+    {
+      "file": "ciciomt2024/seed0/rc_results.json",
+      "bytes": 126065
+    },
+    {
+      "file": "ciciot2023/seed0/rc_results.json",
+      "bytes": 126210
+    },
+    {
+      "file": "exp/rcost_config.json",
+      "bytes": 496
+    },
+    {
+      "file": "kr-rc-cost.log",
+      "bytes": 1441917
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading rc_results.json to fetched/rc-cost/kaggle_output/ciciiot2025/seed0\n\nOutput file downloaded to fetched/rc-cost/kaggle_output/ciciiot2025/seed0/rc_results.json\nDownloading rc_results.json to fetched/rc-cost/kaggle_output/ciciomt2024/seed0\n\nOutput file downloaded to fetched/rc-cost/kaggle_output/ciciomt2024/seed0/rc_results.json\nDownloading rc_results.json to fetched/rc-cost/kaggle_output/ciciot2023/seed0\n\nOutput file downloaded to fetched/rc-cost/kaggle_output/ciciot2023/seed0/rc_results.json\nDownloading rcost_config.json to fetched/rc-cost/kaggle_output/exp\n\nOutput file downloaded to fetched/rc-cost/kaggle_output/exp/rcost_config.json\nKernel log downloaded to fetched/rc-cost/kaggle_output/kr-rc-cost.log \n\n  0%|          | 0.00/123k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 123k/123k [00:00<00:00, 8.13MB/s]\n\n  0%|          | 0.00/123k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 123k/123k [00:00<00:00, 7.19MB/s]\n\n  0%|          | 0.00/123k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 123k/123k [00:00<00:00, 8.16MB/s]\n\n  0%|          | 0.00/496 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 496/496 [00:00<00:00, 2.78MB/s]"
 }
