@@ -1,0 +1,26 @@
+{
+  "experiment": "rp-protocol",
+  "kernel": "bkiani86/kr-rp-protocol",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-rp-protocol",
+  "accelerator": "cpu",
+  "ok": true,
+  "cli_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/bkiani86/kr-rp-protocol",
+  "metadata": {
+    "id": "bkiani86/kr-rp-protocol",
+    "title": "kr-rp-protocol",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "dataset_sources": [
+      "baderbotaiban/cic-iiot-2025-datasense-csv-mirror",
+      "madhavmalhotra/unb-cic-iot-dataset",
+      "outstandard09/ciciomt2024"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": []
+  }
+}
