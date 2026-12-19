@@ -1,0 +1,89 @@
+{
+  "n_attack_flows": 2000,
+  "controllable_features": [
+    "flow_duration",
+    "Header_Length",
+    "Duration",
+    "Rate",
+    "Srate",
+    "Drate",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size"
+  ],
+  "increase_only_features": [
+    "flow_duration",
+    "Header_Length",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Tot size"
+  ],
+  "settings": {
+    "free": {
+      "certa_efficient": {
+        "0.5": 0.087,
+        "2.0": 0.0895
+      },
+      "certa_secure": {
+        "0.5": 0.087,
+        "2.0": 0.0895
+      },
+      "decision_tree": {
+        "0.5": 0.8445,
+        "2.0": 0.9105
+      },
+      "xgboost_transfer": {
+        "0.5": 0.089,
+        "2.0": 0.127
+      },
+      "xgboost_query": {
+        "0.5": 0.932,
+        "2.0": 0.992
+      },
+      "expert_transfer": {
+        "0.5": 0.088,
+        "2.0": 0.0915
+      },
+      "expert_query": {
+        "0.5": 0.184,
+        "2.0": 0.952
+      }
+    },
+    "realisable": {
+      "certa_efficient": {
+        "0.5": 0.0315,
+        "2.0": 0.0385
+      },
+      "certa_secure": {
+        "0.5": 0.0315,
+        "2.0": 0.0385
+      },
+      "decision_tree": {
+        "0.5": 0.4715,
+        "2.0": 0.53
+      },
+      "xgboost_transfer": {
+        "0.5": 0.034,
+        "2.0": 0.047
+      },
+      "xgboost_query": {
+        "0.5": 0.068,
+        "2.0": 0.112
+      },
+      "expert_transfer": {
+        "0.5": 0.029,
+        "2.0": 0.046
+      },
+      "expert_query": {
+        "0.5": 0.056,
+        "2.0": 0.072
+      }
+    }
+  },
+  "_seconds": 2180.800939321518
+}

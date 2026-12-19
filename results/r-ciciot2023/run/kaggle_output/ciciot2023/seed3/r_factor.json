@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.0,
+    "realised": {
+      "exit_rate": 0.0,
+      "miss": 0.0,
+      "cons": 0.0,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.0
+    },
+    "classes_at_eps_rec": 31,
+    "median_eps": 0.01,
+    "max_eps": 0.0221071693631808,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.24103689931975766,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.7710426737242722,
+    "realised": {
+      "exit_rate": 0.7710426737242722,
+      "miss": 0.0,
+      "cons": 0.0033705899079157463,
+      "recall_worst_excess": -0.0044,
+      "recall_worst_loss": 0.0056
+    },
+    "classes_at_eps_rec": 28,
+    "median_eps": 0.01,
+    "max_eps": 0.0442143387263616,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.01,
+    "resplit_exit_rate": 0.7802378879678034,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.794275902797524,
+    "realised": {
+      "exit_rate": 0.794275902797524,
+      "miss": 0.0,
+      "cons": 0.006135304796692841,
+      "recall_worst_excess": -0.0020499999999999997,
+      "recall_worst_loss": 0.00795
+    },
+    "classes_at_eps_rec": 27,
+    "median_eps": 0.01,
+    "max_eps": 0.0663215080895424,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.03,
+    "resplit_exit_rate": 0.7871039392812617,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.7962728843588005,
+    "realised": {
+      "exit_rate": 0.7962728843588005,
+      "miss": 0.0,
+      "cons": 0.0062118594019991685,
+      "recall_worst_excess": -0.0020499999999999997,
+      "recall_worst_loss": 0.00795
+    },
+    "classes_at_eps_rec": 27,
+    "median_eps": 0.01,
+    "max_eps": 0.0884286774527232,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.04,
+    "resplit_exit_rate": 0.7891379732715061,
+    "resplit_R": 100
+  },
+  "_seconds": 1026.4797494411469
+}

@@ -1,0 +1,148 @@
+[{"stream_name":"stdout","time":36.142896328,"data":"[    21.3s] 0 perclass done in 1s\n"}
+,{"stream_name":"stdout","time":40.182454214,"data":"[    25.4s] 0 baserate done in 4s\n"}
+,{"stream_name":"stdout","time":290.694283352,"data":"[   275.9s] 0 factor 1.0 {'exit_rate_test': 0.0, 'classes_at_eps_rec': 32, 'resplit_viol_any': 0.01}\n"}
+,{"stream_name":"stdout","time":545.825409404,"data":"[   531.0s] 0 factor 2.0 {'exit_rate_test': 0.7833048405643754, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.03}\n"}
+,{"stream_name":"stdout","time":798.10325527,"data":"[   783.3s] 0 factor 3.0 {'exit_rate_test': 0.7845312684456065, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.01}\n"}
+,{"stream_name":"stdout","time":1047.912115013,"data":"[  1033.1s] 0 factor 4.0 {'exit_rate_test': 0.7854756834985331, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.03}\n"}
+,{"stream_name":"stdout","time":1047.913847658,"data":"[  1033.1s] 0 factor done in 1008s\n"}
+,{"stream_name":"stdout","time":1049.322089118,"data":"[  1034.5s] 0 bootstrap XGBoost {'diff': -0.0004952136076897817, 'lo': -0.0036693095316469746, 'hi': 0.002638883260804658}\n"}
+,{"stream_name":"stdout","time":1049.731400767,"data":"[  1034.9s] 0 bootstrap CatBoost {'diff': 0.000965120572391176, 'lo': -0.001977308075780118, 'hi': 0.003718659095123916}\n"}
+,{"stream_name":"stdout","time":1050.092891478,"data":"[  1035.3s] 0 bootstrap TabM {'diff': -0.007711819918537088, 'lo': -0.010560656772284285, 'hi': -0.004705258262247648}\n"}
+,{"stream_name":"stdout","time":1050.458357422,"data":"[  1035.6s] 0 bootstrap RandomForest {'diff': 0.030245246742680587, 'lo': 0.027114606343630512, 'hi': 0.03334050907259514}\n"}
+,{"stream_name":"stdout","time":1050.945905173,"data":"[  1036.1s] 0 bootstrap LightGBM {'diff': 0.04267424141980347, 'lo': 0.03954141498005705, 'hi': 0.04573057960901756}\n"}
+,{"stream_name":"stdout","time":1051.360654033,"data":"[  1036.5s] 0 bootstrap MLP {'diff': 0.02991647652521745, 'lo': 0.026675205942777246, 'hi': 0.033126869194845726}\n"}
+,{"stream_name":"stdout","time":1051.363484384,"data":"[  1036.5s] 0 bootstrap done in 3s\n"}
+,{"stream_name":"stdout","time":1974.551290923,"data":"[  1959.7s] 0 evasion free {'certa_efficient': {'0.5': 0.0715, '2.0': 0.075}, 'certa_secure': {'0.5': 0.0715, '2.0': 0.075}, 'decision_tree': {'0.5': 0.837, '2.0': 0.91}, 'xgboost_transfer': {'0.5': 0.087, '2.0': 0.093}, 'xgboost_query': {'0.5': 0.948, '2.0': 0.984}, 'expert_transfer': {'0.5': 0.078, '2.0': 0.08}, 'expert_query': {'0.5': 0.312, '2.0': 0.984}}\n"}
+,{"stream_name":"stdout","time":3368.665706241,"data":"[  3353.8s] 0 evasion realisable {'certa_efficient': {'0.5': 0.0265, '2.0': 0.0365}, 'certa_secure': {'0.5': 0.0265, '2.0': 0.0365}, 'decision_tree': {'0.5': 0.4705, '2.0': 0.5225}, 'xgboost_transfer': {'0.5': 0.034, '2.0': 0.0505}, 'xgboost_query': {'0.5': 0.076, '2.0': 0.092}, 'expert_transfer': {'0.5': 0.0305, '2.0': 0.043}, 'expert_query': {'0.5': 0.04, '2.0': 0.072}}\n"}
+,{"stream_name":"stdout","time":3368.758253589,"data":"[  3353.9s] 0 evasion done in 2317s\n"}
+,{"stream_name":"stdout","time":3374.393160185,"data":"[  3359.6s] 0 certproc rep 0 5s\n"}
+,{"stream_name":"stdout","time":3477.582632427,"data":"[  3462.8s] 0 certproc rep 20 108s\n"}
+,{"stream_name":"stdout","time":3585.080424124,"data":"[  3570.2s] 0 certproc rep 40 216s\n"}
+,{"stream_name":"stdout","time":3692.099796786,"data":"[  3677.3s] 0 certproc rep 60 323s\n"}
+,{"stream_name":"stdout","time":3797.242940539,"data":"[  3782.4s] 0 certproc rep 80 428s\n"}
+,{"stream_name":"stdout","time":3901.583202954,"data":"[  3886.8s] 0 certproc rep 100 532s\n"}
+,{"stream_name":"stdout","time":4003.13495778,"data":"[  3988.3s] 0 certproc rep 120 634s\n"}
+,{"stream_name":"stdout","time":4106.529137263,"data":"[  4091.7s] 0 certproc rep 140 737s\n"}
+,{"stream_name":"stdout","time":4216.755343601,"data":"[  4201.9s] 0 certproc rep 160 848s\n"}
+,{"stream_name":"stdout","time":4319.580883415,"data":"[  4304.7s] 0 certproc rep 180 950s\n"}
+,{"stream_name":"stdout","time":4417.187989008,"data":"[  4402.4s] 0 certproc done in 1048s\n"}
+,{"stream_name":"stdout","time":4426.946553386,"data":"[  4412.1s] 1 perclass done in 1s\n"}
+,{"stream_name":"stdout","time":4431.407574635,"data":"[  4416.6s] 1 baserate done in 4s\n"}
+,{"stream_name":"stdout","time":4690.888841826,"data":"[  4676.1s] 1 factor 1.0 {'exit_rate_test': 0.0, 'classes_at_eps_rec': 32, 'resplit_viol_any': 0.01}\n"}
+,{"stream_name":"stdout","time":4948.982378287,"data":"[  4934.2s] 1 factor 2.0 {'exit_rate_test': 0.7715053822243318, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.02}\n"}
+,{"stream_name":"stdout","time":5206.896745955,"data":"[  5192.1s] 1 factor 3.0 {'exit_rate_test': 0.7718728740706066, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.04}\n"}
+,{"stream_name":"stdout","time":5467.653951279,"data":"[  5452.8s] 1 factor 4.0 {'exit_rate_test': 0.7727347299481793, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.04}\n"}
+,{"stream_name":"stdout","time":5467.654976864,"data":"[  5452.8s] 1 factor done in 1036s\n"}
+,{"stream_name":"stdout","time":5468.786881086,"data":"[  5454.0s] 1 bootstrap XGBoost {'diff': 0.0002735364064290202, 'lo': -0.002565809656572518, 'hi': 0.0030984641720455367}\n"}
+,{"stream_name":"stdout","time":5469.167928552,"data":"[  5454.3s] 1 bootstrap CatBoost {'diff': 0.0031322657798341647, 'lo': 0.0005501660121604385, 'hi': 0.006045285002921613}\n"}
+,{"stream_name":"stdout","time":5469.529840559,"data":"[  5454.7s] 1 bootstrap TabM {'diff': -0.002472161724624944, 'lo': -0.005172674925333629, 'hi': 0.0006967369971136331}\n"}
+,{"stream_name":"stdout","time":5469.904086849,"data":"[  5455.1s] 1 bootstrap RandomForest {'diff': 0.030989326316358867, 'lo': 0.028247400894190297, 'hi': 0.03409178440546814}\n"}
+,{"stream_name":"stdout","time":5470.367995925,"data":"[  5455.5s] 1 bootstrap LightGBM {'diff': 0.045373515128615094, 'lo': 0.04236795669054534, 'hi': 0.04830113116064152}\n"}
+,{"stream_name":"stdout","time":5470.746175422,"data":"[  5455.9s] 1 bootstrap MLP {'diff': 0.028804061993214836, 'lo': 0.025380175970977942, 'hi': 0.03182489475993822}\n"}
+,{"stream_name":"stdout","time":5470.74893488,"data":"[  5455.9s] 1 bootstrap done in 3s\n"}
+,{"stream_name":"stdout","time":6249.786855242,"data":"[  6235.0s] 1 evasion free {'certa_efficient': {'0.5': 0.0745, '2.0': 0.0795}, 'certa_secure': {'0.5': 0.0745, '2.0': 0.0795}, 'decision_tree': {'0.5': 0.758, '2.0': 0.908}, 'xgboost_transfer': {'0.5': 0.0775, '2.0': 0.103}, 'xgboost_query': {'0.5': 1.0, '2.0': 1.0}, 'expert_transfer': {'0.5': 0.0775, '2.0': 0.081}, 'expert_query': {'0.5': 0.26, '2.0': 0.98}}\n"}
+,{"stream_name":"stdout","time":7622.966846596,"data":"[  7608.1s] 1 evasion realisable {'certa_efficient': {'0.5': 0.028, '2.0': 0.0335}, 'certa_secure': {'0.5': 0.028, '2.0': 0.0335}, 'decision_tree': {'0.5': 0.386, '2.0': 0.435}, 'xgboost_transfer': {'0.5': 0.0225, '2.0': 0.0295}, 'xgboost_query': {'0.5': 0.044, '2.0': 0.096}, 'expert_transfer': {'0.5': 0.0285, '2.0': 0.035}, 'expert_query': {'0.5': 0.048, '2.0': 0.072}}\n"}
+,{"stream_name":"stdout","time":7623.050611121,"data":"[  7608.2s] 1 evasion done in 2152s\n"}
+,{"stream_name":"stdout","time":7628.574828853,"data":"[  7613.7s] 1 certproc rep 0 5s\n"}
+,{"stream_name":"stdout","time":7736.967175572,"data":"[  7722.1s] 1 certproc rep 20 113s\n"}
+,{"stream_name":"stdout","time":7846.705602475,"data":"[  7831.9s] 1 certproc rep 40 223s\n"}
+,{"stream_name":"stdout","time":7958.454455831,"data":"[  7943.6s] 1 certproc rep 60 335s\n"}
+,{"stream_name":"stdout","time":8070.157509493,"data":"[  8055.3s] 1 certproc rep 80 447s\n"}
+,{"stream_name":"stdout","time":8185.465867544,"data":"[  8170.6s] 1 certproc rep 100 562s\n"}
+,{"stream_name":"stdout","time":8297.545956537,"data":"[  8282.7s] 1 certproc rep 120 674s\n"}
+,{"stream_name":"stdout","time":8413.234757331,"data":"[  8398.4s] 1 certproc rep 140 790s\n"}
+,{"stream_name":"stdout","time":8533.343514836,"data":"[  8518.5s] 1 certproc rep 160 910s\n"}
+,{"stream_name":"stdout","time":8646.714299914,"data":"[  8631.9s] 1 certproc rep 180 1023s\n"}
+,{"stream_name":"stdout","time":8752.577974046,"data":"[  8737.7s] 1 certproc done in 1130s\n"}
+,{"stream_name":"stdout","time":8763.654475765,"data":"[  8748.8s] 2 perclass done in 1s\n"}
+,{"stream_name":"stdout","time":8768.412147215,"data":"[  8753.6s] 2 baserate done in 5s\n"}
+,{"stream_name":"stdout","time":9039.273014759,"data":"[  9024.4s] 2 factor 1.0 {'exit_rate_test': 0.0, 'classes_at_eps_rec': 32, 'resplit_viol_any': 0.0}\n"}
+,{"stream_name":"stdout","time":9308.868906858,"data":"[  9294.0s] 2 factor 2.0 {'exit_rate_test': 0.7748952802811785, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.02}\n"}
+,{"stream_name":"stdout","time":9587.057652535,"data":"[  9572.2s] 2 factor 3.0 {'exit_rate_test': 0.7798150279909134, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.03}\n"}
+,{"stream_name":"stdout","time":9841.29079501,"data":"[  9826.5s] 2 factor 4.0 {'exit_rate_test': 0.7793948360157047, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.02}\n"}
+,{"stream_name":"stdout","time":9841.291904773,"data":"[  9826.5s] 2 factor done in 1073s\n"}
+,{"stream_name":"stdout","time":9842.443800286,"data":"[  9827.6s] 2 bootstrap XGBoost {'diff': 0.001153448917705302, 'lo': -0.0022451057357036177, 'hi': 0.00420577047670988}\n"}
+,{"stream_name":"stdout","time":9842.87133494,"data":"[  9828.0s] 2 bootstrap CatBoost {'diff': 0.0012914258240924736, 'lo': -0.0015762237118406408, 'hi': 0.004293774026735513}\n"}
+,{"stream_name":"stdout","time":9843.232762728,"data":"[  9828.4s] 2 bootstrap TabM {'diff': -0.006034723897018313, 'lo': -0.009208933445932013, 'hi': -0.0029522328362995187}\n"}
+,{"stream_name":"stdout","time":9843.59251595,"data":"[  9828.8s] 2 bootstrap RandomForest {'diff': 0.03300151695441145, 'lo': 0.029734894723844735, 'hi': 0.03614332648811979}\n"}
+,{"stream_name":"stdout","time":9844.065113688,"data":"[  9829.2s] 2 bootstrap LightGBM {'diff': 0.04306557941738853, 'lo': 0.03982615201822636, 'hi': 0.04602300165672604}\n"}
+,{"stream_name":"stdout","time":9844.445149768,"data":"[  9829.6s] 2 bootstrap MLP {'diff': 0.025544961318900272, 'lo': 0.022414160893297487, 'hi': 0.02861634305601138}\n"}
+,{"stream_name":"stdout","time":9844.447649828,"data":"[  9829.6s] 2 bootstrap done in 3s\n"}
+,{"stream_name":"stdout","time":10765.661894284,"data":"[ 10750.8s] 2 evasion free {'certa_efficient': {'0.5': 0.087, '2.0': 0.0895}, 'certa_secure': {'0.5': 0.087, '2.0': 0.0895}, 'decision_tree': {'0.5': 0.8445, '2.0': 0.9105}, 'xgboost_transfer': {'0.5': 0.089, '2.0': 0.127}, 'xgboost_query': {'0.5': 0.932, '2.0': 0.992}, 'expert_transfer': {'0.5': 0.088, '2.0': 0.0915}, 'expert_query': {'0.5': 0.184, '2.0': 0.952}}\n"}
+,{"stream_name":"stdout","time":12025.148300573,"data":"[ 12010.3s] 2 evasion realisable {'certa_efficient': {'0.5': 0.0315, '2.0': 0.0385}, 'certa_secure': {'0.5': 0.0315, '2.0': 0.0385}, 'decision_tree': {'0.5': 0.4715, '2.0': 0.53}, 'xgboost_transfer': {'0.5': 0.034, '2.0': 0.047}, 'xgboost_query': {'0.5': 0.068, '2.0': 0.112}, 'expert_transfer': {'0.5': 0.029, '2.0': 0.046}, 'expert_query': {'0.5': 0.056, '2.0': 0.072}}\n"}
+,{"stream_name":"stdout","time":12025.249409598,"data":"[ 12010.4s] 2 evasion done in 2181s\n"}
+,{"stream_name":"stdout","time":12030.095892886,"data":"[ 12015.3s] 2 certproc rep 0 5s\n"}
+,{"stream_name":"stdout","time":12122.641141547,"data":"[ 12107.8s] 2 certproc rep 20 97s\n"}
+,{"stream_name":"stdout","time":12218.429071717,"data":"[ 12203.6s] 2 certproc rep 40 193s\n"}
+,{"stream_name":"stdout","time":12314.131811924,"data":"[ 12299.3s] 2 certproc rep 60 289s\n"}
+,{"stream_name":"stdout","time":12408.775838475,"data":"[ 12393.9s] 2 certproc rep 80 383s\n"}
+,{"stream_name":"stdout","time":12504.368046345,"data":"[ 12489.5s] 2 certproc rep 100 479s\n"}
+,{"stream_name":"stdout","time":12600.069902859,"data":"[ 12585.2s] 2 certproc rep 120 574s\n"}
+,{"stream_name":"stdout","time":12697.919965719,"data":"[ 12683.1s] 2 certproc rep 140 672s\n"}
+,{"stream_name":"stdout","time":12796.661597983,"data":"[ 12781.8s] 2 certproc rep 160 771s\n"}
+,{"stream_name":"stdout","time":12894.846474764,"data":"[ 12880.0s] 2 certproc rep 180 869s\n"}
+,{"stream_name":"stdout","time":12999.443657839,"data":"[ 12984.6s] 2 certproc done in 974s\n"}
+,{"stream_name":"stdout","time":13010.08123199,"data":"[ 12995.2s] 3 perclass done in 1s\n"}
+,{"stream_name":"stdout","time":13014.724472716,"data":"[ 12999.9s] 3 baserate done in 5s\n"}
+,{"stream_name":"stdout","time":13285.007348181,"data":"[ 13270.2s] 3 factor 1.0 {'exit_rate_test': 0.0, 'classes_at_eps_rec': 31, 'resplit_viol_any': 0.0}\n"}
+,{"stream_name":"stdout","time":13535.507609633,"data":"[ 13520.7s] 3 factor 2.0 {'exit_rate_test': 0.7710426737242722, 'classes_at_eps_rec': 28, 'resplit_viol_any': 0.01}\n"}
+,{"stream_name":"stdout","time":13778.867145614,"data":"[ 13764.0s] 3 factor 3.0 {'exit_rate_test': 0.794275902797524, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.03}\n"}
+,{"stream_name":"stdout","time":14041.20367866,"data":"[ 14026.4s] 3 factor 4.0 {'exit_rate_test': 0.7962728843588005, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.04}\n"}
+,{"stream_name":"stdout","time":14041.204881154,"data":"[ 14026.4s] 3 factor done in 1026s\n"}
+,{"stream_name":"stdout","time":14042.358713592,"data":"[ 14027.5s] 3 bootstrap XGBoost {'diff': -0.002734068033176884, 'lo': -0.005632558854887148, 'hi': 0.0003546236545662882}\n"}
+,{"stream_name":"stdout","time":14042.763842018,"data":"[ 14027.9s] 3 bootstrap CatBoost {'diff': -0.0008627429372773943, 'lo': -0.003549352554623128, 'hi': 0.002060866722538878}\n"}
+,{"stream_name":"stdout","time":14043.17980755,"data":"[ 14028.3s] 3 bootstrap TabM {'diff': 0.009285127844337882, 'lo': 0.005986039552416395, 'hi': 0.012319311379738}\n"}
+,{"stream_name":"stdout","time":14043.566381977,"data":"[ 14028.7s] 3 bootstrap RandomForest {'diff': 0.030429477888616274, 'lo': 0.027157203398498225, 'hi': 0.033670208338248055}\n"}
+,{"stream_name":"stdout","time":14044.05344672,"data":"[ 14029.2s] 3 bootstrap LightGBM {'diff': 0.03922486522954172, 'lo': 0.036120091487611444, 'hi': 0.04240156445153008}\n"}
+,{"stream_name":"stdout","time":14044.470688406,"data":"[ 14029.6s] 3 bootstrap MLP {'diff': 0.024180785892344625, 'lo': 0.02120483998678844, 'hi': 0.027005786855288774}\n"}
+,{"stream_name":"stdout","time":14044.473249814,"data":"[ 14029.6s] 3 bootstrap done in 3s\n"}
+,{"stream_name":"stdout","time":15052.836679693,"data":"[ 15038.0s] 3 evasion free {'certa_efficient': {'0.5': 0.0715, '2.0': 0.079}, 'certa_secure': {'0.5': 0.0715, '2.0': 0.079}, 'decision_tree': {'0.5': 0.844, '2.0': 0.9095}, 'xgboost_transfer': {'0.5': 0.075, '2.0': 0.105}, 'xgboost_query': {'0.5': 0.972, '2.0': 0.992}, 'expert_transfer': {'0.5': 0.08, '2.0': 0.0845}, 'expert_query': {'0.5': 0.276, '2.0': 0.98}}\n"}
+,{"stream_name":"stdout","time":16533.286509174,"data":"[ 16518.5s] 3 evasion realisable {'certa_efficient': {'0.5': 0.026, '2.0': 0.0305}, 'certa_secure': {'0.5': 0.026, '2.0': 0.0305}, 'decision_tree': {'0.5': 0.403, '2.0': 0.4785}, 'xgboost_transfer': {'0.5': 0.0225, '2.0': 0.0295}, 'xgboost_query': {'0.5': 0.064, '2.0': 0.088}, 'expert_transfer': {'0.5': 0.0265, '2.0': 0.037}, 'expert_query': {'0.5': 0.048, '2.0': 0.072}}\n"}
+,{"stream_name":"stdout","time":16533.447158097,"data":"[ 16518.6s] 3 evasion done in 2489s\n"}
+,{"stream_name":"stdout","time":16539.829489245,"data":"[ 16525.0s] 3 certproc rep 0 6s\n"}
+,{"stream_name":"stdout","time":16652.372231136,"data":"[ 16637.5s] 3 certproc rep 20 119s\n"}
+,{"stream_name":"stdout","time":16766.299439195,"data":"[ 16751.5s] 3 certproc rep 40 232s\n"}
+,{"stream_name":"stdout","time":16878.245979163,"data":"[ 16863.4s] 3 certproc rep 60 344s\n"}
+,{"stream_name":"stdout","time":16987.234407919,"data":"[ 16972.4s] 3 certproc rep 80 453s\n"}
+,{"stream_name":"stdout","time":17081.119962222,"data":"[ 17066.3s] 3 certproc rep 100 547s\n"}
+,{"stream_name":"stdout","time":17176.345618591,"data":"[ 17161.5s] 3 certproc rep 120 642s\n"}
+,{"stream_name":"stdout","time":17270.807828841,"data":"[ 17256.0s] 3 certproc rep 140 737s\n"}
+,{"stream_name":"stdout","time":17365.039107605,"data":"[ 17350.2s] 3 certproc rep 160 831s\n"}
+,{"stream_name":"stdout","time":17460.798836735,"data":"[ 17446.0s] 3 certproc rep 180 927s\n"}
+,{"stream_name":"stdout","time":17554.575553722,"data":"[ 17539.7s] 3 certproc done in 1021s\n"}
+,{"stream_name":"stdout","time":17565.841205769,"data":"[ 17551.0s] 4 perclass done in 1s\n"}
+,{"stream_name":"stdout","time":17570.207094691,"data":"[ 17555.4s] 4 baserate done in 4s\n"}
+,{"stream_name":"stdout","time":17857.439950565,"data":"[ 17842.6s] 4 factor 1.0 {'exit_rate_test': 0.7870012335202569, 'classes_at_eps_rec': 32, 'resplit_viol_any': 0.0}\n"}
+,{"stream_name":"stdout","time":18141.968686281,"data":"[ 18127.1s] 4 factor 2.0 {'exit_rate_test': 0.7870012335202569, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.01}\n"}
+,{"stream_name":"stdout","time":18401.773789652,"data":"[ 18386.9s] 4 factor 3.0 {'exit_rate_test': 0.7887377850875275, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.02}\n"}
+,{"stream_name":"stdout","time":18660.067993632,"data":"[ 18645.2s] 4 factor 4.0 {'exit_rate_test': 0.7872243169709642, 'classes_at_eps_rec': 27, 'resplit_viol_any': 0.0}\n"}
+,{"stream_name":"stdout","time":18660.069872221,"data":"[ 18645.2s] 4 factor done in 1090s\n"}
+,{"stream_name":"stdout","time":18661.319510157,"data":"[ 18646.5s] 4 bootstrap XGBoost {'diff': -0.0032565451452759575, 'lo': -0.006131763499248164, 'hi': -0.000331330087421969}\n"}
+,{"stream_name":"stdout","time":18661.730170011,"data":"[ 18646.9s] 4 bootstrap CatBoost {'diff': 0.000614172394623691, 'lo': -0.0021810068424230693, 'hi': 0.0035889908187920726}\n"}
+,{"stream_name":"stdout","time":18662.143558447,"data":"[ 18647.3s] 4 bootstrap TabM {'diff': -0.008081356721610145, 'lo': -0.010849298938203734, 'hi': -0.005344856005740337}\n"}
+,{"stream_name":"stdout","time":18662.588804652,"data":"[ 18647.8s] 4 bootstrap RandomForest {'diff': 0.0297998759366096, 'lo': 0.026425750253876133, 'hi': 0.033287379613538025}\n"}
+,{"stream_name":"stdout","time":18663.073437144,"data":"[ 18648.2s] 4 bootstrap LightGBM {'diff': 0.04131831374457373, 'lo': 0.03848054829990459, 'hi': 0.044280026719824055}\n"}
+,{"stream_name":"stdout","time":18663.464516865,"data":"[ 18648.6s] 4 bootstrap MLP {'diff': 0.02918519480319426, 'lo': 0.026274236988959875, 'hi': 0.03223598878645092}\n"}
+,{"stream_name":"stdout","time":18663.467297029,"data":"[ 18648.6s] 4 bootstrap done in 3s\n"}
+,{"stream_name":"stdout","time":19687.490868251,"data":"[ 19672.7s] 4 evasion free {'certa_efficient': {'0.5': 0.137, '2.0': 0.158}, 'certa_secure': {'0.5': 0.0805, '2.0': 0.085}, 'decision_tree': {'0.5': 0.8455, '2.0': 0.909}, 'xgboost_transfer': {'0.5': 0.095, '2.0': 0.0975}, 'xgboost_query': {'0.5': 0.948, '2.0': 0.968}, 'expert_transfer': {'0.5': 0.08, '2.0': 0.084}, 'expert_query': {'0.5': 0.208, '2.0': 0.912}}\n"}
+,{"stream_name":"stdout","time":21414.179878822,"data":"[ 21399.3s] 4 evasion realisable {'certa_efficient': {'0.5': 0.0435, '2.0': 0.052}, 'certa_secure': {'0.5': 0.0355, '2.0': 0.042}, 'decision_tree': {'0.5': 0.395, '2.0': 0.4775}, 'xgboost_transfer': {'0.5': 0.0315, '2.0': 0.0365}, 'xgboost_query': {'0.5': 0.04, '2.0': 0.052}, 'expert_transfer': {'0.5': 0.038, '2.0': 0.0435}, 'expert_query': {'0.5': 0.024, '2.0': 0.032}}\n"}
+,{"stream_name":"stdout","time":21414.339149606,"data":"[ 21399.5s] 4 evasion done in 2751s\n"}
+,{"stream_name":"stdout","time":21420.236789502,"data":"[ 21405.4s] 4 certproc rep 0 5s\n"}
+,{"stream_name":"stdout","time":21541.782884078,"data":"[ 21527.0s] 4 certproc rep 20 127s\n"}
+,{"stream_name":"stdout","time":21657.982037763,"data":"[ 21643.2s] 4 certproc rep 40 243s\n"}
+,{"stream_name":"stdout","time":21766.352483128,"data":"[ 21751.5s] 4 certproc rep 60 352s\n"}
+,{"stream_name":"stdout","time":21863.968044525,"data":"[ 21849.1s] 4 certproc rep 80 449s\n"}
+,{"stream_name":"stdout","time":21961.527915521,"data":"[ 21946.7s] 4 certproc rep 100 547s\n"}
+,{"stream_name":"stdout","time":22059.478158334,"data":"[ 22044.6s] 4 certproc rep 120 645s\n"}
+,{"stream_name":"stdout","time":22165.952040472,"data":"[ 22151.1s] 4 certproc rep 140 751s\n"}
+,{"stream_name":"stdout","time":22290.536478801,"data":"[ 22275.7s] 4 certproc rep 160 876s\n"}
+,{"stream_name":"stdout","time":22412.225101589,"data":"[ 22397.4s] 4 certproc rep 180 997s\n"}
+,{"stream_name":"stdout","time":22525.942331859,"data":"[ 22511.1s] 4 certproc done in 1112s\n"}
+,{"stream_name":"stdout","time":22525.969665113,"data":"[ 22511.1s] done\n"}
+,{"stream_name":"stderr","time":22531.996034721,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22531.996128254,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22532.41046787,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22532.410527023,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22533.6380409,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22534.453882392,"data":"[NbConvertApp] Writing 338650 bytes to __results__.html\n"}
+]

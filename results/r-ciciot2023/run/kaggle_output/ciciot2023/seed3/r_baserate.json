@@ -1,0 +1,45 @@
+{
+  "attack_share_benchmark": 0.956254511253527,
+  "policies": {
+    "efficient": {
+      "fastpath_clearance_of_attacks": 0.0,
+      "end_to_end_attack_to_benign": 0.01279992680527917,
+      "exit_rate_benign": 0.02705,
+      "exit_rate_attack": 0.805077883757634,
+      "exit_rate_benchmark": 0.7710426737242722,
+      "fastpath_share_at_attack_share": {
+        "0.1": 0.10485278837576341,
+        "0.01": 0.03483027883757634,
+        "0.001": 0.027828027883757635
+      },
+      "realised_cond_miss": 0.0
+    },
+    "secure": {
+      "fastpath_clearance_of_attacks": 0.0,
+      "end_to_end_attack_to_benign": 0.01279992680527917,
+      "exit_rate_benign": 0.02705,
+      "exit_rate_attack": 0.805077883757634,
+      "exit_rate_benchmark": 0.7710426737242722,
+      "fastpath_share_at_attack_share": {
+        "0.1": 0.10485278837576341,
+        "0.01": 0.03483027883757634,
+        "0.001": 0.027828027883757635
+      },
+      "realised_cond_miss": 0.0
+    },
+    "cond_miss_0.01": {
+      "fastpath_clearance_of_attacks": 0.0,
+      "end_to_end_attack_to_benign": null,
+      "exit_rate_benign": 0.02705,
+      "exit_rate_attack": 0.805077883757634,
+      "exit_rate_benchmark": 0.7710426737242722,
+      "fastpath_share_at_attack_share": {
+        "0.1": 0.10485278837576341,
+        "0.01": 0.03483027883757634,
+        "0.001": 0.027828027883757635
+      },
+      "realised_cond_miss": 0.0
+    }
+  },
+  "_seconds": 4.642826557159424
+}

@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.7870012335202569,
+    "realised": {
+      "exit_rate": 0.7870012335202569,
+      "miss": 0.0004592894573385707,
+      "cons": 0.003873341090221946,
+      "recall_worst_excess": -0.0019839679358717444,
+      "recall_worst_loss": 0.008016032064128256
+    },
+    "classes_at_eps_rec": 32,
+    "median_eps": 0.01,
+    "max_eps": 0.025121985557912563,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.2687302614887977,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.7870012335202569,
+    "realised": {
+      "exit_rate": 0.7870012335202569,
+      "miss": 0.0004592894573385707,
+      "cons": 0.003873341090221946,
+      "recall_worst_excess": -0.0019839679358717444,
+      "recall_worst_loss": 0.008016032064128256
+    },
+    "classes_at_eps_rec": 27,
+    "median_eps": 0.01,
+    "max_eps": 0.050243971115825126,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.01,
+    "resplit_exit_rate": 0.7790840455965076,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.7887377850875275,
+    "realised": {
+      "exit_rate": 0.7887377850875275,
+      "miss": 0.0004592894573385707,
+      "cons": 0.0038952120167618782,
+      "recall_worst_excess": -0.0019839679358717444,
+      "recall_worst_loss": 0.008016032064128256
+    },
+    "classes_at_eps_rec": 27,
+    "median_eps": 0.01,
+    "max_eps": 0.07536595667373769,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.02,
+    "resplit_exit_rate": 0.7845651841094596,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.7872243169709642,
+    "realised": {
+      "exit_rate": 0.7872243169709642,
+      "miss": 0.0,
+      "cons": 0.004986571251104481,
+      "recall_worst_excess": -0.003106617647058824,
+      "recall_worst_loss": 0.006893382352941176
+    },
+    "classes_at_eps_rec": 27,
+    "median_eps": 0.01,
+    "max_eps": 0.10048794223165025,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.7848277008407183,
+    "resplit_R": 100
+  },
+  "_seconds": 1089.8617148399353
+}
