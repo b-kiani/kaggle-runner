@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.0,
+    "realised": {
+      "exit_rate": 0.0,
+      "miss": 0.0,
+      "cons": 0.0,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.0
+    },
+    "classes_at_eps_rec": 23,
+    "median_eps": 0.01,
+    "max_eps": 0.29829617132961717,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.0,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.8085164513485031,
+    "realised": {
+      "exit_rate": 0.8085164513485031,
+      "miss": 0.00011709144842121697,
+      "cons": 0.004488505522813317,
+      "recall_worst_excess": -0.009828208211647484,
+      "recall_worst_loss": 0.11764705882352941
+    },
+    "classes_at_eps_rec": 1,
+    "median_eps": 0.034392499845752766,
+    "max_eps": 0.9641050641537576,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.7911190039420788,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.8363842160727528,
+    "realised": {
+      "exit_rate": 0.8363842160727528,
+      "miss": 0.00015612193122828928,
+      "cons": 0.006869364974044729,
+      "recall_worst_excess": -0.009312832846589934,
+      "recall_worst_loss": 0.11764705882352941
+    },
+    "classes_at_eps_rec": 1,
+    "median_eps": 0.05158874976862915,
+    "max_eps": 1.0,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.8222625970883262,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.8363842160727528,
+    "realised": {
+      "exit_rate": 0.8363842160727528,
+      "miss": 0.00015612193122828928,
+      "cons": 0.006869364974044729,
+      "recall_worst_excess": -0.009312832846589934,
+      "recall_worst_loss": 0.11764705882352941
+    },
+    "classes_at_eps_rec": 1,
+    "median_eps": 0.06878499969150553,
+    "max_eps": 1.0,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.01,
+    "resplit_exit_rate": 0.8318324811677918,
+    "resplit_R": 100
+  },
+  "_seconds": 80.8163685798645
+}

@@ -1,0 +1,80 @@
+{
+  "plugin_nominal": {
+    "exit_rate": 0.7289406430338005,
+    "miss": 0.00019883798531778748,
+    "cons": 0.002238448553370235,
+    "viol_miss": 0.0,
+    "viol_cons": 0.0,
+    "viol_recall": 0.0,
+    "viol_any": 0.0,
+    "exit_rate_sd": 0.02327329775960633,
+    "R": 200
+  },
+  "plugin_datadet": {
+    "exit_rate": 0.8182287127546815,
+    "miss": 0.00035861500412201155,
+    "cons": 0.00938621285282456,
+    "viol_miss": 0.0,
+    "viol_cons": 0.36,
+    "viol_recall": 0.45,
+    "viol_any": 0.555,
+    "exit_rate_sd": 0.0032026730881144225,
+    "R": 200
+  },
+  "hoeffding": {
+    "exit_rate": 0.0,
+    "miss": 0.0,
+    "cons": 0.0,
+    "viol_miss": 0.0,
+    "viol_cons": 0.0,
+    "viol_recall": 0.0,
+    "viol_any": 0.0,
+    "exit_rate_sd": 0.0,
+    "R": 200
+  },
+  "union_prefix": {
+    "exit_rate": 0.0,
+    "miss": 0.0,
+    "cons": 0.0,
+    "viol_miss": 0.0,
+    "viol_cons": 0.0,
+    "viol_recall": 0.0,
+    "viol_any": 0.0,
+    "exit_rate_sd": 0.0,
+    "R": 200
+  },
+  "per_leaf_cp": {
+    "exit_rate": 0.0,
+    "miss": 0.0,
+    "cons": 0.0,
+    "viol_miss": 0.0,
+    "viol_cons": 0.0,
+    "viol_recall": 0.0,
+    "viol_any": 0.0,
+    "exit_rate_sd": 0.0,
+    "R": 200
+  },
+  "marginal_one": {
+    "exit_rate": 0.8295828916892396,
+    "miss": 0.0004112197228437954,
+    "cons": 0.00878518431280179,
+    "viol_miss": 0.0,
+    "viol_cons": 0.09,
+    "viol_recall": 0.475,
+    "viol_any": 0.495,
+    "exit_rate_sd": 0.0020650373890717536,
+    "R": 200
+  },
+  "marginal_multi": {
+    "exit_rate": 0.8301803870765124,
+    "miss": 0.0002461429749146155,
+    "cons": 0.008137439641973856,
+    "viol_miss": 0.0,
+    "viol_cons": 0.045,
+    "viol_recall": 0.66,
+    "viol_any": 0.66,
+    "exit_rate_sd": 0.0038475193648833676,
+    "R": 200
+  },
+  "_seconds": 62.218114137649536
+}

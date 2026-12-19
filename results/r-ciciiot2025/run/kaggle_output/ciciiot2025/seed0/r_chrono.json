@@ -1,0 +1,86 @@
+{
+  "matched_share": 1.0,
+  "part_sizes": [
+    17084,
+    17061,
+    17025
+  ],
+  "policies": {
+    "labels": {
+      "part1": {
+        "exit_rate": 0.8244556309997658,
+        "miss": 5.853430110044486e-05,
+        "cons": 0.003336455162725357,
+        "recall_worst_excess": -0.01,
+        "recall_worst_loss": 0.017857142857142856,
+        "viol": false
+      },
+      "part2": {
+        "exit_rate": 0.8056972041498154,
+        "miss": 0.00017583963425356076,
+        "cons": 0.005333802239024676,
+        "recall_worst_excess": -0.01,
+        "recall_worst_loss": 0.03076923076923077,
+        "viol": false
+      },
+      "part3": {
+        "exit_rate": 0.7963582966226138,
+        "miss": 0.00011747430249632892,
+        "cons": 0.00604992657856094,
+        "recall_worst_excess": -0.01,
+        "recall_worst_loss": 0.01818181818181818,
+        "viol": false
+      }
+    },
+    "label_free": {
+      "part1": {
+        "exit_rate": 0.855654413486303,
+        "miss": 0.00017560290330133457,
+        "cons": 0.005677827206743151,
+        "recall_worst_excess": -1.0,
+        "recall_worst_loss": 0.0,
+        "viol": false
+      },
+      "part2": {
+        "exit_rate": 0.8310181114823281,
+        "miss": 0.00023445284567141434,
+        "cons": 0.008616142078424477,
+        "recall_worst_excess": -1.0,
+        "recall_worst_loss": 0.0,
+        "viol": false
+      },
+      "part3": {
+        "exit_rate": 0.8269016152716593,
+        "miss": 0.00023494860499265785,
+        "cons": 0.010337738619676946,
+        "recall_worst_excess": -1.0,
+        "recall_worst_loss": 0.0,
+        "viol": true
+      }
+    }
+  },
+  "deployed": {
+    "part1": {
+      "exit_rate": 0.8267970030437837,
+      "miss": 0.00011706860220088972,
+      "cons": 0.005677827206743151,
+      "recall_worst_excess": -0.00987118382068788,
+      "recall_worst_loss": 0.07142857142857142
+    },
+    "part2": {
+      "exit_rate": 0.8189437899302503,
+      "miss": 0.00011722642283570717,
+      "cons": 0.007619717484320966,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.03076923076923077
+    },
+    "part3": {
+      "exit_rate": 0.8125697503671072,
+      "miss": 0.00011747430249632892,
+      "cons": 0.007870778267254038,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.14285714285714285
+    }
+  },
+  "_seconds": 0.3887045383453369
+}
