@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":32.803383134,"data":"[    25.1s] ciciot2023 rows 600000 loaded in 10s\n"}
+,{"stream_name":"stdout","time":362.311023043,"data":"[   354.6s] ciciot2023 P1 {'accuracy': 0.9914277777777778, 'macro_f1': 0.7107630028073884, 'n_train': 420000, 'n_test': 180000, 'best_iteration': 134}\n"}
+,{"stream_name":"stdout","time":768.381592837,"data":"[   760.6s] ciciot2023 P2 {'accuracy': 0.8879777777777778, 'macro_f1': 0.6206241536684881, 'n_train': 420000, 'n_test': 180000, 'best_iteration': 233}\n"}
+,{"stream_name":"stdout","time":1092.649626096,"data":"[  1084.9s] ciciot2023 P3 {'accuracy': 0.8907814677779582, 'macro_f1': 0.6245581399900914, 'n_train': 417273, 'n_test': 178651, 'best_iteration': 180}\n"}
+,{"stream_name":"stdout","time":1362.312873165,"data":"[  1354.6s] ciciot2023 P4 {'accuracy': 0.8857175655998695, 'macro_f1': 0.6268802093649951, 'n_train': 385577, 'n_test': 165511, 'best_iteration': 157}\n"}
+,{"stream_name":"stdout","time":1415.869986604,"data":"[  1408.1s] ciciomt2024 rows 600000 loaded in 54s\n"}
+,{"stream_name":"stdout","time":1545.245519361,"data":"[  1537.5s] ciciomt2024 P1 {'accuracy': 0.8556024066265562, 'macro_f1': 0.705641497680473, 'n_train': 419997, 'n_test': 180003, 'best_iteration': 144}\n"}
+,{"stream_name":"stdout","time":1716.845472597,"data":"[  1709.1s] ciciomt2024 P2 {'accuracy': 0.8539913223668495, 'macro_f1': 0.704607255690013, 'n_train': 419997, 'n_test': 180003, 'best_iteration': 222}\n"}
+,{"stream_name":"stdout","time":1820.889333381,"data":"[  1813.1s] ciciomt2024 P3 {'accuracy': 0.9218984208875101, 'macro_f1': 0.7596865936286958, 'n_train': 265235, 'n_test': 114748, 'best_iteration': 179}\n"}
+,{"stream_name":"stdout","time":1870.173513129,"data":"[  1862.4s] ciciomt2024 P4 {'accuracy': 0.8696597674203399, 'macro_f1': 0.753933940448898, 'n_train': 150445, 'n_test': 64838, 'best_iteration': 112}\n"}
+,{"stream_name":"stdout","time":1886.240825649,"data":"[  1878.5s] ciciiot2025 rows 227191 loaded in 16s\n"}
+,{"stream_name":"stdout","time":2304.075262758,"data":"[  2296.3s] ciciiot2025 P1 {'accuracy': 0.8568787687612788, 'macro_f1': 0.7272583711514486, 'n_train': 159032, 'n_test': 68159, 'best_iteration': 315}\n"}
+,{"stream_name":"stdout","time":2716.932033952,"data":"[  2709.2s] ciciiot2025 P2 {'accuracy': 0.8568787687612788, 'macro_f1': 0.7272583711514486, 'n_train': 159032, 'n_test': 68159, 'best_iteration': 315}\n"}
+,{"stream_name":"stdout","time":3153.845619076,"data":"[  3146.1s] ciciiot2025 P3 {'accuracy': 0.8490722853677164, 'macro_f1': 0.7775566757101342, 'n_train': 103516, 'n_test': 44518, 'best_iteration': 412}\n"}
+,{"stream_name":"stdout","time":3627.047774842,"data":"[  3619.3s] ciciiot2025 P4 {'accuracy': 0.8465295048609541, 'macro_f1': 0.7782998797460916, 'n_train': 103136, 'n_test': 44230, 'best_iteration': 388}\n"}
+,{"stream_name":"stdout","time":3627.05252316,"data":"[  3619.3s] done\n"}
+,{"stream_name":"stderr","time":3632.428311136,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3632.428358268,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3632.928833034,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3632.928873573,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3634.277282344,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3635.018803335,"data":"[NbConvertApp] Writing 327650 bytes to __results__.html\n"}
+]

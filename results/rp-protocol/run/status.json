@@ -2,9 +2,24 @@
   "experiment": "rp-protocol",
   "kernel": "bkiani86/kr-rp-protocol",
   "url": "https://www.kaggle.com/code/bkiani86/kr-rp-protocol",
-  "status": "running",
-  "status_output": "bkiani86/kr-rp-protocol has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-12-19T05:10:21+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-rp-protocol has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-19T11:01:32+00:00",
+  "files": [
+    {
+      "file": "exp/rproto_config.json",
+      "bytes": 720
+    },
+    {
+      "file": "kr-rp-protocol.log",
+      "bytes": 3733
+    },
+    {
+      "file": "rp_results.json",
+      "bytes": 4326
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "Downloading rproto_config.json to fetched/rp-protocol/kaggle_output/exp\n\nOutput file downloaded to fetched/rp-protocol/kaggle_output/exp/rproto_config.json\nDownloading rp_results.json to fetched/rp-protocol/kaggle_output\n\nOutput file downloaded to fetched/rp-protocol/kaggle_output/rp_results.json\nKernel log downloaded to fetched/rp-protocol/kaggle_output/kr-rp-protocol.log \n\n  0%|          | 0.00/720 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 720/720 [00:00<00:00, 3.32MB/s]\n\n  0%|          | 0.00/4.22k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.22k/4.22k [00:00<00:00, 21.0MB/s]"
 }
