@@ -1,0 +1,4 @@
+dataset,classes,at_1pct,gt_5pct,gt_10pct,median_eps,max_eps,expert_recall_lt_05,expert_low_classes,lowest_deployed,max_loss_vs_expert,class_seed_pairs_over_budget
+CICIoT2023,34,27,0,0,0.01,0.0476449889101529,8,Backdoor_Malware (0.19); BrowserHijacking (0.36); CommandInjection (0.31); DictionaryBruteForce (0.41); Recon-PingSweep (0.12); SqlInjection (0.21); Uploading_Attack (0.08); XSS (0.10),Uploading_Attack 0.080 (LB 0.056),0.008016032064128256,0
+CICIoMT2024,19,16,1,0,0.01,0.07349636380544333,2,Recon-OS_Scan (0.23); Recon-VulScan (0.30),Recon-OS_Scan 0.235 (LB 0.223),0.011365405573719446,1
+CIC IIoT 2025,36,1,12,11,0.03407335403975442,1.0,9,host-disc-arp-ping (0.23); host-disc-tcp-ack-ping (0.18); host-disc-tcp-syn-ping (0.26); host-disc-tcp-syn-stealth (0.27); host-disc-udp-ping (0.25); os-scan (0.42); port-scan (0.21); sql-injection (0.41); vuln-scan (0.31),port-scan 0.245 (LB 0.221),0.11764705882352941,0
