@@ -1,0 +1,16 @@
+{
+  "union_prefix_own": {
+    "median_eps": 0.009999999999999998,
+    "classes_at_eps_rec": 15.0,
+    "exit_rate": 0.8400630701603089,
+    "miss": 7.812682090032304e-05,
+    "cons": 0.0034539420015569423,
+    "viol_miss": 0.0,
+    "viol_cons": 0.0,
+    "viol_recall": 0.0,
+    "viol_any": 0.0,
+    "exit_rate_sd": 0.023229306955324984,
+    "R": 100
+  },
+  "_seconds": 16.64773678779602
+}
