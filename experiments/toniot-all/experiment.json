@@ -1,0 +1,9 @@
+{
+  "accelerator": "NvidiaTeslaT4",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$"
+}

@@ -1,0 +1,45 @@
+{
+  "datasets": [
+    "ciciot2023",
+    "ciciomt2024",
+    "ciciiot2025"
+  ],
+  "rows": 600000,
+  "ciciot2023_files": 4,
+  "iiot_drop": [
+    "device_name",
+    "device_mac",
+    "timestamp",
+    "timestamp_start",
+    "timestamp_end"
+  ],
+  "leak": {
+    "ciciot2023": [
+      "IAT"
+    ],
+    "ciciomt2024": [
+      "IAT"
+    ],
+    "ciciiot2025": []
+  },
+  "expert_kwargs": {
+    "ciciot2023": {
+      "n_estimators": 300,
+      "lr": 0.2,
+      "max_depth": 8,
+      "early": 50
+    },
+    "ciciomt2024": {
+      "n_estimators": 1000,
+      "lr": 0.2,
+      "max_depth": 8,
+      "early": 50
+    },
+    "ciciiot2025": {
+      "n_estimators": 1000,
+      "lr": 0.1,
+      "max_depth": 8,
+      "early": 50
+    }
+  }
+}

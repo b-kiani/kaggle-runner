@@ -1,0 +1,16 @@
+{
+  "accelerator": "NvidiaTeslaT4",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "kernels": [
+    "bkiani86/kr-prep-ciciiot2025",
+    "bkiani86/kr-prep-data",
+    "bkiani86/kr-o-ciciot2023",
+    "bkiani86/kr-o-ciciomt2024",
+    "bkiani86/kr-o-ciciiot2025"
+  ],
+  "fetch_pattern": ".*\\.(json|log|txt)$"
+}
