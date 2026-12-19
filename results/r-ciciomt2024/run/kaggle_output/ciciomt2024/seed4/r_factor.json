@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.8515585768222144,
+    "realised": {
+      "exit_rate": 0.8515585768222144,
+      "miss": 8.834415161716295e-05,
+      "cons": 0.00404058251343761,
+      "recall_worst_excess": -0.005,
+      "recall_worst_loss": 0.005
+    },
+    "classes_at_eps_rec": 17,
+    "median_eps": 0.01,
+    "max_eps": 0.030842060719951325,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.32108040247735603,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.8536555880000744,
+    "realised": {
+      "exit_rate": 0.8536555880000744,
+      "miss": 9.764353599791694e-05,
+      "cons": 0.004049881897818365,
+      "recall_worst_excess": -0.005,
+      "recall_worst_loss": 0.005
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.06168412143990265,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.8543773597187867,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.8837995424702885,
+    "realised": {
+      "exit_rate": 0.8837995424702885,
+      "miss": 0.0001441404579016869,
+      "cons": 0.006211988766343668,
+      "recall_worst_excess": -0.0036,
+      "recall_worst_loss": 0.007211538461538462
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.09252618215985398,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.8843982368367215,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.8854176353525397,
+    "realised": {
+      "exit_rate": 0.8854176353525397,
+      "miss": 0.0001441404579016869,
+      "cons": 0.006253835996057061,
+      "recall_worst_excess": -0.0036,
+      "recall_worst_loss": 0.007211538461538462
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.1233682428798053,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.02,
+    "resplit_exit_rate": 0.8941658917179685,
+    "resplit_R": 100
+  },
+  "_seconds": 353.9272418022156
+}

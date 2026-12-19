@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.0,
+    "realised": {
+      "exit_rate": 0.0,
+      "miss": 0.0,
+      "cons": 0.0,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.0
+    },
+    "classes_at_eps_rec": 17,
+    "median_eps": 0.01,
+    "max_eps": 0.032587909522980296,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.2379800013952515,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.8870218356858823,
+    "realised": {
+      "exit_rate": 0.8870218356858823,
+      "miss": 6.046089807687836e-05,
+      "cons": 0.005715880287421808,
+      "recall_worst_excess": -0.0028252551020408164,
+      "recall_worst_loss": 0.007174744897959184
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.06517581904596059,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.03,
+    "resplit_exit_rate": 0.8695765411715459,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.8901099923261168,
+    "realised": {
+      "exit_rate": 0.8901099923261168,
+      "miss": 6.976257470409042e-05,
+      "cons": 0.005739134478989838,
+      "recall_worst_excess": -0.0028252551020408164,
+      "recall_worst_loss": 0.007709251101321586
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.09776372856894089,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.05,
+    "resplit_exit_rate": 0.8885497755970513,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.8909703974141339,
+    "realised": {
+      "exit_rate": 0.8909703974141339,
+      "miss": 6.976257470409042e-05,
+      "cons": 0.005753086993930656,
+      "recall_worst_excess": -0.0028252551020408164,
+      "recall_worst_loss": 0.007709251101321586
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.13035163809192118,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.04,
+    "resplit_exit_rate": 0.8902156593726019,
+    "resplit_R": 100
+  },
+  "_seconds": 342.62671518325806
+}

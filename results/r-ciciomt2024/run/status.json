@@ -2,9 +2,160 @@
   "experiment": "r-ciciomt2024",
   "kernel": "bkiani86/kr-r-ciciomt2024",
   "url": "https://www.kaggle.com/code/bkiani86/kr-r-ciciomt2024",
-  "status": "running",
-  "status_output": "bkiani86/kr-r-ciciomt2024 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-12-19T05:10:20+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-r-ciciomt2024 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-19T11:01:16+00:00",
+  "files": [
+    {
+      "file": "ciciomt2024/seed0/r_baserate.json",
+      "bytes": 1549
+    },
+    {
+      "file": "ciciomt2024/seed0/r_bootstrap.json",
+      "bytes": 742
+    },
+    {
+      "file": "ciciomt2024/seed0/r_certproc.json",
+      "bytes": 1772
+    },
+    {
+      "file": "ciciomt2024/seed0/r_evasion.json",
+      "bytes": 1497
+    },
+    {
+      "file": "ciciomt2024/seed0/r_factor.json",
+      "bytes": 1985
+    },
+    {
+      "file": "ciciomt2024/seed0/r_perclass.json",
+      "bytes": 6603
+    },
+    {
+      "file": "ciciomt2024/seed0/r_run_info.json",
+      "bytes": 2399
+    },
+    {
+      "file": "ciciomt2024/seed1/r_baserate.json",
+      "bytes": 1547
+    },
+    {
+      "file": "ciciomt2024/seed1/r_bootstrap.json",
+      "bytes": 741
+    },
+    {
+      "file": "ciciomt2024/seed1/r_certproc.json",
+      "bytes": 1784
+    },
+    {
+      "file": "ciciomt2024/seed1/r_evasion.json",
+      "bytes": 1497
+    },
+    {
+      "file": "ciciomt2024/seed1/r_factor.json",
+      "bytes": 1954
+    },
+    {
+      "file": "ciciomt2024/seed1/r_perclass.json",
+      "bytes": 6598
+    },
+    {
+      "file": "ciciomt2024/seed1/r_run_info.json",
+      "bytes": 2399
+    },
+    {
+      "file": "ciciomt2024/seed2/r_baserate.json",
+      "bytes": 1547
+    },
+    {
+      "file": "ciciomt2024/seed2/r_bootstrap.json",
+      "bytes": 737
+    },
+    {
+      "file": "ciciomt2024/seed2/r_certproc.json",
+      "bytes": 1775
+    },
+    {
+      "file": "ciciomt2024/seed2/r_evasion.json",
+      "bytes": 1495
+    },
+    {
+      "file": "ciciomt2024/seed2/r_factor.json",
+      "bytes": 1977
+    },
+    {
+      "file": "ciciomt2024/seed2/r_perclass.json",
+      "bytes": 6597
+    },
+    {
+      "file": "ciciomt2024/seed2/r_run_info.json",
+      "bytes": 2399
+    },
+    {
+      "file": "ciciomt2024/seed3/r_baserate.json",
+      "bytes": 1550
+    },
+    {
+      "file": "ciciomt2024/seed3/r_bootstrap.json",
+      "bytes": 740
+    },
+    {
+      "file": "ciciomt2024/seed3/r_certproc.json",
+      "bytes": 1776
+    },
+    {
+      "file": "ciciomt2024/seed3/r_evasion.json",
+      "bytes": 1497
+    },
+    {
+      "file": "ciciomt2024/seed3/r_factor.json",
+      "bytes": 1982
+    },
+    {
+      "file": "ciciomt2024/seed3/r_perclass.json",
+      "bytes": 6601
+    },
+    {
+      "file": "ciciomt2024/seed3/r_run_info.json",
+      "bytes": 2399
+    },
+    {
+      "file": "ciciomt2024/seed4/r_baserate.json",
+      "bytes": 1549
+    },
+    {
+      "file": "ciciomt2024/seed4/r_bootstrap.json",
+      "bytes": 738
+    },
+    {
+      "file": "ciciomt2024/seed4/r_certproc.json",
+      "bytes": 1776
+    },
+    {
+      "file": "ciciomt2024/seed4/r_evasion.json",
+      "bytes": 1498
+    },
+    {
+      "file": "ciciomt2024/seed4/r_factor.json",
+      "bytes": 1988
+    },
+    {
+      "file": "ciciomt2024/seed4/r_perclass.json",
+      "bytes": 6604
+    },
+    {
+      "file": "ciciomt2024/seed4/r_run_info.json",
+      "bytes": 2399
+    },
+    {
+      "file": "exp/rstage_config.json",
+      "bytes": 1697
+    },
+    {
+      "file": "kr-r-ciciomt2024.log",
+      "bytes": 21386
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|png|pdf|svg|tex|html)$",
+  "download_output": "aded to fetched/r-ciciomt2024/kaggle_output/ciciomt2024/seed4/r_perclass.json\nDownloading r_run_info.json to fetched/r-ciciomt2024/kaggle_output/ciciomt2024/seed4\n\nOutput file downloaded to fetched/r-ciciomt2024/kaggle_output/ciciomt2024/seed4/r_run_info.json\nDownloading rstage_config.json to fetched/r-ciciomt2024/kaggle_output/exp\n\nOutput file downloaded to fetched/r-ciciomt2024/kaggle_output/exp/rstage_config.json\nKernel log downloaded to fetched/r-ciciomt2024/kaggle_output/kr-r-ciciomt2024.log \n\n  0%|          | 0.00/1.51k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.51k/1.51k [00:00<00:00, 8.13MB/s]\n\n  0%|          | 0.00/742 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 742/742 [00:00<00:00, 4.14MB/s]\n\n  0%|          | 0.00/1.73k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.73k/1.73k [00:00<00:00, 10.9MB/s]\n\n  0%|          | 0.00/1.46k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.46k/1.46k [00:00<00:00, 8.83MB/s]\n\n  0%|          | 0.00/1.94k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.94k/1.94k [00:00<00:00, 10.3MB/s]\n\n  0%|          | 0.00/6.45k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6.45k/6.45k [00:00<00:00, 26.6MB/s]\n\n  0%|          | 0.00/2.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.34k/2.34k [00:00<00:00, 11.5MB/s]\n\n  0%|          | 0.00/1.51k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.51k/1.51k [00:00<00:00, 8.37MB/s]\n\n  0%|          | 0.00/741 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 741/741 [00:00<00:00, 4.43MB/s]\n\n  0%|          | 0.00/1.74k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.74k/1.74k [00:00<00:00, 10.7MB/s]\n\n  0%|          | 0.00/1.46k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.46k/1.46k [00:00<00:00, 8.60MB/s]\n\n  0%|          | 0.00/1.91k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.91k/1.91k [00:00<00:00, 9.77MB/s]\n\n  0%|          | 0.00/6.44k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6.44k/6.44k [00:00<00:00, 34.0MB/s]\n\n  0%|          | 0.00/2.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.34k/2.34k [00:00<00:00, 13.2MB/s]\n\n  0%|          | 0.00/1.51k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.51k/1.51k [00:00<00:00, 10.7MB/s]\n\n  0%|          | 0.00/737 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 737/737 [00:00<00:00, 3.81MB/s]\n\n  0%|          | 0.00/1.73k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.73k/1.73k [00:00<00:00, 10.6MB/s]\n\n  0%|          | 0.00/1.46k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.46k/1.46k [00:00<00:00, 7.65MB/s]\n\n  0%|          | 0.00/1.93k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.93k/1.93k [00:00<00:00, 10.4MB/s]\n\n  0%|          | 0.00/6.44k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6.44k/6.44k [00:00<00:00, 29.6MB/s]\n\n  0%|          | 0.00/2.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.34k/2.34k [00:00<00:00, 14.7MB/s]\n\n  0%|          | 0.00/1.51k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.51k/1.51k [00:00<00:00, 8.63MB/s]\n\n  0%|          | 0.00/740 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 740/740 [00:00<00:00, 4.34MB/s]\n\n  0%|          | 0.00/1.73k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.73k/1.73k [00:00<00:00, 10.7MB/s]\n\n  0%|          | 0.00/1.46k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.46k/1.46k [00:00<00:00, 9.70MB/s]\n\n  0%|          | 0.00/1.94k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.94k/1.94k [00:00<00:00, 10.4MB/s]\n\n  0%|          | 0.00/6.45k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6.45k/6.45k [00:00<00:00, 30.4MB/s]\n\n  0%|          | 0.00/2.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.34k/2.34k [00:00<00:00, 14.0MB/s]\n\n  0%|          | 0.00/1.51k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.51k/1.51k [00:00<00:00, 9.58MB/s]\n\n  0%|          | 0.00/738 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 738/738 [00:00<00:00, 4.46MB/s]\n\n  0%|          | 0.00/1.73k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.73k/1.73k [00:00<00:00, 10.8MB/s]\n\n  0%|          | 0.00/1.46k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.46k/1.46k [00:00<00:00, 8.85MB/s]\n\n  0%|          | 0.00/1.94k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.94k/1.94k [00:00<00:00, 9.16MB/s]\n\n  0%|          | 0.00/6.45k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6.45k/6.45k [00:00<00:00, 36.2MB/s]\n\n  0%|          | 0.00/2.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.34k/2.34k [00:00<00:00, 14.0MB/s]\n\n  0%|          | 0.00/1.66k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.66k/1.66k [00:00<00:00, 8.80MB/s]"
 }

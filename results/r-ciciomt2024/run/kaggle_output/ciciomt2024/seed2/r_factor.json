@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.0,
+    "realised": {
+      "exit_rate": 0.0,
+      "miss": 0.0,
+      "cons": 0.0,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.0
+    },
+    "classes_at_eps_rec": 17,
+    "median_eps": 0.01,
+    "max_eps": 0.02984281311322201,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.24691925246498836,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.8859321419610249,
+    "realised": {
+      "exit_rate": 0.8859321419610249,
+      "miss": 6.505153010491882e-05,
+      "cons": 0.007123142546488611,
+      "recall_worst_excess": 0.0013654055737194453,
+      "recall_worst_loss": 0.011365405573719446
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.12734158235211712,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.8692240746419841,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.8990679045043538,
+    "realised": {
+      "exit_rate": 0.8990679045043538,
+      "miss": 4.1818840781733534e-05,
+      "cons": 0.007917700521341548,
+      "recall_worst_excess": 0.001209715086408221,
+      "recall_worst_loss": 0.011209715086408221
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.08952843933966603,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.06,
+    "resplit_exit_rate": 0.8832767849675208,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.89924447294321,
+    "realised": {
+      "exit_rate": 0.89924447294321,
+      "miss": 4.1818840781733534e-05,
+      "cons": 0.007917700521341548,
+      "recall_worst_excess": 0.001209715086408221,
+      "recall_worst_loss": 0.011209715086408221
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.11937125245288804,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.07,
+    "resplit_exit_rate": 0.8865263876885333,
+    "resplit_R": 100
+  },
+  "_seconds": 352.56094431877136
+}

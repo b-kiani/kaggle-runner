@@ -1,0 +1,71 @@
+{
+  "1.0": {
+    "exit_rate_test": 0.0,
+    "realised": {
+      "exit_rate": 0.0,
+      "miss": 0.0,
+      "cons": 0.0,
+      "recall_worst_excess": -0.01,
+      "recall_worst_loss": 0.0
+    },
+    "classes_at_eps_rec": 17,
+    "median_eps": 0.01,
+    "max_eps": 0.036748181902721666,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.0,
+    "resplit_exit_rate": 0.24778803925130052,
+    "resplit_R": 100
+  },
+  "2.0": {
+    "exit_rate_test": 0.8903124548828935,
+    "realised": {
+      "exit_rate": 0.8903124548828935,
+      "miss": 0.00011177399298618194,
+      "cons": 0.006147569614240006,
+      "recall_worst_excess": -0.002219160317717621,
+      "recall_worst_loss": 0.007780839682282379
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.07349636380544333,
+    "matches_deployed": true,
+    "resplit_viol_any": 0.01,
+    "resplit_exit_rate": 0.8721800585882014,
+    "resplit_R": 100
+  },
+  "3.0": {
+    "exit_rate_test": 0.892836684224498,
+    "realised": {
+      "exit_rate": 0.892836684224498,
+      "miss": 0.00011643124269393953,
+      "cons": 0.006152226863947764,
+      "recall_worst_excess": -0.002219160317717621,
+      "recall_worst_loss": 0.007780839682282379
+    },
+    "classes_at_eps_rec": 16,
+    "median_eps": 0.01,
+    "max_eps": 0.110244545708165,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.03,
+    "resplit_exit_rate": 0.8931610150941462,
+    "resplit_R": 100
+  },
+  "4.0": {
+    "exit_rate_test": 0.9000833647697689,
+    "realised": {
+      "exit_rate": 0.9000833647697689,
+      "miss": 0.00025614873392666693,
+      "cons": 0.005886763630605582,
+      "recall_worst_excess": -0.0038437059319294652,
+      "recall_worst_loss": 0.015081206496519721
+    },
+    "classes_at_eps_rec": 14,
+    "median_eps": 0.01,
+    "max_eps": 0.28196084047740344,
+    "matches_deployed": null,
+    "resplit_viol_any": 0.04,
+    "resplit_exit_rate": 0.8955389136499331,
+    "resplit_R": 100
+  },
+  "_seconds": 350.7324573993683
+}
