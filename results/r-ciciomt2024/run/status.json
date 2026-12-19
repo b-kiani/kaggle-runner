@@ -1,0 +1,10 @@
+{
+  "experiment": "r-ciciomt2024",
+  "kernel": "bkiani86/kr-r-ciciomt2024",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-r-ciciomt2024",
+  "status": "running",
+  "status_output": "bkiani86/kr-r-ciciomt2024 has status \"KernelWorkerStatus.RUNNING\"",
+  "checked_at": "2026-12-19T05:10:20+00:00",
+  "files": [],
+  "dropped_large_files": []
+}
