@@ -1,0 +1,76 @@
+[{"stream_name":"stdout","time":77.926119107,"data":"[    65.6s] 4 expert wrapper agreement with stage O: 1.0\n"}
+,{"stream_name":"stdout","time":518.600777891,"data":"[   506.2s] 4 free projections done\n"}
+,{"stream_name":"stdout","time":519.940337533,"data":"[   507.6s] 4 free 0.05 decision_tree query 0.403 1s\n"}
+,{"stream_name":"stdout","time":531.376619259,"data":"[   519.0s] 4 free 0.05 expert query 0.203 11s\n"}
+,{"stream_name":"stdout","time":540.452722969,"data":"[   528.1s] 4 free 0.05 certa_efficient query 0.210 9s\n"}
+,{"stream_name":"stdout","time":549.096229093,"data":"[   536.7s] 4 free 0.05 certa_secure query 0.211 9s\n"}
+,{"stream_name":"stdout","time":568.488619845,"data":"[   556.1s] 4 free 0.05 certa_efficient query_expert 0.158 19s\n"}
+,{"stream_name":"stdout","time":587.525018321,"data":"[   575.2s] 4 free 0.05 certa_secure query_expert 0.156 19s\n"}
+,{"stream_name":"stdout","time":588.388281372,"data":"[   576.0s] 4 free 0.1 decision_tree query 0.649 1s\n"}
+,{"stream_name":"stdout","time":599.08313099,"data":"[   586.7s] 4 free 0.1 expert query 0.271 11s\n"}
+,{"stream_name":"stdout","time":607.769113398,"data":"[   595.4s] 4 free 0.1 certa_efficient query 0.259 9s\n"}
+,{"stream_name":"stdout","time":615.90042484,"data":"[   603.5s] 4 free 0.1 certa_secure query 0.259 8s\n"}
+,{"stream_name":"stdout","time":634.751706629,"data":"[   622.4s] 4 free 0.1 certa_efficient query_expert 0.201 19s\n"}
+,{"stream_name":"stdout","time":653.213588884,"data":"[   640.9s] 4 free 0.1 certa_secure query_expert 0.196 18s\n"}
+,{"stream_name":"stdout","time":653.901424263,"data":"[   641.5s] 4 free 0.25 decision_tree query 0.738 1s\n"}
+,{"stream_name":"stdout","time":663.825822447,"data":"[   651.5s] 4 free 0.25 expert query 0.368 10s\n"}
+,{"stream_name":"stdout","time":671.421901959,"data":"[   659.1s] 4 free 0.25 certa_efficient query 0.389 8s\n"}
+,{"stream_name":"stdout","time":678.969003197,"data":"[   666.6s] 4 free 0.25 certa_secure query 0.352 8s\n"}
+,{"stream_name":"stdout","time":696.100888267,"data":"[   683.7s] 4 free 0.25 certa_efficient query_expert 0.298 17s\n"}
+,{"stream_name":"stdout","time":713.277317298,"data":"[   700.9s] 4 free 0.25 certa_secure query_expert 0.267 17s\n"}
+,{"stream_name":"stdout","time":713.822445955,"data":"[   701.5s] 4 free 0.5 decision_tree query 0.809 1s\n"}
+,{"stream_name":"stdout","time":723.036291573,"data":"[   710.7s] 4 free 0.5 expert query 0.444 9s\n"}
+,{"stream_name":"stdout","time":727.437553633,"data":"[   715.1s] 4 free 0.5 certa_efficient query 0.775 4s\n"}
+,{"stream_name":"stdout","time":732.220766992,"data":"[   719.9s] 4 free 0.5 certa_secure query 0.733 5s\n"}
+,{"stream_name":"stdout","time":746.669079452,"data":"[   734.3s] 4 free 0.5 certa_efficient query_expert 0.473 14s\n"}
+,{"stream_name":"stdout","time":760.977297054,"data":"[   748.6s] 4 free 0.5 certa_secure query_expert 0.460 14s\n"}
+,{"stream_name":"stdout","time":881.987987768,"data":"[   869.6s] 4 free 0.5 xgboost query 0.932 121s\n"}
+,{"stream_name":"stdout","time":882.420125647,"data":"[   870.1s] 4 free 2.0 decision_tree query 0.850 0s\n"}
+,{"stream_name":"stdout","time":886.538014485,"data":"[   874.2s] 4 free 2.0 expert query 0.947 4s\n"}
+,{"stream_name":"stdout","time":889.2656597,"data":"[   876.9s] 4 free 2.0 certa_efficient query 0.964 3s\n"}
+,{"stream_name":"stdout","time":892.05361015,"data":"[   879.7s] 4 free 2.0 certa_secure query 0.953 3s\n"}
+,{"stream_name":"stdout","time":900.871801343,"data":"[   888.5s] 4 free 2.0 certa_efficient query_expert 0.813 9s\n"}
+,{"stream_name":"stdout","time":909.573698178,"data":"[   897.2s] 4 free 2.0 certa_secure query_expert 0.797 9s\n"}
+,{"stream_name":"stdout","time":1019.375942542,"data":"[  1007.0s] 4 free 2.0 xgboost query 0.976 110s\n"}
+,{"stream_name":"stdout","time":1167.96043464,"data":"[  1155.6s] 4 realisable projections done\n"}
+,{"stream_name":"stdout","time":1169.626752002,"data":"[  1157.3s] 4 realisable 0.05 decision_tree query 0.175 2s\n"}
+,{"stream_name":"stdout","time":1182.058983032,"data":"[  1169.7s] 4 realisable 0.05 expert query 0.093 12s\n"}
+,{"stream_name":"stdout","time":1191.368412345,"data":"[  1179.0s] 4 realisable 0.05 certa_efficient query 0.080 9s\n"}
+,{"stream_name":"stdout","time":1200.544500325,"data":"[  1188.2s] 4 realisable 0.05 certa_secure query 0.087 9s\n"}
+,{"stream_name":"stdout","time":1220.612028223,"data":"[  1208.3s] 4 realisable 0.05 certa_efficient query_expert 0.070 20s\n"}
+,{"stream_name":"stdout","time":1240.299950558,"data":"[  1227.9s] 4 realisable 0.05 certa_secure query_expert 0.070 20s\n"}
+,{"stream_name":"stdout","time":1241.910554248,"data":"[  1229.5s] 4 realisable 0.1 decision_tree query 0.220 2s\n"}
+,{"stream_name":"stdout","time":1253.961218788,"data":"[  1241.6s] 4 realisable 0.1 expert query 0.117 12s\n"}
+,{"stream_name":"stdout","time":1263.191225195,"data":"[  1250.8s] 4 realisable 0.1 certa_efficient query 0.102 9s\n"}
+,{"stream_name":"stdout","time":1272.351160477,"data":"[  1260.0s] 4 realisable 0.1 certa_secure query 0.097 9s\n"}
+,{"stream_name":"stdout","time":1292.17099022,"data":"[  1279.8s] 4 realisable 0.1 certa_efficient query_expert 0.091 20s\n"}
+,{"stream_name":"stdout","time":1311.932049468,"data":"[  1299.6s] 4 realisable 0.1 certa_secure query_expert 0.082 20s\n"}
+,{"stream_name":"stdout","time":1313.456334025,"data":"[  1301.1s] 4 realisable 0.25 decision_tree query 0.273 2s\n"}
+,{"stream_name":"stdout","time":1325.235080514,"data":"[  1312.9s] 4 realisable 0.25 expert query 0.147 12s\n"}
+,{"stream_name":"stdout","time":1334.348182742,"data":"[  1322.0s] 4 realisable 0.25 certa_efficient query 0.119 9s\n"}
+,{"stream_name":"stdout","time":1343.360465412,"data":"[  1331.0s] 4 realisable 0.25 certa_secure query 0.118 9s\n"}
+,{"stream_name":"stdout","time":1362.956615409,"data":"[  1350.6s] 4 realisable 0.25 certa_efficient query_expert 0.109 20s\n"}
+,{"stream_name":"stdout","time":1382.486799993,"data":"[  1370.1s] 4 realisable 0.25 certa_secure query_expert 0.106 20s\n"}
+,{"stream_name":"stdout","time":1383.914588762,"data":"[  1371.6s] 4 realisable 0.5 decision_tree query 0.321 1s\n"}
+,{"stream_name":"stdout","time":1395.617710689,"data":"[  1383.3s] 4 realisable 0.5 expert query 0.156 12s\n"}
+,{"stream_name":"stdout","time":1404.998408045,"data":"[  1392.6s] 4 realisable 0.5 certa_efficient query 0.122 9s\n"}
+,{"stream_name":"stdout","time":1414.295667748,"data":"[  1401.9s] 4 realisable 0.5 certa_secure query 0.122 9s\n"}
+,{"stream_name":"stdout","time":1434.097061758,"data":"[  1421.7s] 4 realisable 0.5 certa_efficient query_expert 0.107 20s\n"}
+,{"stream_name":"stdout","time":1453.826869259,"data":"[  1441.5s] 4 realisable 0.5 certa_secure query_expert 0.103 20s\n"}
+,{"stream_name":"stdout","time":1885.142101132,"data":"[  1872.8s] 4 realisable 0.5 xgboost query 0.163 431s\n"}
+,{"stream_name":"stdout","time":1886.404531958,"data":"[  1874.0s] 4 realisable 2.0 decision_tree query 0.404 1s\n"}
+,{"stream_name":"stdout","time":1897.993793164,"data":"[  1885.6s] 4 realisable 2.0 expert query 0.179 12s\n"}
+,{"stream_name":"stdout","time":1907.581188461,"data":"[  1895.2s] 4 realisable 2.0 certa_efficient query 0.165 10s\n"}
+,{"stream_name":"stdout","time":1917.053804943,"data":"[  1904.7s] 4 realisable 2.0 certa_secure query 0.152 9s\n"}
+,{"stream_name":"stdout","time":1937.019107496,"data":"[  1924.7s] 4 realisable 2.0 certa_efficient query_expert 0.137 20s\n"}
+,{"stream_name":"stdout","time":1956.993215188,"data":"[  1944.6s] 4 realisable 2.0 certa_secure query_expert 0.124 20s\n"}
+,{"stream_name":"stdout","time":2375.082563985,"data":"[  2362.7s] 4 realisable 2.0 xgboost query 0.213 418s\n"}
+,{"stream_name":"stdout","time":2375.133157394,"data":"[  2362.8s] 4 evasion3 done in 2349s\n"}
+,{"stream_name":"stdout","time":2375.146223245,"data":"[  2362.8s] done\n"}
+,{"stream_name":"stderr","time":2379.446555825,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2379.446590197,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2379.72684498,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2379.726873809,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2380.714337882,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2381.334593746,"data":"[NbConvertApp] Writing 343722 bytes to __results__.html\n"}
+]
