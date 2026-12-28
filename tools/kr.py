@@ -18,6 +18,8 @@ from pathlib import Path
 
 REPO = "b-kiani/kaggle-runner"
 ROOT = Path(__file__).resolve().parent.parent
+import os
+REF = os.environ.get("KR_REF", "main")
 RESULTS = ROOT / ".results"
 
 
@@ -30,7 +32,7 @@ def gh(*args, check=True):
 
 def dispatch(workflow, inputs):
     started = datetime.now(timezone.utc)
-    fields = ["-X", "POST", f"repos/{REPO}/actions/workflows/{workflow}/dispatches", "-f", "ref=main"]
+    fields = ["-X", "POST", f"repos/{REPO}/actions/workflows/{workflow}/dispatches", "-f", f"ref={REF}"]
     for k, v in inputs.items():
         fields += ["-f", f"inputs[{k}]={v}"]
     gh(*fields)

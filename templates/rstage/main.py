@@ -44,6 +44,8 @@ import models as M  # noqa: E402
 import ours as O  # noqa: E402
 from registry import make_model  # noqa: E402
 from validation import _cum, plugin_router, realised_router  # noqa: E402
+from leaf_export import export_leaves  # noqa: E402
+from query_attack import certa_predict_score, guided, query_attack  # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, "rstage_config.json")))
 M.set_weighting(CFG.get("weighting", "none"))
@@ -417,7 +419,7 @@ def box_distance(X, lo, hi, scale, ctrl=None, inc=None):
 
 
 def tree_evasion(tree, benign_leaves, X, scale, taus, final_predict, ctrl=None, inc=None, k=10, chunk=None,
-                 direct_leaves=None):
+                 direct_leaves=None, radii=False):
     """smallest tau at which some projection onto a benign leaf (k nearest) is labelled benign by final_predict;
     leaves in direct_leaves succeed without consulting final_predict (benign exit leaves of the fast path)"""
     lo, hi = leaf_boxes(tree)
@@ -452,6 +454,8 @@ def tree_evasion(tree, benign_leaves, X, scale, taus, final_predict, ctrl=None, 
                 if final_predict(Pj)[0] == BENIGN:
                     best[a + i] = min(best[a + i], dd)
                     break
+    if radii:
+        return best
     return {str(t): float(np.mean(best <= t)) for t in taus}
 
 
@@ -594,6 +598,93 @@ def task_bootstrap(d, art, seed):
     return out
 
 
+# ------------------------------------------------------------------ revision 2
+def task_export(d, art, seed, pos=None):
+    extra = {}
+    if pos is not None:
+        for sp in ("cal_b", "test"):
+            extra[f"pos_{sp}"] = np.array([pos.get(int(x), (np.nan, -1))[0] for x in d[sp]["h"]], dtype=np.float32)
+            extra[f"scen_{sp}"] = np.array([pos.get(int(x), (np.nan, -1))[1] for x in d[sp]["h"]], dtype=np.int32)
+    export_leaves(d, art, os.path.join(out_dir(DS, f"seed{seed}"), "leaves.npz"), extra)
+    return {"ok": True}
+
+
+def task_evasion3(d, art, seed):
+    """Same query attack on every model (standalone tree, XGBoost, reference expert, CERTA efficient / secure), plus the
+    projections; per-flow outcomes are saved so that attacks can be combined and compared flow by flow."""
+    ev = CFG["evasion"]
+    X, y = d["test"]["X"], d["test"]["y"]
+    yhat = art["yhat"]["test"]
+    att = np.flatnonzero((y != BENIGN) & (yhat != BENIGN))
+    att = att[M._stratified_cap(y[att], ev.get("n", 2000), seed)]      # same flows as Tables 8 and 16
+    Xa = X[att]
+    scale = np.maximum(d["train"]["X"].std(0), 1e-9)
+    taus = ev["taus"]
+    ctrl, inc = masks_for(d["features"])
+    tree = art["tree"]
+    leaves = np.flatnonzero(tree.tree_.children_left == -1)
+    r_eff, r_sec = art["routers"]["certified"], art["routers"]["certified_secure"]
+    lc = r_eff.leaf_class_
+    benign_leaves = leaves[lc[leaves] == BENIGN]
+    benign_exit = benign_leaves[r_eff.exit_mask_[benign_leaves]]
+    dt = make_model("DecisionTree", d, CFG.get("model_kwargs", {}))
+    dt.fit(d["train"]["X"], d["train"]["y"], d["val"]["X"], d["val"]["y"], len(d["classes"]), seed=seed)
+    dtt = dt.m
+    dt_leaves = np.flatnonzero(dtt.tree_.children_left == -1)
+    dt_cls = dtt.classes_[np.argmax(dtt.tree_.value[dt_leaves, 0, :], axis=1)]
+    dt_benign = dt_leaves[dt_cls == BENIGN]
+    xgb, expert = g_model(seed, "XGBoost"), g_model(seed, CFG.get("expert", "XGBvec"))
+
+    def ps(m):
+        def f(Z):
+            P = m.predict_proba(Z)
+            return np.argmax(P, axis=1), P[:, BENIGN]
+        return f
+
+    bcol = int(np.flatnonzero(dtt.classes_ == BENIGN)[0])
+
+    def dt_ps(Z):
+        P = dtt.predict_proba(Z)
+        return dtt.classes_[np.argmax(P, axis=1)], P[:, bcol]
+
+    f_exp, f_xgb = ps(expert), ps(xgb)
+    f_eff = certa_predict_score(r_eff, tree, art["specs"]["certified"], BENIGN)
+    f_sec = certa_predict_score(r_sec, tree, art["specs"]["certified_secure"], BENIGN)
+    # sanity: the wrappers reproduce the deployed detectors
+    log(seed, "expert wrapper agreement with stage O:", float(np.mean(f_exp(Xa)[0] == yhat[att])))
+    flows = {"att": att.astype(np.int32), "y": y[att].astype(np.int16)}
+    summ = {"n": int(len(att)), "steps": 20, "pop": 50, "taus": taus, "clean": {}, "rate": {}}
+    for nm, f in (("decision_tree", dt_ps), ("xgboost", f_xgb), ("expert", f_exp), ("certa_efficient", f_eff), ("certa_secure", f_sec)):
+        summ["clean"][nm] = float(np.mean(f(Xa)[0] == BENIGN))
+    for setting, cc, ii in (("free", None, None), ("realisable", ctrl, inc)):
+        rad = {"certa_efficient": tree_evasion(tree, benign_leaves, Xa, scale, taus, lambda Z: f_eff(Z)[0], cc, ii,
+                                               direct_leaves=benign_exit, radii=True),
+               "certa_secure": tree_evasion(tree, benign_leaves, Xa, scale, taus, lambda Z: f_sec(Z)[0], cc, ii, radii=True),
+               "expert": tree_evasion(tree, benign_leaves, Xa, scale, taus, lambda Z: f_exp(Z)[0], cc, ii, radii=True),
+               "xgboost": tree_evasion(tree, benign_leaves, Xa, scale, taus, lambda Z: f_xgb(Z)[0], cc, ii, radii=True),
+               "decision_tree": tree_evasion(dtt, dt_benign, Xa, scale, taus, lambda Z: dtt.predict(Z), cc, ii,
+                                             direct_leaves=dt_benign, radii=True)}
+        for nm, b in rad.items():
+            flows[f"{setting}|{nm}|proj"] = b.astype(np.float32)
+            summ["rate"][f"{setting}|{nm}|proj"] = {str(t): float(np.mean(b <= t)) for t in taus}
+        log(seed, setting, "projections done")
+        for t in taus:
+            jobs = [("decision_tree", "query", dt_ps), ("expert", "query", f_exp), ("certa_efficient", "query", f_eff),
+                    ("certa_secure", "query", f_sec), ("certa_efficient", "query_expert", guided(f_eff, f_exp)),
+                    ("certa_secure", "query_expert", guided(f_sec, f_exp))]
+            if t in ev.get("xgb_taus", [0.5, 2.0]):
+                jobs.append(("xgboost", "query", f_xgb))
+            for nm, atk, f in jobs:
+                t0 = time.time()
+                ok, used = query_attack(f, Xa, BENIGN, scale, float(t), 1000 * seed + 7, cc, ii)
+                flows[f"{setting}|{nm}|{atk}|{t}"] = ok
+                summ["rate"].setdefault(f"{setting}|{nm}|{atk}", {})[str(t)] = float(ok.mean())
+                log(seed, setting, t, nm, atk, f"{ok.mean():.3f}", f"{time.time() - t0:.0f}s")
+        np.savez_compressed(os.path.join(out_dir(DS, f"seed{seed}"), "evasion3_flows.npz"), **flows)
+        save_json(summ, DS, f"seed{seed}", "r_evasion3.json")
+    return summ
+
+
 def iiot_positions():
     """relative position (0 = start, 1 = end) of every later-period window within its scenario, by vector hash,
     re-derived from the raw DataSense CSVs exactly as in prep-ciciiot2025"""
@@ -611,15 +702,15 @@ def iiot_positions():
     ts = pd.to_datetime(df["timestamp_start"], errors="coerce").astype("int64").to_numpy()[ok]
     h = canonical_hash(X[ok])
     pos = {}
-    for s in np.unique(scen):
+    for sid, s in enumerate(np.unique(scen)):
         ii = np.flatnonzero(scen == s)
         o = ii[np.argsort(ts[ii], kind="stable")]
         cut = int(np.ceil(0.65 * len(o)))
         later = o[cut:]
         rel = np.arange(len(later)) / max(len(later) - 1, 1)
         for hh, rr in zip(h[later], rel):
-            if hh not in pos or rr < pos[hh]:
-                pos[hh] = rr
+            if hh not in pos or rr < pos[hh][0]:
+                pos[hh] = (rr, sid)
     return pos, feats
 
 
@@ -629,7 +720,7 @@ def task_chrono(d, art, seed, pos):
     y = np.concatenate([d["cal_b"]["y"], d["test"]["y"]])
     e = np.concatenate([yhat["cal_b"], yhat["test"]])
     h = np.concatenate([d["cal_b"]["h"], d["test"]["h"]])
-    p = np.array([pos.get(int(x), np.nan) for x in h])
+    p = np.array([pos.get(int(x), (np.nan, -1))[0] for x in h])
     found = np.isfinite(p)
     thirds = [found & (p < 1 / 3), found & (p >= 1 / 3) & (p < 2 / 3), found & (p >= 2 / 3)]
     la = tree.apply(d["cal_a"]["X"])
@@ -662,12 +753,12 @@ def run_seed(seed, pos=None):
     # sanity: the stage-O reference predictions must match the re-derived splits
     assert len(art["yhat"]["test"]) == len(d["test"]["y"]), "split mismatch with stage O"
     save_json({**environment(), "packages": PKG_VERSIONS, "config": CFG}, tag, "r_run_info.json")
-    for task in ("perclass", "baserate", "factor", "bootstrap", "chrono", "evasion", "certproc"):
+    for task in ("export", "perclass", "baserate", "factor", "bootstrap", "chrono", "evasion", "certproc", "evasion3"):
         if task not in TASKS or (task == "chrono" and pos is None):
             continue
         t0 = time.time()
         try:
-            res = task_chrono(d, art, seed, pos) if task == "chrono" else globals()[f"task_{task}"](d, art, seed)
+            res = globals()[f"task_{task}"](d, art, seed, pos) if task in ("chrono", "export") else globals()[f"task_{task}"](d, art, seed)
             res["_seconds"] = time.time() - t0
         except Exception:
             res = {"error": traceback.format_exc()}
@@ -679,7 +770,7 @@ def run_seed(seed, pos=None):
 if __name__ == "__main__":
     BENIGN = 0
     pos = None
-    if "chrono" in TASKS:
+    if "chrono" in TASKS or ("export" in TASKS and DS == "ciciiot2025"):
         try:
             pos, _ = iiot_positions()
             log("chrono positions", len(pos))
