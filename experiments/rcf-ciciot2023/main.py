@@ -1,4 +1,4 @@
-"""Revision 2: CERTA with label-conflicting feature vectors KEPT (one GPU kernel per dataset).
+"""Revision 2: CERTA with label-conflicting feature vectors KEPT (one CPU kernel per dataset).
 
 The main protocol removes every feature vector that carries more than one label. This run keeps them:
   removed    control: conflicting vectors dropped, as in the main protocol, prepared by the code below

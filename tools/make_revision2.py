@@ -3,7 +3,7 @@
 
   r3x-<ds>      CPU  leaf-level export of the published models (no features), for analysis/revision2.py
   r3e-<ds>[-x]  CPU  the same query attack on every model, CERTA included (Table 16)       -> rstage template
-  rcf-<ds>      GPU  CERTA retrained and certified with label-conflicting vectors kept     -> rconflict template
+  rcf-<ds>      CPU  CERTA retrained and certified with label-conflicting vectors kept     -> rconflict template
 """
 import json
 import shutil
@@ -40,7 +40,7 @@ def main():
                "gstage": {"dataset": ds, "seeds": S["seeds"], "pool_mode": "native", "weighting": S["weighting"],
                           "test_sub_per_class": S["test_sub_per_class"], "caps": S.get("caps"), "models": ["XGBvec"],
                           "model_kwargs": kwargs_for(ds), "ours_g": ours_g_for(ds)}}
-        mk("rconflict", f"rcf-{ds}", cfg, {"accelerator": "NvidiaTeslaT4", "timeout_seconds": 43200, "datasets": [RAW[ds]],
+        mk("rconflict", f"rcf-{ds}", cfg, {"accelerator": "cpu", "timeout_seconds": 43200, "datasets": [RAW[ds]],
                                            "fetch_pattern": NPZ})
         shutil.copy(ROOT / "templates" / "gstage" / "main.py", ROOT / "experiments" / f"rcf-{ds}" / "g_main.py")
 
