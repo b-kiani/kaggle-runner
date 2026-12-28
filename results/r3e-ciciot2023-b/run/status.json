@@ -2,9 +2,44 @@
   "experiment": "r3e-ciciot2023-b",
   "kernel": "bkiani86/kr-r3e-ciciot2023-b",
   "url": "https://www.kaggle.com/code/bkiani86/kr-r3e-ciciot2023-b",
-  "status": "running",
-  "status_output": "bkiani86/kr-r3e-ciciot2023-b has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-12-28T06:50:58+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-r3e-ciciot2023-b has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-28T06:52:33+00:00",
+  "files": [
+    {
+      "file": "ciciot2023/seed2/evasion3_flows.npz",
+      "bytes": 59442
+    },
+    {
+      "file": "ciciot2023/seed2/r_evasion3.json",
+      "bytes": 3693
+    },
+    {
+      "file": "ciciot2023/seed2/r_run_info.json",
+      "bytes": 1979
+    },
+    {
+      "file": "ciciot2023/seed3/evasion3_flows.npz",
+      "bytes": 58424
+    },
+    {
+      "file": "ciciot2023/seed3/r_evasion3.json",
+      "bytes": 3690
+    },
+    {
+      "file": "ciciot2023/seed3/r_run_info.json",
+      "bytes": 1979
+    },
+    {
+      "file": "exp/rstage_config.json",
+      "bytes": 1331
+    },
+    {
+      "file": "kr-r3e-ciciot2023-b.log",
+      "bytes": 16524
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$",
+  "download_output": "Downloading evasion3_flows.npz to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2/evasion3_flows.npz\nDownloading r_evasion3.json to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2/r_evasion3.json\nDownloading r_run_info.json to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed2/r_run_info.json\nDownloading evasion3_flows.npz to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3/evasion3_flows.npz\nDownloading r_evasion3.json to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3/r_evasion3.json\nDownloading r_run_info.json to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/ciciot2023/seed3/r_run_info.json\nDownloading rstage_config.json to fetched/r3e-ciciot2023-b/kaggle_output/exp\n\nOutput file downloaded to fetched/r3e-ciciot2023-b/kaggle_output/exp/rstage_config.json\nKernel log downloaded to fetched/r3e-ciciot2023-b/kaggle_output/kr-r3e-ciciot2023-b.log \n\n  0%|          | 0.00/58.0k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 58.0k/58.0k [00:00<00:00, 120MB/s]\n\n  0%|          | 0.00/3.61k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.61k/3.61k [00:00<00:00, 19.6MB/s]\n\n  0%|          | 0.00/1.93k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.93k/1.93k [00:00<00:00, 13.0MB/s]\n\n  0%|          | 0.00/57.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 57.1k/57.1k [00:00<00:00, 9.43MB/s]\n\n  0%|          | 0.00/3.60k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.60k/3.60k [00:00<00:00, 23.3MB/s]\n\n  0%|          | 0.00/1.93k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.93k/1.93k [00:00<00:00, 11.6MB/s]\n\n  0%|          | 0.00/1.30k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.30k/1.30k [00:00<00:00, 9.34MB/s]"
 }
