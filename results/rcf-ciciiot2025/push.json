@@ -1,0 +1,25 @@
+{
+  "experiment": "rcf-ciciiot2025",
+  "kernel": "bkiani86/kr-rcf-ciciiot2025",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-rcf-ciciiot2025",
+  "accelerator": "NvidiaTeslaT4",
+  "ok": false,
+  "cli_output": "Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
+  "metadata": {
+    "id": "bkiani86/kr-rcf-ciciiot2025",
+    "title": "kr-rcf-ciciiot2025",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "dataset_sources": [
+      "baderbotaiban/cic-iiot-2025-datasense-csv-mirror"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}
