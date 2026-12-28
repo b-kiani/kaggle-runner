@@ -9,7 +9,7 @@ d.replace('IoT gateways must inspect every flow',
     'class\'s expert-correct recall. Only classes with enough calibration flows reach the requested recall budget of 1%: on de-duplicated, vector-disjoint versions of CICIoT2023, CICIoMT2024 and CIC IIoT 2025, 7 of 34, 3 of 19 and 35 of 36 '
     'classes missed it, and on the last the budget exceeded 10% for 11 classes. CERTA answered 78–87% of flows on the fast path and matched the most accurate of ten default baselines in macro-F1 (at most 0.003 below it, and highest on two datasets), but a '
     'tuned random forest was 0.006 ahead on one. It cost 2.7–6.4 µs per flow on one CPU thread, 2.8–5.3 times less than its expert and 2–4 times less than cost-matched tuned boosting. A secure policy without benign exits cost '
-    '6.4, 3.1 and 7.2 µs (1.0, 1.15 and 2.2 times as much) at the same macro-F1. Budgets were violated in at most 2.2% of random re-splits per dataset (nominal 5%), but in 11.5% when whole scenarios were held out. '
+    '6.4, 3.1 and 7.2 µs (1.0, 1.15 and 2.2 times as much) at the same macro-F1. Budgets were violated in at most 2.2% of random re-splits per dataset (nominal 5%), but in 11.5% when whole scenarios of CIC IIoT 2025 were held out. '
     + EV_ABS + ' No method, CERTA included, generalised to new capture sessions.')
 
 i = d.find('A certified fast path for IoT intrusion detection.')
