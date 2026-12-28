@@ -1,0 +1,37 @@
+{
+ "R": 200,
+ "per_seed": [
+  {
+   "scenarios": 937,
+   "median_windows": 21.0,
+   "classes_with_one_scenario": 7
+  },
+  {
+   "scenarios": 937,
+   "median_windows": 21.0,
+   "classes_with_one_scenario": 7
+  },
+  {
+   "scenarios": 937,
+   "median_windows": 21.0,
+   "classes_with_one_scenario": 7
+  },
+  {
+   "scenarios": 937,
+   "median_windows": 21.0,
+   "classes_with_one_scenario": 7
+  },
+  {
+   "scenarios": 937,
+   "median_windows": 21.0,
+   "classes_with_one_scenario": 7
+  }
+ ],
+ "share": 0.5025686310159084,
+ "v_miss": 0.015,
+ "v_cons": 0.025,
+ "v_rec": 0.086,
+ "v_any": 0.115,
+ "cons": 0.0029514432886740705,
+ "cons_p95": 0.0091272012495053
+}

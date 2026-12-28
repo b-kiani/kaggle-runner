@@ -1,0 +1,12 @@
+{
+  "accelerator": "cpu",
+  "internet": true,
+  "include": [
+    "lib"
+  ],
+  "timeout_seconds": 43200,
+  "kernels": [
+    "bkiani86/kr-toniot-all"
+  ],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$"
+}

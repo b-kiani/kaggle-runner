@@ -43,6 +43,11 @@ def main():
         mk("rconflict", f"rcf-{ds}", cfg, {"accelerator": "cpu", "timeout_seconds": 43200, "datasets": [RAW[ds]],
                                            "fetch_pattern": NPZ})
         shutil.copy(ROOT / "templates" / "gstage" / "main.py", ROOT / "experiments" / f"rcf-{ds}" / "g_main.py")
+    o = ours_for("ciciomt2024")            # ToN-IoT uses the CICIoMT2024 settings (tools/make_revision.py)
+    mk("rstage", "r3x-toniot", {"dataset": "toniot", "pool_mode": "merge", "weighting": S["weighting"], "caps": S.get("caps"), "budgets": o["budgets"],
+                                "starts": o["starts"], "expert": o["expert"], "model_kwargs": kwargs_for("ciciomt2024"), "iiot_drop": IIOT_DROP,
+                                "seeds": S["seeds"], "tasks": ["export"]},
+       {"accelerator": "cpu", "kernels": ["bkiani86/kr-toniot-all"], "timeout_seconds": 43200, "fetch_pattern": NPZ})
 
 
 if __name__ == "__main__":
