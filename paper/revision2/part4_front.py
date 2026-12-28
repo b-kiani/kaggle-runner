@@ -37,6 +37,7 @@ d.edit(i, ('on CICIoT2023 the early-exit DNN and the MLP were cheaper.', 'on CIC
 i = d.find('Limitations.')
 d.edit(i, ('it is not natural traffic and not new sessions or networks.', 'it is not natural traffic and not new sessions or networks. Independence holds only approximately, because consecutive windows and flows of one session are correlated: '
            f'when whole scenarios were held out, {100 * BL["v_any"]:.1f}% of the re-splits violated a budget (Section 4.10).' + CONFLICT_LIM),
+       ("at the cost shown in Table 3's reference row", 'at a cost of 3.5–6.5 µs per flow (Section 4.1)'),
        ('and on CIC IIoT 2025 they are loose for every attack class.', 'and on CIC IIoT 2025 all 35 attack classes missed the requested 1%.'),
        ('(v) The miss budget is a share of all traffic, so on benign-dominated traffic it must be scaled to the attack share or replaced by its conditional version (Section 4.10).',
         '(v) The marginal miss budget is a share of all traffic and says little where attacks are rare. The conditional budget removes this dependence but still refers to the mix of flagged traffic in the calibration data, so it must be re-certified '

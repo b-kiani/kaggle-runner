@@ -242,3 +242,35 @@ d.items[iEnd + 1:iEnd + 1] = [
     d.table2([1200, 2650, 1050, 900, 800, 700, 750, 800, 1350], new(rowsA7), left_cols=(0, 1)),
     d.footer('Within-B folds: the order is learned on split A plus one fold of B and tested on the remaining folds. The guarantee concerns the risk under the deployment distribution, which the whole pool approximates; the evaluation part adds '
              'its own sampling noise, mostly from small classes. The expert configuration was chosen on split A of seed 0, so for that seed the test on A in the swap is not strictly independent of the model.')] + CONFLICT_TABLE
+
+# ============================================================ Table 5 note, Table A1 secure rows, limitation (iii)
+vv = {ds: round(10 * g11(ds, "certa", "v_own")) for ds in DS if NS[ds] == 5}                 # violations per 1,000 re-splits
+print("violations per 1,000 with the conditional risk included:", vv, "conditional:", {ds: g11(ds, "certa", "v_cond") for ds in DS})
+i = d.find('Table 5.')
+d.append(i, 'The conditional miss risk (budget 0.2% of the flagged flows) is among the certified risks and was not exceeded in any of the 3,000 re-splits with all calibration flows.')
+assert all(g11(ds, "certa", "v_cond") == 0 for ds in DS)
+iA1 = d.find("Table A1.") + 1
+tb = d.items[iA1]
+trs = re.findall(r'<w:tr[ >].*?</w:tr>', tb, flags=re.S)
+k_ = 0
+for r in trs:
+    c = [d.text(x) for x in re.findall(r'<w:tc>.*?</w:tc>', r, flags=re.S)]
+    if c[1] != "CERTA":
+        continue
+    v = ROWS[(ROWS.dataset == DS[k_]) & (ROWS.method == "Ours-secure")]
+    o = ROWS[(ROWS.dataset == DS[k_]) & (ROWS.method == "Ours")]
+    fm = lambda q: [f"{q.mcc.mean():.3f}", f"{100 * q.benign_fpr.mean():.2f}", f"{100 * q.attack_miss_rate.mean():.2f}", f"{q.latency_b1_us.median():.0f}", sig(q.us_per_flow_natural.mean()), f"{q.size_bytes.mean() / 1024:,.0f}"]  # noqa: E731
+    assert fm(o) == c[2:], (fm(o), c[2:])                       # same formulas as the printed CERTA row
+    new_ = ["", "CERTA, secure policy"] + fm(v)
+    r2 = re.sub(r' w14:(paraId|textId)="\w+"', '', r)
+    cs = re.findall(r'<w:tc>.*?</w:tc>', r2, flags=re.S)
+    r3 = r2
+    for x, t in zip(cs, new_):
+        ppr = re.search(r'<w:p(?: [^>]*)?>(<w:pPr>.*?</w:pPr>)?', x, flags=re.S).group(1) or ''
+        sz = re.search(r'<w:sz w:val="(\d+)"/>', x)
+        body = d.runs(t, sz=int(sz.group(1)) if sz else 16) if t else ''
+        r3 = r3.replace(x, re.sub(r'<w:p[ >].*</w:p>', lambda _: f'<w:p>{ppr}{body}</w:p>', x, flags=re.S), 1)
+    tb = tb.replace(r, r + r3, 1)
+    k_ += 1
+assert k_ == 3
+d.items[iA1] = tb
