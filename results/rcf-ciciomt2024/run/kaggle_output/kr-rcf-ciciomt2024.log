@@ -1,0 +1,92 @@
+[{"stream_name":"stdout","time":53.454655403,"data":"[    50.5s] raw rows 9077539 classes 19 features 38\n"}
+,{"stream_name":"stdout","time":58.133924228,"data":"[    55.2s] pool all {'rows': 9077539, 'unique_vectors': 2484215, 'conflicting_vectors': 99023, 'rows_in_conflicting_vectors': 5524691, 'rows_not_carrying_the_majority_label': 976499}\n"}
+,{"stream_name":"stdout","time":78.438034813,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":120.829855289,"data":"[     1.8s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":424.184658633,"data":"[   305.2s] 0 XGBvec F1=0.8101 sub=0.7955 train=298s\n"}
+,{"stream_name":"stdout","time":506.133170681,"data":"[   387.1s] 0 ours certified exit=0.866 F1=0.8082 (reference slow path 0.8097, reference 0.8101) specialist rounds=252 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":585.284483336,"data":"[   466.3s] 0 ours certified_secure exit=0.838 F1=0.8089 (reference slow path 0.8098, reference 0.8101) specialist rounds=261 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":586.584032603,"data":"[   467.6s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":847.40603547,"data":"[   728.4s] 1 XGBvec F1=0.8060 sub=0.7837 train=255s\n"}
+,{"stream_name":"stdout","time":914.031847832,"data":"[   795.0s] 1 ours certified exit=0.887 F1=0.8082 (reference slow path 0.8056, reference 0.8060) specialist rounds=210 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":981.480492863,"data":"[   862.5s] 1 ours certified_secure exit=0.860 F1=0.8075 (reference slow path 0.8055, reference 0.8060) specialist rounds=239 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":982.689282166,"data":"[   863.7s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":1260.388204991,"data":"[  1141.4s] 2 XGBvec F1=0.8048 sub=0.7595 train=272s\n"}
+,{"stream_name":"stdout","time":1339.201560334,"data":"[  1220.2s] 2 ours certified exit=0.844 F1=0.8047 (reference slow path 0.8038, reference 0.8048) specialist rounds=224 start=A:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1402.426011375,"data":"[  1283.4s] 2 ours certified_secure exit=0.831 F1=0.8049 (reference slow path 0.8038, reference 0.8048) specialist rounds=206 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1403.634677159,"data":"[  1284.6s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":1714.241234611,"data":"[  1595.2s] 3 XGBvec F1=0.8058 sub=0.7934 train=304s\n"}
+,{"stream_name":"stdout","time":1787.63753676,"data":"[  1668.6s] 3 ours certified exit=0.867 F1=0.8048 (reference slow path 0.8042, reference 0.8058) specialist rounds=223 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1852.504892759,"data":"[  1733.5s] 3 ours certified_secure exit=0.842 F1=0.8036 (reference slow path 0.8041, reference 0.8058) specialist rounds=221 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1853.722781358,"data":"[  1734.7s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":2107.017945783,"data":"[  1988.0s] 4 XGBvec F1=0.8026 sub=0.7842 train=248s\n"}
+,{"stream_name":"stdout","time":2195.562796645,"data":"[  2076.6s] 4 ours certified exit=0.848 F1=0.8032 (reference slow path 0.8020, reference 0.8026) specialist rounds=261 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2271.901109904,"data":"[  2152.9s] 4 ours certified_secure exit=0.820 F1=0.8019 (reference slow path 0.8021, reference 0.8026) specialist rounds=227 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2271.907894581,"data":"[  2152.9s] done\n"}
+,{"stream_name":"stdout","time":2273.823506756,"data":"[  2270.9s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":2285.103017653,"data":"[  2282.2s] exported removed 0\n"}
+,{"stream_name":"stdout","time":2293.965486288,"data":"[  2291.0s] exported removed 1\n"}
+,{"stream_name":"stdout","time":2302.682129555,"data":"[  2299.8s] exported removed 2\n"}
+,{"stream_name":"stdout","time":2311.603488877,"data":"[  2308.7s] exported removed 3\n"}
+,{"stream_name":"stdout","time":2321.066792756,"data":"[  2318.1s] exported removed 4\n"}
+,{"stream_name":"stdout","time":2333.505596191,"data":"[     2.1s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":2565.209217667,"data":"[   233.8s] 0 XGBvec F1=0.8051 sub=0.7833 train=226s\n"}
+,{"stream_name":"stdout","time":2617.389772056,"data":"[   286.0s] 0 ours certified exit=0.901 F1=0.8057 (reference slow path 0.8045, reference 0.8051) specialist rounds=220 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":2665.471960754,"data":"[   334.1s] 0 ours certified_secure exit=0.871 F1=0.8064 (reference slow path 0.8045, reference 0.8051) specialist rounds=218 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":2666.992750272,"data":"[   335.6s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":2899.16536825,"data":"[   567.7s] 1 XGBvec F1=0.8023 sub=0.7846 train=227s\n"}
+,{"stream_name":"stdout","time":2960.619035684,"data":"[   629.2s] 1 ours certified exit=0.860 F1=0.8023 (reference slow path 0.8019, reference 0.8023) specialist rounds=205 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":3014.977655662,"data":"[   683.6s] 1 ours certified_secure exit=0.848 F1=0.8038 (reference slow path 0.8017, reference 0.8023) specialist rounds=223 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":3016.311015441,"data":"[   684.9s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":3267.965816776,"data":"[   936.6s] 2 XGBvec F1=0.8003 sub=0.7658 train=246s\n"}
+,{"stream_name":"stdout","time":3326.487148824,"data":"[   995.1s] 2 ours certified exit=0.878 F1=0.8018 (reference slow path 0.7998, reference 0.8003) specialist rounds=224 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":3375.9593135,"data":"[  1044.5s] 2 ours certified_secure exit=0.857 F1=0.7992 (reference slow path 0.7993, reference 0.8003) specialist rounds=230 start=A:feasible_agreement\n"}
+,{"stream_name":"stdout","time":3377.234291841,"data":"[  1045.8s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":3622.436540793,"data":"[  1291.0s] 3 XGBvec F1=0.8023 sub=0.7853 train=240s\n"}
+,{"stream_name":"stdout","time":3679.798873813,"data":"[  1348.4s] 3 ours certified exit=0.866 F1=0.8018 (reference slow path 0.8013, reference 0.8023) specialist rounds=202 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":3738.960038483,"data":"[  1407.5s] 3 ours certified_secure exit=0.838 F1=0.8012 (reference slow path 0.8014, reference 0.8023) specialist rounds=243 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":3740.240974837,"data":"[  1408.8s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":3955.054623315,"data":"[  1623.6s] 4 XGBvec F1=0.7995 sub=0.7743 train=210s\n"}
+,{"stream_name":"stdout","time":4013.589244073,"data":"[  1682.2s] 4 ours certified exit=0.872 F1=0.7988 (reference slow path 0.7984, reference 0.7995) specialist rounds=238 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":4070.754925311,"data":"[  1739.3s] 4 ours certified_secure exit=0.845 F1=0.7978 (reference slow path 0.7986, reference 0.7995) specialist rounds=244 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":4070.762173277,"data":"[  1739.3s] done\n"}
+,{"stream_name":"stdout","time":4072.376885847,"data":"[  4069.5s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":4082.233832689,"data":"[  4079.3s] exported majority 0\n"}
+,{"stream_name":"stdout","time":4091.135171724,"data":"[  4088.2s] exported majority 1\n"}
+,{"stream_name":"stdout","time":4100.368819911,"data":"[  4097.4s] exported majority 2\n"}
+,{"stream_name":"stdout","time":4109.510525716,"data":"[  4106.6s] exported majority 3\n"}
+,{"stream_name":"stdout","time":4119.080229016,"data":"[  4116.2s] exported majority 4\n"}
+,{"stream_name":"stdout","time":4130.862594346,"data":"[     1.8s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":4444.469230201,"data":"[   315.4s] 0 XGBvec F1=0.7936 sub=0.7705 train=307s\n"}
+,{"stream_name":"stdout","time":4507.86908827,"data":"[   378.8s] 0 ours certified exit=0.866 F1=0.7940 (reference slow path 0.7932, reference 0.7936) specialist rounds=217 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":4560.44368179,"data":"[   431.4s] 0 ours certified_secure exit=0.853 F1=0.7934 (reference slow path 0.7924, reference 0.7936) specialist rounds=209 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":4561.86076697,"data":"[   432.8s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":4841.297311679,"data":"[   712.2s] 1 XGBvec F1=0.7923 sub=0.7698 train=273s\n"}
+,{"stream_name":"stdout","time":4914.471375673,"data":"[   785.4s] 1 ours certified exit=0.845 F1=0.7933 (reference slow path 0.7919, reference 0.7923) specialist rounds=249 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":4975.591669298,"data":"[   846.5s] 1 ours certified_secure exit=0.829 F1=0.7926 (reference slow path 0.7919, reference 0.7923) specialist rounds=224 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":4976.874039978,"data":"[   847.8s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":5243.401005893,"data":"[  1114.3s] 2 XGBvec F1=0.7880 sub=0.7385 train=260s\n"}
+,{"stream_name":"stdout","time":5313.183179336,"data":"[  1184.1s] 2 ours certified exit=0.877 F1=0.7892 (reference slow path 0.7871, reference 0.7880) specialist rounds=267 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":5380.867813732,"data":"[  1251.8s] 2 ours certified_secure exit=0.849 F1=0.7892 (reference slow path 0.7874, reference 0.7880) specialist rounds=269 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":5382.176763774,"data":"[  1253.1s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":5683.885525002,"data":"[  1554.8s] 3 XGBvec F1=0.7905 sub=0.7762 train=295s\n"}
+,{"stream_name":"stdout","time":5746.220831278,"data":"[  1617.1s] 3 ours certified exit=0.873 F1=0.7900 (reference slow path 0.7894, reference 0.7905) specialist rounds=225 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":5810.159366497,"data":"[  1681.1s] 3 ours certified_secure exit=0.847 F1=0.7895 (reference slow path 0.7896, reference 0.7905) specialist rounds=245 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":5811.481109539,"data":"[  1682.4s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":6097.481680936,"data":"[  1968.4s] 4 XGBvec F1=0.7868 sub=0.7656 train=280s\n"}
+,{"stream_name":"stdout","time":6162.51440783,"data":"[  2033.4s] 4 ours certified exit=0.870 F1=0.7872 (reference slow path 0.7857, reference 0.7868) specialist rounds=229 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":6218.463677003,"data":"[  2089.4s] 4 ours certified_secure exit=0.843 F1=0.7870 (reference slow path 0.7858, reference 0.7868) specialist rounds=211 start=A:feasible_budget\n"}
+,{"stream_name":"stdout","time":6218.471653917,"data":"[  2089.4s] done\n"}
+,{"stream_name":"stdout","time":6220.076187347,"data":"[  6217.2s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":6229.459827955,"data":"[  6226.5s] exported class 0\n"}
+,{"stream_name":"stdout","time":6239.118395883,"data":"[  6236.2s] exported class 1\n"}
+,{"stream_name":"stdout","time":6249.654982136,"data":"[  6246.7s] exported class 2\n"}
+,{"stream_name":"stdout","time":6259.262865497,"data":"[  6256.3s] exported class 3\n"}
+,{"stream_name":"stdout","time":6268.424830948,"data":"[  6265.5s] exported class 4\n"}
+,{"stream_name":"stdout","time":6268.424865828,"data":"[  6265.5s] done\n"}
+,{"stream_name":"stderr","time":6271.691319169,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6271.691353942,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6271.954126674,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6271.954155264,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6272.744438111,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6273.315025754,"data":"[NbConvertApp] Writing 338118 bytes to __results__.html\n"}
+]

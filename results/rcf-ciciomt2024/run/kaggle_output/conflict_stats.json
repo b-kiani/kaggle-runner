@@ -1,0 +1,126 @@
+{
+  "stats": {
+    "all": {
+      "rows": 9077539,
+      "unique_vectors": 2484215,
+      "conflicting_vectors": 99023,
+      "rows_in_conflicting_vectors": 5524691,
+      "rows_not_carrying_the_majority_label": 976499,
+      "largest_conflicting_vectors": [
+        {
+          "rows": 1368,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1366,
+            "TCP_IP-DoS-UDP": 2
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1337,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1335,
+            "TCP_IP-DoS-UDP": 2
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1314,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1312,
+            "TCP_IP-DoS-UDP": 2
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1314,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1313,
+            "TCP_IP-DoS-UDP": 1
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1305,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1302,
+            "TCP_IP-DoS-UDP": 3
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1295,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1294,
+            "TCP_IP-DoS-UDP": 1
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1293,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1292,
+            "TCP_IP-DoS-UDP": 1
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 1292,
+          "nonzero_features": 13,
+          "labels": {
+            "TCP_IP-DDoS-UDP": 1290,
+            "TCP_IP-DoS-UDP": 2
+          },
+          "n_labels": 2
+        }
+      ]
+    }
+  },
+  "written": {
+    "removed": {
+      "all": {
+        "written_unique_vectors": 1939106,
+        "conflicting_kept": 0
+      }
+    },
+    "majority": {
+      "all": {
+        "written_unique_vectors": 2012069,
+        "conflicting_kept": 89816
+      }
+    },
+    "class": {
+      "all": {
+        "written_unique_vectors": 2038129,
+        "conflicting_kept": 99023
+      }
+    }
+  },
+  "classes": [
+    "Benign",
+    "ARP_Spoofing",
+    "MQTT-DDoS-Connect_Flood",
+    "MQTT-DDoS-Publish_Flood",
+    "MQTT-DoS-Connect_Flood",
+    "MQTT-DoS-Publish_Flood",
+    "MQTT-Malformed_Data",
+    "Recon-OS_Scan",
+    "Recon-Ping_Sweep",
+    "Recon-Port_Scan",
+    "Recon-VulScan",
+    "TCP_IP-DDoS-ICMP",
+    "TCP_IP-DDoS-SYN",
+    "TCP_IP-DDoS-TCP",
+    "TCP_IP-DDoS-UDP",
+    "TCP_IP-DoS-ICMP",
+    "TCP_IP-DoS-SYN",
+    "TCP_IP-DoS-TCP",
+    "TCP_IP-DoS-UDP"
+  ]
+}
