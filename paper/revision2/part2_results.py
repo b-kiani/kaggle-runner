@@ -144,7 +144,8 @@ d.edit(146 + S, ('Every procedure is judged against the same budgets;', 'Every p
                  'at which CERTA was certified on the same calibration part;'))
 d.edit(147 + S, ('the union bound certified 74.8%, 85.7% and 77.3% of the flows without a violation, with median per-class budgets of 1.0%, 1.0% and 4.0% (CERTA: 77.8%, 86.9% and 79.4% at 1.0%, 1.0% and 3.4%; Table 11), '
                  'so most of CERTA\'s advantage over it lies in the tighter budgets of small classes.',
-                 'the union bound certified 74.8%, 85.7% and 77.3% of the flows without a violation of its own budgets, with median per-class budgets of 1.0%, 1.0% and 4.0%. On the same re-splits CERTA certified 77.8%, 86.7% and '
+                 f'the union bound certified {lst([g11(x, "union_own", "share") for x in DS])} of the flows without a violation of its own budgets, '
+                 ' with median per-class budgets of 1.0%, 1.0% and 4.0%. On the same re-splits CERTA certified 77.8%, 86.7% and '
                  '78.3% at 1.0%, 1.0% and 3.4%. Multi-start testing and the feasibility pass thus buy one to three points of fast-path share over a union bound, and tighter budgets for small classes; the larger gain of 11 points '
                  'over plain fixed-sequence testing (Table 6) is specific to CIC IIoT 2025.'))
 mo, mm = MM("marginal_one", "v_own"), MM("marginal_multi", "v_own")
