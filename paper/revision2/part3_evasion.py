@@ -1,5 +1,6 @@
 # ============================================================ Sections 3.6, 4.6 and 4.12
 EV = js("evasion.json") or {}
+IOT_NOTE = ""
 FULL5 = {ds: len(EV.get(ds, {}).get("seeds", [])) == 5 for ds in DS}
 
 

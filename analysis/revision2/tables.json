@@ -915,6 +915,71 @@
     "vuln-scan": 1278,
     "xss": 1800
    }
+  },
+  "toniot": {
+   "exit_sets_reproduced": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "classes": [
+    "normal",
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+   ],
+   "n_cal_b": [
+    3539.0,
+    288.0,
+    1763.0,
+    971.0,
+    3010.0,
+    155.0,
+    2291.0,
+    40.0,
+    680.0,
+    1318.0
+   ],
+   "eps": [
+    0.01,
+    0.03172602022997362,
+    0.01,
+    0.01,
+    0.01,
+    0.06086887681281605,
+    0.01,
+    0.2227523674513192,
+    0.013498857383966723,
+    0.01
+   ],
+   "not_1pct": 4,
+   "not_1pct_per_seed": [
+    4,
+    7,
+    4,
+    4,
+    4
+   ],
+   "extra": {
+    "backdoor": 631,
+    "mitm": 764,
+    "ransomware": 879,
+    "scanning": 239
+   },
+   "extra_half": {
+    "backdoor": 1550,
+    "mitm": 1683,
+    "ransomware": 1798,
+    "scanning": 1158
+   }
   }
  },
  "baserate": {

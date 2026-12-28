@@ -28,7 +28,7 @@ d.retail(48, 'An operator with benign-dominated traffic should set ',
          'We therefore certify the conditional risk $R_{miss|A}$ together with the marginal one. It is also label-free and is tested in the same way, with $n_{r}$ '
          'equal to the number of expert-flagged calibration flows. Its budget, $ε_{miss|A}$ = 0.2%, is the bound that the marginal budget implies in our pools '
          '(at most 0.1%/0.53 = 0.19%), rounded up; it was derived from the flagged shares, not from the losses. Testing this fourth risk left the exit sets of all 15 '
-         'dataset–seed runs unchanged, leaf for leaf, so every result below carries both certificates. The conditional risk does not scale with the attack share, but it '
+         'dataset–seed runs of the main study, and of the five ToN-IoT runs, unchanged, leaf for leaf, so every result below carries both certificates. The conditional risk does not scale with the attack share, but it '
          'refers to the mix of flagged traffic in the calibration data; Section 4.10 shows what this means where attacks are rare.')
 d.retail(49, 'The budgets used throughout are ', 'The budgets used throughout are $δ=0.05$, $ε_{miss}=0.001$, $ε_{miss|A}=0.002$, $ε_{cons}=0.01$ and $ε_{rec}=0.01$.')
 
