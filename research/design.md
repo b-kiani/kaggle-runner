@@ -215,3 +215,23 @@ Every other variant (ablations, sweeps, drift) uses f_R as its slow path; the gu
   so no other method's cost rank can change.
 - Per-class recall budgets: the realised test loss of the fast path never exceeded the certified eps_k
   (0/445 class-seed pairs); in CIC IIoT 2025 only benign is certified at 0.01 (small calibration counts).
+
+---
+## Amendment 6 (2026-12-28, second revision of IoT-4746968; written while the runs marked * were still pending)
+Everything here was decided AFTER the main results were known, in answer to the reviewer. It is reported as such.
+- Conditional miss risk R_miss|A (share of expert-flagged flows cleared as benign) added to the certificate with budget
+  0.2% = the bound implied by eps_miss = 0.1% at the smallest flagged share (0.53), 0.19%, rounded up. The value was
+  derived from flagged shares, not losses. Result: all 15 published exit sets unchanged leaf for leaf. At a budget of
+  0.15% two CIC IIoT 2025 seeds would change.
+- Table 11 judged with one yardstick: own risks / own budgets, and the class budgets at which CERTA was certified on the
+  same calibration part (the previous table used budgets from the whole calibration part for the alternatives only).
+- Table 3 wording: costs are means over seeds of per-seed medians (the caption said medians over seeds).
+- Cross-fitting (A/B swap where A and B are exchangeable; K-fold inside B otherwise) evaluated as an extension; the
+  pre-specified five-start procedure stays the headline procedure.
+- Block and scenario re-splits on CIC IIoT 2025 to probe the i.i.d. assumption.
+- * r3e-<ds>: identical score-guided query attack on decision tree, XGBoost, expert, CERTA efficient, CERTA secure
+  (20 x 50 queries, same flows and random stream), free and realisable. Decision rule fixed before CICIoMT2024 and
+  CICIoT2023 were seen (CIC IIoT 2025 had been seen): report paired differences to the expert for every tau; withdraw the
+  claim "the cascade does not make the detector easier to evade" whatever the other datasets show.
+- * rcf-<ds>: whole pipeline with label-conflicting vectors removed / kept with the majority label / kept as an own class,
+  evaluated on unique vectors and on raw rows, same seeds and settings.

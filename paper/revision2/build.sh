@@ -11,5 +11,6 @@ for f in glob.glob(sys.argv[1] + '/docProps/*.xml') + glob.glob(sys.argv[1] + '/
     t = s.replace('Per-Class Recall Guarantees', 'Per-Class Recall Budgets')
     if t != s: open(f, 'w', encoding='utf-8').write(t); print('title updated in', f.split('/')[-1])
 P
+cp "$HERE/fig1.png" "$W/un/word/media/image1.png"
 cd "$W/un"; rm -f "$2"; zip -q -X "$2" '[Content_Types].xml'; zip -q -X -D -r "$2" . -x '[Content_Types].xml'
 rm -rf "$W"
