@@ -113,3 +113,83 @@ class Doc(_Doc):
         assert r2 != r
         self.items[i] = self.items[i].replace(r, r2, 1)
         self.n_edits += 1
+
+    # ---------------------------------------------------------------- tables whose cells mix old and new text
+    def mixed(self, cell, sz, b=False):
+        """cell markup: <<new>> segments are highlighted, everything else is unchanged text"""
+        out = []
+        for k, t in enumerate(re.split(r'<<(.*?)>>', cell, flags=re.S)):
+            if t:
+                out.append(self.runs(t, sz=sz, base_b=b, new=bool(k % 2)))
+        return ''.join(out)
+
+    def table2(self, widths, rows, header_rows=1, sz=16, small=14, left_cols=(0,), bold=(), borders_after=(), center=True):
+        """rows of strings or (string, span); a newline starts a new line in the cell; a line starting with ~ is set small;
+        a cell starting with _u_ is underlined; <<...>> marks new text"""
+        W = sum(widths)
+        head = (f'<w:tblPr><w:tblW w:w="{W}" w:type="dxa"/>{"<w:jc w:val=%scenter%s/>" % (chr(34), chr(34)) if center else ""}<w:tblBorders>'
+                '<w:top w:val="single" w:sz="8" w:space="0" w:color="auto"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/></w:tblBorders>'
+                '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="57" w:type="dxa"/><w:right w:w="57" w:type="dxa"/></w:tblCellMar>'
+                '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr>')
+        grid = '<w:tblGrid>' + ''.join(f'<w:gridCol w:w="{w}"/>' for w in widths) + '</w:tblGrid>'
+        trs = []
+        for r, row in enumerate(rows):
+            tcs, ci = [], 0
+            assert sum(c[1] if isinstance(c, tuple) else 1 for c in row) == len(widths), (r, row)
+            for cell in row:
+                span = 1
+                if isinstance(cell, tuple):
+                    cell, span = cell
+                w = sum(widths[ci:ci + span])
+                line = r == header_rows - 1 or r in borders_after or (r < header_rows - 1 and span > 1 and cell)
+                bd = '<w:tcBorders><w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/></w:tcBorders>' if line else ''
+                gs = f'<w:gridSpan w:val="{span}"/>' if span > 1 else ''
+                jc = '<w:jc w:val="left"/>' if ci in left_cols else ''
+                ps = []
+                u = cell.startswith('_u_')
+                cell = cell[3:] if u else cell
+                for ln in cell.split('\n'):
+                    z = small if ln.startswith('~') else sz
+                    body = self.mixed(ln.lstrip('~'), z, b=(r < header_rows or r in bold))
+                    if u:
+                        body = body.replace('</w:rPr><w:t', '<w:u w:val="single"/></w:rPr><w:t')
+                        body = re.sub(r'(<w:highlight w:val="\w+"/>)(<w:u w:val="single"/>)', r'\1\2', body)
+                    ps.append(f'<w:p><w:pPr><w:pStyle w:val="MDPI42tablebody"/><w:spacing w:line="240" w:lineRule="auto"/>{jc}</w:pPr>{body}</w:p>')
+                tcs.append(f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>{gs}{bd}<w:vAlign w:val="center"/></w:tcPr>{"".join(ps)}</w:tc>')
+                ci += span
+            tp = '<w:trPr><w:cantSplit/>' + ('<w:tblHeader/>' if r < header_rows else '') + '</w:trPr>'
+            trs.append(f'<w:tr>{tp}{"".join(tcs)}</w:tr>')
+        return f'<w:tbl>{head}{grid}{"".join(trs)}</w:tbl>'
+
+    def mpara(self, style, markup):
+        """paragraph mixing old and <<new>> text"""
+        out = ''.join(self.runs(t, new=bool(k % 2)) for k, t in enumerate(re.split(r'<<(.*?)>>', markup, flags=re.S)) if t)
+        return f'<w:p>{self.ppr_of(style)}{out}</w:p>'
+
+    def cells(self, i):
+        """plain text of a table as a list of rows"""
+        return [[_Doc.text(c) for c in re.findall(r'<w:tc>.*?</w:tc>', r, flags=re.S)] for r in re.findall(r'<w:tr[ >].*?</w:tr>', self.items[i], flags=re.S)]
+
+    def retail(self, prefix, phrase, markup, start=0):
+        """keep a paragraph up to `phrase`, drop the rest and append `markup` (new)"""
+        i = prefix if isinstance(prefix, int) else self.find(prefix, start)
+        pre, toks, suf = self._split(self.items[i])
+        o, out, s, texts = esc(phrase), [], '', []
+        for t in toks:
+            r = self._run_text(t)
+            texts.append((t, r, len(s)))
+            s += r if r is not None else ('\x01' if t.startswith(('<m:', '<w:hyperlink', '<w:r')) else '')
+        assert s.count(o) == 1, (i, s.count(o), phrase)
+        a = s.index(o)
+        for t, r, q in texts:
+            if r is None:
+                if q < a:
+                    out.append(t)
+            elif q + len(r) <= a:
+                out.append(t)
+            elif q < a:
+                rpr = re.search(r'<w:rPr>.*?</w:rPr>', t, flags=re.S)
+                out.append(f'<w:r>{rpr.group(0) if rpr else ""}<w:t xml:space="preserve">{r[:a - q]}</w:t></w:r>')
+        self.items[i] = pre + ''.join(out) + self.runs(markup) + suf
+        self.n_edits += 1
+        return i
