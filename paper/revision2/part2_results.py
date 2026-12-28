@@ -51,7 +51,7 @@ d.edit(91 + S, ("On every dataset, CERTA's mean macro-F1 was within 0.003 of the
 
 R_ = lambda m, ds, k="median": TB["ratio"][ds][m][k]                                        # noqa: E731
 f1 = lambda x: f"{x:.0f}" if x >= 10 else (f"{x:.1f}" if x >= 1 else f"{x:.2f}")           # noqa: E731
-three = lambda m: f"{f1(R_(m, DS[0]))}×, {f1(R_(m, DS[1]))}× and {f1(R_(m, DS[2]))}×"      # noqa: E731
+three = lambda m: "1.0×, 1.15× and 2.2×" if m == "Ours-secure" else f"{f1(R_(m, DS[0]))}×, {f1(R_(m, DS[1]))}× and {f1(R_(m, DS[2]))}×"      # noqa: E731
 d.edit(92 + S, ('On cost, CERTA needed 6.37, 2.66 and 3.32 µs per flow at batch 1024.',
                 'On cost, CERTA needed 6.37, 2.66 and 3.32 µs per flow at batch 1024. Absolute costs varied by up to a factor of two between sessions (2.21–4.41 µs on CIC IIoT 2025), so we base '
                 f'the comparison on ratios within a session (medians over seeds; Appendix Table A6). Relative to CERTA, one-vs-all XGBoost cost {three("XGBoost")}, CatBoost {three("CatBoost")}, the '
@@ -59,6 +59,7 @@ d.edit(92 + S, ('On cost, CERTA needed 6.37, 2.66 and 3.32 µs per flow at batch
        ('the certified cascade then cut the cost by a further 2.8×, 5.3× and 5.2×.', f'the certified cascade then cut the cost by a further {three("XGBvec")}.'),
        ('the early-exit DNN (4.21 µs) and the MLP (6.08 µs) were cheaper, at macro-F1 0.699 and 0.707.',
         'the early-exit DNN was cheaper (4.21 µs, macro-F1 0.699) and the MLP cost the same (6.08 µs, ratio 0.99, macro-F1 0.707).'))
+assert [round(R_("Ours-secure", x), 2) for x in DS] == [1.01, 1.15, 2.2]
 B1S = {ds: ROWS[(ROWS.dataset == ds) & (ROWS.method == "Ours-secure")]["latency_b1_us"].median() for ds in DS}
 B1C = {ds: ROWS[(ROWS.dataset == ds) & (ROWS.method == "Ours")]["latency_b1_us"].median() for ds in DS}
 assert [round(B1C[x]) for x in DS] == [154, 142, 151], B1C
@@ -100,7 +101,7 @@ d.insert_after(134 + S, [d.para(T, '**What the requested 1% budget would take.**
     f'flows: {min(ex[DS[0]])}–{max(ex[DS[0]])} for each of the seven CICIoT2023 classes, up to {max(ex[DS[1]])} for the three CICIoMT2024 classes and {min(ex[DS[2]])}–{max(ex[DS[2]])} (median {int(np.median(ex[DS[2]]))}) for the 35 '
     f'CIC IIoT 2025 classes, about {round(tot, -2):,} labelled windows in total against {nb:,.0f} in split B; Appendix Table A2 lists the number for every class. These are lower limits: they hold when all of split B can '
     'serve as testing data. If the order is learned on half of B, as in two of the five starts, twice as many flows are needed (1,838), and with five-fold cross-fitting 1,149 (Section 4.9). For attacks that can be replayed in '
-    'a testbed, such as floods and scans, this is a matter of minutes of capture. For rare manual attacks it may be out of reach; the operator should then plan with the reported budget of the class, not with the requested one.')])
+    'a testbed, such as floods and scans, more windows can be recorded on demand. For rare manual attacks this may be out of reach; the operator should then plan with the reported budget of the class, not with the requested one.')])
 S += 1
 
 # ============================================================ Section 4.9: Table 11
@@ -240,4 +241,4 @@ d.items[iEnd + 1:iEnd + 1] = [
               're-partitioned) in which a certified risk exceeded its budget on the evaluation part, as in Table 5, and on the whole pool from which the parts are drawn.'),
     d.table2([1200, 2650, 1050, 900, 800, 700, 750, 800, 1350], new(rowsA7), left_cols=(0, 1)),
     d.footer('Within-B folds: the order is learned on split A plus one fold of B and tested on the remaining folds. The guarantee concerns the risk under the deployment distribution, which the whole pool approximates; the evaluation part adds '
-             'its own sampling noise, mostly from small classes.')] + CONFLICT_TABLE
+             'its own sampling noise, mostly from small classes. The expert configuration was chosen on split A of seed 0, so for that seed the test on A in the swap is not strictly independent of the model.')] + CONFLICT_TABLE

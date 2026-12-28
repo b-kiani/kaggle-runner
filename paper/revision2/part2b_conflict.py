@@ -2,6 +2,7 @@
 BL = js("blocks_scenario.json")
 bk = CERT[DS[2]]["blocks"]
 CONFLICT_TABLE = []
+CONFLICT_LIM = ""
 i = d.find("Table 14.") - 1
 corr = ('**Correlated windows.** Proposition 1 assumes i.i.d. flows, but consecutive windows of a scenario are correlated, and random re-splits place neighbouring windows on both sides. We therefore repeated the re-splits of Table 5 on '
         'CIC IIoT 2025 with contiguous blocks of windows. With every scenario cut into 20, 10, 4 or 2 blocks, '
