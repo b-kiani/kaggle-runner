@@ -1,0 +1,81 @@
+{
+  "experiment": "r3x-toniot",
+  "kernel": "bkiani86/kr-r3x-toniot",
+  "url": "https://www.kaggle.com/code/bkiani86/kr-r3x-toniot",
+  "status": "complete",
+  "status_output": "bkiani86/kr-r3x-toniot has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-28T05:52:12+00:00",
+  "files": [
+    {
+      "file": "exp/rstage_config.json",
+      "bytes": 1189
+    },
+    {
+      "file": "kr-r3x-toniot.log",
+      "bytes": 1319
+    },
+    {
+      "file": "toniot/seed0/leaves.npz",
+      "bytes": 159716
+    },
+    {
+      "file": "toniot/seed0/r_export.json",
+      "bytes": 50
+    },
+    {
+      "file": "toniot/seed0/r_run_info.json",
+      "bytes": 1815
+    },
+    {
+      "file": "toniot/seed1/leaves.npz",
+      "bytes": 155786
+    },
+    {
+      "file": "toniot/seed1/r_export.json",
+      "bytes": 51
+    },
+    {
+      "file": "toniot/seed1/r_run_info.json",
+      "bytes": 1815
+    },
+    {
+      "file": "toniot/seed2/leaves.npz",
+      "bytes": 156929
+    },
+    {
+      "file": "toniot/seed2/r_export.json",
+      "bytes": 51
+    },
+    {
+      "file": "toniot/seed2/r_run_info.json",
+      "bytes": 1815
+    },
+    {
+      "file": "toniot/seed3/leaves.npz",
+      "bytes": 157112
+    },
+    {
+      "file": "toniot/seed3/r_export.json",
+      "bytes": 51
+    },
+    {
+      "file": "toniot/seed3/r_run_info.json",
+      "bytes": 1815
+    },
+    {
+      "file": "toniot/seed4/leaves.npz",
+      "bytes": 157273
+    },
+    {
+      "file": "toniot/seed4/r_export.json",
+      "bytes": 50
+    },
+    {
+      "file": "toniot/seed4/r_run_info.json",
+      "bytes": 1815
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$",
+  "download_output": "ched/r3x-toniot/kaggle_output/toniot/seed0\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed0/leaves.npz\nDownloading r_export.json to fetched/r3x-toniot/kaggle_output/toniot/seed0\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed0/r_export.json\nDownloading r_run_info.json to fetched/r3x-toniot/kaggle_output/toniot/seed0\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed0/r_run_info.json\nDownloading leaves.npz to fetched/r3x-toniot/kaggle_output/toniot/seed1\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed1/leaves.npz\nDownloading r_export.json to fetched/r3x-toniot/kaggle_output/toniot/seed1\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed1/r_export.json\nDownloading r_run_info.json to fetched/r3x-toniot/kaggle_output/toniot/seed1\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed1/r_run_info.json\nDownloading leaves.npz to fetched/r3x-toniot/kaggle_output/toniot/seed2\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed2/leaves.npz\nDownloading r_export.json to fetched/r3x-toniot/kaggle_output/toniot/seed2\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed2/r_export.json\nDownloading r_run_info.json to fetched/r3x-toniot/kaggle_output/toniot/seed2\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed2/r_run_info.json\nDownloading leaves.npz to fetched/r3x-toniot/kaggle_output/toniot/seed3\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed3/leaves.npz\nDownloading r_export.json to fetched/r3x-toniot/kaggle_output/toniot/seed3\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed3/r_export.json\nDownloading r_run_info.json to fetched/r3x-toniot/kaggle_output/toniot/seed3\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed3/r_run_info.json\nDownloading leaves.npz to fetched/r3x-toniot/kaggle_output/toniot/seed4\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed4/leaves.npz\nDownloading r_export.json to fetched/r3x-toniot/kaggle_output/toniot/seed4\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed4/r_export.json\nDownloading r_run_info.json to fetched/r3x-toniot/kaggle_output/toniot/seed4\n\nOutput file downloaded to fetched/r3x-toniot/kaggle_output/toniot/seed4/r_run_info.json\nKernel log downloaded to fetched/r3x-toniot/kaggle_output/kr-r3x-toniot.log \n\n  0%|          | 0.00/1.16k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.16k/1.16k [00:00<00:00, 4.51MB/s]\n\n  0%|          | 0.00/156k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 156k/156k [00:00<00:00, 27.1MB/s]\n\n  0%|          | 0.00/50.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 50.0/50.0 [00:00<00:00, 372kB/s]\n\n  0%|          | 0.00/1.77k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.77k/1.77k [00:00<00:00, 11.3MB/s]\n\n  0%|          | 0.00/152k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 152k/152k [00:00<00:00, 26.1MB/s]\n\n  0%|          | 0.00/51.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 51.0/51.0 [00:00<00:00, 301kB/s]\n\n  0%|          | 0.00/1.77k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.77k/1.77k [00:00<00:00, 10.6MB/s]\n\n  0%|          | 0.00/153k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 153k/153k [00:00<00:00, 28.5MB/s]\n\n  0%|          | 0.00/51.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 51.0/51.0 [00:00<00:00, 354kB/s]\n\n  0%|          | 0.00/1.77k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.77k/1.77k [00:00<00:00, 8.70MB/s]\n\n  0%|          | 0.00/153k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 153k/153k [00:00<00:00, 5.22MB/s]\n\n  0%|          | 0.00/51.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 51.0/51.0 [00:00<00:00, 353kB/s]\n\n  0%|          | 0.00/1.77k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.77k/1.77k [00:00<00:00, 10.7MB/s]\n\n  0%|          | 0.00/154k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 154k/154k [00:00<00:00, 6.75MB/s]\n\n  0%|          | 0.00/50.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 50.0/50.0 [00:00<00:00, 322kB/s]\n\n  0%|          | 0.00/1.77k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.77k/1.77k [00:00<00:00, 10.4MB/s]"
+}

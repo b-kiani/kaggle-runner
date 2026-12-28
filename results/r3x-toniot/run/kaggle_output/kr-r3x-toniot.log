@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":21.965732372,"data":"[     7.7s] 0 export done in 0s\n"}
+,{"stream_name":"stdout","time":23.101030646,"data":"[     8.8s] 1 export done in 0s\n"}
+,{"stream_name":"stdout","time":24.20657,"data":"[     9.9s] 2 export done in 0s\n"}
+,{"stream_name":"stdout","time":25.260346076,"data":"[    11.0s] 3 export done in 0s\n"}
+,{"stream_name":"stdout","time":26.357311316,"data":"[    12.1s] 4 export done in 0s\n"}
+,{"stream_name":"stdout","time":26.358717733,"data":"[    12.1s] done\n"}
+,{"stream_name":"stderr","time":30.411502665,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":30.411538658,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":30.724038909,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":30.724084111,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":31.776599014,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":32.435359544,"data":"[NbConvertApp] Writing 343670 bytes to __results__.html\n"}
+]
