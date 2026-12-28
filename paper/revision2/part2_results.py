@@ -9,7 +9,7 @@ bld = [['<w:b/>' in c for c in re.findall(r'<w:tc>.*?</w:tc>', r, flags=re.S)] f
 
 def rng(ds, m):
     c = TB["cost"][ds][m]
-    return f"\n~<<[{sig(c['min'])}–{sig(c['max'])}]>>"
+    return f"\n~<<({sig(c['min'])}–{sig(c['max'])})>>"
 
 
 def msd(ds, m, col="macro_f1"):
@@ -39,7 +39,7 @@ for k, m in enumerate(M3):
     rows.append(cells_)
 d.items[C3] = d.table2([2050, 1120, 1130, 1120, 1130, 1120, 1130, 560, 560], rows, header_rows=2, borders_after=(11, 13))
 
-d.edit(88 + S, ('(µs per flow, batch 1024, median over seeds)', '(µs per flow, batch 1024; mean over the five seeds, minimum–maximum in brackets)'))
+d.edit(88 + S, ('(µs per flow, batch 1024, median over seeds)', '(µs per flow, batch 1024; mean over the five seeds, minimum–maximum in parentheses below each mean)'))
 d.edit(90 + S, (' is a component of CERTA and is not ranked.', ' is a component of CERTA and is not ranked, and neither is the secure policy, a variant of CERTA (Section 3.6).'),
        ('Costs are medians of the per-seed medians;', 'Each seed contributes the median over its timing repetitions. Cost ratios within a session, the primary cost comparison, are in Appendix Table A6;'))
 
@@ -65,7 +65,7 @@ B1C = {ds: ROWS[(ROWS.dataset == ds) & (ROWS.method == "Ours")]["latency_b1_us"]
 assert [round(B1C[x]) for x in DS] == [154, 142, 151], B1C
 d.insert_after(92 + S, [d.para(T, 'The headline costs belong to the efficient policy. The secure policy, whose fast path never clears a flow as benign, reached the same macro-F1 (0.735, 0.804 and 0.787) at 6.36, 3.08 and '
     f'7.21 µs per flow, {three("Ours-secure")} the cost of the efficient policy. On CIC IIoT 2025, where 45% of the windows are benign and must all go to the slow path, the price is highest: '
-    f'{R_("Ours-secure", DS[2]):.1f}× [{R_("Ours-secure", DS[2], "min"):.1f}–{R_("Ours-secure", DS[2], "max"):.1f}] at batch 1024 and a median latency of {B1S[DS[2]]:.0f} µs instead of {B1C[DS[2]]:.0f} µs at batch 1, '
+    f'{R_("Ours-secure", DS[2]):.1f}× (range {R_("Ours-secure", DS[2], "min"):.1f}–{R_("Ours-secure", DS[2], "max"):.1f}) at batch 1024 and a median latency of {B1S[DS[2]]:.0f} µs instead of {B1C[DS[2]]:.0f} µs at batch 1, '
     'more than the expert alone needs at batch 1 (424 µs).')])
 S += 1
 
@@ -145,7 +145,7 @@ d.edit(146 + S, ('Every procedure is judged against the same budgets;', 'Every p
 d.edit(147 + S, ('the union bound certified 74.8%, 85.7% and 77.3% of the flows without a violation, with median per-class budgets of 1.0%, 1.0% and 4.0% (CERTA: 77.8%, 86.9% and 79.4% at 1.0%, 1.0% and 3.4%; Table 11), '
                  'so most of CERTA\'s advantage over it lies in the tighter budgets of small classes.',
                  f'the union bound certified {lst([g11(x, "union_own", "share") for x in DS])} of the flows without a violation of its own budgets, '
-                 ' with median per-class budgets of 1.0%, 1.0% and 4.0%. On the same re-splits CERTA certified 77.8%, 86.7% and '
+                 'with median per-class budgets of 1.0%, 1.0% and 4.0%. On the same re-splits CERTA certified 77.8%, 86.7% and '
                  '78.3% at 1.0%, 1.0% and 3.4%. Multi-start testing and the feasibility pass thus buy one to three points of fast-path share over a union bound, and tighter budgets for small classes; the larger gain of 11 points '
                  'over plain fixed-sequence testing (Table 6) is specific to CIC IIoT 2025.'))
 mo, mm = MM("marginal_one", "v_own"), MM("marginal_multi", "v_own")
@@ -153,7 +153,7 @@ po, pm = MM("marginal_one", "v_own", "pool"), MM("marginal_multi", "v_own", "poo
 co, cm = MM("marginal_one", "v_rec_certa"), MM("marginal_multi", "v_rec_certa")
 d.retail(147 + S, 'The marginal procedures certified more flows than CERTA (82–93%)',
          f'The marginal procedures of [25,26] are valid for what they claim. Judged against their own marginal risks, they exceeded a budget in {lst(mo)} (one order) and {lst(mm)} (several orders) of the re-splits. Rates above '
-         'the nominal 5% for the single order, which is tested at the full level δ, come from the sampling noise of the evaluation part: measured on the whole pool from which the calibration parts are drawn, the rates were '
+         'the nominal 5%, found mainly for the single order, which is tested at the full level δ, come from the sampling noise of the evaluation part: measured on the whole pool from which the calibration parts are drawn, the rates were '
          f'{lst(po)} and {lst(pm)}. They certified more flows than CERTA (82–93%) because they leave the recall of single classes open: they exceeded a per-class budget of CERTA in {lst(co)} (one order) and {lst(cm)} '
          '(several orders) of the re-splits. This is expected by construction, not a defect of those procedures, and it is the reason why CERTA tests the class-conditional risks.')
 
@@ -217,7 +217,7 @@ d.append(iA2 - 1, 'Flows in B = calibration-B flows of the class (median over se
 LAB = {"XGBoost": "XGBoost", "LightGBM": "LightGBM", "CatBoost": "CatBoost", "RandomForest": "Random forest", "DecisionTree": "Decision tree", "MLP": "MLP", "TabM": "TabM", "RealMLP": "RealMLP",
        "EarlyExit-DNN": "Early-exit DNN", "TwoStage-DT-Ens": "Two-stage DT→ensemble", "Ours-secure": "CERTA, secure policy", "XGBvec": "Reference expert (vector-leaf XGBoost)"}
 g3 = lambda x: f"{x:.0f}" if x >= 100 else (f"{x:.1f}" if x >= 10 else f"{x:.2f}")  # noqa: E731
-rowsA6 = [["Method"] + [DSN[x] for x in DS]] + [[l] + [f"{g3(R_(m, x))}× [{g3(R_(m, x, 'min'))}–{g3(R_(m, x, 'max'))}]" for x in DS] for m, l in LAB.items()]
+rowsA6 = [["Method"] + [DSN[x] for x in DS]] + [[l] + [f"{g3(R_(m, x))}× ({g3(R_(m, x, 'min'))}–{g3(R_(m, x, 'max'))})" for x in DS] for m, l in LAB.items()]
 new = lambda rows: [[(f"<<{c}>>" if isinstance(c, str) else (f"<<{c[0]}>>", c[1])) if c else c for c in r] for r in rows]  # noqa: E731
 cf = lambda ds, p, k, n=1, f=100: f"{f * pt(p, k, ds).mean():.{n}f}"  # noqa: E731
 rowsA7 = [["Dataset", "Procedure (tests; level per test)", "Fast path %", "ΔF1 vs expert", "Classes at 1%", "$ε_{k}$ > 5%", "$ε_{k}$ > 10%", "Median $ε_{k}$", "Violations, evaluation part / pool (%)"]]
@@ -235,7 +235,7 @@ for ds in DS:
                        cf(ds, p, "gt5", 0, 1), cf(ds, p, "gt10", 0, 1), cf(ds, p, "median") + "%", f"{g11(ds, p, 'v_own'):.1f} / {g11(ds, p, 'v_own', 'pool'):.1f}"])
 iEnd = d.find("References") - 1
 d.items[iEnd + 1:iEnd + 1] = [
-    d.caption('**Table A6.** Cost relative to CERTA (efficient policy) at batch 1024, measured within the same timing session: median [minimum–maximum] of the five per-seed ratios. Values below 1 are cheaper than CERTA.'),
+    d.caption('**Table A6.** Cost relative to CERTA (efficient policy) at batch 1024, measured within the same timing session: median (minimum–maximum) of the five per-seed ratios. Values below 1 are cheaper than CERTA.'),
     d.table2([3400, 2000, 2000, 2000], new(rowsA6)),
     d.footer('The within-session ratios remove differences between machines. TabM on three CICIoT2023 seeds was timed in a separate session (Section 3.10); its ratios there are not paired.'),
     d.caption('**Table A7.** Reusing the calibration data (means over five seeds; reference expert as slow path). Violations: % of re-splits (200 per seed; for the swap, 100 and 40 per seed on CICIoMT2024 and CICIoT2023, with A, B and test '

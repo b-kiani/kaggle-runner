@@ -8,7 +8,7 @@ rw_ = lambda ds, mode, k: np.array([r["rows"][k] for r in CF[ds][mode]], float) 
 rc_ = lambda ds, mode, k: np.array([r["rows"]["row_certificate"][k] for r in CF[ds][mode]], float)  # noqa: E731
 MODE = {"removed": "Removed (control run)", "majority": "Kept, majority label", "class": "Kept, class \"conflict\""}
 ready = {ds: bool(CF[ds]) and all(len(CF[ds].get(m, [])) == 5 for m in MODE) for ds in CF}
-rowsA9 = [["Dataset", "Conflicting vectors", "Conflicting vectors in test %", "Classes at 1%", "$ε_{k}$ > 10%", "Fast path %", "Macro-F1 expert / CERTA (non-conflicting)", "Violations %", "Raw rows: fast path %", "Raw rows: macro-F1 expert / CERTA", "Raw rows: violations %"]]
+rowsA9 = [["Dataset", "Conflicting vectors", "Share of test vectors %", "Classes at 1%", "$ε_{k}$ > 10%", "Fast path %", "Macro-F1 expert / CERTA", "Viol. %", "Rows: fast path %", "Rows: macro-F1 expert / CERTA", "Rows: viol. %"]]
 for ds in CF:
     for k, (m, lab) in enumerate(MODE.items()):
         if not CF[ds] or not CF[ds].get(m):
@@ -25,10 +25,10 @@ for ds in CF:
         rowsA9.append(r)
 CONFLICT_TABLE = [
     d.caption('**Table A9.** Label-conflicting vectors removed (as in the main study) and kept, on CICIoMT2024 and CIC IIoT 2025 (means over five seeds; the whole pipeline was retrained on CPU for every row, so the control run differs slightly from the main study). Unique vectors: each distinct vector counts once. '
-              'Raw rows: calibration-B and test vectors are expanded to the raw rows that carry them, each with its own label, and the certificate is computed on a random half of these rows. Violations: re-splits (100 per seed on unique vectors, 20 on raw rows) in which a certified risk exceeded its budget.'),
-    d.table2([1100, 1450, 850, 800, 650, 1000, 1250, 800, 750, 1200, 850], [[f"<<{c}>>" if c and all(ready.values()) else (f"[[{c}]]" if c else c) for c in r] for r in rowsA9], left_cols=(0, 1)),
+              'Rows: calibration-B and test vectors are expanded to the raw rows that carry them, each with its own label, and the certificate is computed on a random half of these rows. Viol.: re-splits (100 per seed on unique vectors, 20 on raw rows) in which a certified risk exceeded its budget.'),
+    d.table2([1230, 1350, 820, 830, 680, 1050, 1230, 620, 800, 1200, 650], [[f"<<{c}>>" if c and all(ready.values()) else (f"[[{c}]]" if c else c) for c in r] for r in rowsA9], left_cols=(0, 1)),
     d.footer('Macro-F1 on unique vectors is computed on the non-conflicting test vectors, so that the three rows of a dataset are compared on the same kind of flows; on raw rows it includes the conflicting rows with their own labels. CIC IIoT 2025: only one of the 27 conflicting '
-             'vectors lies in the later period, so the conflict class cannot be certified or evaluated there.')]
+             'vectors lies in the later period, so the conflict class cannot be certified or evaluated there. CICIoMT2024: the control run also removes 9,180 vectors (0.4%) whose labels conflict only between the official training and test files; the preparation of the main study compared labels within each file set and kept them.')]
 
 i = d.find("Table 14.") - 1
 corr = ('**Correlated windows.** Proposition 1 assumes i.i.d. flows, but consecutive windows of a scenario are correlated, and random re-splits place neighbouring windows on both sides. We therefore repeated the re-splits of Table 5 on '

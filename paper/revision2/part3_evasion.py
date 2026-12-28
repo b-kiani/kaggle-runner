@@ -83,5 +83,5 @@ rows = [[(nw(c[0]), c[1]) if isinstance(c, tuple) else nw(c) for c in r] for r i
 TABLE_A8 = [d.caption('**Table A8.** The same query attack on CERTA and on the reference expert that it replaces: share of attack flows evaded for the expert, and difference in percentage points for the two CERTA policies (mean ± s.d. of the '
                       'paired per-seed differences, five seeds). Positive values: CERTA is easier to evade.'),
             d.table2([1250, 500] + [780, 1010, 1010] * 3, rows, header_rows=2, borders_after=(6,))]
-iEnd = d.find("References") - 1
-d.items[iEnd + 1:iEnd + 1] = TABLE_A8
+iEnd = d.find("Table A9.")
+d.items[iEnd:iEnd] = TABLE_A8
