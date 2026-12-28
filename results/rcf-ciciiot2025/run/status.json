@@ -2,9 +2,340 @@
   "experiment": "rcf-ciciiot2025",
   "kernel": "bkiani86/kr-rcf-ciciiot2025",
   "url": "https://www.kaggle.com/code/bkiani86/kr-rcf-ciciiot2025",
-  "status": "running",
-  "status_output": "bkiani86/kr-rcf-ciciiot2025 has status \"KernelWorkerStatus.RUNNING\"",
-  "checked_at": "2026-12-28T06:36:33+00:00",
-  "files": [],
-  "dropped_large_files": []
+  "status": "complete",
+  "status_output": "bkiani86/kr-rcf-ciciiot2025 has status \"KernelWorkerStatus.COMPLETE\"",
+  "checked_at": "2026-12-28T06:36:50+00:00",
+  "files": [
+    {
+      "file": "ciciiot2025-class/meta.json",
+      "bytes": 3330
+    },
+    {
+      "file": "ciciiot2025-class/seed0/g_preds.npz",
+      "bytes": 21838
+    },
+    {
+      "file": "ciciiot2025-class/seed0/g_results.json",
+      "bytes": 106998
+    },
+    {
+      "file": "ciciiot2025-class/seed0/g_run_info.json",
+      "bytes": 2609
+    },
+    {
+      "file": "ciciiot2025-class/seed0/leaves.npz",
+      "bytes": 420030
+    },
+    {
+      "file": "ciciiot2025-class/seed0/ours/ref_preds.npz",
+      "bytes": 96268
+    },
+    {
+      "file": "ciciiot2025-class/seed1/g_preds.npz",
+      "bytes": 21687
+    },
+    {
+      "file": "ciciiot2025-class/seed1/g_results.json",
+      "bytes": 104981
+    },
+    {
+      "file": "ciciiot2025-class/seed1/g_run_info.json",
+      "bytes": 2609
+    },
+    {
+      "file": "ciciiot2025-class/seed1/leaves.npz",
+      "bytes": 422329
+    },
+    {
+      "file": "ciciiot2025-class/seed1/ours/ref_preds.npz",
+      "bytes": 96374
+    },
+    {
+      "file": "ciciiot2025-class/seed2/g_preds.npz",
+      "bytes": 21750
+    },
+    {
+      "file": "ciciiot2025-class/seed2/g_results.json",
+      "bytes": 106805
+    },
+    {
+      "file": "ciciiot2025-class/seed2/g_run_info.json",
+      "bytes": 2609
+    },
+    {
+      "file": "ciciiot2025-class/seed2/leaves.npz",
+      "bytes": 421098
+    },
+    {
+      "file": "ciciiot2025-class/seed2/ours/ref_preds.npz",
+      "bytes": 96437
+    },
+    {
+      "file": "ciciiot2025-class/seed3/g_preds.npz",
+      "bytes": 21818
+    },
+    {
+      "file": "ciciiot2025-class/seed3/g_results.json",
+      "bytes": 106696
+    },
+    {
+      "file": "ciciiot2025-class/seed3/g_run_info.json",
+      "bytes": 2609
+    },
+    {
+      "file": "ciciiot2025-class/seed3/leaves.npz",
+      "bytes": 421003
+    },
+    {
+      "file": "ciciiot2025-class/seed3/ours/ref_preds.npz",
+      "bytes": 96312
+    },
+    {
+      "file": "ciciiot2025-class/seed4/g_preds.npz",
+      "bytes": 21783
+    },
+    {
+      "file": "ciciiot2025-class/seed4/g_results.json",
+      "bytes": 107925
+    },
+    {
+      "file": "ciciiot2025-class/seed4/g_run_info.json",
+      "bytes": 2609
+    },
+    {
+      "file": "ciciiot2025-class/seed4/leaves.npz",
+      "bytes": 420235
+    },
+    {
+      "file": "ciciiot2025-class/seed4/ours/ref_preds.npz",
+      "bytes": 96290
+    },
+    {
+      "file": "ciciiot2025-majority/meta.json",
+      "bytes": 3317
+    },
+    {
+      "file": "ciciiot2025-majority/seed0/g_preds.npz",
+      "bytes": 21804
+    },
+    {
+      "file": "ciciiot2025-majority/seed0/g_results.json",
+      "bytes": 104553
+    },
+    {
+      "file": "ciciiot2025-majority/seed0/g_run_info.json",
+      "bytes": 2612
+    },
+    {
+      "file": "ciciiot2025-majority/seed0/leaves.npz",
+      "bytes": 419598
+    },
+    {
+      "file": "ciciiot2025-majority/seed0/ours/ref_preds.npz",
+      "bytes": 96182
+    },
+    {
+      "file": "ciciiot2025-majority/seed1/g_preds.npz",
+      "bytes": 21653
+    },
+    {
+      "file": "ciciiot2025-majority/seed1/g_results.json",
+      "bytes": 104290
+    },
+    {
+      "file": "ciciiot2025-majority/seed1/g_run_info.json",
+      "bytes": 2612
+    },
+    {
+      "file": "ciciiot2025-majority/seed1/leaves.npz",
+      "bytes": 419976
+    },
+    {
+      "file": "ciciiot2025-majority/seed1/ours/ref_preds.npz",
+      "bytes": 96254
+    },
+    {
+      "file": "ciciiot2025-majority/seed2/g_preds.npz",
+      "bytes": 21753
+    },
+    {
+      "file": "ciciiot2025-majority/seed2/g_results.json",
+      "bytes": 104740
+    },
+    {
+      "file": "ciciiot2025-majority/seed2/g_run_info.json",
+      "bytes": 2612
+    },
+    {
+      "file": "ciciiot2025-majority/seed2/leaves.npz",
+      "bytes": 421886
+    },
+    {
+      "file": "ciciiot2025-majority/seed2/ours/ref_preds.npz",
+      "bytes": 96389
+    },
+    {
+      "file": "ciciiot2025-majority/seed3/g_preds.npz",
+      "bytes": 21815
+    },
+    {
+      "file": "ciciiot2025-majority/seed3/g_results.json",
+      "bytes": 104690
+    },
+    {
+      "file": "ciciiot2025-majority/seed3/g_run_info.json",
+      "bytes": 2612
+    },
+    {
+      "file": "ciciiot2025-majority/seed3/leaves.npz",
+      "bytes": 418335
+    },
+    {
+      "file": "ciciiot2025-majority/seed3/ours/ref_preds.npz",
+      "bytes": 96372
+    },
+    {
+      "file": "ciciiot2025-majority/seed4/g_preds.npz",
+      "bytes": 21808
+    },
+    {
+      "file": "ciciiot2025-majority/seed4/g_results.json",
+      "bytes": 104835
+    },
+    {
+      "file": "ciciiot2025-majority/seed4/g_run_info.json",
+      "bytes": 2612
+    },
+    {
+      "file": "ciciiot2025-majority/seed4/leaves.npz",
+      "bytes": 420133
+    },
+    {
+      "file": "ciciiot2025-majority/seed4/ours/ref_preds.npz",
+      "bytes": 96374
+    },
+    {
+      "file": "ciciiot2025-removed/meta.json",
+      "bytes": 3315
+    },
+    {
+      "file": "ciciiot2025-removed/seed0/g_preds.npz",
+      "bytes": 21839
+    },
+    {
+      "file": "ciciiot2025-removed/seed0/g_results.json",
+      "bytes": 104795
+    },
+    {
+      "file": "ciciiot2025-removed/seed0/g_run_info.json",
+      "bytes": 2611
+    },
+    {
+      "file": "ciciiot2025-removed/seed0/leaves.npz",
+      "bytes": 417207
+    },
+    {
+      "file": "ciciiot2025-removed/seed0/ours/ref_preds.npz",
+      "bytes": 96238
+    },
+    {
+      "file": "ciciiot2025-removed/seed1/g_preds.npz",
+      "bytes": 21682
+    },
+    {
+      "file": "ciciiot2025-removed/seed1/g_results.json",
+      "bytes": 104301
+    },
+    {
+      "file": "ciciiot2025-removed/seed1/g_run_info.json",
+      "bytes": 2611
+    },
+    {
+      "file": "ciciiot2025-removed/seed1/leaves.npz",
+      "bytes": 420375
+    },
+    {
+      "file": "ciciiot2025-removed/seed1/ours/ref_preds.npz",
+      "bytes": 96386
+    },
+    {
+      "file": "ciciiot2025-removed/seed2/g_preds.npz",
+      "bytes": 21733
+    },
+    {
+      "file": "ciciiot2025-removed/seed2/g_results.json",
+      "bytes": 104563
+    },
+    {
+      "file": "ciciiot2025-removed/seed2/g_run_info.json",
+      "bytes": 2611
+    },
+    {
+      "file": "ciciiot2025-removed/seed2/leaves.npz",
+      "bytes": 420101
+    },
+    {
+      "file": "ciciiot2025-removed/seed2/ours/ref_preds.npz",
+      "bytes": 96408
+    },
+    {
+      "file": "ciciiot2025-removed/seed3/g_preds.npz",
+      "bytes": 21778
+    },
+    {
+      "file": "ciciiot2025-removed/seed3/g_results.json",
+      "bytes": 104186
+    },
+    {
+      "file": "ciciiot2025-removed/seed3/g_run_info.json",
+      "bytes": 2611
+    },
+    {
+      "file": "ciciiot2025-removed/seed3/leaves.npz",
+      "bytes": 420234
+    },
+    {
+      "file": "ciciiot2025-removed/seed3/ours/ref_preds.npz",
+      "bytes": 96335
+    },
+    {
+      "file": "ciciiot2025-removed/seed4/g_preds.npz",
+      "bytes": 21793
+    },
+    {
+      "file": "ciciiot2025-removed/seed4/g_results.json",
+      "bytes": 104846
+    },
+    {
+      "file": "ciciiot2025-removed/seed4/g_run_info.json",
+      "bytes": 2611
+    },
+    {
+      "file": "ciciiot2025-removed/seed4/leaves.npz",
+      "bytes": 418000
+    },
+    {
+      "file": "ciciiot2025-removed/seed4/ours/ref_preds.npz",
+      "bytes": 96336
+    },
+    {
+      "file": "conflict_stats.json",
+      "bytes": 4582
+    },
+    {
+      "file": "exp/gstage_config.json",
+      "bytes": 1416
+    },
+    {
+      "file": "exp/rconflict_config.json",
+      "bytes": 1842
+    },
+    {
+      "file": "kr-rcf-ciciiot2025.log",
+      "bytes": 16572
+    }
+  ],
+  "dropped_large_files": [],
+  "fetch_pattern": ".*\\.(json|csv|txt|log|md|npz)$",
+  "download_output": ".01MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 17.3MB/s]\n\n  0%|          | 0.00/409k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 409k/409k [00:00<00:00, 10.2MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 982kB/s]\n\n  0%|          | 0.00/21.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.3k/21.3k [00:00<00:00, 1.48MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 4.24MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 14.1MB/s]\n\n  0%|          | 0.00/410k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.98MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.98MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 903kB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 902kB/s]\n\n  0%|          | 0.00/3.24k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.24k/3.24k [00:00<00:00, 19.5MB/s]\n\n  0%|          | 0.00/21.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.3k/21.3k [00:00<00:00, 3.04MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 4.53MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 17.4MB/s]\n\n  0%|          | 0.00/407k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 407k/407k [00:00<00:00, 9.05MB/s]\n\n  0%|          | 0.00/94.0k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.0k/94.0k [00:00<00:00, 1.42MB/s]\n\n  0%|          | 0.00/21.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.2k/21.2k [00:00<00:00, 2.56MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 4.32MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 18.6MB/s]\n\n  0%|          | 0.00/411k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 411k/411k [00:00<00:00, 2.43MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 411k/411k [00:00<00:00, 2.42MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 4.48MB/s]\n\n  0%|          | 0.00/21.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.2k/21.2k [00:00<00:00, 1.39MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 946kB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 945kB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 16.7MB/s]\n\n  0%|          | 0.00/410k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.70MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.70MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 4.24MB/s]\n\n  0%|          | 0.00/21.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.3k/21.3k [00:00<00:00, 1.31MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 1.01MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 1.01MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 17.1MB/s]\n\n  0%|          | 0.00/410k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.82MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 410k/410k [00:00<00:00, 1.82MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 2.62MB/s]\n\n  0%|          | 0.00/21.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 21.3k/21.3k [00:00<00:00, 1.28MB/s]\n\n  0%|          | 0.00/102k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 102k/102k [00:00<00:00, 4.41MB/s]\n\n  0%|          | 0.00/2.55k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.55k/2.55k [00:00<00:00, 17.2MB/s]\n\n  0%|          | 0.00/408k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 408k/408k [00:00<00:00, 1.61MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 408k/408k [00:00<00:00, 1.60MB/s]\n\n  0%|          | 0.00/94.1k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 94.1k/94.1k [00:00<00:00, 1.01MB/s]\n\n  0%|          | 0.00/4.47k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.47k/4.47k [00:00<00:00, 28.3MB/s]\n\n  0%|          | 0.00/1.38k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.38k/1.38k [00:00<00:00, 9.83MB/s]\n\n  0%|          | 0.00/1.80k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.80k/1.80k [00:00<00:00, 12.6MB/s]"
 }

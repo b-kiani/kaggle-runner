@@ -1,0 +1,118 @@
+[{"stream_name":"stdout","time":24.968579835,"data":"[    22.2s] raw rows 227191 classes 36 features 71\n"}
+,{"stream_name":"stdout","time":25.039234648,"data":"[    22.3s] pool test {'rows': 51251, 'unique_vectors': 51171, 'conflicting_vectors': 1, 'rows_in_conflicting_vectors': 2, 'rows_not_carrying_the_majority_label': 1}\n"}
+,{"stream_name":"stdout","time":25.902453043,"data":"[    23.1s] pool train {'rows': 148105, 'unique_vectors': 96226, 'conflicting_vectors': 26, 'rows_in_conflicting_vectors': 51556, 'rows_not_carrying_the_majority_label': 6671}\n"}
+,{"stream_name":"stdout","time":27.151177164,"data":"[    24.4s] later-period rows whose vector occurs in the training period {'rows': 27835, 'unique_vectors': 210, 'conflicting_vectors': 13, 'rows_in_conflicting_vectors': 27547, 'rows_not_carrying_the_majority_label': 3096}\n"}
+,{"stream_name":"stdout","time":35.781943019,"data":"pip install ['tabm', 'rtdl_num_embeddings', 'pytabkit', 'tabpfn', 'tabpfn-extensions', 'pymoo']\n"}
+,{"stream_name":"stdout","time":76.270636741,"data":"[     0.5s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":360.67502866,"data":"[   284.9s] 0 XGBvec F1=0.7812 sub=0.7742 train=279s\n"}
+,{"stream_name":"stdout","time":414.62296968,"data":"[   338.9s] 0 ours certified exit=0.816 F1=0.7865 (reference slow path 0.7833, reference 0.7812) specialist rounds=174 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":496.992213286,"data":"[   421.3s] 0 ours certified_secure exit=0.351 F1=0.7837 (reference slow path 0.7831, reference 0.7812) specialist rounds=184 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":497.192730838,"data":"[   421.5s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":828.717614275,"data":"[   753.0s] 1 XGBvec F1=0.7804 sub=0.7682 train=325s\n"}
+,{"stream_name":"stdout","time":885.923151649,"data":"[   810.2s] 1 ours certified exit=0.784 F1=0.7821 (reference slow path 0.7768, reference 0.7804) specialist rounds=186 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":971.098972341,"data":"[   895.4s] 1 ours certified_secure exit=0.350 F1=0.7772 (reference slow path 0.7795, reference 0.7804) specialist rounds=194 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":971.282958253,"data":"[   895.6s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":1323.75685059,"data":"[  1248.0s] 2 XGBvec F1=0.7841 sub=0.7826 train=345s\n"}
+,{"stream_name":"stdout","time":1389.83353117,"data":"[  1314.1s] 2 ours certified exit=0.794 F1=0.7868 (reference slow path 0.7837, reference 0.7841) specialist rounds=196 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1480.23681513,"data":"[  1404.5s] 2 ours certified_secure exit=0.334 F1=0.7833 (reference slow path 0.7838, reference 0.7841) specialist rounds=202 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":1480.421841637,"data":"[  1404.7s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":1823.270184345,"data":"[  1747.5s] 3 XGBvec F1=0.7856 sub=0.7726 train=336s\n"}
+,{"stream_name":"stdout","time":1887.347463046,"data":"[  1811.6s] 3 ours certified exit=0.768 F1=0.7918 (reference slow path 0.7872, reference 0.7856) specialist rounds=186 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":1994.178419671,"data":"[  1918.5s] 3 ours certified_secure exit=0.328 F1=0.7894 (reference slow path 0.7872, reference 0.7856) specialist rounds=229 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":1994.356932142,"data":"[  1918.6s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":2299.511637519,"data":"[  2223.8s] 4 XGBvec F1=0.7873 sub=0.7702 train=299s\n"}
+,{"stream_name":"stdout","time":2363.868329239,"data":"[  2288.1s] 4 ours certified exit=0.809 F1=0.7904 (reference slow path 0.7873, reference 0.7873) specialist rounds=206 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2452.11240385,"data":"[  2376.4s] 4 ours certified_secure exit=0.348 F1=0.7901 (reference slow path 0.7866, reference 0.7873) specialist rounds=200 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2452.123834328,"data":"[  2376.4s] done\n"}
+,{"stream_name":"stdout","time":2454.261366359,"data":"[  2451.5s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":2456.728127745,"data":"[  2454.0s] exported removed 0\n"}
+,{"stream_name":"stdout","time":2457.640445081,"data":"[  2454.9s] exported removed 1\n"}
+,{"stream_name":"stdout","time":2458.569324842,"data":"[  2455.8s] exported removed 2\n"}
+,{"stream_name":"stdout","time":2459.526099158,"data":"[  2456.8s] exported removed 3\n"}
+,{"stream_name":"stdout","time":2460.470391128,"data":"[  2457.7s] exported removed 4\n"}
+,{"stream_name":"stdout","time":2472.209951211,"data":"[     0.5s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":2751.705688504,"data":"[   280.0s] 0 XGBvec F1=0.7838 sub=0.7760 train=274s\n"}
+,{"stream_name":"stdout","time":2811.229733257,"data":"[   339.5s] 0 ours certified exit=0.798 F1=0.7864 (reference slow path 0.7853, reference 0.7838) specialist rounds=183 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2894.086308772,"data":"[   422.3s] 0 ours certified_secure exit=0.334 F1=0.7838 (reference slow path 0.7852, reference 0.7838) specialist rounds=200 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":2894.283975589,"data":"[   422.5s] 1 fit XGBvec\n"}
+,{"stream_name":"stdout","time":3272.107200187,"data":"[   800.4s] 1 XGBvec F1=0.7806 sub=0.7692 train=372s\n"}
+,{"stream_name":"stdout","time":3344.939484247,"data":"[   873.2s] 1 ours certified exit=0.806 F1=0.7822 (reference slow path 0.7786, reference 0.7806) specialist rounds=209 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":3454.304685878,"data":"[   982.6s] 1 ours certified_secure exit=0.345 F1=0.7834 (reference slow path 0.7787, reference 0.7806) specialist rounds=222 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":3454.484119865,"data":"[   982.7s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":3816.112629074,"data":"[  1344.4s] 2 XGBvec F1=0.7860 sub=0.7862 train=355s\n"}
+,{"stream_name":"stdout","time":3887.267926326,"data":"[  1415.5s] 2 ours certified exit=0.778 F1=0.7902 (reference slow path 0.7891, reference 0.7860) specialist rounds=188 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":3982.47631463,"data":"[  1510.7s] 2 ours certified_secure exit=0.320 F1=0.7880 (reference slow path 0.7891, reference 0.7860) specialist rounds=190 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":3982.656619217,"data":"[  1510.9s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":4331.090178614,"data":"[  1859.3s] 3 XGBvec F1=0.7854 sub=0.7754 train=342s\n"}
+,{"stream_name":"stdout","time":4409.618365226,"data":"[  1937.9s] 3 ours certified exit=0.775 F1=0.7847 (reference slow path 0.7847, reference 0.7854) specialist rounds=229 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":4495.286751163,"data":"[  2023.5s] 3 ours certified_secure exit=0.334 F1=0.7856 (reference slow path 0.7847, reference 0.7854) specialist rounds=180 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":4495.458713942,"data":"[  2023.7s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":4858.468726482,"data":"[  2386.7s] 4 XGBvec F1=0.7915 sub=0.7802 train=356s\n"}
+,{"stream_name":"stdout","time":4928.856770845,"data":"[  2457.1s] 4 ours certified exit=0.801 F1=0.7899 (reference slow path 0.7916, reference 0.7915) specialist rounds=199 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":5056.560768014,"data":"[  2584.8s] 4 ours certified_secure exit=0.341 F1=0.7893 (reference slow path 0.7919, reference 0.7915) specialist rounds=253 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":5056.571604649,"data":"[  2584.8s] done\n"}
+,{"stream_name":"stdout","time":5058.512746625,"data":"[  5055.8s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":5059.531042841,"data":"[  5056.8s] exported majority 0\n"}
+,{"stream_name":"stdout","time":5060.540286762,"data":"[  5057.8s] exported majority 1\n"}
+,{"stream_name":"stdout","time":5061.545817944,"data":"[  5058.8s] exported majority 2\n"}
+,{"stream_name":"stdout","time":5062.519986605,"data":"[  5059.8s] exported majority 3\n"}
+,{"stream_name":"stdout","time":5063.568998154,"data":"[  5060.8s] exported majority 4\n"}
+,{"stream_name":"stdout","time":5075.988746733,"data":"[     0.8s] 0 fit XGBvec\n"}
+,{"stream_name":"stdout","time":5372.99955152,"data":"[   297.8s] 0 XGBvec F1=0.7571 sub=0.7500 train=291s\n"}
+,{"stream_name":"stdout","time":5445.92079202,"data":"[   370.7s] 0 ours certified exit=0.799 F1=0.7642 (reference slow path 0.7552, reference 0.7571) specialist rounds=194 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":5518.934918995,"data":"[   443.7s] 0 ours certified_secure exit=0.337 F1=0.7593 (reference slow path 0.7551, reference 0.7571) specialist rounds=159 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":5519.14639763,"data":"[   443.9s] 1 fit XGBvec\n"}
+,{"stream_name":"stderr","time":5842.318746168,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5842.318796344,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5842.336846193,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5842.336888093,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5842.348235433,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5842.34827321,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stdout","time":5842.388769513,"data":"[   767.2s] 1 XGBvec F1=0.7812 sub=0.7705 train=317s\n"}
+,{"stream_name":"stderr","time":5843.726585356,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5843.726630558,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5919.147601485,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5919.147655981,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5919.165720375,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5919.165766493,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5919.178351231,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5919.178412295,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":5919.192965316,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":5919.193025454,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stdout","time":5919.22768965,"data":"[   844.0s] 1 ours certified exit=0.785 F1=0.7796 (reference slow path 0.7806, reference 0.7812) specialist rounds=210 start=B1:feasible_budget\n"}
+,{"stream_name":"stderr","time":6012.303131183,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":6012.303182403,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":6012.321078001,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":6012.32112523,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":6012.332997804,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":6012.333037742,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stderr","time":6012.346967905,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true\n"}
+,{"stream_name":"stderr","time":6012.347007495,"data":"  warnings.warn(\"y_pred contains classes not in y_true\")\n"}
+,{"stream_name":"stdout","time":6012.381954,"data":"[   937.2s] 1 ours certified_secure exit=0.343 F1=0.7806 (reference slow path 0.7807, reference 0.7812) specialist rounds=210 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":6012.57125263,"data":"[   937.3s] 2 fit XGBvec\n"}
+,{"stream_name":"stdout","time":6315.142745861,"data":"[  1239.9s] 2 XGBvec F1=0.7642 sub=0.7639 train=297s\n"}
+,{"stream_name":"stdout","time":6375.101339418,"data":"[  1299.9s] 2 ours certified exit=0.799 F1=0.7644 (reference slow path 0.7646, reference 0.7642) specialist rounds=175 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":6491.387405977,"data":"[  1416.2s] 2 ours certified_secure exit=0.335 F1=0.7640 (reference slow path 0.7657, reference 0.7642) specialist rounds=217 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":6491.567332911,"data":"[  1416.3s] 3 fit XGBvec\n"}
+,{"stream_name":"stdout","time":6801.786409152,"data":"[  1726.6s] 3 XGBvec F1=0.7628 sub=0.7541 train=304s\n"}
+,{"stream_name":"stdout","time":6872.8663938,"data":"[  1797.6s] 3 ours certified exit=0.827 F1=0.7671 (reference slow path 0.7596, reference 0.7628) specialist rounds=197 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":6965.219749009,"data":"[  1890.0s] 3 ours certified_secure exit=0.361 F1=0.7652 (reference slow path 0.7596, reference 0.7628) specialist rounds=202 start=B1:feasible_agreement\n"}
+,{"stream_name":"stdout","time":6965.395135817,"data":"[  1890.2s] 4 fit XGBvec\n"}
+,{"stream_name":"stdout","time":7298.912176442,"data":"[  2223.7s] 4 XGBvec F1=0.7631 sub=0.7545 train=327s\n"}
+,{"stream_name":"stdout","time":7388.90945743,"data":"[  2313.7s] 4 ours certified exit=0.818 F1=0.7676 (reference slow path 0.7658, reference 0.7631) specialist rounds=240 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":7480.036558632,"data":"[  2404.8s] 4 ours certified_secure exit=0.359 F1=0.7667 (reference slow path 0.7649, reference 0.7631) specialist rounds=197 start=B1:feasible_budget\n"}
+,{"stream_name":"stdout","time":7480.04687354,"data":"[  2404.8s] done\n"}
+,{"stream_name":"stdout","time":7482.160070435,"data":"[  7479.4s] g_main exit code 0\n"}
+,{"stream_name":"stdout","time":7483.328599273,"data":"[  7480.6s] exported class 0\n"}
+,{"stream_name":"stdout","time":7484.3697038,"data":"[  7481.6s] exported class 1\n"}
+,{"stream_name":"stdout","time":7485.353594009,"data":"[  7482.6s] exported class 2\n"}
+,{"stream_name":"stdout","time":7486.344001363,"data":"[  7483.6s] exported class 3\n"}
+,{"stream_name":"stdout","time":7487.399264589,"data":"[  7484.6s] exported class 4\n"}
+,{"stream_name":"stdout","time":7487.399353281,"data":"[  7484.6s] done\n"}
+,{"stream_name":"stderr","time":7491.349401828,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7491.349444863,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7491.610353423,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7491.610406532,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7492.509104691,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7493.158989533,"data":"[NbConvertApp] Writing 338146 bytes to __results__.html\n"}
+]

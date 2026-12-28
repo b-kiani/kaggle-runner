@@ -1,0 +1,198 @@
+{
+  "stats": {
+    "test": {
+      "rows": 51251,
+      "unique_vectors": 51171,
+      "conflicting_vectors": 1,
+      "rows_in_conflicting_vectors": 2,
+      "rows_not_carrying_the_majority_label": 1,
+      "largest_conflicting_vectors": [
+        {
+          "rows": 2,
+          "nonzero_features": 16,
+          "labels": {
+            "host-disc-arp-ping": 1,
+            "host-disc-tcp-syn-ping": 1
+          },
+          "n_labels": 2
+        }
+      ]
+    },
+    "train": {
+      "rows": 148105,
+      "unique_vectors": 96226,
+      "conflicting_vectors": 26,
+      "rows_in_conflicting_vectors": 51556,
+      "rows_not_carrying_the_majority_label": 6671,
+      "largest_conflicting_vectors": [
+        {
+          "rows": 51365,
+          "nonzero_features": 0,
+          "labels": {
+            "benign": 44767,
+            "ping-sweep": 625,
+            "vuln-scan": 490,
+            "host-disc-tcp-syn-stealth": 474,
+            "host-disc-arp-ping": 420,
+            "host-disc-tcp-ack-ping": 374
+          },
+          "n_labels": 34
+        },
+        {
+          "rows": 42,
+          "nonzero_features": 10,
+          "labels": {
+            "benign": 40,
+            "host-disc-tcp-syn-ping": 1,
+            "synonymousip-flood": 1
+          },
+          "n_labels": 3
+        },
+        {
+          "rows": 36,
+          "nonzero_features": 2,
+          "labels": {
+            "arp-spoofing": 17,
+            "benign": 7,
+            "synonymousip-flood": 3,
+            "icmp-flood": 2,
+            "tcp-flood": 2,
+            "http-flood": 1
+          },
+          "n_labels": 10
+        },
+        {
+          "rows": 19,
+          "nonzero_features": 31,
+          "labels": {
+            "port-scan": 5,
+            "host-disc-arp-ping": 3,
+            "host-disc-tcp-ack-ping": 3,
+            "os-scan": 2,
+            "vuln-scan": 2,
+            "host-disc-tcp-syn-ping": 1
+          },
+          "n_labels": 9
+        },
+        {
+          "rows": 16,
+          "nonzero_features": 2,
+          "labels": {
+            "arp-spoofing": 6,
+            "benign": 4,
+            "icmp-flood": 2,
+            "http-flood": 1,
+            "push-ack-flood": 1,
+            "synonymousip-flood": 1
+          },
+          "n_labels": 7
+        },
+        {
+          "rows": 14,
+          "nonzero_features": 13,
+          "labels": {
+            "benign": 13,
+            "tcp-flood": 1
+          },
+          "n_labels": 2
+        },
+        {
+          "rows": 8,
+          "nonzero_features": 5,
+          "labels": {
+            "arp-spoofing": 6,
+            "http-flood": 1,
+            "synonymousip-flood": 1
+          },
+          "n_labels": 3
+        },
+        {
+          "rows": 5,
+          "nonzero_features": 5,
+          "labels": {
+            "arp-spoofing": 3,
+            "benign": 2
+          },
+          "n_labels": 2
+        }
+      ]
+    },
+    "later_rows_seen_in_training_period": {
+      "rows": 27835,
+      "unique_vectors": 210,
+      "conflicting_vectors": 13,
+      "rows_in_conflicting_vectors": 27547,
+      "rows_not_carrying_the_majority_label": 3096
+    }
+  },
+  "written": {
+    "removed": {
+      "test": {
+        "written_unique_vectors": 51170,
+        "conflicting_kept": 0
+      },
+      "train": {
+        "written_unique_vectors": 96200,
+        "conflicting_kept": 0
+      }
+    },
+    "majority": {
+      "test": {
+        "written_unique_vectors": 51171,
+        "conflicting_kept": 1
+      },
+      "train": {
+        "written_unique_vectors": 96226,
+        "conflicting_kept": 26
+      }
+    },
+    "class": {
+      "test": {
+        "written_unique_vectors": 51171,
+        "conflicting_kept": 1
+      },
+      "train": {
+        "written_unique_vectors": 96226,
+        "conflicting_kept": 26
+      }
+    }
+  },
+  "classes": [
+    "benign",
+    "ack-frag-flood",
+    "arp-spoofing",
+    "backdoor-upload",
+    "command-injection",
+    "connect-flood",
+    "dictionary-ssh",
+    "dictionary-telnet",
+    "host-disc-arp-ping",
+    "host-disc-tcp-ack-ping",
+    "host-disc-tcp-syn-ping",
+    "host-disc-tcp-syn-stealth",
+    "host-disc-udp-ping",
+    "http-flood",
+    "icmp-flood",
+    "icmp-frag-flood",
+    "impersonation",
+    "ip-spoofing",
+    "mirai-syn-flood",
+    "mirai-udp-flood",
+    "mqtt-publish-flood",
+    "os-scan",
+    "ping-sweep",
+    "port-scan",
+    "push-ack-flood",
+    "rst-fin-flood",
+    "slowloris",
+    "sql-injection",
+    "sql-injection-blind",
+    "syn-flood",
+    "synonymousip-flood",
+    "tcp-flood",
+    "udp-flood",
+    "udp-frag-flood",
+    "vuln-scan",
+    "xss"
+  ]
+}
